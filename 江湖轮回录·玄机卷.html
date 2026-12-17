@@ -202,6 +202,14 @@ body{background:radial-gradient(ellipse at 50% -8%,#0e1726 0%,#070a10 58%)}
 .attr-grid{grid-template-columns:repeat(auto-fit,minmax(clamp(120px,9vw,180px),1fr));gap:clamp(6px,.8vh,10px)}
 .fame-strip{display:flex;flex-wrap:wrap;gap:4px 12px;margin:2px 0 6px;font-family:var(--font-kai);font-size:var(--fs-xs);color:#b3a687}
 .fame-strip span{white-space:nowrap}
+.art-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));gap:6px;margin:6px 0 4px}
+.art-card{display:flex;gap:8px;align-items:flex-start;padding:7px 9px;border:1px solid rgba(200,169,110,.16);border-radius:3px;background:linear-gradient(180deg,rgba(28,34,40,.72),rgba(15,20,25,.66))}
+.art-glyph{flex:0 0 28px;width:28px;height:28px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(200,169,110,.38);border-radius:2px;color:#dfc58f;font-family:var(--font-kai);font-size:15px;background:rgba(200,169,110,.06)}
+.art-body{display:flex;flex-direction:column;gap:2px;min-width:0}
+.art-name{color:#e4d3ad;font-family:var(--font-kai);font-size:var(--fs-sm);letter-spacing:.04em}
+.art-desc{color:#96a1b4;font-size:10px;line-height:1.5}
+.art-effect{color:#c7b0f0;font-size:10px;line-height:1.5}
+.art-quote{color:#80735e;font-family:var(--font-kai);font-size:10px;line-height:1.5}
 .next-goal{font-size:var(--fs-xs);color:#8f846d;line-height:1.6;margin-bottom:7px;font-family:var(--font-serif)}
 .attr-card{padding:clamp(7px,1vh,12px)}
 .attr-name{font-size:var(--fs-xs)}
@@ -1107,6 +1115,8 @@ var MILESTONES=[
   {id:'clear3',title:'江湖扬名',desc:'探破 3 座秘境',progress:function(){return '已破 '+Object.keys(state.clearedDungeons).length+'/3';},cond:function(){return Object.keys(state.clearedDungeons).length>=3;},gold:220,pages:5,maxHp:20,rewardText:'银两 +220，残页 +5，气血上限 +20'},
   {id:'skills5',title:'武学小成',desc:'习得 5 门武学',progress:function(){return '武学 '+Object.keys(P.skills).length+'/5';},cond:function(){return Object.keys(P.skills).length>=5;},pages:4,insight:3,rewardText:'残页 +4，心得 +3'},
   {id:'skills10',title:'博采众长',desc:'习得 10 门武学',progress:function(){return '武学 '+Object.keys(P.skills).length+'/10';},cond:function(){return Object.keys(P.skills).length>=10;},pages:8,insight:5,rewardText:'残页 +8，心得 +5'},
+  {id:'arts3',title:'六艺初通',desc:'修习 3 门雅艺',progress:function(){return '六艺 '+artCount()+'/3';},cond:function(){return artCount()>=3;},gold:80,insight:2,rewardText:'银两 +80，心得 +2'},
+  {id:'arts6',title:'六艺兼修',desc:'修习全部 6 门雅艺',progress:function(){return '六艺 '+artCount()+'/6';},cond:function(){return artCount()>=6;},gold:180,pages:4,insight:3,rewardText:'银两 +180，残页 +4，心得 +3'},
   {id:'bonds3',title:'江湖故人',desc:'与 3 位同伴结缘',progress:function(){var n=0;for(var k in state.npcs)if(state.npcs[k].recruited)n++;return '同伴 '+n+'/3';},cond:function(){var n=0;for(var k in state.npcs)if(state.npcs[k].recruited)n++;return n>=3;},gold:120,fame:5,rewardText:'银两 +120，侠名 +5'}
 ];
 function fameRankName(){
@@ -1205,6 +1215,34 @@ var SKILL_DB={
 };
 var SKILL_KEYS=Object.keys(SKILL_DB);
 function skillLvMul(lv){return 1 + (lv-1)*0.12;}
+
+/* 六艺：琴棋书画茶诗，皆可化入武学 */
+var ART_DB={
+  qin:{name:'琴',title:'琴心',icon:'琴',desc:'弦上宫商，养浩然之气。',quote:'《乐记》云：『乐者，天地之和也。』',effect:'内力上限 +4/层，每两层回气 +1'},
+  qi:{name:'棋',title:'弈理',icon:'弈',desc:'一子落而定全局，进退皆成势。',quote:'《棋经》云：『以正合其势，以权制其敌。』',effect:'暴击 +2%/层，命中 +1%/层'},
+  shu:{name:'书',title:'笔意',icon:'书',desc:'笔锋入剑，骨正而意远。',quote:'《书谱》云：『达其情性，形其哀乐。』',effect:'攻击 +2/层'},
+  hua:{name:'画',title:'画境',icon:'画',desc:'留白之处，身法自轻。',quote:'《林泉高致》云：『可游可居，方为真境。』',effect:'闪避 +2%/层，攻速 +1/层'},
+  cha:{name:'茶',title:'茶禅',icon:'茶',desc:'一盏清心，百脉自和。',quote:'《茶经》云：『茶之为饮，最宜精行俭德之人。』',effect:'气血上限 +15/层，每回合回血 +0.5%/层'},
+  shi:{name:'诗',title:'诗胆',icon:'诗',desc:'诗成泣鬼神，剑出惊风雨。',quote:'《诗大序》云：『诗者，志之所之也。』',effect:'暴伤 +4%/层，武学威力 +1%/层'}
+};
+var ART_KEYS=['qin','qi','shu','hua','cha','shi'];
+var ART_MAX=3;
+function artLevel(k){return (P&&P.arts&&P.arts[k])||0;}
+function artCount(){
+  var n=0;
+  for(var i=0;i<ART_KEYS.length;i++)if(artLevel(ART_KEYS[i])>0)n++;
+  return n;
+}
+function gainArt(k,n){
+  if(!P.arts)P.arts={};
+  var lv=P.arts[k]||0;
+  if(lv>=ART_MAX)return false;
+  var add=Math.min(n||1,ART_MAX-lv);
+  P.arts[k]=lv+add;
+  toast('六艺 · '+ART_DB[k].name+' 精进至 Lv.'+P.arts[k]);
+  checkLevelUp();
+  return true;
+}
 
 var EQUIP_DB=[
   {id:'w_wood',slot:'weapon',name:'桃木剑',rank:'凡',atk:2,price:12,desc:'攻击 +2'},
@@ -1781,7 +1819,7 @@ var EVENTS=[
    text:"古松之下，一白衣老者独坐石枰，黑白纵横，似已弈了多年。老者抬眼曰：「会弈否？」",
    options:[
     {label:"坐而对弈",fn:function(){
-      if(Math.random()<0.5){P.insight+=2;checkLevelUp();return{text:'一局终了，你输了半子，却觉心中通透。心得 +2。'};}
+      gainArt('qi',1);if(Math.random()<0.5){P.insight+=2;checkLevelUp();return{text:'一局终了，你输了半子，却觉心中通透。心得 +2。'};}
       gainExp(20);return{text:'你与老者下成和局，他抚须而笑。阅历 +20。'};
     }},
     {label:"以二十两赌一局",fn:function(){
@@ -1857,7 +1895,7 @@ var EVENTS=[
       return{text:'锈剑一折就断，老汉早已不见了踪影。'};
     }},
     {label:"为之掌眼",fn:function(){
-      gainExp(12);return{text:'你翻看了几柄剑，与老汉闲谈了一阵。阅历 +12。'};
+      gainArt('shu',1);gainExp(12);return{text:'你翻看了几柄剑，与老汉闲谈了一阵。阅历 +12。'};
     }},
     {label:"离去",fn:function(){return{text:'你对这些破铜烂铁提不起兴趣。'};}}
    ]},
@@ -1938,7 +1976,7 @@ var EVENTS=[
       return{text:'老僧只道：「先扫心地。」你似悟非悟，胸中却静了几分。心得 +2，阅历 +30。'};
     }},
     {label:"代补残卷",fn:function(){
-      P.fame+=3;P.insight+=2;checkLevelUp();
+      P.fame+=3;P.insight+=2;checkLevelUp();gainArt('shu',1);
       return{text:'你接针补卷，历一时辰。老僧未再发一言。侠名 +3，心得 +2。'};
     }},
     {label:"径入经阁",fn:function(){
@@ -1996,7 +2034,7 @@ var EVENTS=[
       }}};
     }},
     {label:"以音律应之",fn:function(){
-      if(P.insight>=12){P.insight+=4;checkLevelUp();if(!P.skills.luoying)learnSkill('luoying');else P.pages+=2;return{text:'你以剑鸣应其箫声，一高一低，竟暗合宫商。墨溪先生目中微露讶色。心得 +4。'};}
+      gainArt('qin',1);if(P.insight>=12){P.insight+=4;checkLevelUp();if(!P.skills.luoying)learnSkill('luoying');else P.pages+=2;return{text:'你以剑鸣应其箫声，一高一低，竟暗合宫商。墨溪先生目中微露讶色。心得 +4。'};}
       P.insight+=1;checkLevelUp();return{text:'你听良久，只觉箫声之中藏有杀机。心得 +1。'};
     }},
     {label:"岛上闲步",fn:function(){
@@ -2087,7 +2125,7 @@ var EVENTS=[
       return{text:'琴声、酒香、剑意交融，你竟微醺。心得 +2，内力上限 +8。'};
     }},
     {label:"静听一曲",fn:function(){
-      P.insight+=2;P.maxMp+=5;P.mp+=5;checkLevelUp();
+      P.insight+=2;P.maxMp+=5;P.mp+=5;checkLevelUp();gainArt('qin',1);
       return{text:'一曲既终，胸中浊气尽去。心得 +2，内力上限 +5。'};
     }},
     {label:"代其挡下追兵",fn:function(){
@@ -2123,7 +2161,7 @@ var EVENTS=[
     }},
     {label:"墓外守夜",fn:function(){
       var st=getStats();var h=Math.floor(st.maxHp*0.3);P.hp=Math.min(st.maxHp,P.hp+h);
-      P.insight+=1;checkLevelUp();
+      P.insight+=1;checkLevelUp();gainArt('shi',1);
       return{text:'你在墓外生了堆火，听了一夜风声。气血 +'+h+'，心得 +1。'};
     }}
    ]},
@@ -2173,7 +2211,7 @@ var EVENTS=[
     {label:"同观剑潭，参悟六合剑气",fn:function(){
       if(getRealmObjNow().id>=3||P.insight>=12){
         if(!P.skills.liumai)learnSkill('liumai');else P.pages+=3;
-        P.insight+=3;checkLevelUp();
+        P.insight+=3;checkLevelUp();gainArt('hua',1);
         return{text:'潭中剑影忽活，六道剑气于指间一闪而逝。'};
       }
       P.insight+=2;return{text:'你观半晌，只觉眼花缭乱。心得 +2。'};
@@ -2397,7 +2435,7 @@ var EVENTS=[
     {label:"依痕参悟",fn:function(){
       if(getRealmObjNow().id>=2||P.insight>=10){
         var pool=unlearnedSkills();var act=pool.filter(function(id){return SKILL_DB[id].cat==='active';});
-        if(act.length&&Math.random()<0.5){var id=pick(act);learnSkill(id);return{text:'你顺着剑痕比划了半日，忽然悟出一路剑法。习得【'+SKILL_DB[id].name+'】。'};}
+        gainArt('shu',1);if(act.length&&Math.random()<0.5){var id=pick(act);learnSkill(id);return{text:'你顺着剑痕比划了半日，忽然悟出一路剑法。习得【'+SKILL_DB[id].name+'】。'};}
         P.insight+=4;P.atk+=2;checkLevelUp();
         return{text:'你虽未学得完整招式，却把那一缕剑意记在了心里。攻击 +2，心得 +4。'};
       }
@@ -2464,7 +2502,7 @@ var EVENTS=[
   {id:"rare_chess_sage",title:"棋圣",rare:true,
    text:"古亭中一残局，瘦小老者蹲坐石凳，拈白子向君招手。《棋经》曰：「棋者，以正合其势，以权制其敌。」",
    options:[
-    {label:"与之对弈",fn:function(){P.insight+=3;P.pages+=2;checkLevelUp();return{text:'一局终了，你输了七子，却看清了许多事。心得 +3，残页 +2。'};}},
+    {label:"与之对弈",fn:function(){gainArt('qi',1);P.insight+=3;P.pages+=2;checkLevelUp();return{text:'一局终了，你输了七子，却看清了许多事。心得 +3，残页 +2。'};}},
     {label:"以三十两赌之",fn:function(){if(P.gold<30)return{text:'你摸不出三十两，老头索然无味地摆摆手。'};P.gold-=30;if(Math.random()<0.45){var w=rndInt(80,160);P.gold+=w;return{text:'老头中盘投子，笑着推过彩头。银两 +'+w+'。'};}return{text:'你被老头一子屠龙，三十两银子留在了石桌上。'};}},
     {label:"旁观",fn:function(){gainExp(40);return{text:'你看了一下午，虽没看懂棋路，倒也磨了性子。阅历 +40。'};}}
    ]},
@@ -2484,7 +2522,7 @@ var EVENTS=[
    text:"半山有小庙，神像金漆剥落，供桌上却摆新鲜野果。《论语》曰：「敬鬼神而远之。」然山民岁岁来拜，香火未绝。",
    options:[
     {label:"上香祈福",fn:function(){if(P.gold<20)return{text:'你翻遍行囊也凑不出香火钱，只好作罢。'};P.gold-=20;P.maxHp+=15;P.hp+=15;P.atk+=1;P.fame+=2;return{text:'你点了三炷香，神像仿佛笑了一下。气血上限 +15，攻击 +1，侠名 +2。'};}},
-    {label:"求签",fn:function(){P.insight+=2;if(Math.random()<0.5){P.pages+=2;return{text:'签文晦涩，你琢磨了半日，竟从签纸背面看出两张残页。心得 +2，残页 +2。'};}return{text:'签文只有四个字："守心如玉。"心得 +2。'};}},
+    {label:"求签",fn:function(){gainArt('shi',1);P.insight+=2;if(Math.random()<0.5){P.pages+=2;return{text:'签文晦涩，你琢磨了半日，竟从签纸背面看出两张残页。心得 +2，残页 +2。'};}return{text:'签文只有四个字："守心如玉。"心得 +2。'};}},
     {label:"不拜",fn:function(){return{text:'你对着神像拱了拱手，继续上山。'};}}
    ]},
   {id:"rare_hermit",title:"隐世高人",rare:true,
@@ -2518,7 +2556,7 @@ function newPlayer(){
     hit:0,dodgeStat:0,critDmg:0,
     gold:60,bag:{potion:2,manaPotion:1,ration:2,bigPotion:0,antidote:0},
     pages:1,clues:[],weapon:null,armor:null,accessory:null,bagEquip:[],
-    skills:{},activeSkills:[],talent:null,energyBonus:0,mode:'open',
+    skills:{},activeSkills:[],arts:{qin:0,qi:0,shu:0,hua:0,cha:0,shi:0},talent:null,energyBonus:0,mode:'open',
     totalKills:0,bossKills:0,fame:0,animAttack:0
   };
 }
@@ -2872,6 +2910,14 @@ function getStats(){
     regenHpPct+=(sk.regenHpPct||0)*m;regenMp+=(sk.regenMp||0)*m;
     lowHpReduce=Math.max(lowHpReduce,sk.lowHpReduce||0);skillMpReduce+=(sk.skillMpReduce||0);
   }
+  var arts=P.arts||{};
+  var aQin=arts.qin||0,aQi=arts.qi||0,aShu=arts.shu||0,aHua=arts.hua||0,aCha=arts.cha||0,aShi=arts.shi||0;
+  maxMp+=aQin*4;regenMp+=Math.floor(aQin/2);
+  crit+=aQi*2;hit+=aQi;
+  atk+=aShu*2;
+  dodge+=aHua*2;spd+=aHua;
+  maxHp+=aCha*15;regenHpPct+=aCha*0.005;
+  critDmg+=aShi*4;skillBoost+=aShi*0.01;
   if(state.npcs.jiu.recruited)maxMp+=8;
   if(state.npcs.yan.recruited)atk+=2;
   if(state.npcs.su.recruited)spd+=3;
@@ -3270,7 +3316,7 @@ function renderStart(){
         '</div>'+
       '</div>';
     }
-    html+='<div class="start-note">开新篇时，可选择「一命通关」或「半开放江湖」。</div>';
+    html+='<div class="start-note">开新篇时，可选择「一命通关」或「半开放江湖」。<br>琴棋书画茶诗，皆可于雅集中养心入武。</div>';
     html+='<div class="title-foot">择路而行，落子无悔</div>';
     html+='<div class="fan-note">原创武侠作品 · 免费游玩 · 不以盈利为目的<br>人物与武学皆为原创；历史地名、门派与文化典故取自公有领域</div>';
   }else if(startStep==='mode'){
@@ -3959,29 +4005,36 @@ function openTownMenu(node){
 function openCultureMenu(node){
   var done=state.cultureDay===state.day;
   var dis=done?' disabled':'';
+  var artBtn=function(key,cost){
+    var ad=ART_DB[key],lv=artLevel(key),max=lv>=ART_MAX;
+    return '<button class="option-btn" id="cul_'+key+'"'+dis+'><span class="opt-glyph">'+ad.icon+'</span>'+ad.name+' · '+ad.title+'（'+cost+'两）'+
+      '<span class="sub">'+(max?'已臻化境，温故知新':'Lv.'+lv+' → Lv.'+(lv+1))+' · '+ad.effect+'</span></button>';
+  };
   openModal(
-    '<div class="modal-head"><div class="panel-title"><span class="pt-glyph">雅</span> 雅集</div><button class="close-btn" onclick="window.closeModal()">关闭</button></div>'+
-    '<div class="event-desc">'+(done?'今日已赴雅集，明日再来。':'择一雅事，静坐半日。')+'</div>'+
-    '<button class="option-btn" id="culQin"'+dis+'><span class="opt-glyph">琴</span>听琴（二十两）<span class="sub">听一曲《流水》，静心悟道</span></button>'+
-    '<button class="option-btn" id="culQi"'+dis+'><span class="opt-glyph">棋</span>手谈（二十两）<span class="sub">与棋叟对弈，观虚实相生</span></button>'+
-    '<button class="option-btn" id="culCha"'+dis+'><span class="opt-glyph">茶</span>品茶（十五两）<span class="sub">煎雨前新茗，调息养气</span></button>'+
-    '<button class="option-btn" id="culHua"'+dis+'><span class="opt-glyph">画</span>观画（十五两）<span class="sub">观《寒江独钓》，澄怀观道</span></button>'
+    '<div class="modal-head"><div class="panel-title"><span class="pt-glyph">雅</span> 雅集 · 六艺</div><button class="close-btn" onclick="window.closeModal()">关闭</button></div>'+
+    '<div class="event-desc">'+(done?'今日已赴雅集，明日再来。':'择一雅事，静坐半日。琴棋书画茶诗，皆可养心入武。')+'</div>'+
+    artBtn('qin',20)+artBtn('qi',20)+artBtn('shu',15)+
+    artBtn('hua',15)+artBtn('cha',15)+artBtn('shi',15)
   );
-  var act=function(cost,fn){
+  var train=function(key,cost,extra){
     if(done)return;
     if(P.gold<cost){toast('囊中羞涩');return;}
     P.gold-=cost;state.cultureDay=state.day;
-    fn();
+    if(artLevel(key)>=ART_MAX){P.insight+=1;checkLevelUp();toast('六艺 · '+ART_DB[key].name+' 已臻化境，温故知新。心得 +1。');}
+    else gainArt(key,1);
+    if(extra)extra();
     closeModal();renderTopbar();render();
   };
-  $('#culQin').onclick=function(){act(20,function(){P.insight+=1;gainExp(10);toast('一曲《流水》，尘心俱静。心得 +1，阅历 +10。');});};
-  $('#culQi').onclick=function(){act(20,function(){P.insight+=1;gainExp(12);toast('棋至中盘，虚实相生。心得 +1，阅历 +12。');});};
-  $('#culCha').onclick=function(){act(15,function(){
+  $('#cul_qin').onclick=function(){train('qin',20,function(){gainExp(10);});};
+  $('#cul_qi').onclick=function(){train('qi',20,function(){gainExp(12);});};
+  $('#cul_shu').onclick=function(){train('shu',15,function(){P.pages+=1;});};
+  $('#cul_hua').onclick=function(){train('hua',15,function(){P.fame+=1;});};
+  $('#cul_cha').onclick=function(){train('cha',15,function(){
     var st=getStats();var h=Math.floor(st.maxHp*0.18),m=Math.floor(st.maxMp*0.18);
     P.hp=Math.min(st.maxHp,P.hp+h);P.mp=Math.min(st.maxMp,P.mp+m);
     toast('三盏新茗，两腋生风。气血 +'+h+'，内力 +'+m+'。');
   });};
-  $('#culHua').onclick=function(){act(15,function(){P.insight+=1;P.fame+=1;toast('满纸风雪，一舟独钓。心得 +1，侠名 +1。');});};
+  $('#cul_shi').onclick=function(){train('shi',15,function(){P.insight+=1;P.fame+=1;});};
 }
 function openShop(kind,node){
   if(kind==='potion'){
@@ -4621,6 +4674,12 @@ function startBattle(enemies,opts){
   P.animAttack=0;playerHitFlash=0;
   fxParticles.length=0;fxShapes.length=0;floatTexts.length=0;fxShake.t=0;
   addBattleLog('【战】遭遇 '+defs.map(function(d){return d.name;}).join('、')+'！','log-info');
+  var topArt=null,topArtLv=0;
+  for(var ak=0;ak<ART_KEYS.length;ak++){
+    var alk=artLevel(ART_KEYS[ak]);
+    if(alk>topArtLv){topArtLv=alk;topArt=ART_KEYS[ak];}
+  }
+  if(topArt)addBattleLog('【六艺】'+ART_DB[topArt].name+'意入剑，'+ART_DB[topArt].title+'随行。','log-good');
   state.screen='battle';
   var appEl=document.getElementById('app');
   if(appEl)appEl.classList.add('is-battle');
@@ -5487,7 +5546,7 @@ function renderVictory(){
         '存活 '+state.day+' 天 · 修为 Lv.'+P.level+' · 境界 '+getRealmObjNow().name+'\n'+
         '攻击 '+s.atk+' · 防御 '+s.def+' · 连击 '+s.combo.toFixed(0)+'% · 暴击 '+s.critRate.toFixed(0)+'%\n'+
         '助战：'+(recruited.length?recruited.join('、'):'独自一人')+'\n\n'+
-        '武学 '+vSkill+'/'+SKILL_KEYS.length+' · 行头 '+vEquip+'/'+EQUIP_DB.length+' · 同伴 '+vBond+'/'+Object.keys(NPCS_DEF).length+' · 秘境 '+vClear+'/'+Object.keys(DUNGEONS).length+'\n'+
+        '武学 '+vSkill+'/'+SKILL_KEYS.length+' · 六艺 '+artCount()+'/'+ART_KEYS.length+' · 行头 '+vEquip+'/'+EQUIP_DB.length+' · 同伴 '+vBond+'/'+Object.keys(NPCS_DEF).length+' · 秘境 '+vClear+'/'+Object.keys(DUNGEONS).length+'\n'+
         '侠名 '+P.fame+' · '+(state.isTrueEnd?'血魔真身已灭，此卷圆满。':'魔坛已破，江湖仍有未竟之事。')+'\n\n'+
         (state.isTrueEnd?'「十步杀一人，千里不留行。事了拂衣去，深藏身与名。」':'「路漫漫其修远兮，吾将上下而求索。」')+
       '</div>'+
@@ -5520,6 +5579,7 @@ function openCharPanel(){
   var bondCount=0;for(var nk in state.npcs)if(state.npcs[nk].recruited)bondCount++;
   var equipCount=P.bagEquip.length+(P.weapon?1:0)+(P.armor?1:0)+(P.accessory?1:0);
   var skillCount=Object.keys(P.skills).length;
+  var artN=artCount();
   var clearCount=Object.keys(state.clearedDungeons).length;
   var nextMs=[];
   for(var mi=0;mi<MILESTONES.length;mi++){
@@ -5530,6 +5590,7 @@ function openCharPanel(){
   html+='<div class="fame-strip">'+
     '<span>侠名 '+P.fame+' · '+fameRankName()+'</span>'+
     '<span>武学 '+skillCount+'/'+SKILL_KEYS.length+'</span>'+
+    '<span>六艺 '+artN+'/'+ART_KEYS.length+'</span>'+
     '<span>行头 '+equipCount+'/'+EQUIP_DB.length+'</span>'+
     '<span>同伴 '+bondCount+'/'+Object.keys(NPCS_DEF).length+'</span>'+
     '<span>秘境 '+clearCount+'/'+Object.keys(DUNGEONS).length+'</span>'+
@@ -5606,6 +5667,22 @@ function openCharPanel(){
   html+='<div class="panel-sub" style="margin-top:5px">已携带主动武学：'+(activeSkills.length?activeSkills.map(function(id){return SKILL_DB[id].name;}).join('、'):'无')+'（上限 4）</div>';
   html+='<button class="option-btn green" id="btnComprehend">参悟残页 / 融合武学<span class="sub">消耗残页与元气，可能习得新招、强化或走火入魔</span></button>';
   html+='</div>';
+
+  // 六艺
+  html+='<div class="sub-section"><div class="sub-title">六艺 · 琴棋书画茶诗</div><div class="art-grid">';
+  for(var ai=0;ai<ART_KEYS.length;ai++){
+    var ak=ART_KEYS[ai],ad=ART_DB[ak],alv=artLevel(ak);
+    html+='<div class="art-card">'+
+      '<span class="art-glyph">'+ad.icon+'</span>'+
+      '<span class="art-body">'+
+        '<span class="art-name">'+ad.name+' · '+ad.title+' <small style="color:'+(alv?'#8ef0d0':'#77808f')+'">'+(alv?'Lv.'+alv:'未习')+'</small></span>'+
+        '<span class="art-desc">'+ad.desc+'</span>'+
+        '<span class="art-effect">'+ad.effect+'</span>'+
+        '<span class="art-quote">'+ad.quote+'</span>'+
+      '</span>'+
+    '</div>';
+  }
+  html+='</div><div class="panel-sub">六艺于城镇雅集修习，每门至多 '+ART_MAX+' 重；琴棋书画茶诗，皆可化入武学。</div></div>';
 
   // 人物
   html+='<div class="sub-section"><div class="sub-title">江湖人物</div>';
