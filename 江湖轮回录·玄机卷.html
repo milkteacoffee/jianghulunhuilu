@@ -2615,7 +2615,7 @@ function newState(){
   };
 }
 function initGame(){
-  newGameSlot=0;newGameMode='open';startStep='save';
+  newGameSlot=0;newGameMode='open';startStep='save';charTab='overview';
   P=newPlayer();
   state=newState();
   state.visited['n1']=true;
@@ -3415,7 +3415,7 @@ function startOverwriteConfirm(slot){
   $('#startOverwriteNo').onclick=closeModal;
 }
 function startNewGameWithTalent(t,slot,mode){
-  currentSlot=slot||1;newGameSlot=currentSlot;newGameMode=mode||'open';
+  currentSlot=slot||1;newGameSlot=currentSlot;newGameMode=mode||'open';charTab='overview';
   P.mode=newGameMode;
   P.talent=t.id;
   if(t.id==='luck'){P.gold+=40;P.pages+=2;}
@@ -6002,6 +6002,19 @@ function openComprehend(){
 /* ================= 模态框 ================= */
 function openModal(html,cls){
   modalRoot.innerHTML='<div class="modal'+(cls?' '+cls:'')+'">'+html+'</div>';
+  var cbs=modalRoot.querySelectorAll('.close-btn[onclick]');
+  for(var ci=0;ci<cbs.length;ci++){
+    (function(btn){
+      var code=btn.getAttribute('onclick')||'';
+      if(code.indexOf('closeSavePanel')>=0){
+        btn.removeAttribute('onclick');
+        btn.onclick=function(){if(window.closeSavePanel)window.closeSavePanel();else closeModal();};
+      }else if(code.indexOf('closeModal')>=0){
+        btn.removeAttribute('onclick');
+        btn.onclick=closeModal;
+      }
+    })(cbs[ci]);
+  }
   modalRoot.classList.add('show');
   scheduleSave();
 }
