@@ -205,6 +205,19 @@ body{background:radial-gradient(ellipse at 50% -8%,#0e1726 0%,#070a10 58%)}
 .attr-grid{grid-template-columns:repeat(auto-fit,minmax(clamp(120px,9vw,180px),1fr));gap:clamp(6px,.8vh,10px)}
 .fame-strip{display:flex;flex-wrap:wrap;gap:4px 12px;margin:2px 0 6px;font-family:var(--font-kai);font-size:var(--fs-xs);color:#b3a687}
 .fame-strip span{white-space:nowrap}
+.char-tabs{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0 9px;padding-bottom:6px;border-bottom:1px solid rgba(200,169,110,.18)}
+.char-tab{background:rgba(255,255,255,.015);border:1px solid transparent;color:#8e98aa;padding:5px 15px;border-radius:5px;font-family:var(--font-kai);font-size:var(--fs-sm);letter-spacing:.08em;cursor:pointer;transition:.18s}
+.char-tab:hover{color:#dcc998;background:rgba(200,169,110,.06)}
+.char-tab.active{color:#f0d9a4;border-color:rgba(200,169,110,.35);background:rgba(200,169,110,.10);box-shadow:inset 0 -2px 0 #c8a96e}
+.char-panel{display:none}
+.char-panel.active{display:block}
+.combat-summary{font-size:11px;color:#95a0b5;line-height:1.7;margin:2px 0 7px;font-family:var(--font-serif)}
+.tip{position:relative;cursor:help;border-bottom:1px dotted rgba(200,169,110,.32);outline:none}
+.tip:hover::after,.tip:focus::after{content:attr(data-tip);position:absolute;left:calc(100% + 8px);top:0;bottom:auto;z-index:70;min-width:150px;max-width:280px;padding:7px 9px;border:1px solid #56627c;border-radius:4px;background:#0b111a;color:#d8d2c2;font-family:var(--font-serif);font-size:11px;line-height:1.6;white-space:pre-line;box-shadow:0 10px 24px rgba(0,0,0,.5);pointer-events:none}
+.tip:focus-visible{outline:1px solid #c8a96e;outline-offset:2px}
+.attr-grid .attr-card:last-child .tip::after,.equip-grid .equip-slot:last-child .tip::after,.art-grid .art-card:last-child .tip::after,.art-grid .art-card:nth-child(3n) .tip::after,.skill-list .skill-card:nth-child(2n) .tip::after,.skill-list .skill-card:nth-child(3n) .tip::after,.npc-list .npc-row:nth-child(2n) .tip::after,.npc-list .npc-row:nth-child(3n) .tip::after,.fame-strip .tip:last-child::after{left:auto;right:calc(100% + 8px)}
+.tip-mark{display:inline-block;width:12px;height:12px;line-height:11px;text-align:center;border:1px solid rgba(200,169,110,.3);border-radius:50%;font-size:9px;color:#9d8a63;margin-left:3px;font-style:normal;vertical-align:1px}
+.art-card.tip{border-bottom-style:solid;border-bottom-color:rgba(200,169,110,.16)}
 .art-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));gap:6px;margin:6px 0 4px}
 .art-card{display:flex;gap:8px;align-items:flex-start;padding:7px 9px;border:1px solid rgba(200,169,110,.16);border-radius:3px;background:linear-gradient(180deg,rgba(28,34,40,.72),rgba(15,20,25,.66))}
 .art-glyph{flex:0 0 28px;width:28px;height:28px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(200,169,110,.38);border-radius:2px;color:#dfc58f;font-family:var(--font-kai);font-size:15px;background:rgba(200,169,110,.06)}
@@ -2552,6 +2565,7 @@ var EVENTS=[
 
 /* ================= 状态 ================= */
 var P=null,state=null,uidSeq=0,battleToken=0;
+var charTab='overview';
 function newPlayer(){
   return{
     level:1,exp:0,expNext:calcExpNext(1),points:0,insight:0,
@@ -5561,24 +5575,31 @@ function renderVictory(){
 }
 
 /* ================= 角色面板 + 武学参悟/融合 ================= */
-function openCharPanel(){
+function openCharPanel(tab){
+  if(tab)charTab=tab;
+  var validTabs=['overview','gear','skills','arts','people'];
+  if(validTabs.indexOf(charTab)<0)charTab='overview';
+  var oldModal=modalRoot.querySelector('.modal');
+  var prevScroll=(oldModal&&oldModal.querySelector('.char-tabs'))?oldModal.scrollTop:0;
+  if(tab)prevScroll=0;
   var s=getStats(),realm=getRealmObjNow();
-  var heart=function(n){return '♥'.repeat(Math.floor(n/20))+'♡'.repeat(5-Math.floor(n/20));};
   var metNpcs=[];
   for(var k in state.npcs){if(state.npcs[k].met)metNpcs.push(state.npcs[k]);}
   var activeSkills=P.activeSkills.filter(function(id){return SKILL_DB[id]&&P.skills[id];});
   var charSave=P.mode==='iron'?'':'<button class="close-btn" id="charSaveBtn">留卷</button>';
+  var tabs=[['overview','总览'],['gear','行头'],['skills','武学'],['arts','六艺'],['people','人物']];
   var html='<div class="modal-head"><div class="panel-title"><span class="pt-glyph">侠</span><span class="ttl-text">无名剑客 · <span class="nowrap">'+realm.name+'</span> · Lv.'+P.level+' <span class="mode-tag '+(P.mode==='iron'?'iron':'open')+'">'+(P.mode==='iron'?'一命':'半开')+'</span></span></div><span class="modal-head-actions">'+charSave+'<button class="close-btn" onclick="window.closeModal()">关闭</button></span></div>';
   html+='<div class="npc-head">'+
     '<div class="npc-avatar">'+svgAvatar('player')+'</div>'+
     '<div class="panel-sub" style="margin:0">'+
       '可分配根骨：<b style="color:#f0d078">'+P.points+'</b> · 天赋：'+(P.talent?getTalentName(P.talent):'无')+'<br>'+
-      '气血 '+P.hp+'/'+s.maxHp+' · 内力 '+P.mp+'/'+s.maxMp+' · 元气 '+state.energy+'/'+getMaxEnergy()+'<br>'+
-      '命中 '+s.hitRate.toFixed(0)+'% · 闪避 '+s.dodge.toFixed(0)+'% · 连击 '+s.combo.toFixed(0)+'% · 暴击 '+s.critRate.toFixed(0)+'% · 暴伤 '+s.critDmg.toFixed(0)+'% · 减伤 '+s.dmgReduce.toFixed(0)+'%<br>'+
-      '心得 '+P.insight+' · 侠名 '+P.fame+
+      '气血 '+P.hp+'/'+s.maxHp+' · 内力 '+P.mp+'/'+s.maxMp+' · 元气 '+state.energy+'/'+getMaxEnergy()+' · 心得 '+P.insight+' · 侠名 '+P.fame+
     '</div>'+
   '</div>';
-  html+='<div class="event-desc" style="margin:2px 0 8px;color:#cfd5e4;font-size:12px">【江湖纪事】'+storyObjective()+'</div>';
+  html+='<div class="char-tabs">';
+  for(var tb=0;tb<tabs.length;tb++)html+='<button class="char-tab'+(charTab===tabs[tb][0]?' active':'')+'" data-char-tab="'+tabs[tb][0]+'">'+tabs[tb][1]+'</button>';
+  html+='</div>';
+
   var bondCount=0;for(var nk in state.npcs)if(state.npcs[nk].recruited)bondCount++;
   var equipCount=P.bagEquip.length+(P.weapon?1:0)+(P.armor?1:0)+(P.accessory?1:0);
   var skillCount=Object.keys(P.skills).length;
@@ -5590,64 +5611,88 @@ function openCharPanel(){
     if(!state.flags['ms_'+mm.id])nextMs.push(mm);
     if(nextMs.length>=2)break;
   }
-  html+='<div class="fame-strip">'+
-    '<span>侠名 '+P.fame+' · '+fameRankName()+'</span>'+
-    '<span>武学 '+skillCount+'/'+SKILL_KEYS.length+'</span>'+
-    '<span>六艺 '+artN+'/'+ART_KEYS.length+'</span>'+
-    '<span>行头 '+equipCount+'/'+EQUIP_DB.length+'</span>'+
-    '<span>同伴 '+bondCount+'/'+Object.keys(NPCS_DEF).length+'</span>'+
-    '<span>秘境 '+clearCount+'/'+Object.keys(DUNGEONS).length+'</span>'+
+  var counters='<div class="fame-strip">'+
+    '<span class="tip" data-tip="侠名越高，坊间物价与传闻皆会不同。" tabindex="0">侠名 '+P.fame+' · '+fameRankName()+'</span>'+
+    '<span class="tip" data-tip="已习得的武学，主动与内功合计。" tabindex="0">武学 '+skillCount+'/'+SKILL_KEYS.length+'</span>'+
+    '<span class="tip" data-tip="琴棋书画茶诗，修习后化为武学底蕴。" tabindex="0">六艺 '+artN+'/'+ART_KEYS.length+'</span>'+
+    '<span class="tip" data-tip="已得兵刃、护甲与佩饰。" tabindex="0">行头 '+equipCount+'/'+EQUIP_DB.length+'</span>'+
+    '<span class="tip" data-tip="可同行的江湖故人。" tabindex="0">同伴 '+bondCount+'/'+Object.keys(NPCS_DEF).length+'</span>'+
+    '<span class="tip" data-tip="已探破的秘境。" tabindex="0">秘境 '+clearCount+'/'+Object.keys(DUNGEONS).length+'</span>'+
   '</div>';
+  var overview='<div class="event-desc" style="margin:2px 0 8px;color:#cfd5e4;font-size:12px">【江湖纪事】'+storyObjective()+'</div>'+counters;
   if(nextMs.length){
-    html+='<div class="next-goal">下一个名望：'+nextMs.map(function(m2){return m2.title+'（'+m2.progress()+'）';}).join(' · ')+'</div>';
+    overview+='<div class="next-goal">下一个名望：'+nextMs.map(function(m2){return m2.title+'（'+m2.progress()+'）';}).join(' · ')+'</div>';
   }else{
-    html+='<div class="next-goal">江湖名望已传遍四方。</div>';
+    overview+='<div class="next-goal">江湖名望已传遍四方。</div>';
   }
-  html+='<div class="attr-grid">'+
-    attrCard('攻击','atk',s.atk,'每点 +2 攻')+
-    attrCard('防御','def',s.def,'每点 +1 防')+
+  overview+='<div class="combat-summary">命中 '+s.hitRate.toFixed(0)+'% · 闪避 '+s.dodge.toFixed(0)+'% · 连击 '+s.combo.toFixed(0)+'% · 暴击 '+s.critRate.toFixed(0)+'% · 暴伤 '+s.critDmg.toFixed(0)+'% · 减伤 '+s.dmgReduce.toFixed(0)+'%</div>';
+  overview+='<div class="attr-grid">'+
+    attrCard('攻击','atk',s.atk,'每点 +2 攻击')+
+    attrCard('防御','def',s.def,'每点 +1 防御')+
     attrCard('气血','maxHp',s.maxHp,'每点 +15 气血')+
     attrCard('攻速','spd',s.spd,'每点 +1 攻速')+
     attrCard('暴击','crit',s.crit,'每点 +1 暴击')+
     attrCard('命中','hit',s.hitRate.toFixed(0)+'%','每点 +1.5% 命中')+
     attrCard('身法','dodgeStat',s.dodge.toFixed(0)+'%','每点 +1% 闪避')+
   '</div>';
-  html+='<div class="sub-section"><div class="sub-title">随身行头</div><div class="equip-grid">';
+  html+='<div class="char-panel'+(charTab==='overview'?' active':'')+'" data-char-panel="overview">'+overview+'</div>';
+
+  var gear='<div class="sub-section"><div class="sub-title">随身行头</div><div class="equip-grid">';
   var slots=[['weapon','武器','剑'],['armor','护甲','甲'],['accessory','饰品','佩']];
   for(var i=0;i<slots.length;i++){
     var slot=slots[i][0],slotName=slots[i][1],slotGlyph=slots[i][2];
     var it=P[slot]?EQUIP_BY_ID[P[slot]]:null;
-    html+='<div class="equip-slot">'+
+    var eTip=it?it.desc:'尚未装备。可在行囊中佩用兵刃。';
+    gear+='<div class="equip-slot">'+
       '<span class="equip-glyph">'+slotGlyph+'</span>'+
       '<span class="equip-body">'+
         '<span class="equip-label">'+slotName+'</span>'+
-        '<span class="equip-name" '+(it?'style="color:'+RANK_COLOR[it.rank]+'"':'')+'>'+(it?esc(it.name):'空')+'</span>'+
-        '<span class="equip-desc">'+(it?esc(it.desc):'尚未装备')+'</span>'+
+        '<span class="equip-name tip" data-tip="'+esc(eTip)+'" tabindex="0" '+(it?'style="color:'+RANK_COLOR[it.rank]+'"':'')+'>'+(it?esc(it.name):'空')+'</span>'+
       '</span>'+
       (it?'<button class="small-btn red" data-unequip="'+slot+'">卸下</button>':'')+
     '</div>';
   }
-  html+='</div>';
-  html+='<div class="sub-title" style="margin-top:10px">行囊兵刃</div>';
+  gear+='</div>';
+  gear+='<div class="sub-title" style="margin-top:10px">备用行头</div>';
   if(P.bagEquip.length){
     for(var b=0;b<P.bagEquip.length;b++){
       var eid=P.bagEquip[b];
       var eq=EQUIP_BY_ID[eid];
       if(!eq)continue;
-      html+='<div class="item-row"><span class="l" style="color:'+RANK_COLOR[eq.rank]+'">'+eq.name+' ['+eq.rank+']<br><span style="font-weight:normal;color:#95a0b5;font-size:11px">'+eq.desc+'</span></span>'+
+      gear+='<div class="item-row"><span class="l"><span class="tip" style="color:'+RANK_COLOR[eq.rank]+'" data-tip="'+esc(eq.desc)+'" tabindex="0">'+eq.name+' ['+eq.rank+']</span></span>'+
         '<span><button class="small-btn green" data-equip="'+eid+'">佩用</button><button class="small-btn red" data-sell="'+eid+'">卖('+Math.floor(eq.price/2)+')</button></span></div>';
     }
   }else{
-    html+='<div class="item-row"><span class="r">背包空空</span></div>';
+    gear+='<div class="item-row"><span class="r">备用行头空空</span></div>';
   }
-  html+='</div>';
+  gear+='<div class="sub-title" style="margin-top:10px">行囊</div><div class="bag-grid">';
+  var bagItems=[
+    ['金创药',(P.bag.potion||0),'恢复 35% 气血。'],
+    ['静心丹',(P.bag.manaPotion||0),'恢复 30 内力。'],
+    ['大还丹',(P.bag.bigPotion||0),'恢复 60% 气血。'],
+    ['武学残页',P.pages,'参悟武学、精进招式之用。'],
+    ['银两',P.gold,'江湖通货。']
+  ];
+  for(var bi=0;bi<bagItems.length;bi++){
+    var bt=bagItems[bi];
+    gear+='<div class="bag-item"><span class="tip" data-tip="'+esc(bt[2])+'" tabindex="0">'+bt[0]+'</span><b>'+bt[1]+'</b></div>';
+  }
+  gear+='<div class="bag-item"><span class="tip" data-tip="非战斗使用，恢复 4 元气。" tabindex="0">干粮</span><span class="bag-right"><b>'+(P.bag.ration||0)+'</b><button class="small-btn green" id="useRation" '+((P.bag.ration||0)<=0||state.energy>=getMaxEnergy()?'disabled':'')+'>食</button></span></div>';
+  gear+='</div>';
+  if(P.clues.length){
+    gear+='<div class="sub-title" style="margin-top:8px">线索与奇物</div>';
+    for(var c=0;c<P.clues.length;c++){
+      gear+='<div class="item-row"><span class="l">'+esc(P.clues[c])+'</span><span class="r">来历不凡</span></div>';
+    }
+  }
+  gear+='</div>';
+  html+='<div class="char-panel'+(charTab==='gear'?' active':'')+'" data-char-panel="gear">'+gear+'</div>';
 
-  // 武学
-  html+='<div class="sub-section"><div class="sub-title">武学（残页：'+P.pages+'）</div>';
+  var skills='<div class="sub-section"><div class="sub-title">武学（残页：'+P.pages+'）</div>';
   if(!Object.keys(P.skills).length){
-    html+='<div class="item-row"><span class="r">尚未习得武学。可于奇遇、战阵、请益、参悟中得之。</span></div>';
+    skills+='<div class="item-row"><span class="r">尚未习得武学。可于奇遇、战阵、请益、参悟中得之。</span></div>';
   }else{
-    html+='<div class="skill-list">';
+    skills+='<div class="skill-list">';
     var keys=Object.keys(P.skills);
     for(var ki=0;ki<keys.length;ki++){
       var id=keys[ki];
@@ -5656,74 +5701,73 @@ function openCharPanel(){
       var isActive=sk.cat==='active';
       var equipped=isActive&&activeSkills.indexOf(id)>=0;
       var upCost=lv<5?lv+1:0;
-      html+='<div class="item-row skill-card">'+
-        '<span class="l">'+sk.icon+' '+sk.name+' '+(sk.cat==='active'?'<small style="color:#8ef0d0">主动</small>':'<small style="color:#c8a8ff">内功</small>')+' Lv.'+lv+'<br>'+
-        '<span style="font-weight:normal;color:#95a0b5;font-size:11px">'+sk.desc+'</span></span>'+
+      var skTip=sk.desc+'\n'+(isActive?'主动武学，可携带至多四门。':'被动内功，习得即生效。');
+      skills+='<div class="item-row skill-card">'+
+        '<span class="l"><span class="tip" data-tip="'+esc(skTip)+'" tabindex="0">'+sk.icon+' '+sk.name+'</span> '+(isActive?'<small style="color:#8ef0d0">主动</small>':'<small style="color:#c8a8ff">内功</small>')+' <small style="color:#95a0b5">Lv.'+lv+'</small></span>'+
         '<span>'+
           (isActive?'<button class="small-btn '+(equipped?'red':'green')+'" data-toggle-skill="'+id+'">'+(equipped?'卸下':'装备')+'</button>':'')+
           (lv<5?'<button class="small-btn gold" data-up-skill="'+id+'" '+(P.pages<upCost?'disabled':'')+'>精进('+upCost+'页)</button>':'<span style="color:#f0a84a;font-size:11px">已满级</span>')+
         '</span>'+
       '</div>';
     }
-    html+='</div>';
+    skills+='</div>';
   }
-  html+='<div class="panel-sub" style="margin-top:5px">已携带主动武学：'+(activeSkills.length?activeSkills.map(function(id){return SKILL_DB[id].name;}).join('、'):'无')+'（上限 4）</div>';
-  html+='<button class="option-btn green" id="btnComprehend">参悟残页 / 融合武学<span class="sub">消耗残页与元气，可能习得新招、强化或走火入魔</span></button>';
-  html+='</div>';
+  skills+='<div class="panel-sub" style="margin-top:6px">已携带主动武学：'+(activeSkills.length?activeSkills.map(function(id){return SKILL_DB[id].name;}).join('、'):'无')+'（上限 4）</div>';
+  skills+='<button class="option-btn green" id="btnComprehend">参悟残页 / 融合武学<span class="sub">消耗残页与元气，可能习得新招、强化或走火入魔</span></button>';
+  skills+='</div>';
+  html+='<div class="char-panel'+(charTab==='skills'?' active':'')+'" data-char-panel="skills">'+skills+'</div>';
 
-  // 六艺
-  html+='<div class="sub-section"><div class="sub-title">六艺 · 琴棋书画茶诗</div><div class="art-grid">';
+  var arts='<div class="sub-section"><div class="sub-title">六艺 · 琴棋书画茶诗</div><div class="art-grid">';
   for(var ai=0;ai<ART_KEYS.length;ai++){
     var ak=ART_KEYS[ai],ad=ART_DB[ak],alv=artLevel(ak);
-    html+='<div class="art-card">'+
+    var artTip=ad.desc+'\n'+ad.effect+'\n'+ad.quote;
+    arts+='<div class="art-card tip" data-tip="'+esc(artTip)+'" tabindex="0">'+
       '<span class="art-glyph">'+ad.icon+'</span>'+
       '<span class="art-body">'+
-        '<span class="art-name">'+ad.name+' · '+ad.title+' <small style="color:'+(alv?'#8ef0d0':'#77808f')+'">'+(alv?'Lv.'+alv:'未习')+'</small></span>'+
+        '<span class="art-name">'+ad.name+' · '+ad.title+' <small style="color:'+(alv?'#8ef0d0':'#77808f')+'">'+(alv?'Lv.'+alv:'未习')+'</small><span class="tip-mark">?</span></span>'+
         '<span class="art-desc">'+ad.desc+'</span>'+
-        '<span class="art-effect">'+ad.effect+'</span>'+
-        '<span class="art-quote">'+ad.quote+'</span>'+
       '</span>'+
     '</div>';
   }
-  html+='</div><div class="panel-sub">六艺于城镇雅集修习，每门至多 '+ART_MAX+' 重；琴棋书画茶诗，皆可化入武学。</div></div>';
+  arts+='</div><div class="panel-sub">悬停可览效用与经典出处；六艺于城镇雅集修习，每门至多 '+ART_MAX+' 重。</div></div>';
+  html+='<div class="char-panel'+(charTab==='arts'?' active':'')+'" data-char-panel="arts">'+arts+'</div>';
 
-  // 人物
-  html+='<div class="sub-section"><div class="sub-title">江湖人物</div>';
+  var people='<div class="sub-section"><div class="sub-title">江湖人物</div>';
   if(metNpcs.length){
-    html+='<div class="npc-list">';
+    people+='<div class="npc-list">';
     for(var ni=0;ni<metNpcs.length;ni++){
       var n=metNpcs[ni];
-      html+='<div class="item-row npc-row">'+
-        '<span class="l">'+n.name+' · '+n.title+' <small style="color:#95a0b5">'+(n.recruited?'（已同行）':'情义 '+n.favor+'/100')+'</small><br>'+
-        '<span style="font-weight:normal;color:#95a0b5;font-size:11px">'+(n.recruited?'同行中':heart(n.favor))+'</span></span>'+
+      var npcTip=n.desc+'\n助战技：'+n.skillName+' · '+n.skillDesc;
+      people+='<div class="item-row npc-row">'+
+        '<span class="l"><span class="tip" data-tip="'+esc(npcTip)+'" tabindex="0">'+n.name+'</span> · '+n.title+' <small style="color:#95a0b5">'+(n.recruited?'（已同行）':'情义 '+n.favor+'/100')+'</small></span>'+
         '<span><button class="small-btn" data-talk-npc="'+n.id+'">叙话</button>'+
         (n.recruited?'<button class="small-btn '+(n.active?'red':'green')+'" data-toggle-active="'+n.id+'">'+(n.active?'休整':'同行')+'</button>':'')+
         '</span>'+
       '</div>';
     }
-    html+='</div>';
+    people+='</div>';
   }else{
-    html+='<div class="item-row"><span class="r">尚未结识人物</span></div>';
+    people+='<div class="item-row"><span class="r">尚未结识人物</span></div>';
   }
-  html+='</div>';
+  people+='</div>';
+  html+='<div class="char-panel'+(charTab==='people'?' active':'')+'" data-char-panel="people">'+people+'</div>';
 
-  // 行囊
-  html+='<div class="sub-section"><div class="sub-title">行囊</div><div class="bag-grid">';
-  html+='<div class="bag-item"><span>金创药</span><b>'+(P.bag.potion||0)+'</b></div>';
-  html+='<div class="bag-item"><span>静心丹</span><b>'+(P.bag.manaPotion||0)+'</b></div>';
-  html+='<div class="bag-item"><span>干粮</span><span class="bag-right"><b>'+(P.bag.ration||0)+'</b><button class="small-btn green" id="useRation" title="食用干粮，恢复 4 元气" '+((P.bag.ration||0)<=0||state.energy>=getMaxEnergy()?'disabled':'')+'>食</button></span></div>';
-  html+='<div class="bag-item"><span>大还丹</span><b>'+(P.bag.bigPotion||0)+'</b></div>';
-  html+='<div class="bag-item"><span>武学残页</span><b>'+P.pages+'</b></div>';
-  html+='<div class="bag-item"><span>银两</span><b>'+P.gold+'</b></div>';
-  html+='</div>';
-  if(P.clues.length){
-    html+='<div class="sub-title" style="margin-top:8px">线索与奇物</div>';
-    for(var c=0;c<P.clues.length;c++){
-      html+='<div class="item-row"><span class="l">'+esc(P.clues[c])+'</span><span class="r">来历不凡</span></div>';
-    }
-  }
-  html+='</div>';
   openModal(html,'modal-wide');
+  var m=modalRoot.querySelector('.modal');
+  if(m)m.scrollTop=prevScroll;
+
+  var tabBtns=modalRoot.querySelectorAll('[data-char-tab]');
+  for(var ti=0;ti<tabBtns.length;ti++){
+    (function(btn){
+      btn.onclick=function(){
+        charTab=btn.getAttribute('data-char-tab');
+        for(var x=0;x<tabBtns.length;x++)tabBtns[x].classList.toggle('active',tabBtns[x]===btn);
+        var panels=modalRoot.querySelectorAll('[data-char-panel]');
+        for(var y=0;y<panels.length;y++)panels[y].classList.toggle('active',panels[y].getAttribute('data-char-panel')===charTab);
+        if(m)m.scrollTop=0;
+      };
+    })(tabBtns[ti]);
+  }
 
   var plusBtns=modalRoot.querySelectorAll('.plus-btn');
   for(var p=0;p<plusBtns.length;p++){
@@ -5800,8 +5844,8 @@ function openCharPanel(){
     })(upSkillBtns[us]);
   }
   var talkBtns=modalRoot.querySelectorAll('[data-talk-npc]');
-  for(var tb=0;tb<talkBtns.length;tb++){
-    (function(btn){btn.onclick=function(){openNpcPanel(state.npcs[btn.getAttribute('data-talk-npc')]);};})(talkBtns[tb]);
+  for(var tbk=0;tbk<talkBtns.length;tbk++){
+    (function(btn){btn.onclick=function(){openNpcPanel(state.npcs[btn.getAttribute('data-talk-npc')]);};})(talkBtns[tbk]);
   }
   var activeBtns=modalRoot.querySelectorAll('[data-toggle-active]');
   for(var ab=0;ab<activeBtns.length;ab++){
@@ -5827,6 +5871,7 @@ function openCharPanel(){
   var csb=$('#charSaveBtn');
   if(csb)csb.onclick=function(){openSavePanel('game');};
 }
+
 function getTalentName(id){
   for(var i=0;i<TALENTS.length;i++)if(TALENTS[i].id===id)return TALENTS[i].name;
   return '无';
@@ -5840,9 +5885,8 @@ function attrCard(label,key,val,effect){
     '</div>';
   }
   return '<div class="attr-card">'+
-    '<div class="attr-name">'+label+'</div>'+
+    '<div class="attr-name tip" data-tip="'+esc(effect)+'" tabindex="0">'+label+' <span class="tip-mark">?</span></div>'+
     '<div class="attr-val">'+val+'</div>'+
-    '<div class="attr-effect">'+effect+'</div>'+
     plus+
   '</div>';
 }
