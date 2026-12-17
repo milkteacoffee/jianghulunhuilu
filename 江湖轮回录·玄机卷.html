@@ -692,6 +692,10 @@ body::after{
 .map-fog{
   position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;
 }
+.map-layer-switch{position:absolute;left:50%;top:clamp(7px,1vh,12px);transform:translateX(-50%);z-index:9;display:flex;gap:3px;padding:2px;border:1px solid rgba(200,169,110,.25);border-radius:20px;background:rgba(8,12,18,.78);box-shadow:0 5px 16px rgba(0,0,0,.35)}
+.map-layer-switch button{padding:3px 12px;border-radius:16px;border:1px solid transparent;background:transparent;color:#8f99aa;font-family:var(--font-kai);font-size:11px;letter-spacing:.12em;cursor:pointer}
+.map-layer-switch button.active{color:#efd9a6;border-color:rgba(200,169,110,.45);background:rgba(200,169,110,.10);box-shadow:0 0 12px rgba(200,169,110,.12)}
+.layer-tag{display:inline-block;font-size:9px;padding:0 5px;border:1px solid rgba(150,210,235,.35);border-radius:6px;color:#a8ddcf;font-family:var(--font-kai);margin-left:4px}
 .map-title,.map-goal{
   background:linear-gradient(180deg,rgba(21,21,17,.92),rgba(8,10,9,.92));
   border:1px solid rgba(200,169,110,.3);border-radius:1px;
@@ -713,6 +717,14 @@ body::after{
 .node-hover.show{opacity:1;transform:translate(-50%,-116%)}
 .node-hover.below{transform:translate(-50%,22px)}
 .node-hover.below.show{transform:translate(-50%,26px)}
+.node-hover.left{transform:translate(-100%,-112%)}
+.node-hover.left.show{transform:translate(-100%,-116%)}
+.node-hover.left.below{transform:translate(-100%,22px)}
+.node-hover.left.below.show{transform:translate(-100%,26px)}
+.node-hover.right{transform:translate(0,-112%)}
+.node-hover.right.show{transform:translate(0,-116%)}
+.node-hover.right.below{transform:translate(0,22px)}
+.node-hover.right.below.show{transform:translate(0,26px)}
 .node-hover b{display:block;font-family:var(--font-kai);font-size:15px;letter-spacing:.12em;color:#efd9a6;margin-bottom:2px}
 .node-hover span{display:block;font-size:10px;color:#9ba8bb;letter-spacing:.08em;margin-bottom:5px}
 .node-hover p{font-size:11px;line-height:1.65;color:#c3bdae;margin:0 0 5px;white-space:normal}
@@ -721,6 +733,86 @@ body::after{
   font-family:var(--font-kai);color:rgba(200,180,140,.1);
   text-shadow:0 0 26px rgba(200,170,120,.08);
 }
+.map-crumb{
+  position:absolute;left:clamp(8px,1vw,14px);top:calc(clamp(6px,1vh,14px) + clamp(26px,3.8vh,38px));
+  z-index:9;display:flex;align-items:center;gap:7px;font-family:var(--font-kai);
+  padding:3px 8px;border:1px solid rgba(200,169,110,.22);background:rgba(8,11,17,.78);
+  border-radius:2px;box-shadow:0 4px 14px rgba(0,0,0,.35);font-size:clamp(9px,.42vw + 6px,12px);
+}
+.map-crumb button{
+  background:none;border:0;color:#b8a984;padding:0 1px;cursor:pointer;font-family:inherit;
+  font-size:inherit;letter-spacing:.1em;transition:.15s;
+}
+.map-crumb button:hover{color:#f0d078;text-shadow:0 0 10px rgba(240,208,120,.3)}
+.map-crumb .crumb-sep{color:rgba(200,169,110,.35)}
+.map-crumb .crumb-current{color:#efd9a6;letter-spacing:.16em}
+.map-crumb .crumb-sub{color:#756c5a;font-size:.88em;letter-spacing:.05em}
+.map-domain-mark{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;pointer-events:none;
+  writing-mode:vertical-rl;font-family:var(--font-kai);font-weight:bold;
+  font-size:clamp(48px,8.4vw,132px);letter-spacing:.3em;line-height:1.05;
+  color:rgba(200,180,140,.045);text-shadow:0 0 42px rgba(200,170,120,.09),0 0 2px rgba(255,236,190,.2);
+}
+.node.foreign .node-circle{border-style:dashed;border-color:rgba(135,174,190,.55);opacity:.82}
+.node.foreign .node-label{border-color:rgba(127,188,200,.22);color:#a9bfc4}
+.node.foreign:hover .node-circle{opacity:1;border-color:rgba(160,216,220,.9)}
+.cross-mark{
+  display:inline-block;margin-right:3px;padding:0 2px;border:1px solid rgba(127,188,200,.4);
+  color:#91c7cf;font-size:.82em;line-height:1.25;vertical-align:1px;
+}
+.map-legend{
+  position:absolute;left:clamp(8px,1vw,14px);bottom:clamp(7px,1.2vh,14px);z-index:8;
+  display:flex;align-items:center;gap:6px;padding:3px 8px;border:1px solid rgba(200,169,110,.16);
+  background:rgba(8,11,17,.66);color:#796f5e;font-family:var(--font-kai);font-size:10px;letter-spacing:.08em;
+}
+.map-legend i{width:14px;border-top:1px dashed rgba(127,188,200,.55);display:inline-block}
+.region-seal{
+  position:absolute;transform:translate(-50%,-50%);z-index:4;display:flex;flex-direction:column;
+  align-items:center;cursor:pointer;color:var(--rc,#d6a95f);user-select:none;
+  filter:drop-shadow(0 8px 14px rgba(0,0,0,.5));
+}
+.seal-core{
+  position:relative;width:clamp(54px,6.2vw,86px);aspect-ratio:1;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--rc);background:
+    radial-gradient(circle at 36% 30%,rgba(54,53,43,.94),rgba(10,13,13,.97) 66%),
+    repeating-conic-gradient(from 22.5deg,rgba(200,169,110,.08) 0 1deg,transparent 1deg 45deg);
+  box-shadow:0 0 0 3px rgba(5,7,8,.8),inset 0 0 22px rgba(0,0,0,.78),0 0 26px rgba(200,169,110,.08);
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+}
+.seal-core::before{
+  content:"";position:absolute;inset:-8px;border:1px dashed var(--rc);border-radius:50%;opacity:.26;
+  animation:sealTurn 44s linear infinite;
+}
+.seal-core::after{content:"";position:absolute;inset:7px;border:1px solid rgba(200,169,110,.18);border-radius:50%}
+@keyframes sealTurn{to{transform:rotate(360deg)}}
+.seal-glyph{
+  font-family:var(--font-kai);font-weight:bold;font-size:clamp(22px,2.4vw,36px);line-height:1;
+  color:#efdfb8;text-shadow:0 0 12px rgba(240,208,120,.26),0 2px 2px #000;
+}
+.seal-title{
+  margin-top:7px;padding:1px 8px;background:linear-gradient(180deg,rgba(18,18,14,.94),rgba(7,9,8,.94));
+  border:1px solid rgba(200,169,110,.3);font-family:var(--font-kai);font-size:clamp(11px,.7vw + 6px,17px);
+  letter-spacing:.18em;color:#e0cfa7;white-space:nowrap;
+}
+.seal-meta{margin-top:3px;font-family:var(--font-kai);font-size:clamp(8px,.45vw + 5px,11px);color:#7f7766;letter-spacing:.08em;white-space:nowrap}
+.seal-here{
+  position:absolute;top:-2px;right:-5px;z-index:3;width:1.6em;height:1.6em;display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(240,208,120,.8);background:#251c0c;color:#f4dfaa;font-family:var(--font-kai);
+  font-size:clamp(9px,.55vw,13px);box-shadow:0 0 10px rgba(240,208,120,.35);transform:rotate(45deg);
+}
+.seal-here span{transform:rotate(-45deg)}
+.region-seal.current{color:#f0d078;z-index:6}
+.region-seal.current .seal-core{
+  border-color:rgba(240,208,120,.95);
+  box-shadow:0 0 0 3px rgba(5,7,8,.8),inset 0 0 22px rgba(0,0,0,.7),0 0 30px rgba(240,208,120,.28);
+}
+.region-seal.current .seal-core::before{opacity:.55;border-style:solid}
+.region-seal:hover .seal-core{transform:scale(1.055);box-shadow:0 0 0 3px rgba(5,7,8,.8),inset 0 0 22px rgba(0,0,0,.65),0 0 32px rgba(240,208,120,.3)}
+.region-seal.fog{opacity:.52;filter:blur(.25px) drop-shadow(0 4px 8px rgba(0,0,0,.6));cursor:help}
+.region-seal.fog .seal-glyph{color:#77715f}
+.region-seal.fog .seal-title{border-color:rgba(120,110,90,.2);color:#8d826d}
+.region-seal.fog .seal-core::before{animation:none;opacity:.12}
 .node-circle{
   background:radial-gradient(circle at 35% 30%,#24261f,#0c0e0d 76%);
   border:1px solid rgba(200,169,110,.5);
@@ -1049,9 +1141,25 @@ body::after{
   .title-poem{letter-spacing:1px}
   .title-emblem{margin-bottom:6px}
   .weather-tag i{display:none}
-  .weather-tag{display:none}
+  .weather-tag{display:inline-flex}
+  .char-sub{display:none}
+  #topbar{gap:4px;padding:5px 8px}
+  .char-box{gap:7px;padding:0}
+  .avatar{width:34px;height:34px}
   .modal .panel-title{font-size:clamp(17px,4.6vw,24px);letter-spacing:1px}
-  .bar-row>span:nth-child(1),.bar-row>span:nth-child(5),.bar-row>span:nth-child(6){display:none}
+  .bar-row{width:100%;gap:3px 8px;padding-top:3px;border-top:1px solid rgba(200,169,110,.12);font-size:clamp(9px,.9vw + 6px,11px)}
+  .bar-row .tb-exp{display:none}
+  .bar-row .bar{width:clamp(34px,10vw,48px)}
+  .map-title{max-width:calc(100% - 124px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.35;font-size:10px;padding:3px 6px}
+  .map-layer-switch{left:auto;right:7px;top:5px;transform:none;padding:1px}
+  .map-layer-switch button{padding:2px 8px;font-size:10px}
+  .map-crumb{top:32px;left:7px;font-size:9px;padding:2px 6px;gap:5px}
+  .map-domain-mark{font-size:clamp(38px,15vw,62px);letter-spacing:.22em}
+  .region-seal .seal-meta{display:none}
+  .seal-core{width:clamp(44px,13vw,58px)}
+  .seal-glyph{font-size:clamp(18px,5vw,24px)}
+  .seal-title{font-size:11px;margin-top:4px;padding:1px 5px}
+  .map-legend{font-size:9px;padding:2px 6px}
   #topFullBtn{display:none}
   #topSaveBtn{font-size:0;padding:4px 8px}
   #topSaveBtn::before{content:"册";font-size:13px;letter-spacing:0}
@@ -1237,7 +1345,10 @@ var REALMS=[
   {id:3,name:'凝罡境',minLevel:16,needInsight:16,energy:8,atk:7,def:6,hp:80,mp:45,color:'#c084fc'},
   {id:4,name:'宗师境',minLevel:23,needInsight:28,energy:10,atk:11,def:9,hp:130,mp:70,color:'#f0d078'},
   {id:5,name:'大宗师境',minLevel:31,needInsight:44,energy:12,atk:16,def:13,hp:200,mp:100,color:'#fb923c'},
-  {id:6,name:'天人境',minLevel:40,needInsight:70,energy:16,atk:24,def:18,hp:300,mp:150,color:'#f472b6'}
+  {id:6,name:'天人境',minLevel:40,needInsight:70,energy:16,atk:24,def:18,hp:300,mp:150,color:'#f472b6'},
+  {id:7,name:'归元境',minLevel:45,needInsight:90,energy:18,atk:30,def:22,hp:420,mp:190,color:'#c084fc'},
+  {id:8,name:'化神境',minLevel:50,needInsight:130,energy:20,atk:38,def:28,hp:560,mp:240,color:'#a78bfa'},
+  {id:9,name:'渡劫境',minLevel:56,needInsight:180,energy:24,atk:48,def:36,hp:760,mp:310,color:'#f0d078'}
 ];
 function getRealmObj(lv){
   var r=REALMS[0];
@@ -1567,14 +1678,99 @@ var NODE_DEFS=[
   {id:'n34',name:'赤霞峰',icon:'顶',x:1160,y:160,type:'wild',tier:4,hidden:true,desc:'西域赤霞，圣火不灭，群雄曾会于此。',links:['n13','n19','n37']},
   {id:'n35',name:'墨崖',icon:'崖',x:1170,y:390,type:'wild',tier:4,hidden:true,desc:'墨崖千仞，崖上棋阁，主人行踪莫测。',links:['n11','n23']},
   {id:'n36',name:'苍山',icon:'山',x:700,y:730,type:'valley',tier:3,hidden:true,desc:'苍山剑潭，月下剑影流动，有缘者得见。',links:['n12','n21','n28']},
-  {id:'n37',name:'云海仙门',icon:'仙',x:1220,y:35,type:'dungeon',dungeon:'immortal',hidden:true,desc:'云海之上，天门半掩；武破虚空者，可于此寻仙。',links:['n13','n23','n34']}
+  {id:'n37',name:'云海仙门',icon:'仙',x:1180,y:52,type:'dungeon',dungeon:'immortal',hidden:true,desc:'云海之上，天门半掩；武破虚空者，可于此寻仙。',links:['n13','n23','n34']},
+  {id:'n38',name:'蓬莱坊',icon:'坊',x:180,y:430,type:'town',town:2,layer:'immortal',hidden:true,desc:'云海浮岛上的仙家坊市，丹炉与剑铺并立。',links:['n39','n40','n41']},
+  {id:'n39',name:'丹霞谷',icon:'霞',x:370,y:250,type:'valley',tier:4,layer:'immortal',hidden:true,desc:'丹霞映谷，灵草生于赤石之间，云气如炉烟。',links:['n38','n42','n43']},
+  {id:'n40',name:'剑仙冢',icon:'冢',x:330,y:640,type:'dungeon',dungeon:'immortal_sword',layer:'immortal',hidden:true,desc:'万剑插云，剑仙残意不散，冢中时有剑鸣。',links:['n38','n42']},
+  {id:'n41',name:'雷泽',icon:'雷',x:680,y:560,type:'wild',tier:5,layer:'immortal',hidden:true,desc:'雷泽水黑如墨，云中电光游走，灵物出没无常。',links:['n38','n42','n43']},
+  {id:'n42',name:'星陨台',icon:'星',x:760,y:330,type:'dungeon',dungeon:'star_altar',layer:'immortal',hidden:true,desc:'陨星为台，台上刻着星图，夜半可闻天外之音。',links:['n39','n40','n41','n43']},
+  {id:'n43',name:'太虚渡',icon:'渡',x:970,y:560,type:'wild',tier:5,layer:'immortal',hidden:true,desc:'无舟无桥，唯有一线云路横过太虚，渡口有去无回。',links:['n39','n41','n42','n44']},
+  {id:'n44',name:'太虚天门',icon:'门',x:1130,y:360,type:'dungeon',dungeon:'tianmen',layer:'immortal',hidden:true,desc:'天门高悬，门后是仙是劫，无人知晓。',links:['n43']}
 ];
+
+/* 天下六域：外为总图，入域则见小图，再入秘境则见洞天图。 */
+var REGIONS=[
+  {key:'luoxia',name:'落霞原',glyph:'落',x:300,y:470,accent:'#d6a95f',ids:['n1','n2','n3','n4','n14','n18','n24','n30','n32'],
+    desc:'落霞衔山，官道与枫林相接。初入江湖者，多在此间第一场雨里听见刀声。',
+    poem:'「山气日夕佳，飞鸟相与还。」'},
+  {key:'zhongyuan',name:'中原',glyph:'中',x:455,y:145,accent:'#d9c79b',ids:['n5','n7','n16','n25','n26','n31','n33'],
+    desc:'古都旧观，山门相望。钟磬、松风与剑鸣，皆在云下。',
+    poem:'「高山仰止，景行行止。」'},
+  {key:'luoshui',name:'洛水',glyph:'洛',x:910,y:345,accent:'#7fbcc8',ids:['n9','n11','n12','n15','n27'],
+    desc:'洛水东流，茶烟与渡火并起。水面照见人影，也照见不肯说破的心事。',
+    poem:'「所谓伊人，在水一方。」'},
+  {key:'jiangnan',name:'江南',glyph:'江',x:655,y:650,accent:'#7fc0a0',ids:['n6','n8','n20','n21','n28','n36'],
+    desc:'烟雨低垂，药香满泽。舟行水上，剑藏袖中。',
+    poem:'「落花人独立，微雨燕双飞。」'},
+  {key:'donghai',name:'东海',glyph:'东',x:1085,y:540,accent:'#87aee0',ids:['n17','n22','n23','n29','n35'],
+    desc:'潮声如雷，岛影如墨。奇门、旧市与海外仙山，皆在雾外。',
+    poem:'「海日生残夜，江春入旧年。」'},
+  {key:'guanshan',name:'关山',glyph:'关',x:1055,y:115,accent:'#c7b8e8',ids:['n10','n13','n19','n34','n37'],
+    desc:'雪岭横天，孤城扼塞。再往西去，传说云海之上另有天门。',
+    poem:'「秦时明月汉时关，万里长征人未还。」'}
+];
+var REGION_BY_NODE=(function(){
+  var map={};
+  for(var i=0;i<REGIONS.length;i++){
+    for(var j=0;j<REGIONS[i].ids.length;j++)map[REGIONS[i].ids[j]]=REGIONS[i].key;
+  }
+  return map;
+})();
+function getRegionDef(key){
+  for(var i=0;i<REGIONS.length;i++)if(REGIONS[i].key===key)return REGIONS[i];
+  return null;
+}
+function regionOfNode(id){
+  return getRegionDef(REGION_BY_NODE[id])||REGIONS[0];
+}
+function regionRevealCount(reg){
+  var c=0;
+  if(!reg||!state||!state.nodes)return c;
+  var set={};
+  for(var i=0;i<reg.ids.length;i++)set[reg.ids[i]]=true;
+  for(var j=0;j<state.nodes.length;j++){
+    var n=state.nodes[j];
+    if(set[n.id]&&(n.revealed||state.visited[n.id]))c++;
+  }
+  return c;
+}
+function regionIsSeen(reg){
+  if(!reg||!state||!state.nodes)return false;
+  for(var i=0;i<reg.ids.length;i++){
+    var n=getNode(reg.ids[i]);
+    if(n&&(n.revealed||state.visited[n.id]))return true;
+  }
+  return false;
+}
+var MAP_WORLD={x0:-40,y0:-40,w:1280,h:840};
+var mapCam={x0:MAP_WORLD.x0,y0:MAP_WORLD.y0,w:MAP_WORLD.w,h:MAP_WORLD.h};
+var mapFogNodes=null,mapFogRegions=null;
+function fitMapCamera(nodes){
+  if(!nodes||!nodes.length)return {x0:MAP_WORLD.x0,y0:MAP_WORLD.y0,w:MAP_WORLD.w,h:MAP_WORLD.h};
+  var minX=1e9,maxX=-1e9,minY=1e9,maxY=-1e9;
+  for(var i=0;i<nodes.length;i++){
+    var n=nodes[i];if(!n)continue;
+    if(n.x<minX)minX=n.x;if(n.x>maxX)maxX=n.x;
+    if(n.y<minY)minY=n.y;if(n.y>maxY)maxY=n.y;
+  }
+  var x0=minX-120,x1=maxX+120,y0=minY-95,y1=maxY+95;
+  var minW=700,minH=470;
+  if(x1-x0<minW){var cx=(x0+x1)/2;x0=cx-minW/2;x1=cx+minW/2;}
+  if(y1-y0<minH){var cy=(y0+y1)/2;y0=cy-minH/2;y1=cy+minH/2;}
+  if(x0<MAP_WORLD.x0){x1+=MAP_WORLD.x0-x0;x0=MAP_WORLD.x0;}
+  if(y0<MAP_WORLD.y0){y1+=MAP_WORLD.y0-y0;y0=MAP_WORLD.y0;}
+  if(x1>MAP_WORLD.x0+MAP_WORLD.w){x0-=x1-(MAP_WORLD.x0+MAP_WORLD.w);x1=MAP_WORLD.x0+MAP_WORLD.w;}
+  if(y1>MAP_WORLD.y0+MAP_WORLD.h){y0-=y1-(MAP_WORLD.y0+MAP_WORLD.h);y1=MAP_WORLD.y0+MAP_WORLD.h;}
+  if(x0<MAP_WORLD.x0){x0=MAP_WORLD.x0;x1=Math.min(MAP_WORLD.x0+MAP_WORLD.w,x0+minW);}
+  if(y0<MAP_WORLD.y0){y0=MAP_WORLD.y0;y1=Math.min(MAP_WORLD.y0+MAP_WORLD.h,y0+minH);}
+  return {x0:x0,y0:y0,w:Math.max(1,x1-x0),h:Math.max(1,y1-y0)};
+}
 var NODE_GLYPH={
   n1:'镇',n2:'野',n3:'驿',n4:'林',n5:'冢',n6:'谷',n7:'刹',n8:'寨',
   n9:'楼',n10:'崖',n11:'坛',n12:'渡',n13:'雪',n14:'竹',n15:'秘',n16:'墓',
   n17:'市',n18:'坡',n19:'潭',n20:'圃',n21:'岗',n22:'泽',n23:'涧',n24:'城',
   n25:'阁',n26:'观',n27:'剑',n28:'峨',n29:'岛',n30:'杏',n31:'都',n32:'关',
-  n33:'墓',n34:'顶',n35:'崖',n36:'山',n37:'仙'
+  n33:'墓',n34:'顶',n35:'崖',n36:'山',n37:'仙',n38:'坊',n39:'霞',n40:'冢',n41:'雷',n42:'星',n43:'渡',n44:'门'
 };
 function nodeGlyph(n){return NODE_GLYPH[n.id]||(n.name?n.name.charAt(n.name.length-1):'？');}
 var NODE_ICON_KEY={
@@ -1582,7 +1778,7 @@ var NODE_ICON_KEY={
   n9:'inn',n10:'cliff',n11:'altar',n12:'boat',n13:'mountain',n14:'bamboo',n15:'cave',n16:'grave',
   n17:'mask',n18:'road',n19:'water',n20:'herb',n21:'grave',n22:'water',n23:'stars',n24:'town',
   n25:'temple',n26:'mountain',n27:'sword',n28:'flower',n29:'island',n30:'forest',n31:'town',
-  n32:'pass',n33:'grave',n34:'flame',n35:'cliff',n36:'jade',n37:'stars'
+  n32:'pass',n33:'grave',n34:'flame',n35:'cliff',n36:'jade',n37:'stars',n38:'town',n39:'herb',n40:'sword',n41:'stars',n42:'stars',n43:'boat',n44:'jade'
 };
 var NODE_ICONS={
   town:'<path d="M8 40h32M10 40V23l6-4 6 4v17M26 40V19l7-5 7 5v21" fill="currentColor" fill-opacity=".08"/><path d="M15 40v-7h6v7M30 40v-8h6v8"/><path d="M6 23h14M22 19h16" opacity=".65"/>',
@@ -1679,7 +1875,10 @@ var E_T={
   cloud_beast:{name:'云海灵兽',art:'wolf',hp:340,atk:40,def:12,exp:220,gold:[45,85],realm:4,poise:76},
   immortal_guard:{name:'天门守卫',art:'monk',hp:430,atk:46,def:16,exp:270,gold:[55,95],realm:5,poise:90},
   immortal_elite:{name:'云台仙使',art:'boss_monk',hp:560,atk:50,def:18,exp:380,gold:[90,150],realm:5,poise:110,isElite:true},
-  immortal_lord:{name:'守门仙君',art:'boss_monk',hp:1200,atk:58,def:22,exp:820,gold:[320,520],realm:5,poise:170,isBoss:true,crit:22}
+  immortal_lord:{name:'守门仙君',art:'boss_monk',hp:1200,atk:58,def:22,exp:820,gold:[320,520],realm:5,poise:170,isBoss:true,crit:22},
+  sword_immortal:{name:'剑仙残影',art:'swordspirit',hp:1500,atk:64,def:24,exp:900,gold:[380,560],realm:5,poise:180,isBoss:true,crit:24},
+  star_lord:{name:'星陨星君',art:'boss_ghost',hp:1800,atk:70,def:26,exp:1100,gold:[450,680],realm:6,poise:200,isBoss:true,crit:26},
+  tianmen_lord:{name:'太虚守门人',art:'boss_monk',hp:2600,atk:82,def:32,exp:1600,gold:[700,1100],realm:6,poise:240,isBoss:true,crit:30}
 };
 function cloneEnemy(key,scale,extra){
   var t=E_T[key]?E_T[key]:E_T.wolf;
@@ -1697,6 +1896,16 @@ function cloneEnemy(key,scale,extra){
   o.realm=t.realm?t.realm:0;
   if(extra){for(var x in extra)o[x]=extra[x];}
   return o;
+}
+function encounterForNode(n){
+  if(!n)return wildEncounterForTier(0);
+  if((n.layer||'mortal')==='immortal'){
+    var pool=['cloud_swordsman','cloud_beast','immortal_guard'];
+    var arr=[cloneEnemy(pick(pool),1.1)];
+    if(Math.random()<0.5)arr.push(cloneEnemy(pick(pool),1.05));
+    return arr;
+  }
+  return wildEncounterForTier(n.tier||0);
 }
 function wildEncounterForTier(tier){
   var lv=clamp(tier,0,3);
@@ -1756,7 +1965,23 @@ var DUNGEONS={
   immortal:{key:'immortal',name:'云海仙门',icon:'仙',bg:'cliff',floors:5,minRealm:5,
     desc:'云海之上，天门半掩；仙凡在此一线。',
     normal:['cloud_swordsman','cloud_beast','immortal_guard'],elite:'immortal_elite',boss:'immortal_lord',
-    clearSkill:'taixuan',rewardGold:600,rewardPages:10,rewardInsight:30}
+    clearSkill:'taixuan',rewardGold:600,rewardPages:10,rewardInsight:30},
+  moongate:{key:'moongate',name:'月下洞天',icon:'月',bg:'cliff',floors:3,minRealm:2,
+    desc:'子时月满，崖壁无声裂开；桂影瑶阶之后，别有洞天。',
+    normal:['shadow_puppet','cliff_ghost'],elite:'tomb_guard',boss:'shadow_ghost',
+    clearSkill:null,rewardGold:240,rewardPages:4,rewardInsight:8},
+  immortal_sword:{key:'immortal_sword',name:'剑仙冢',icon:'冢',bg:'sword',floors:4,minRealm:6,
+    desc:'万剑插云，剑仙残意不散；冢中剑鸣，如有人隔世问剑。',
+    normal:['cloud_swordsman','cloud_beast'],elite:'immortal_elite',boss:'sword_immortal',
+    clearSkill:'wanjian',rewardGold:500,rewardPages:8,rewardInsight:20},
+  star_altar:{key:'star_altar',name:'星陨台',icon:'星',bg:'cliff',floors:4,minRealm:7,
+    desc:'陨星为台，星图刻壁；夜半有天外之音，非人间所有。',
+    normal:['immortal_guard','cloud_beast'],elite:'immortal_elite',boss:'star_lord',
+    clearSkill:'taixuan',rewardGold:650,rewardPages:10,rewardInsight:26},
+  tianmen:{key:'tianmen',name:'太虚天门',icon:'门',bg:'cliff',floors:5,minRealm:8,
+    desc:'天门高悬，门后有仙有劫；走到此处，已无回头路。',
+    normal:['immortal_guard','cloud_swordsman'],elite:'immortal_elite',boss:'tianmen_lord',
+    clearSkill:'jiuyinzhen',rewardGold:900,rewardPages:14,rewardInsight:40}
 };
 
 var ITEM_DEF={
@@ -2779,6 +3004,146 @@ var EVENTS=[
 /* ================= 状态 ================= */
 var P=null,state=null,uidSeq=0,battleToken=0;
 var charTab='overview';
+var SHICHEN=['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
+function shichenName(){return SHICHEN[(state&&state.shichen)||0]+'时';}
+function passTime(slots){
+  if(!state)return;
+  state.shichen=(state.shichen||0)+(slots||0);
+  while(state.shichen>=12){state.shichen-=12;state.day++;refreshDaily();}
+}
+function travelDistance(a,b){
+  if(!a||!b)return 1;
+  var dx=a.x-b.x,dy=a.y-b.y;
+  return Math.max(3,Math.round(Math.sqrt(dx*dx+dy*dy)*0.12));
+}
+function travelSlots(dist){
+  var spd=(P&&getStats().spd)||8;
+  return clamp(Math.ceil(dist/(10+spd*1.4)),1,6);
+}
+function arrivalLabel(slots){
+  var total=((state.shichen||0)+slots)%12;
+  var days=Math.floor(((state.shichen||0)+slots)/12);
+  return SHICHEN[total]+'时'+(days?' · 次日':'');
+}
+function layerNodeOrFallback(layer,id){
+  var n=id?getNode(id):null;
+  if(n&&(n.layer||'mortal')===layer)return n.id;
+  return layer==='immortal'?'n38':'n1';
+}
+function switchMapLayer(layer){
+  if(layer===state.layer)return;
+  if(layer==='immortal'&&!state.immortalUnlocked){toast('云海仙域尚未开启');return;}
+  if(state.layer==='mortal')state.mortalId=state.currentId;else state.immortalId=state.currentId;
+  state.layer=layer;
+  state.mapView='region';
+  state.currentId=layerNodeOrFallback(layer,layer==='immortal'?state.immortalId:state.mortalId);
+  state.screen='map';closeModal();render();
+  toast(layer==='immortal'?'你登上云海仙域':'你回到人间江湖');
+}
+function unlockImmortalLayer(){
+  state.immortalUnlocked=true;
+  for(var i=0;i<state.nodes.length;i++){
+    var n=state.nodes[i];
+    if(n.layer==='immortal')n.hidden=false;
+  }
+  var hub=getNode('n38');
+  if(hub)hub.revealed=true;
+  if((state.layer||'mortal')==='mortal')state.mortalId=state.currentId;
+  state.layer='immortal';state.mapView='region';state.immortalId='n38';state.currentId='n38';
+  revealAround('n38');
+  state.screen='map';state.dungeon=null;render();
+  toast('云海仙域，已在眼前');
+}
+function maybeTimeEvent(n){
+  if(!n||!state||state.screen!=='map')return false;
+  var sh=(state.shichen||0);
+  if(sh!==0&&sh!==3&&sh!==6&&sh!==9)return false;
+  if(Math.random()>0.34)return false;
+  var title='',text='',options=[];
+  if(sh===0){
+    title='子时 · 月华凝露';
+    text='夜色最深，草木叶尖凝着一层银白月华。四下无声，只有露水将坠未坠。';
+    options=[
+      {label:'静坐纳月',fn:function(){P.spirit=(P.spirit||0)+1;P.mp=Math.min(getStats().maxMp,P.mp+18);checkLevelUp();return{text:'月华入体，经脉微凉。仙缘 +1，内力 +18。'};}},
+      {label:'取露入囊',fn:function(){P.bag.potion=(P.bag.potion||0)+1;P.insight+=1;checkLevelUp();return{text:'你收了一小瓶月华露。金创药 +1，心得 +1。'};}}
+    ];
+    if(getRealmObjNow().id>=2&&!state.clearedDungeons['moongate']){
+      options.push({label:'循月入洞天',fn:function(){
+        return{text:'月华铺满崖壁，石缝里透出一线冷白的光。你伸手一推，山石竟无声分开——阶下桂影摇落，似有人候了许久。',enterDungeon:'moongate'};
+      }});
+    }
+  }else if(sh===3){
+    title='卯时 · 晨露灵芝';
+    text='天光初开，林间浮着一层薄薄的白气。一株灵芝从湿土里探出半寸，伞盖还沾着露水。';
+    options=[
+      {label:'采而服之',fn:function(){P.spirit=(P.spirit||0)+1;P.maxHp+=8;P.hp+=8;return{text:'灵芝入腹，暖意自丹田升起。仙缘 +1，气血上限 +8。'};}},
+      {label:'留待有缘',fn:function(){P.fame+=2;return{text:'你没有动它，只把位置记在心里。侠名 +2。'};}}
+    ];
+  }else if(sh===6){
+    title='午时 · 赤阳果';
+    text='日头正盛，崖边一株矮树上挂着几枚赤红小果，果皮上有细密金纹，热气蒸腾。';
+    options=[
+      {label:'摘果炼气',fn:function(){P.spirit=(P.spirit||0)+1;P.atk+=1;checkLevelUp();return{text:'赤阳果入口如火，真气奔涌。仙缘 +1，攻击 +1。'};}},
+      {label:'以果入药',fn:function(){P.bag.bigPotion=(P.bag.bigPotion||0)+1;return{text:'你把果子小心收好，留作丹药。大还丹 +1。'};}}
+    ];
+  }else{
+    title='酉时 · 晚霞剑意';
+    text='夕阳将群山染成赤金色，风从崖顶掠过，剑鸣声似有似无。你忽然觉得，这一线天光也可入剑。';
+    options=[
+      {label:'对霞悟剑',fn:function(){P.spirit=(P.spirit||0)+1;P.insight+=2;checkLevelUp();return{text:'晚霞照剑，心念一空。仙缘 +1，心得 +2。'};}},
+      {label:'收剑而行',fn:function(){P.mp=Math.min(getStats().maxMp,P.mp+24);return{text:'你收剑入鞘，心绪渐平。内力 +24。'};}}
+    ];
+  }
+  openEvent({title:title,text:text,options:options},'map');
+  return true;
+}
+function openTravelConfirm(n,dist,slots){
+  var cur=getNode(state.currentId);
+  if(!cur||!n)return;
+  openModal(
+    '<div class="modal-head"><div class="panel-title"><span class="pt-glyph">行</span> 启程 · '+esc(n.name)+'</div><button class="close-btn" onclick="window.closeModal()">关闭</button></div>'+
+    '<div class="event-desc">自'+esc(cur.name)+'往'+esc(n.name)+'，路程约 <b style="color:#f0d078">'+dist+' 里</b>。\n以你眼下脚力，约需 <b style="color:#f0d078">'+slots+' 个时辰</b>，抵达约在 '+arrivalLabel(slots)+'。\n'+esc(n.desc||'')+'</div>'+
+    '<div class="panel-sub">路线：'+esc(cur.name)+' → '+esc(n.name)+' · 当前 '+shichenName()+'</div>'+
+    '<button class="option-btn green" id="travelGo">启程</button>'+
+    '<button class="option-btn" id="travelStay">暂不启程</button>'
+  );
+  $('#travelGo').onclick=function(){startTravel(n,dist,slots);};
+  $('#travelStay').onclick=closeModal;
+}
+function startTravel(n,dist,slots){
+  closeModal();
+  state.mapView='region';
+  state.currentId=n.id;state.visited[n.id]=true;revealAround(n.id);
+  passTime(slots);
+  toast('行 '+dist+' 里，历 '+slots+' 个时辰，抵达 '+n.name);
+  if(maybeTimeEvent(n))return;
+  arriveAtNode(n);
+}
+function arriveAtNode(n){
+  checkHiddenOnArrive(n);
+  if(maybeLegendEvent(n))return;
+  var npc=getNpcsAtNode(n.id).filter(function(x){return !x.met&&!x.hidden;})[0];
+  if(npc){npc.met=true;render();triggerNpcMeet(npc);return;}
+  if(n.type==='wild'){
+    if(rollRareEvent(0.07)){render();openEvent(pickRareEvent(),'map');return;}
+    var roll=Math.random();
+    var w=getWeather();
+    var eventBonus=w.eventBonus?w.eventBonus:0;
+    if(roll<0.28){
+      render();
+      var tier=n.tier?n.tier:0;
+      openEncounter(encounterForNode(n),{canFlee:true});
+      return;
+    }
+    if(roll<0.5+eventBonus){
+      render();openEvent(pickEventForNode(n),'map');return;
+    }
+    if(roll<0.68){
+      var g=rndInt(8,22);P.gold+=g;render();toast('路边拾得 '+g+' 两银子');return;
+    }
+  }
+  render();toast('抵达 '+n.name);
+}
 function newPlayer(){
   return{
     level:1,exp:0,expNext:calcExpNext(1),points:0,insight:0,
@@ -2787,7 +3152,7 @@ function newPlayer(){
     gold:60,bag:{potion:2,manaPotion:1,ration:2,bigPotion:0,antidote:0},
     pages:1,clues:[],weapon:null,armor:null,accessory:null,bagEquip:[],
     skills:{},activeSkills:[],arts:{qin:0,qi:0,shu:0,hua:0,cha:0,shi:0},talent:null,energyBonus:0,mode:'open',
-    sect:null,sectFame:0,
+    sect:null,sectFame:0,spirit:0,
     totalKills:0,bossKills:0,fame:0,animAttack:0
   };
 }
@@ -2805,7 +3170,7 @@ function newNpcs(){
 }
 function newState(){
   return {
-    screen:'start',day:1,energy:12,currentId:'n1',
+    screen:'start',day:1,shichen:3,energy:12,currentId:'n1',layer:'mortal',mapView:'region',mortalId:'n1',immortalId:'n38',immortalUnlocked:false,
     weather:'sunny',
     nodes:NODE_DEFS.map(function(n){var o={};for(var k in n)o[k]=n[k];o.revealed=(n.id==='n1');o.hidden=!!n.hidden;return o;}),
     clearedDungeons:{},npcs:newNpcs(),
@@ -2907,7 +3272,7 @@ function saveGame(slot){
     var target=slot||currentSlot;
     if(target<1||target>SAVE_SLOTS)target=1;
     var st={
-      day:state.day,energy:state.energy,currentId:state.currentId,weather:state.weather,
+      day:state.day,shichen:state.shichen||0,energy:state.energy,currentId:state.currentId,weather:state.weather,layer:state.layer||'mortal',mapView:state.mapView||'region',mortalId:state.mortalId||'n1',immortalId:state.immortalId||'n38',immortalUnlocked:!!state.immortalUnlocked,
       nodes:state.nodes.map(function(n){return {id:n.id,revealed:!!n.revealed,hidden:!!n.hidden};}),
       npcs:state.npcs,clearedDungeons:state.clearedDungeons,flags:state.flags,
       visited:state.visited,nodeExploreCounts:state.nodeExploreCounts,collectedHerbDay:state.collectedHerbDay,rarePity:state.rarePity||0,cultureDay:state.cultureDay||0,
@@ -2959,6 +3324,9 @@ function loadGame(slot){
     if(s.visited)state.visited=s.visited;
     if(s.nodeExploreCounts)state.nodeExploreCounts=s.nodeExploreCounts;
     state.collectedHerbDay=s.collectedHerbDay||0;
+    state.shichen=s.shichen||3;
+    state.layer=s.layer||'mortal';state.mapView=(state.layer==='immortal'?'region':(s.mapView||'region'));state.mortalId=s.mortalId||'n1';state.immortalId=s.immortalId||'n38';state.immortalUnlocked=!!s.immortalUnlocked;
+    state.currentId=layerNodeOrFallback(state.layer,state.currentId);
     state.rarePity=s.rarePity||0;
     state.cultureDay=s.cultureDay||0;
     if(s.bounties)state.bounties=s.bounties;
@@ -3362,12 +3730,12 @@ function renderTopbar(){
       '</div>'+
     '</div>'+
     '<div class="bar-row">'+
-      '<span>第 '+state.day+' 天</span>'+
+      '<span class="tb-time">第 '+state.day+' 天 · '+shichenName()+'</span>'+(state.layer==='immortal'?'<span class="layer-tag">云海</span>':'')+
       '<span class="weather-tag" title="'+esc(w.desc)+'"><i>天时</i><b>'+weatherGlyph(w.id)+'</b></span>'+
-      '<span><span class="bar hp"><i style="width:'+hpPct+'%"></i></span>气血 '+Math.max(0,P.hp)+'/'+s.maxHp+'</span>'+
-      '<span><span class="bar mp"><i style="width:'+mpPct+'%"></i></span>内力 '+P.mp+'/'+s.maxMp+'</span>'+
-      '<span><span class="bar exp"><i style="width:'+expPct+'%"></i></span>阅历 '+P.exp+'/'+P.expNext+'</span>'+
-      '<span><span class="bar en"><i style="width:'+enPct+'%"></i></span>元气 '+state.energy+'/'+maxE+'</span>'+
+      '<span class="tb-hp"><span class="bar hp"><i style="width:'+hpPct+'%"></i></span>气血 '+Math.max(0,P.hp)+'/'+s.maxHp+'</span>'+
+      '<span class="tb-mp"><span class="bar mp"><i style="width:'+mpPct+'%"></i></span>内力 '+P.mp+'/'+s.maxMp+'</span>'+
+      '<span class="tb-exp"><span class="bar exp"><i style="width:'+expPct+'%"></i></span>阅历 '+P.exp+'/'+P.expNext+'</span>'+
+      '<span class="tb-en"><span class="bar en"><i style="width:'+enPct+'%"></i></span>元气 '+state.energy+'/'+maxE+'</span>'+
       btBtn+saveBtn+
       '<button class="fbtn" id="topFullBtn" title="切换全屏">'+(fsOn?'⛶ 退出全屏':'⛶ 全屏')+'</button>'+
     '</div>';
@@ -3402,6 +3770,11 @@ function render(){
 
 /* ================= 主线 / 羁绊剧情 ================= */
 function storyObjective(){
+  if(state.layer==='immortal'){
+    if(state.immortalEnd)return '天门已开，仙路在前。';
+    if(Object.keys(state.clearedDungeons).indexOf('tianmen')>=0)return '太虚天门已破，仙路就在眼前。';
+    return '云海仙域：蓬莱坊、丹霞谷、剑仙冢、雷泽、星陨台、太虚渡，皆可一探。';
+  }
   if(state.immortalEnd)return '天门已开，仙路在前。';
   if(state.isTrueEnd&&P.level>=40)return '云海尽头，天门已现；可往一探。';
   if(state.isTrueEnd)return '劫波已渡，江湖暂宁；可继续游历。';
@@ -3681,6 +4054,24 @@ function openingEvent(){
   },'map');
 }
 
+function setMapView(view){
+  if(!state)return;
+  if(state.layer==='immortal')view='region';
+  state.mapView=view==='world'?'world':'region';
+  if(state.screen==='map')render();
+}
+function openRegionInfo(key){
+  var reg=getRegionDef(key);if(!reg)return;
+  var count=regionRevealCount(reg);
+  var html='<div class="modal-head"><div class="panel-title"><span class="pt-glyph">舆</span> '+esc(reg.name)+'</div><button class="close-btn" id="regionInfoClose">关闭</button></div>'+
+    '<div class="event-desc" style="text-align:center">'+esc(reg.desc)+'</div>'+
+    '<div class="panel-sub" style="text-align:center;color:#b9a984">'+esc(reg.poem)+'</div>'+
+    '<div class="panel-sub" style="text-align:center">已探明 '+count+' / '+reg.ids.length+' 处地界</div>'+
+    '<button class="option-btn green" id="regionInfoOk">收图</button>';
+  openModal(html);
+  var c=$('#regionInfoClose');if(c)c.onclick=closeModal;
+  var o=$('#regionInfoOk');if(o)o.onclick=closeModal;
+}
 function renderMap(){
   if(P.level>=40&&!state.flags.immortalGateRevealed){
     state.flags.immortalGateRevealed=true;
@@ -3688,90 +4079,218 @@ function renderMap(){
     if(gate){gate.hidden=false;gate.revealed=true;}
     toast('云海尽头，天门已现……');
   }
+  var layer=state.layer||'mortal';
   var cur=getNode(state.currentId);
-  var lines=[];var drawn={};
-  for(var i=0;i<state.nodes.length;i++){
-    var n=state.nodes[i];
-    if(n.hidden&&!n.revealed)continue;
-    for(var j=0;j<n.links.length;j++){
-      var lid=n.links[j];
-      var key=(n.id<lid?n.id+'-'+lid:lid+'-'+n.id);
-      if(drawn[key])continue;
-      drawn[key]=true;
-      var m=getNode(lid);
-      if(!m||(m.hidden&&!m.revealed))continue;
-      var vis=n.revealed&&m.revealed;
-      var water=('n12'===n.id||'n12'===lid||'n19'===n.id||'n19'===lid||'n22'===n.id||'n22'===lid||'n29'===n.id||'n29'===lid);
-      var mount=!water&&((n.tier||0)>=2||(m.tier||0)>=2||n.id==='n13'||m.id==='n13');
-      var col=water?(vis?'#6bb6ce':'#27404e'):(mount?(vis?'#d0a668':'#3a3022'):(vis?'#a8b4c6':'#2b3240'));
-      var dash=water?'2 7':(mount?'8 5':'');
-      if(!vis)dash='6 6';
-      var ccx=(n.x+m.x)/2+(n.y-m.y)*0.10, ccy=(n.y+m.y)/2+(m.x-n.x)*0.10;
-      var dpath='M '+n.x+' '+n.y+' Q '+ccx.toFixed(1)+' '+ccy.toFixed(1)+' '+m.x+' '+m.y;
-      lines.push('<path d="'+dpath+'" fill="none" stroke="'+col+'" stroke-width="'+(vis?8:4)+'" stroke-linecap="round" opacity="'+(vis?'0.18':'0.08')+'"/>');
-      lines.push('<path class="map-road" d="'+dpath+'" fill="none" stroke="'+col+'" stroke-width="'+(vis?(water?3:2.8):1.4)+'" stroke-linecap="round" stroke-dasharray="'+dash+'" opacity="'+(vis?'0.86':'0.42')+'"/>');
+  if(!cur||(cur.layer||'mortal')!==layer){
+    state.currentId=layerNodeOrFallback(layer,layer==='immortal'?(state.immortalId||'n38'):(state.mortalId||'n1'));
+    cur=getNode(state.currentId);
+  }
+  var curRegion=regionOfNode(cur.id);
+  var worldMode=(layer==='mortal'&&state.mapView==='world');
+  var displayNodes=[],shown={},foreign={};
+  if(!worldMode){
+    if(layer==='mortal'&&curRegion){
+      for(var ri=0;ri<curRegion.ids.length;ri++){
+        var rn=getNode(curRegion.ids[ri]);
+        if(!rn||(rn.layer||'mortal')!==layer)continue;
+        if(rn.hidden&&!rn.revealed)continue;
+        if(!shown[rn.id]){shown[rn.id]=true;displayNodes.push(rn);}
+      }
+      for(var bi=0;bi<curRegion.ids.length;bi++){
+        var base=getNode(curRegion.ids[bi]);if(!base)continue;
+        for(var li=0;li<base.links.length;li++){
+          var m=getNode(base.links[li]);
+          if(!m||(m.layer||'mortal')!==layer||shown[m.id])continue;
+          if(!m.revealed||(m.hidden&&!m.revealed))continue;
+          shown[m.id]=true;foreign[m.id]=true;displayNodes.push(m);
+        }
+      }
+    }else{
+      for(var ai=0;ai<state.nodes.length;ai++){
+        var an=state.nodes[ai];
+        if((an.layer||'mortal')!==layer)continue;
+        if(an.hidden&&!an.revealed)continue;
+        shown[an.id]=true;displayNodes.push(an);
+      }
     }
   }
+  var cam=worldMode?{x0:MAP_WORLD.x0,y0:MAP_WORLD.y0,w:MAP_WORLD.w,h:MAP_WORLD.h}:fitMapCamera(displayNodes);
+  mapCam=cam;
+  mapFogNodes=worldMode?null:displayNodes.map(function(n){return n.id;});
+  mapFogRegions=worldMode?REGIONS.map(function(r){return {key:r.key,x:r.x,y:r.y,seen:regionIsSeen(r),current:r.key===curRegion.key};}):null;
+  var lines=[];var drawn={};
+  if(!worldMode){
+    var strokeScale=clamp(cam.w/1280,0.38,1.15);
+    for(var i=0;i<displayNodes.length;i++){
+      var n=displayNodes[i];
+      for(var j=0;j<n.links.length;j++){
+        var lid=n.links[j];
+        if(!shown[lid])continue;
+        var key=(n.id<lid?n.id+'-'+lid:lid+'-'+n.id);
+        if(drawn[key])continue;
+        drawn[key]=true;
+        var m=getNode(lid);
+        if(!m)continue;
+        var vis=n.revealed&&m.revealed;
+        var cross=!!(foreign[n.id]||foreign[m.id]);
+        var water=('n12'===n.id||'n12'===lid||'n19'===n.id||'n19'===lid||'n22'===n.id||'n22'===lid||'n29'===n.id||'n29'===lid);
+        var mount=!water&&((n.tier||0)>=2||(m.tier||0)>=2||n.id==='n13'||m.id==='n13');
+        var col=cross?'#7fbcc8':(water?(vis?'#6bb6ce':'#27404e'):(mount?(vis?'#d0a668':'#3a3022'):(vis?'#a8b4c6':'#2b3240')));
+        var dash=cross?'3 7':(water?'2 7':(mount?'8 5':''));
+        if(!vis)dash='6 6';
+        var ccx=(n.x+m.x)/2+(n.y-m.y)*0.10,ccy=(n.y+m.y)/2+(m.x-n.x)*0.10;
+        var dpath='M '+n.x+' '+n.y+' Q '+ccx.toFixed(1)+' '+ccy.toFixed(1)+' '+m.x+' '+m.y;
+        lines.push('<path d="'+dpath+'" fill="none" stroke="'+col+'" stroke-width="'+((vis?8:4)*strokeScale).toFixed(2)+'" stroke-linecap="round" opacity="'+(vis?'0.18':'0.08')+'"/>');
+        lines.push('<path class="map-road" d="'+dpath+'" fill="none" stroke="'+col+'" stroke-width="'+((vis?(cross?2.4:(water?3:2.8)):1.4)*strokeScale).toFixed(2)+'" stroke-linecap="round" stroke-dasharray="'+(dash?dash.split(' ').map(function(v){return (parseFloat(v)*strokeScale).toFixed(2);}).join(' '):'')+'" opacity="'+(vis?'0.86':'0.42')+'"/>');
+      }
+    }
+  }
+  var worldRoutes=[];var pairSeen={};
+  if(worldMode){
+    for(var ni=0;ni<state.nodes.length;ni++){
+      var wn=state.nodes[ni];
+      if((wn.layer||'mortal')!=='mortal')continue;
+      var ra=REGION_BY_NODE[wn.id];if(!ra)continue;
+      for(var wi=0;wi<wn.links.length;wi++){
+        var wm=getNode(wn.links[wi]);if(!wm)continue;
+        var rb=REGION_BY_NODE[wm.id];if(!rb||rb===ra)continue;
+        var pk=(ra<rb?ra+'-'+rb:rb+'-'+ra);
+        if(pairSeen[pk])continue;
+        pairSeen[pk]=true;
+        var a=getRegionDef(ra),b=getRegionDef(rb);
+        if(!a||!b)continue;
+        var seen=regionIsSeen(a)&&regionIsSeen(b);
+        var mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
+        var dx=b.x-a.x,dy=b.y-a.y;
+        var qx=mx-dy*0.12,qy=my+dx*0.12;
+        var wp='M '+a.x+' '+a.y+' Q '+qx.toFixed(1)+' '+qy.toFixed(1)+' '+b.x+' '+b.y;
+        worldRoutes.push('<path d="'+wp+'" fill="none" stroke="'+(seen?'#c0a46e':'#555b62')+'" stroke-width="'+(seen?7:4)+'" stroke-linecap="round" opacity="'+(seen?'0.10':'0.05')+'"/>');
+        worldRoutes.push('<path class="world-route" d="'+wp+'" fill="none" stroke="'+(seen?'#c9b27a':'#555b62')+'" stroke-width="'+(seen?1.8:1.1)+'" stroke-linecap="round" stroke-dasharray="'+(seen?'11 8':'5 8')+'" opacity="'+(seen?'0.62':'0.3')+'"/>');
+      }
+    }
+  }
+  var seals='';
+  if(worldMode){
+    for(var si=0;si<REGIONS.length;si++){
+      var reg=REGIONS[si];
+      var rSeen=regionIsSeen(reg),rCur=reg.key===curRegion.key;
+      var rCount=regionRevealCount(reg);
+      var sx=((reg.x-MAP_WORLD.x0)/MAP_WORLD.w*100).toFixed(3);
+      var sy=((reg.y-MAP_WORLD.y0)/MAP_WORLD.h*100).toFixed(3);
+      seals+='<div class="region-seal'+(rCur?' current':'')+(rSeen?'':' fog')+'" data-region="'+reg.key+'" style="left:'+sx+'%;top:'+sy+'%;--rc:'+reg.accent+'" title="'+esc(rSeen?reg.name:'云雾深处')+'">'+
+        '<div class="seal-core">'+(rCur?'<span class="seal-here"><span>侠</span></span>':'')+'<span class="seal-glyph">'+reg.glyph+'</span></div>'+
+        '<div class="seal-title">'+esc(reg.name)+'</div>'+
+        '<div class="seal-meta">'+(rSeen?'已探 '+rCount+'/'+reg.ids.length+(rCur?' · 本域':''):'云深不知处')+'</div>'+
+      '</div>';
+    }
+  }
+  var layerSwitch=state.immortalUnlocked?'<div class="map-layer-switch"><button data-map-layer="mortal" class="'+(layer==='mortal'?'active':'')+'">人间</button><button data-map-layer="immortal" class="'+(layer==='immortal'?'active':'')+'">云海</button></div>':'';
+  var crumb='';
+  if(layer==='immortal'){
+    crumb='<div class="map-crumb"><span class="crumb-current">云海仙域</span><span class="crumb-sub">仙凡一线</span></div>';
+  }else if(worldMode){
+    crumb='<div class="map-crumb"><span class="crumb-current">天下</span><span class="crumb-sep">›</span><button data-map-view="region">归入'+esc(curRegion.name)+'</button></div>';
+  }else{
+    crumb='<div class="map-crumb"><button data-map-view="world">天下舆图</button><span class="crumb-sep">›</span><span class="crumb-current">'+esc(curRegion.name)+'</span></div>';
+  }
+  var titleName=worldMode?'天下舆图':(layer==='immortal'?'云海仙图':esc(curRegion.name)+' · 方舆');
+  var mark=(!worldMode)?'<div class="map-domain-mark">'+(layer==='immortal'?'云海':esc(curRegion.name))+'</div>':'';
+  var hasForeign=false;for(var fk in foreign)if(foreign[fk])hasForeign=true;
+  var legend=worldMode?'<div class="map-legend">点域观图 · 虚线为跨州驿路</div>':(hasForeign?'<div class="map-legend"><i></i>界 · 邻州驿路</div>':'');
+  var routeSvg=(worldMode?worldRoutes:lines).join('');
   var goal=storyObjective();
   var w=getWeather();
   stageEl.innerHTML=
     '<div class="map-wrap" id="mapWrap">'+
-      '<div class="map-title">江湖舆图 <span class="sep">·</span> 第 '+state.day+' 天 <span class="sep">·</span> <span class="w-mark">'+weatherGlyph(w.id)+'</span> <span class="sep">·</span> 元气 '+state.energy+'/'+getMaxEnergy()+'</div>'+
+      '<div class="map-title">'+titleName+' <span class="sep">·</span> 第 '+state.day+' 天 '+shichenName()+' <span class="sep">·</span> <span class="w-mark">'+weatherGlyph(w.id)+'</span> <span class="sep">·</span> 元气 '+state.energy+'/'+getMaxEnergy()+'</div>'+
       '<div class="map-goal">'+goal+'</div>'+
+      layerSwitch+
+      crumb+
       '<canvas class="map-canvas" id="mapCanvas"></canvas>'+
       '<canvas class="map-fog" id="mapFogCanvas"></canvas>'+
-      '<div class="map-region" style="left:16%;top:71%">落霞原</div>'+
-      '<div class="map-region" style="left:36%;top:63%">幽篁雾林</div>'+
-      '<div class="map-region" style="left:63%;top:76%">洛水渡</div>'+
-      '<div class="map-region" style="left:81%;top:30%">寒岭魔域</div>'+
-      '<div class="map-region" style="left:50%;top:41%">少林武当</div>'+
-      '<div class="map-region" style="left:15%;top:29%">北地</div>'+
-      '<div class="map-region" style="left:85%;top:71%">东海</div>'+
-      '<svg class="map-svg" viewBox="-40 -40 1280 840" preserveAspectRatio="none">'+lines.join('')+'</svg>'+
+      '<svg class="map-svg" viewBox="'+cam.x0+' '+cam.y0+' '+cam.w+' '+cam.h+'" preserveAspectRatio="none">'+routeSvg+'</svg>'+
+      mark+
       '<div class="node-hover" id="nodeHover"></div>'+
+      seals+
+      legend+
       '<div class="map-compass" aria-hidden="true"><span>北</span><i></i></div>'+
     '</div>';
   var wrap=$('#mapWrap');
-  for(var k=0;k<state.nodes.length;k++){
-    (function(n){
-      if(n.hidden&&!n.revealed)return;
-      var el=document.createElement('div');
-      el.className='node';
-      el.style.left=((n.x+40)/1280*100)+'%';
-      el.style.top=((n.y+40)/840*100)+'%';
-      var adjacent=cur.links.indexOf(n.id)>=0;
-      if(n.id===state.currentId)el.classList.add('current');
-      else if(adjacent&&n.revealed)el.classList.add('reachable');
-      if(!n.revealed)el.classList.add('fog');
-      var locked=n.type==='dungeon'&&isDungeonLocked(n.dungeon);
-      if(locked)el.classList.add('locked');
-      var npcsHere=getNpcsAtNode(n.id).filter(function(x){return x.met&&!x.recruited;});
-      var npcMark='';
-      if(npcsHere.length){
-        var nm=npcsHere[0].name;
-        npcMark='<span class="npc-dot" title="'+esc(nm)+'">'+esc(nm.charAt(0))+'</span>';
-      }
-      var clear=n.type==='dungeon'&&state.clearedDungeons[n.dungeon]?'<span class="clear-mark">平</span>':'';
-      var pin=n.id===state.currentId?'<div class="player-pin">侠</div>':'';
-      var lock=locked?'<span class="node-lock">封</span>':'';
-      var sk=SECT_NODE[n.id],sectMark=sk?'<span class="sect-mark">'+SECT_DB[sk].name.charAt(0)+'</span>':'';
-      el.innerHTML=pin+'<div class="node-circle">'+(n.revealed?'<span class="nicon">'+nodeIconSVG(n)+'</span>':'<span class="nglyph unknown">？</span>')+sectMark+npcMark+clear+lock+'</div>'+(n.revealed?'<div class="node-label">'+esc(n.name)+'</div>':'');
-      el.onclick=function(e){e.stopPropagation();onNodeClick(n);};
-      el.onmouseenter=function(){
-        var hv=document.getElementById('nodeHover');if(!hv)return;
-        var typeName={town:'城镇',inn:'客栈',wild:'野地',dungeon:'秘境',valley:'药谷',market:'鬼市'}[n.type]||'江湖';
-        var neigh=n.links.map(function(id){var q=getNode(id);return q?q.name:'???';}).join(' · ');
-        hv.innerHTML='<b>'+esc(n.name)+'</b><span>'+typeName+(n.tier?' · 险度 '+n.tier:'')+'</span><p>'+esc(n.desc||'')+'</p><em>相邻 '+esc(neigh)+'</em>';
-        hv.style.left=((n.x+40)/1280*100)+'%';
-        hv.style.top=((n.y+40)/840*100)+'%';
-        hv.classList.toggle('below',(n.y+40)/840<0.24);
-        hv.classList.add('show');
-      };
-      el.onmouseleave=function(){var hv=document.getElementById('nodeHover');if(hv)hv.classList.remove('show');};
-      wrap.appendChild(el);
-    })(state.nodes[k]);
+  if(!worldMode){
+    for(var di=0;di<displayNodes.length;di++){
+      (function(n){
+        var el=document.createElement('div');
+        el.className='node';
+        var left=(n.x-cam.x0)/cam.w*100,top=(n.y-cam.y0)/cam.h*100;
+        el.style.left=left+'%';
+        el.style.top=top+'%';
+        var adjacent=cur.links.indexOf(n.id)>=0;
+        if(n.id===state.currentId)el.classList.add('current');
+        else if(adjacent&&n.revealed)el.classList.add('reachable');
+        if(!n.revealed)el.classList.add('fog');
+        if(foreign[n.id])el.classList.add('foreign');
+        var locked=n.type==='dungeon'&&isDungeonLocked(n.dungeon);
+        if(locked)el.classList.add('locked');
+        var npcsHere=getNpcsAtNode(n.id).filter(function(x){return x.met&&!x.recruited;});
+        var npcMark='';
+        if(npcsHere.length){
+          var nm=npcsHere[0].name;
+          npcMark='<span class="npc-dot" title="'+esc(nm)+'">'+esc(nm.charAt(0))+'</span>';
+        }
+        var clear=n.type==='dungeon'&&state.clearedDungeons[n.dungeon]?'<span class="clear-mark">平</span>':'';
+        var pin=n.id===state.currentId?'<div class="player-pin">侠</div>':'';
+        var lock=locked?'<span class="node-lock">封</span>':'';
+        var sk=SECT_NODE[n.id],sectMark=sk?'<span class="sect-mark">'+SECT_DB[sk].name.charAt(0)+'</span>':'';
+        el.innerHTML=pin+'<div class="node-circle">'+(n.revealed?'<span class="nicon">'+nodeIconSVG(n)+'</span>':'<span class="nglyph unknown">？</span>')+sectMark+npcMark+clear+lock+'</div>'+(n.revealed?'<div class="node-label">'+(foreign[n.id]?'<span class="cross-mark">界</span>':'')+esc(n.name)+'</div>':'');
+        el.onclick=function(e){e.stopPropagation();onNodeClick(n);};
+        el.onmouseenter=function(){
+          var hv=document.getElementById('nodeHover');if(!hv)return;
+          var typeName={town:'城镇',inn:'客栈',wild:'野地',dungeon:'秘境',valley:'药谷',market:'鬼市'}[n.type]||'江湖';
+          var neigh=n.links.map(function(id){var q=getNode(id);return q?q.name:'???';}).join(' · ');
+          var hd=travelDistance(cur,n),hs=travelSlots(hd);
+          if(!n.revealed){
+            hv.innerHTML='<b>未明之地</b><span>雾锁云深</span><p>前路尚未探明，须亲往一行。</p>';
+          }else{
+            var frgn=foreign[n.id]?' · 邻域 '+regionOfNode(n.id).name:'';
+            var arrive=adjacent?'':'<em style="color:#9a7f72">此处非直通，须循相邻地界而行</em>';
+            hv.innerHTML='<b>'+esc(n.name)+'</b><span>'+typeName+(n.tier?' · 险度 '+n.tier:'')+frgn+'</span><p>'+esc(n.desc||'')+'</p><em>相邻 '+esc(neigh)+'</em><em>距此约 '+hd+' 里 · '+hs+' 个时辰</em>'+arrive;
+          }
+          hv.style.left=left+'%';
+          hv.style.top=top+'%';
+          hv.classList.toggle('left',left>72);
+          hv.classList.toggle('right',left<26);
+          hv.classList.toggle('below',top<24);
+          hv.classList.add('show');
+        };
+        el.onmouseleave=function(){var hv=document.getElementById('nodeHover');if(hv)hv.classList.remove('show');};
+        wrap.appendChild(el);
+      })(displayNodes[di]);
+    }
+  }else{
+    var sealEls=wrap.querySelectorAll('[data-region]');
+    for(var se=0;se<sealEls.length;se++){
+      (function(el){
+        el.onclick=function(e){
+          e.stopPropagation();
+          var rk=el.getAttribute('data-region');
+          var reg=getRegionDef(rk);if(!reg)return;
+          if(reg.key===curRegion.key){setMapView('region');return;}
+          if(!regionIsSeen(reg)){toast('云深雾重，此域尚未探明');return;}
+          openRegionInfo(rk);
+        };
+      })(sealEls[se]);
+    }
+  }
+  var viewBtns=wrap.querySelectorAll('[data-map-view]');
+  for(var vb=0;vb<viewBtns.length;vb++){
+    (function(btn){btn.onclick=function(e){e.stopPropagation();setMapView(btn.getAttribute('data-map-view'));};})(viewBtns[vb]);
+  }
+  var layerBtns=wrap.querySelectorAll('[data-map-layer]');
+  for(var lb=0;lb<layerBtns.length;lb++){
+    (function(btn){btn.onclick=function(e){e.stopPropagation();switchMapLayer(btn.getAttribute('data-map-layer'));};})(layerBtns[lb]);
   }
 }
+
 function getNpcsAtNode(id){
   var arr=[];
   for(var k in state.npcs){
@@ -3934,30 +4453,8 @@ function onNodeClick(n){
     return;
   }
   if(cur.links.indexOf(n.id)<0){toast('只能前往相邻地点');return;}
-  state.currentId=n.id;state.visited[n.id]=true;revealAround(n.id);
-  checkHiddenOnArrive(n);
-  if(maybeLegendEvent(n))return;
-  var npc=getNpcsAtNode(n.id).filter(function(x){return !x.met&&!x.hidden;})[0];
-  if(npc){npc.met=true;render();triggerNpcMeet(npc);return;}
-  if(n.type==='wild'){
-    if(rollRareEvent(0.07)){render();openEvent(pickRareEvent(),'map');return;}
-    var roll=Math.random();
-    var w=getWeather();
-    var eventBonus=w.eventBonus?w.eventBonus:0;
-    if(roll<0.28){
-      render();
-      var tier=n.tier?n.tier:0;
-      openEncounter(wildEncounterForTier(tier),{canFlee:true});
-      return;
-    }
-    if(roll<0.5+eventBonus){
-      render();openEvent(pickEventForNode(n),'map');return;
-    }
-    if(roll<0.68){
-      var g=rndInt(8,22);P.gold+=g;render();toast('路边拾得 '+g+' 两银子');return;
-    }
-  }
-  render();toast('抵达 '+n.name);
+  var dist=travelDistance(cur,n),slots=travelSlots(dist);
+  openTravelConfirm(n,dist,slots);
 }
 function exploreCurrent(){
   if(state.screen!=='map')return;
@@ -4008,7 +4505,7 @@ function exploreCurrent(){
   if(roll<0.42){
     render();
     var tier=cur.tier?cur.tier:0;
-    openEncounter(wildEncounterForTier(tier),{canFlee:true});
+    openEncounter(encounterForNode(cur),{canFlee:true});
     return;
   }
   if(roll<0.72+eventBonus){
@@ -4080,7 +4577,7 @@ function restUntilNextDay(){
   $('#campBtn').onclick=function(){closeModal();doNextDay(0.2,false);};
 }
 function doNextDay(healPct,safe){
-  state.day++;
+  state.day++;state.shichen=3;
   state.weather=rollWeather();
   state.energy=getMaxEnergy();
   var s=getStats();
@@ -4094,7 +4591,7 @@ function doNextDay(healPct,safe){
   if(!safe){
     if(Math.random()<0.22){
       setTimeout(function(){
-        if(state.screen==='map')openEncounter(wildEncounterForTier(getNode(state.currentId).tier||0),{canFlee:true});
+        if(state.screen==='map')openEncounter(encounterForNode(getNode(state.currentId)),{canFlee:true});
       },300);
     }
   }
@@ -4505,6 +5002,7 @@ function chooseEventOption(i){
   }
   if(res.text){
     wrapper.result=classicize(res.text);
+    if(res.enterDungeon)wrapper.enterDungeon=res.enterDungeon;
     if(res.ending)wrapper.ending=res.ending;
     render();
   }
@@ -4512,8 +5010,16 @@ function chooseEventOption(i){
 function finishEvent(){
   var wrapper=state.event;
   if(!wrapper){state.screen='map';render();return;}
-  var ret=wrapper.returnTo||'map',after=wrapper.after,ending=wrapper.ending;
+  var ret=wrapper.returnTo||'map',after=wrapper.after,ending=wrapper.ending,pendingDungeon=wrapper.enterDungeon;
   state.event=null;
+  if(pendingDungeon){
+    enterDungeon(pendingDungeon);
+    if(state.screen!=='dungeon'){
+      state.screen='map';
+      render();
+    }
+    return;
+  }
   state.screen=ret;
   if(after)after();
   render();
@@ -4792,7 +5298,8 @@ function renderDungeon(){
       afterWin:function(){
         cur.cleared=true;
         if(isBlood){handleBloodEnding();return;}
-        if(def.key==='immortal'){
+        if(def.key==='immortal'){unlockImmortalLayer();return;}
+        if(def.key==='tianmen'){
           state.dungeon=null;state.immortalEnd=true;state.isTrueEnd=true;
           state.screen='map';render();showVictory(true,true);return;
         }
@@ -4870,7 +5377,7 @@ function handleBloodEnding(){
   }
 }
 function dungeonRest(){
-  state.day++;state.weather=rollWeather();state.energy=getMaxEnergy();
+  state.day++;state.shichen=3;state.weather=rollWeather();state.energy=getMaxEnergy();
   var s=getStats();P.hp=Math.min(s.maxHp,P.hp+Math.floor(s.maxHp*0.25));
   P.mp=Math.min(s.maxMp,P.mp+Math.floor(s.maxMp*0.3));
   refreshDaily();checkLevelUp();
@@ -5927,7 +6434,7 @@ function openCharPanel(tab){
     '<div class="npc-avatar">'+svgAvatar('player')+'</div>'+
     '<div class="panel-sub" style="margin:0">'+
       '可分配根骨：<b style="color:#f0d078">'+P.points+'</b> · 天赋：'+(P.talent?getTalentName(P.talent):'无')+'<br>'+
-      '气血 '+P.hp+'/'+s.maxHp+' · 内力 '+P.mp+'/'+s.maxMp+' · 元气 '+state.energy+'/'+getMaxEnergy()+' · 心得 '+P.insight+' · 侠名 '+P.fame+
+      '气血 '+P.hp+'/'+s.maxHp+' · 内力 '+P.mp+'/'+s.maxMp+' · 元气 '+state.energy+'/'+getMaxEnergy()+' · 心得 '+P.insight+' · 侠名 '+P.fame+' · 仙缘 '+(P.spirit||0)+
     '</div>'+
   '</div>';
   html+='<div class="char-tabs">';
@@ -6006,6 +6513,7 @@ function openCharPanel(tab){
     ['静心丹',(P.bag.manaPotion||0),'恢复 30 内力。'],
     ['大还丹',(P.bag.bigPotion||0),'恢复 60% 气血。'],
     ['武学残页',P.pages,'参悟武学、精进招式之用。'],
+    ['仙缘',(P.spirit||0),'求仙问道之缘，于特殊时辰与灵物中所得。'],
     ['银两',P.gold,'江湖通货。']
   ];
   for(var bi=0;bi<bagItems.length;bi++){
@@ -6636,29 +7144,55 @@ function prepCanvas(cv){
   return {ctx:ctx,w:w,h:h};
 }
 function mapFogSpots(w,h){
-  var arr;
-  if(!state||!state.nodes)return[];
-  arr=[];
+  var arr=[];
+  if(!state||!state.nodes)return arr;
   var base=Math.min(w,h);
-  for(var i=0;i<state.nodes.length;i++){
-    var n=state.nodes[i];
+  var cam=mapCam||{x0:MAP_WORLD.x0,y0:MAP_WORLD.y0,w:MAP_WORLD.w,h:MAP_WORLD.h};
+  var zoom=clamp(1280/cam.w,1,1.9);
+  if(mapFogRegions){
+    for(var r=0;r<mapFogRegions.length;r++){
+      var rg=mapFogRegions[r];
+      if(!rg.seen){
+        arr.push({
+          x:(rg.x-cam.x0)/cam.w*w,
+          y:(rg.y-cam.y0)/cam.h*h,
+          strength:0.14,
+          r:Math.max(46,base*0.10)
+        });
+        continue;
+      }
+      arr.push({
+        x:(rg.x-cam.x0)/cam.w*w,
+        y:(rg.y-cam.y0)/cam.h*h,
+        strength:rg.current?1:0.7,
+        r:Math.max(rg.current?92:80,base*(rg.current?0.24:0.18)),
+        glow:rg.current
+      });
+    }
+    return arr;
+  }
+  var ids=mapFogNodes;
+  var layer=state.layer||'mortal';
+  for(var i=0;i<(ids?ids.length:state.nodes.length);i++){
+    var n=ids?getNode(ids[i]):state.nodes[i];
+    if(!n||(n.layer||'mortal')!==layer)continue;
     if(!n.revealed){
       if(n.hidden)continue;
       arr.push({
-        x:(n.x+40)/1280*w,
-        y:(n.y+40)/840*h,
+        x:(n.x-cam.x0)/cam.w*w,
+        y:(n.y-cam.y0)/cam.h*h,
         strength:0.22,
-        r:Math.max(34,base*0.07)
+        r:Math.max(34,base*0.07*zoom)
       });
       continue;
     }
     var visited=!!state.visited[n.id];
     var current=n.id===state.currentId;
     arr.push({
-      x:(n.x+40)/1280*w,
-      y:(n.y+40)/840*h,
+      x:(n.x-cam.x0)/cam.w*w,
+      y:(n.y-cam.y0)/cam.h*h,
       strength:current?1:(visited?1:0.52),
-      r:Math.max(54,base*(current?0.2:(visited?0.16:0.12))),
+      r:Math.max(54,base*(current?0.2:(visited?0.16:0.12))*zoom),
       glow:current
     });
   }
@@ -6808,6 +7342,59 @@ function drawMapTerrain(ctx,W,H,time){
     ctx.fillStyle=mg2;ctx.beginPath();ctx.ellipse(mx,my,mr,mr*0.36,0,0,Math.PI*2);ctx.fill();
   }
 }
+function drawImmortalTerrain(ctx,W,H,time){
+  var sx=W/1280,sy=H/840;
+  function X(v){return v*sx;}function Y(v){return v*sy;}
+  var sky=ctx.createLinearGradient(0,0,W,H);
+  sky.addColorStop(0,'rgba(12,16,34,.94)');sky.addColorStop(0.48,'rgba(22,27,48,.92)');sky.addColorStop(1,'rgba(33,33,50,.96)');
+  ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+  var i;
+  for(i=0;i<90;i++){
+    var tx=X(hash01(i*3.7+1)*1280),ty=Y(hash01(i*7.1+2)*560);
+    ctx.globalAlpha=0.10+hash01(i*2.9+3)*0.30;
+    ctx.fillStyle=i%7===0?'#ffe6a8':'#cfe1ff';
+    ctx.beginPath();ctx.arc(tx,ty,0.6+hash01(i*5.3+4)*1.5,0,Math.PI*2);ctx.fill();
+  }
+  ctx.globalAlpha=1;
+  // 星河
+  ctx.save();ctx.lineCap='round';
+  var river=ctx.createLinearGradient(X(60),Y(700),X(1240),Y(80));
+  river.addColorStop(0,'rgba(120,150,255,.02)');river.addColorStop(.45,'rgba(190,205,255,.12)');river.addColorStop(1,'rgba(255,225,170,.04)');
+  ctx.strokeStyle=river;ctx.lineWidth=X(38);
+  ctx.beginPath();ctx.moveTo(X(40),Y(760));ctx.bezierCurveTo(X(430),Y(520),X(760),Y(620),X(1240),Y(90));ctx.stroke();
+  ctx.strokeStyle='rgba(220,235,255,.15)';ctx.lineWidth=X(2);
+  ctx.beginPath();ctx.moveTo(X(40),Y(760));ctx.bezierCurveTo(X(430),Y(520),X(760),Y(620),X(1240),Y(90));ctx.stroke();
+  ctx.restore();
+  // 云海
+  var sea=ctx.createLinearGradient(0,Y(620),0,H);
+  sea.addColorStop(0,'rgba(132,164,210,.10)');sea.addColorStop(1,'rgba(70,100,150,.03)');
+  ctx.fillStyle=sea;ctx.fillRect(0,Y(620),W,H-Y(620));
+  for(i=0;i<10;i++){
+    var cx=X(80+hash01(i*4.7+2)*1120),cy=Y(660+hash01(i*7.9+4)*140),cr=X(110+hash01(i*2.3+6)*160);
+    ctx.globalAlpha=0.10+hash01(i*5.1+5)*0.10;
+    ctx.fillStyle=i%2?'#b8cdf0':'#8ea8d0';
+    ctx.beginPath();ctx.ellipse(cx,cy,cr,cr*0.20,0,0,Math.PI*2);ctx.fill();
+  }
+  ctx.globalAlpha=1;
+  // 浮峰
+  function floatPeak(px,py,s){
+    ctx.beginPath();ctx.moveTo(X(px-s*1.4),Y(py));
+    ctx.lineTo(X(px-s*0.4),Y(py-s*1.1));ctx.lineTo(X(px+s*0.1),Y(py-s*0.45));
+    ctx.lineTo(X(px+s*0.6),Y(py-s*1.2));ctx.lineTo(X(px+s*1.5),Y(py));ctx.closePath();
+    var g=ctx.createLinearGradient(0,Y(py-s),0,Y(py+s*0.2));
+    g.addColorStop(0,'rgba(172,190,230,.20)');g.addColorStop(0.5,'rgba(68,84,118,.26)');g.addColorStop(1,'rgba(20,28,44,0)');
+    ctx.fillStyle=g;ctx.fill();ctx.strokeStyle='rgba(190,215,255,.13)';ctx.lineWidth=1;ctx.stroke();
+  }
+  floatPeak(360,250,50);floatPeak(330,640,45);floatPeak(680,560,42);floatPeak(760,330,48);floatPeak(970,560,38);floatPeak(1130,360,55);
+  // 天门
+  var gg=ctx.createLinearGradient(0,Y(200),0,Y(520));
+  gg.addColorStop(0,'rgba(240,215,150,.16)');gg.addColorStop(1,'rgba(240,215,150,0)');
+  ctx.fillStyle=gg;ctx.fillRect(X(1080),Y(220),X(100),Y(320));
+  ctx.strokeStyle='rgba(240,215,150,.35)';ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(X(1100),Y(500));ctx.lineTo(X(1100),Y(300));ctx.quadraticCurveTo(X(1130),Y(250),X(1160),Y(300));ctx.lineTo(X(1160),Y(500));ctx.stroke();
+  ctx.strokeStyle='rgba(240,215,150,.14)';ctx.lineWidth=1;
+  for(i=0;i<5;i++){ctx.beginPath();ctx.moveTo(X(1090),Y(330+i*34));ctx.lineTo(X(1170),Y(330+i*34));ctx.stroke();}
+}
 function drawDungeonTerrain(ctx,W,H,time){
   var base=ctx.createLinearGradient(0,0,0,H);
   base.addColorStop(0,'rgba(39,46,55,.9)');base.addColorStop(0.55,'rgba(24,31,40,.92)');base.addColorStop(1,'rgba(9,13,20,.96)');
@@ -6846,7 +7433,14 @@ function drawMapAmbient(ctx,W,H,time){
     ctx.globalAlpha=1;
     return;
   }
-  drawMapTerrain(ctx,W,H,time);
+  var cam=mapCam||{x0:MAP_WORLD.x0,y0:MAP_WORLD.y0,w:MAP_WORLD.w,h:MAP_WORLD.h};
+  var camZoom=Math.abs(cam.w-MAP_WORLD.w)>1||Math.abs(cam.h-MAP_WORLD.h)>1||Math.abs(cam.x0-MAP_WORLD.x0)>1||Math.abs(cam.y0-MAP_WORLD.y0)>1;
+  if(camZoom){
+    ctx.save();
+    ctx.translate(-(cam.x0-MAP_WORLD.x0)/cam.w*W,-(cam.y0-MAP_WORLD.y0)/cam.h*H);
+    ctx.scale(MAP_WORLD.w/cam.w,MAP_WORLD.h/cam.h);
+  }
+  if(state&&state.layer==='immortal')drawImmortalTerrain(ctx,W,H,time);else drawMapTerrain(ctx,W,H,time);
   var wId=(state&&state.weather)||'sunny';
   var i;
   for(i=0;i<46;i++){
@@ -6886,6 +7480,7 @@ function drawMapAmbient(ctx,W,H,time){
   var vg=ctx.createRadialGradient(W/2,H/2,H*0.3,W/2,H/2,W*0.62);
   vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.35)');
   ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
+  if(camZoom)ctx.restore();
 }
 
 /* 全屏底景：水墨山影、流雾与金尘，让所有界面不再停在平面 */
