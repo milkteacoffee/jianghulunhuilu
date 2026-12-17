@@ -42,11 +42,12 @@ body{background:radial-gradient(ellipse at 50% -8%,#0e1726 0%,#070a10 58%)}
 .map-wrap{position:relative;flex:1 1 auto;width:100%;min-height:300px;background:radial-gradient(circle at 32% 18%,#1b2638,#0d121b 72%);border:1px solid #313b4e;border-radius:12px;overflow:hidden}
 .map-title,.map-goal{position:absolute;top:9px;z-index:6;background:rgba(8,11,17,.84);border:1px solid #394358;padding:4px 9px;border-radius:8px;font-size:11px;color:#f0d078}
 .map-title{left:10px}.map-goal{right:10px;color:#9ea8bc;max-width:55%;text-align:right}
-.map-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.map-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 .map-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .map-region{position:absolute;transform:translate(-50%,-50%);font-size:26px;letter-spacing:8px;color:rgba(150,180,215,.12);font-family:KaiTi,STKaiti,serif;font-weight:bold;white-space:nowrap;pointer-events:none;z-index:1;text-shadow:0 0 16px rgba(120,170,220,.12)}
 .dmap-wrap{position:relative;flex:1 1 auto;width:100%;min-height:220px;background:radial-gradient(circle at 32% 18%,#1b2638,#0b1017 72%);border:1px solid #313b4e;border-radius:10px;overflow:hidden;margin:6px 0 10px}
 .dmap-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:6;filter:drop-shadow(0 0 3px rgba(140,190,210,.14))}
+.dmap-svg .dungeon-grid line{stroke:rgba(190,208,220,.15);stroke-width:1;stroke-dasharray:2 8;pointer-events:none}
 .dnode{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;cursor:pointer;z-index:7;user-select:none}
 .dnode-circle{width:38px;height:38px;border-radius:50%;background:#18202e;border:2px solid #44506a;display:flex;align-items:center;justify-content:center;font-size:17px;position:relative;transition:.15s}
 .dnode-label{margin-top:2px;font-size:10px;padding:0 5px;border-radius:5px;background:rgba(8,10,16,.86);color:#c6cfe0;white-space:nowrap;border:1px solid #2a3243}
@@ -703,6 +704,7 @@ body::after{
   box-shadow:0 4px 14px rgba(0,0,0,.45),inset 0 0 14px rgba(0,0,0,.35);
 }
 .map-goal{color:#988e7a}
+.map-title,.map-goal{z-index:9}
 .map-title .sep{color:rgba(200,169,110,.35);padding:0 3px}
 .map-title .w-mark{
   display:inline-flex;align-items:center;justify-content:center;min-width:1.5em;height:1.5em;
@@ -729,6 +731,15 @@ body::after{
 .node-hover span{display:block;font-size:10px;color:#9ba8bb;letter-spacing:.08em;margin-bottom:5px}
 .node-hover p{font-size:11px;line-height:1.65;color:#c3bdae;margin:0 0 5px;white-space:normal}
 .node-hover em{display:block;font-size:10px;line-height:1.5;color:#82765f;font-style:normal}
+.node-hover .req-line{color:#d6a181;border-top:1px solid rgba(181,69,47,.22);margin-top:4px;padding-top:3px;letter-spacing:.04em}
+.map-grid-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;overflow:hidden}
+.map-grid-svg .map-grid line{stroke:rgba(188,207,222,.18);stroke-width:1;stroke-dasharray:2 8;pointer-events:none}
+.map-grid-svg .map-grid line.major{stroke:rgba(210,190,148,.3);stroke-dasharray:1 5}
+.map-grid-svg .map-grid circle{fill:rgba(210,195,154,.38);stroke:none;pointer-events:none}
+.map-wrap .node{z-index:6}
+.node .node-label{border-left:2px solid var(--route,rgba(200,169,110,.3))}
+.node.locked .node-label{color:#c6a08d;border-color:rgba(181,69,47,.4);border-left-color:rgba(181,69,47,.7)}
+.map-legend .lg-lock{color:#c68d79;border:1px solid rgba(181,69,47,.35);padding:0 3px;line-height:1.25}
 .map-region{
   font-family:var(--font-kai);color:rgba(200,180,140,.1);
   text-shadow:0 0 26px rgba(200,170,120,.08);
@@ -836,7 +847,8 @@ body::after{
   box-shadow:0 0 0 2px rgba(6,8,8,.85),0 0 28px rgba(222,187,118,.5),inset 0 0 18px rgba(0,0,0,.65);
 }
 .node.locked .node-circle{border-color:rgba(181,69,47,.6);opacity:.9}
-.node.fog{opacity:.55}
+.map-wrap .node:not(.current):not(.locked) .node-circle{border-color:var(--route,rgba(200,169,110,.5))}
+.node.fog{opacity:.4}
 .node.fog .node-label{display:none}
 .node-label{
   background:linear-gradient(180deg,rgba(18,18,14,.94),rgba(7,9,8,.94));
@@ -1642,73 +1654,171 @@ var NPCS_DEF={
 };
 
 var NODE_DEFS=[
-  {id:'n1',name:'落霞镇',icon:'🏯',x:140,y:450,type:'town',town:0,desc:'落霞山下，商旅往来，客栈、药肆、铁铺皆备。',links:['n2','n3','n24','n32']},
-  {id:'n2',name:'官道荒野',icon:'🌾',x:300,y:270,type:'wild',tier:0,desc:'官道荒草没膝，旧年兵燹未消，时有毛贼出没。',links:['n1','n4','n5','n7','n16','n18','n31']},
-  {id:'n3',name:'枫林驿站',icon:'🏮',x:250,y:610,type:'inn',town:1,desc:'枫叶如丹，南来北往者多在此歇脚。',links:['n1','n4','n8','n24']},
-  {id:'n4',name:'迷雾竹林',icon:'🎋',x:500,y:420,type:'wild',tier:1,desc:'竹深雾重，行客易迷；雾开处，或见异人。',links:['n2','n3','n5','n6','n9','n14','n18','n30']},
-  {id:'n5',name:'剑冢遗地',icon:'⛩️',x:590,y:180,type:'dungeon',dungeon:'sword',desc:'断剑如林，剑意不散，风过如闻旧日剑鸣。',links:['n2','n4','n7','n10','n25','n26']},
-  {id:'n6',name:'药王谷',icon:'🌺',x:520,y:640,type:'valley',tier:1,desc:'药香满谷，溪声绕石，可采药、可养伤。',links:['n3','n4','n8','n12','n20','n21','n28','n30']},
-  {id:'n7',name:'废弃古刹',icon:'🏚️',x:430,y:90,type:'dungeon',dungeon:'temple',desc:'古刹荒废，钟声夜鸣，似有低吼隐于殿后。',links:['n2','n5','n16','n25','n31']},
-  {id:'n8',name:'黑风山寨',icon:'🏴',x:400,y:720,type:'dungeon',dungeon:'bandit',desc:'山寨据险，寨门紧闭，山贼盘踞其中。',links:['n3','n6','n12','n21']},
-  {id:'n9',name:'洛阳茶楼',icon:'🍵',x:800,y:380,type:'town',town:2,desc:'洛阳城中，三教九流汇聚；一壶茶里，可听半部江湖。',links:['n4','n10','n11','n12','n17','n20','n26','n27']},
-  {id:'n10',name:'断魂崖',icon:'🗻',x:800,y:120,type:'dungeon',dungeon:'cliff',desc:'崖高千仞，罡风如刀，怨灵时闻。',links:['n5','n9','n13','n15','n19','n25','n27']},
-  {id:'n11',name:'血魔教坛',icon:'💀',x:1090,y:330,type:'dungeon',dungeon:'blood',desc:'血雾锁坛，魔气冲天，邪祟所聚。',links:['n9','n12','n13','n19','n23','n35']},
-  {id:'n12',name:'落雁渡',icon:'⛵',x:780,y:650,type:'wild',tier:2,desc:'江畔古渡，商旅云集，水匪亦常出没。',links:['n6','n8','n9','n11','n17','n21','n22','n28','n36']},
-  {id:'n13',name:'天山雪道',icon:'❄️',x:1050,y:70,type:'wild',tier:3,desc:'终年积雪，人迹罕至，唯闻风啸。',links:['n10','n11','n19','n34','n37']},
-  {id:'n14',name:'幻境竹海',icon:'🌿',x:650,y:320,type:'wild',tier:1,hidden:true,desc:'竹影如幻，雾里似有仙影徘徊。',links:['n4']},
-  {id:'n15',name:'崖底秘境',icon:'🕳️',x:910,y:30,type:'wild',tier:3,hidden:true,desc:'断崖之下，别有洞天，古卷藏于石壁。',links:['n10']},
-  {id:'n16',name:'无名古墓',icon:'⚰️',x:130,y:120,type:'dungeon',dungeon:'grave',hidden:true,desc:'荒草掩墓，机关重重，不知葬者何人。',links:['n2','n7','n31']},
-  {id:'n17',name:'鬼市',icon:'🎭',x:870,y:480,type:'market',hidden:true,desc:'不见天日之市，奇珍与假货并陈。',links:['n9','n12','n22','n23','n27']},
-  {id:'n18',name:'听风坡',icon:'🍂',x:370,y:350,type:'wild',tier:0,desc:'坡上风过如语，野草没膝。',links:['n2','n4','n24']},
-  {id:'n19',name:'寒潭渡',icon:'🌊',x:980,y:210,type:'wild',tier:2,desc:'潭水幽寒，古渡早废，水下时有黑影。',links:['n10','n11','n13','n27','n34']},
-  {id:'n20',name:'药王旧圃',icon:'🌱',x:660,y:540,type:'valley',tier:1,desc:'旧圃荒芜，泥土犹带药香。',links:['n6','n9','n12','n28','n30']},
-  {id:'n21',name:'乱葬岗',icon:'🪦',x:560,y:740,type:'wild',tier:2,desc:'荒坟错落，夜有磷火，风过如泣。',links:['n6','n8','n12','n36']},
-  {id:'n22',name:'黑水泽',icon:'🌫️',x:920,y:700,type:'dungeon',dungeon:'marsh',desc:'黑水淤积，雾终年不散，水下似有巨影。',links:['n12','n17','n29']},
-  {id:'n23',name:'落星涧',icon:'✨',x:1130,y:500,type:'wild',tier:3,desc:'山涧深谷，夜有流萤如星坠。',links:['n11','n17','n29','n35','n37']},
-  {id:'n24',name:'襄阳城',icon:'🏰',x:330,y:505,type:'town',town:1,desc:'南北通衢，城头悬榜，烽火未熄。',links:['n1','n3','n18','n30']},
-  {id:'n25',name:'少林藏经阁',icon:'🛕',x:660,y:110,type:'dungeon',dungeon:'shaolin',desc:'古刹钟深，经卷万卷，不许闲人踏足。',links:['n5','n7','n10','n26','n33']},
-  {id:'n26',name:'武当山',icon:'⛰️',x:680,y:235,type:'town',town:1,desc:'云海之上，道观连绵，松风与剑鸣相和。',links:['n5','n9','n25']},
-  {id:'n27',name:'华山云台',icon:'🗡️',x:890,y:265,type:'dungeon',dungeon:'huashan',desc:'崖壁如削，风声如剑，云台高绝。',links:['n9','n10','n17','n19']},
-  {id:'n28',name:'峨眉山',icon:'🌸',x:690,y:625,type:'valley',tier:1,desc:'青山如黛，杜鹃满道，金顶佛光常见。',links:['n6','n12','n20','n36']},
-  {id:'n29',name:'听潮岛',icon:'🌺',x:1100,y:650,type:'dungeon',dungeon:'taohua',desc:'碧海潮生，潮石成阵，寻常人进得去、出不来。',links:['n22','n23']},
-  {id:'n30',name:'杏花林',icon:'🌳',x:470,y:555,type:'wild',tier:1,desc:'杏花如雪，树影间似有丐帮暗号。',links:['n4','n6','n20','n24']},
-  {id:'n31',name:'长安城',icon:'🏛️',x:250,y:150,type:'town',town:2,desc:'古都风物，坊间多奇人异士。',links:['n2','n7','n16','n32','n33']},
-  {id:'n32',name:'玉门关',icon:'🐪',x:60,y:270,type:'wild',tier:3,desc:'关外风沙漫天，驼铃与马贼并见。',links:['n1','n31']},
-  {id:'n33',name:'终南玄墓',icon:'墓',x:540,y:45,type:'wild',tier:3,hidden:true,desc:'终南山下，玄墓清冷，藏着一段旧日情缘。',links:['n25','n31']},
-  {id:'n34',name:'赤霞峰',icon:'顶',x:1160,y:160,type:'wild',tier:4,hidden:true,desc:'西域赤霞，圣火不灭，群雄曾会于此。',links:['n13','n19','n37']},
-  {id:'n35',name:'墨崖',icon:'崖',x:1170,y:390,type:'wild',tier:4,hidden:true,desc:'墨崖千仞，崖上棋阁，主人行踪莫测。',links:['n11','n23']},
-  {id:'n36',name:'苍山',icon:'山',x:700,y:730,type:'valley',tier:3,hidden:true,desc:'苍山剑潭，月下剑影流动，有缘者得见。',links:['n12','n21','n28']},
-  {id:'n37',name:'云海仙门',icon:'仙',x:1180,y:52,type:'dungeon',dungeon:'immortal',hidden:true,desc:'云海之上，天门半掩；武破虚空者，可于此寻仙。',links:['n13','n23','n34']},
-  {id:'n38',name:'蓬莱坊',icon:'坊',x:180,y:430,type:'town',town:2,layer:'immortal',hidden:true,desc:'云海浮岛上的仙家坊市，丹炉与剑铺并立。',links:['n39','n40','n41']},
-  {id:'n39',name:'丹霞谷',icon:'霞',x:370,y:250,type:'valley',tier:4,layer:'immortal',hidden:true,desc:'丹霞映谷，灵草生于赤石之间，云气如炉烟。',links:['n38','n42','n43']},
-  {id:'n40',name:'剑仙冢',icon:'冢',x:330,y:640,type:'dungeon',dungeon:'immortal_sword',layer:'immortal',hidden:true,desc:'万剑插云，剑仙残意不散，冢中时有剑鸣。',links:['n38','n42']},
-  {id:'n41',name:'雷泽',icon:'雷',x:680,y:560,type:'wild',tier:5,layer:'immortal',hidden:true,desc:'雷泽水黑如墨，云中电光游走，灵物出没无常。',links:['n38','n42','n43']},
-  {id:'n42',name:'星陨台',icon:'星',x:760,y:330,type:'dungeon',dungeon:'star_altar',layer:'immortal',hidden:true,desc:'陨星为台，台上刻着星图，夜半可闻天外之音。',links:['n39','n40','n41','n43']},
-  {id:'n43',name:'太虚渡',icon:'渡',x:970,y:560,type:'wild',tier:5,layer:'immortal',hidden:true,desc:'无舟无桥，唯有一线云路横过太虚，渡口有去无回。',links:['n39','n41','n42','n44']},
-  {id:'n44',name:'太虚天门',icon:'门',x:1130,y:360,type:'dungeon',dungeon:'tianmen',layer:'immortal',hidden:true,desc:'天门高悬，门后是仙是劫，无人知晓。',links:['n43']}
+  {id:'n1',name:'落霞镇',icon:'🏯',gx:1,gy:7,type:'town',town:0,desc:'落霞山下，商旅往来，客栈、药肆、铁铺皆备。',links:['n2','n3','n24','n32']},
+  {id:'n2',name:'官道荒野',icon:'🌾',gx:2,gy:6,type:'wild',tier:0,desc:'官道荒草没膝，旧年兵燹未消，时有毛贼出没。',links:['n1','n4','n5','n7','n16','n18','n31']},
+  {id:'n3',name:'枫林驿站',icon:'🏮',gx:2,gy:8,type:'inn',town:1,desc:'枫叶如丹，南来北往者多在此歇脚。',links:['n1','n4','n8','n24']},
+  {id:'n4',name:'迷雾竹林',icon:'🎋',gx:4,gy:5,type:'wild',tier:1,desc:'竹深雾重，行客易迷；雾开处，或见异人。',links:['n2','n3','n5','n6','n9','n14','n18','n30']},
+  {id:'n5',name:'剑冢遗地',icon:'⛩️',gx:5,gy:3,type:'dungeon',dungeon:'sword',desc:'断剑如林，剑意不散，风过如闻旧日剑鸣。',links:['n2','n4','n7','n10','n25','n26']},
+  {id:'n6',name:'药王谷',icon:'🌺',gx:6,gy:6,type:'valley',tier:1,desc:'药香满谷，溪声绕石，可采药、可养伤。',links:['n3','n4','n8','n12','n20','n21','n28','n30']},
+  {id:'n7',name:'废弃古刹',icon:'🏚️',gx:5,gy:1,type:'dungeon',dungeon:'temple',desc:'古刹荒废，钟声夜鸣，似有低吼隐于殿后。',links:['n2','n5','n16','n25','n31']},
+  {id:'n8',name:'黑风山寨',icon:'🏴',gx:4,gy:8,type:'dungeon',dungeon:'bandit',desc:'山寨据险，寨门紧闭，山贼盘踞其中。',links:['n3','n6','n12','n21']},
+  {id:'n9',name:'洛阳茶楼',icon:'🍵',gx:7,gy:4,type:'town',town:2,desc:'洛阳城中，三教九流汇聚；一壶茶里，可听半部江湖。',links:['n4','n10','n11','n12','n17','n20','n26','n27']},
+  {id:'n10',name:'断魂崖',icon:'🗻',gx:8,gy:2,type:'dungeon',dungeon:'cliff',desc:'崖高千仞，罡风如刀，怨灵时闻。',links:['n5','n9','n13','n15','n19','n25','n27']},
+  {id:'n11',name:'血魔教坛',icon:'💀',gx:8,gy:5,type:'dungeon',dungeon:'blood',desc:'血雾锁坛，魔气冲天，邪祟所聚。',links:['n9','n12','n13','n19','n23','n35']},
+  {id:'n12',name:'落雁渡',icon:'⛵',gx:7,gy:5,type:'wild',tier:2,desc:'江畔古渡，商旅云集，水匪亦常出没。',links:['n6','n8','n9','n11','n17','n21','n22','n28','n36']},
+  {id:'n13',name:'天山雪道',icon:'❄️',gx:10,gy:1,type:'wild',tier:3,desc:'终年积雪，人迹罕至，唯闻风啸。',links:['n10','n11','n19','n34','n37']},
+  {id:'n14',name:'幻境竹海',icon:'🌿',gx:5,gy:6,type:'wild',tier:1,hidden:true,desc:'竹影如幻，雾里似有仙影徘徊。',links:['n4']},
+  {id:'n15',name:'崖底秘境',icon:'🕳️',gx:9,gy:4,reqAnySkill:['taxue','lingbo','zhuifeng'],reqHint:'需一门轻身功法',type:'wild',tier:3,hidden:true,desc:'断崖之下，别有洞天，古卷藏于石壁。',links:['n10']},
+  {id:'n16',name:'无名古墓',icon:'⚰️',gx:3,gy:1,type:'dungeon',dungeon:'grave',hidden:true,desc:'荒草掩墓，机关重重，不知葬者何人。',links:['n2','n7','n31']},
+  {id:'n17',name:'鬼市',icon:'🎭',gx:9,gy:5,reqArt:['qi',2],reqHint:'需棋艺二重',type:'market',hidden:true,desc:'不见天日之市，奇珍与假货并陈。',links:['n9','n12','n22','n23','n27']},
+  {id:'n18',name:'听风坡',icon:'🍂',gx:4,gy:6,type:'wild',tier:0,desc:'坡上风过如语，野草没膝。',links:['n2','n4','n24']},
+  {id:'n19',name:'寒潭渡',icon:'🌊',gx:10,gy:3,type:'wild',tier:2,desc:'潭水幽寒，古渡早废，水下时有黑影。',links:['n10','n11','n13','n27','n34']},
+  {id:'n20',name:'药王旧圃',icon:'🌱',gx:7,gy:6,type:'valley',tier:1,desc:'旧圃荒芜，泥土犹带药香。',links:['n6','n9','n12','n28','n30']},
+  {id:'n21',name:'乱葬岗',icon:'🪦',gx:5,gy:7,type:'wild',tier:2,desc:'荒坟错落，夜有磷火，风过如泣。',links:['n6','n8','n12','n36']},
+  {id:'n22',name:'黑水泽',icon:'🌫️',gx:9,gy:7,type:'dungeon',dungeon:'marsh',desc:'黑水淤积，雾终年不散，水下似有巨影。',links:['n12','n17','n29']},
+  {id:'n23',name:'落星涧',icon:'✨',gx:10,gy:5,reqRealm:4,reqHint:'需宗师境',type:'wild',tier:3,desc:'山涧深谷，夜有流萤如星坠。',links:['n11','n17','n29','n35','n37']},
+  {id:'n24',name:'襄阳城',icon:'🏰',gx:3,gy:7,type:'town',town:1,desc:'南北通衢，城头悬榜，烽火未熄。',links:['n1','n3','n18','n30']},
+  {id:'n25',name:'少林藏经阁',icon:'🛕',gx:6,gy:2,type:'dungeon',dungeon:'shaolin',desc:'古刹钟深，经卷万卷，不许闲人踏足。',links:['n5','n7','n10','n26','n33']},
+  {id:'n26',name:'武当山',icon:'⛰️',gx:6,gy:3,type:'town',town:1,desc:'云海之上，道观连绵，松风与剑鸣相和。',links:['n5','n9','n25']},
+  {id:'n27',name:'华山云台',icon:'🗡️',gx:8,gy:3,type:'dungeon',dungeon:'huashan',desc:'崖壁如削，风声如剑，云台高绝。',links:['n9','n10','n17','n19']},
+  {id:'n28',name:'峨眉山',icon:'🌸',gx:7,gy:7,type:'valley',tier:1,desc:'青山如黛，杜鹃满道，金顶佛光常见。',links:['n6','n12','n20','n36']},
+  {id:'n29',name:'听潮岛',icon:'🌺',gx:11,gy:7,type:'dungeon',dungeon:'taohua',desc:'碧海潮生，潮石成阵，寻常人进得去、出不来。',links:['n22','n23']},
+  {id:'n30',name:'杏花林',icon:'🌳',gx:5,gy:8,type:'wild',tier:1,desc:'杏花如雪，树影间似有丐帮暗号。',links:['n4','n6','n20','n24']},
+  {id:'n31',name:'长安城',icon:'🏛️',gx:4,gy:2,type:'town',town:2,desc:'古都风物，坊间多奇人异士。',links:['n2','n7','n16','n32','n33']},
+  {id:'n32',name:'玉门关',icon:'🐪',gx:1,gy:5,type:'wild',tier:3,desc:'关外风沙漫天，驼铃与马贼并见。',links:['n1','n31']},
+  {id:'n33',name:'终南玄墓',icon:'墓',gx:3,gy:3,reqRealm:3,reqHint:'需凝罡境',type:'wild',tier:3,hidden:true,desc:'终南山下，玄墓清冷，藏着一段旧日情缘。',links:['n25','n31']},
+  {id:'n34',name:'赤霞峰',icon:'顶',gx:11,gy:2,reqRealm:4,reqHint:'需宗师境',type:'wild',tier:4,hidden:true,desc:'西域赤霞，圣火不灭，群雄曾会于此。',links:['n13','n19','n37']},
+  {id:'n35',name:'墨崖',icon:'崖',gx:11,gy:5,reqAnySkill:['lingbo','beiming','anran'],reqHint:'需绝顶身法',type:'wild',tier:4,hidden:true,desc:'墨崖千仞，崖上棋阁，主人行踪莫测。',links:['n11','n23']},
+  {id:'n36',name:'苍山',icon:'山',gx:6,gy:8,type:'valley',tier:3,hidden:true,desc:'苍山剑潭，月下剑影流动，有缘者得见。',links:['n12','n21','n28']},
+  {id:'n37',name:'云海仙门',icon:'仙',gx:12,gy:1,type:'dungeon',dungeon:'immortal',hidden:true,desc:'云海之上，天门半掩；武破虚空者，可于此寻仙。',links:['n13','n23','n34']},
+  {id:'n38',name:'蓬莱坊',icon:'坊',gx:1,gy:3,type:'town',town:2,layer:'immortal',hidden:true,desc:'云海浮岛上的仙家坊市，丹炉与剑铺并立。',links:['n39','n40','n41']},
+  {id:'n39',name:'丹霞谷',icon:'霞',gx:2,gy:1,type:'valley',tier:4,layer:'immortal',hidden:true,desc:'丹霞映谷，灵草生于赤石之间，云气如炉烟。',links:['n38','n42','n43']},
+  {id:'n40',name:'剑仙冢',icon:'冢',gx:1,gy:5,reqAnySkill:['dugu','taixuan'],reqHint:'需剑道绝学',type:'dungeon',dungeon:'immortal_sword',layer:'immortal',hidden:true,desc:'万剑插云，剑仙残意不散，冢中时有剑鸣。',links:['n38','n42']},
+  {id:'n41',name:'雷泽',icon:'雷',gx:4,gy:3,type:'wild',tier:5,layer:'immortal',hidden:true,desc:'雷泽水黑如墨，云中电光游走，灵物出没无常。',links:['n38','n42','n43']},
+  {id:'n42',name:'星陨台',icon:'星',gx:6,gy:2,reqAnySkill:['taixuan','jiuyinzhen'],reqHint:'需玄门心法',type:'dungeon',dungeon:'star_altar',layer:'immortal',hidden:true,desc:'陨星为台，台上刻着星图，夜半可闻天外之音。',links:['n39','n40','n41','n43']},
+  {id:'n43',name:'太虚渡',icon:'渡',gx:6,gy:5,reqRealm:8,reqHint:'需化神境',type:'wild',tier:5,layer:'immortal',hidden:true,desc:'无舟无桥，唯有一线云路横过太虚，渡口有去无回。',links:['n39','n41','n42','n44']},
+  {id:'n44',name:'太虚天门',icon:'门',gx:8,gy:1,reqAnySkill:['jiuyinzhen','taixuan'],reqHint:'需太阴或玄石真解',type:'dungeon',dungeon:'tianmen',layer:'immortal',hidden:true,desc:'天门高悬，门后是仙是劫，无人知晓。',links:['n43']}
 ];
+
+/* 地图共用棋盘：列、行皆从 1 起；地点与州域均落在交叉点。 */
+var MAP_GRID={cols:12,rows:8,x0:100,y0:80,dx:95,dy:90};
+function gridPoint(gx,gy){
+  return {x:MAP_GRID.x0+(gx-1)*MAP_GRID.dx,y:MAP_GRID.y0+(gy-1)*MAP_GRID.dy};
+}
+(function(){
+  for(var i=0;i<NODE_DEFS.length;i++){
+    var n=NODE_DEFS[i];
+    if(!n.gx||!n.gy)continue;
+    var p=gridPoint(n.gx,n.gy);
+    n.x=p.x;n.y=p.y;
+  }
+})();
 
 /* 天下六域：外为总图，入域则见小图，再入秘境则见洞天图。 */
 var REGIONS=[
-  {key:'luoxia',name:'落霞原',glyph:'落',x:300,y:470,accent:'#d6a95f',ids:['n1','n2','n3','n4','n14','n18','n24','n30','n32'],
+  {key:'luoxia',name:'落霞原',glyph:'落',gx:2,gy:6,accent:'#d6a95f',ids:['n1','n2','n3','n4','n14','n18','n24','n30','n32'],
     desc:'落霞衔山，官道与枫林相接。初入江湖者，多在此间第一场雨里听见刀声。',
     poem:'「山气日夕佳，飞鸟相与还。」'},
-  {key:'zhongyuan',name:'中原',glyph:'中',x:455,y:145,accent:'#d9c79b',ids:['n5','n7','n16','n25','n26','n31','n33'],
+  {key:'zhongyuan',name:'中原',glyph:'中',gx:4,gy:2,accent:'#d9c79b',ids:['n5','n7','n16','n25','n26','n31','n33'],
     desc:'古都旧观，山门相望。钟磬、松风与剑鸣，皆在云下。',
     poem:'「高山仰止，景行行止。」'},
-  {key:'luoshui',name:'洛水',glyph:'洛',x:910,y:345,accent:'#7fbcc8',ids:['n9','n11','n12','n15','n27'],
+  {key:'luoshui',name:'洛水',glyph:'洛',gx:8,gy:4,accent:'#7fbcc8',ids:['n9','n11','n12','n15','n27'],
     desc:'洛水东流，茶烟与渡火并起。水面照见人影，也照见不肯说破的心事。',
     poem:'「所谓伊人，在水一方。」'},
-  {key:'jiangnan',name:'江南',glyph:'江',x:655,y:650,accent:'#7fc0a0',ids:['n6','n8','n20','n21','n28','n36'],
+  {key:'jiangnan',name:'江南',glyph:'江',gx:6,gy:7,accent:'#7fc0a0',ids:['n6','n8','n20','n21','n28','n36'],
     desc:'烟雨低垂，药香满泽。舟行水上，剑藏袖中。',
     poem:'「落花人独立，微雨燕双飞。」'},
-  {key:'donghai',name:'东海',glyph:'东',x:1085,y:540,accent:'#87aee0',ids:['n17','n22','n23','n29','n35'],
+  {key:'donghai',name:'东海',glyph:'东',gx:10,gy:6,accent:'#87aee0',ids:['n17','n22','n23','n29','n35'],
     desc:'潮声如雷，岛影如墨。奇门、旧市与海外仙山，皆在雾外。',
     poem:'「海日生残夜，江春入旧年。」'},
-  {key:'guanshan',name:'关山',glyph:'关',x:1055,y:115,accent:'#c7b8e8',ids:['n10','n13','n19','n34','n37'],
+  {key:'guanshan',name:'关山',glyph:'关',gx:11,gy:1,accent:'#c7b8e8',ids:['n10','n13','n19','n34','n37'],
     desc:'雪岭横天，孤城扼塞。再往西去，传说云海之上另有天门。',
     poem:'「秦时明月汉时关，万里长征人未还。」'}
 ];
+(function(){
+  for(var i=0;i<REGIONS.length;i++){
+    var r=REGIONS[i];
+    if(!r.gx||!r.gy)continue;
+    var p=gridPoint(r.gx,r.gy);
+    r.x=p.x;r.y=p.y;
+  }
+})();
+var ROUTE_COLORS=['#e8b95e','#d99c6c','#6ec6de','#67c79f','#c58bdc','#e28474','#80aaf0','#d6d06c','#95bae2','#dd8ed0','#76d3bd','#e5a96f'];
+function routeColorFor(n){
+  if(!n)return '#a8b4c6';
+  var num=parseInt(String(n.id).replace(/[^0-9]/g,''),10);
+  if(!num)num=1;
+  return ROUTE_COLORS[(num-1)%ROUTE_COLORS.length];
+}
+function routeSeed(key){
+  var h=0,s=String(key||'');
+  for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))&65535;
+  return h;
+}
+function routeDashFor(key){
+  var arr=['2 7','10 5','1 5','14 5 2 6','5 4','3 9'];
+  return arr[routeSeed(key)%arr.length];
+}
+function mapRoutePath(a,b,key){
+  if(!a||!b)return '';
+  var dx=b.x-a.x,dy=b.y-a.y;
+  if(Math.abs(dx)<1||Math.abs(dy)<1)return 'M '+a.x+' '+a.y+' L '+b.x+' '+b.y;
+  var rr=Math.min(26,Math.abs(dx)*0.42,Math.abs(dy)*0.42);
+  var sx=dx>0?1:-1,sy=dy>0?1:-1;
+  if(rr<8){
+    return 'M '+a.x+' '+a.y+' Q '+(sx>0?b.x:a.x)+' '+(sy>0?b.y:a.y)+' '+b.x+' '+b.y;
+  }
+  if(routeSeed(key)%2===0){
+    var cx=b.x,cy=a.y;
+    return 'M '+a.x+' '+a.y+' L '+(cx-sx*rr).toFixed(1)+' '+cy+' Q '+cx+' '+cy+' '+cx+' '+(cy+sy*rr).toFixed(1)+' L '+b.x+' '+b.y;
+  }
+  var vx=a.x,vy=b.y;
+  return 'M '+a.x+' '+a.y+' L '+vx+' '+(vy-sy*rr).toFixed(1)+' Q '+vx+' '+vy+' '+(vx+sx*rr).toFixed(1)+' '+vy+' L '+b.x+' '+b.y;
+}
+function mapGridOverlay(){
+  var out=['<g class="map-grid" aria-hidden="true">'];
+  var x0=MAP_GRID.x0-MAP_GRID.dx*0.55,x1=MAP_GRID.x0+(MAP_GRID.cols-1)*MAP_GRID.dx+MAP_GRID.dx*0.55;
+  var y0=MAP_GRID.y0-MAP_GRID.dy*0.55,y1=MAP_GRID.y0+(MAP_GRID.rows-1)*MAP_GRID.dy+MAP_GRID.dy*0.55;
+  for(var c=1;c<=MAP_GRID.cols;c++){
+    var x=MAP_GRID.x0+(c-1)*MAP_GRID.dx;
+    out.push('<line class="'+(c%3===1?'major':'')+'" x1="'+x+'" y1="'+y0.toFixed(1)+'" x2="'+x+'" y2="'+y1.toFixed(1)+'" vector-effect="non-scaling-stroke"/>');
+  }
+  for(var r=1;r<=MAP_GRID.rows;r++){
+    var y=MAP_GRID.y0+(r-1)*MAP_GRID.dy;
+    out.push('<line class="'+(r%3===1?'major':'')+'" x1="'+x0.toFixed(1)+'" y1="'+y+'" x2="'+x1.toFixed(1)+'" y2="'+y+'" vector-effect="non-scaling-stroke"/>');
+  }
+  for(var cc=1;cc<=MAP_GRID.cols;cc++){
+    for(var rr2=1;rr2<=MAP_GRID.rows;rr2++){
+      out.push('<circle cx="'+(MAP_GRID.x0+(cc-1)*MAP_GRID.dx)+'" cy="'+(MAP_GRID.y0+(rr2-1)*MAP_GRID.dy)+'" r="1.6"/>');
+    }
+  }
+  out.push('</g>');
+  return out.join('');
+}
+function nodeAccess(n){
+  if(!n)return {ok:true};
+  if(n.reqRealm!==undefined&&getRealmObjNow().id<n.reqRealm){
+    var rr=REALMS[n.reqRealm];
+    return {ok:false,label:n.reqHint||('需'+(rr?rr.name:'更高境界'))};
+  }
+  if(n.reqSkill&&P&&(!P.skills||!P.skills[n.reqSkill])){
+    var sk=SKILL_DB[n.reqSkill];
+    return {ok:false,label:n.reqHint||('需习得【'+(sk?sk.name:'特定武学')+'】')};
+  }
+  if(n.reqAnySkill&&n.reqAnySkill.length){
+    var has=false;
+    for(var i=0;i<n.reqAnySkill.length;i++)if(P&&P.skills&&P.skills[n.reqAnySkill[i]]){has=true;break;}
+    if(!has)return {ok:false,label:n.reqHint||'需特定武学'};
+  }
+  if(n.reqArt&&n.reqArt.length===2){
+    var need=n.reqArt[1],have=artLevel(n.reqArt[0]);
+    if(have<need){
+      var ad=ART_DB[n.reqArt[0]];
+      return {ok:false,label:n.reqHint||('需'+(ad?ad.name:'六艺')+'艺'+need+'重')};
+    }
+  }
+  return {ok:true};
+}
 var REGION_BY_NODE=(function(){
   var map={};
   for(var i=0;i<REGIONS.length;i++){
@@ -3014,7 +3124,7 @@ function passTime(slots){
 function travelDistance(a,b){
   if(!a||!b)return 1;
   var dx=a.x-b.x,dy=a.y-b.y;
-  return Math.max(3,Math.round(Math.sqrt(dx*dx+dy*dy)*0.12));
+  return Math.max(6,Math.round(Math.sqrt(dx*dx+dy*dy)*0.18));
 }
 function travelSlots(dist){
   var spd=(P&&getStats().spd)||8;
@@ -4096,14 +4206,11 @@ function renderMap(){
         if(rn.hidden&&!rn.revealed)continue;
         if(!shown[rn.id]){shown[rn.id]=true;displayNodes.push(rn);}
       }
-      for(var bi=0;bi<curRegion.ids.length;bi++){
-        var base=getNode(curRegion.ids[bi]);if(!base)continue;
-        for(var li=0;li<base.links.length;li++){
-          var m=getNode(base.links[li]);
-          if(!m||(m.layer||'mortal')!==layer||shown[m.id])continue;
-          if(!m.revealed||(m.hidden&&!m.revealed))continue;
-          shown[m.id]=true;foreign[m.id]=true;displayNodes.push(m);
-        }
+      for(var li=0;li<cur.links.length;li++){
+        var m=getNode(cur.links[li]);
+        if(!m||(m.layer||'mortal')!==layer||shown[m.id])continue;
+        if(!m.revealed||(m.hidden&&!m.revealed))continue;
+        shown[m.id]=true;foreign[m.id]=true;displayNodes.push(m);
       }
     }else{
       for(var ai=0;ai<state.nodes.length;ai++){
@@ -4118,7 +4225,7 @@ function renderMap(){
   mapCam=cam;
   mapFogNodes=worldMode?null:displayNodes.map(function(n){return n.id;});
   mapFogRegions=worldMode?REGIONS.map(function(r){return {key:r.key,x:r.x,y:r.y,seen:regionIsSeen(r),current:r.key===curRegion.key};}):null;
-  var lines=[];var drawn={};
+  var defs=[];var lines=[];var drawn={};var gradSeq=0;
   if(!worldMode){
     var strokeScale=clamp(cam.w/1280,0.38,1.15);
     for(var i=0;i<displayNodes.length;i++){
@@ -4133,15 +4240,14 @@ function renderMap(){
         if(!m)continue;
         var vis=n.revealed&&m.revealed;
         var cross=!!(foreign[n.id]||foreign[m.id]);
-        var water=('n12'===n.id||'n12'===lid||'n19'===n.id||'n19'===lid||'n22'===n.id||'n22'===lid||'n29'===n.id||'n29'===lid);
-        var mount=!water&&((n.tier||0)>=2||(m.tier||0)>=2||n.id==='n13'||m.id==='n13');
-        var col=cross?'#7fbcc8':(water?(vis?'#6bb6ce':'#27404e'):(mount?(vis?'#d0a668':'#3a3022'):(vis?'#a8b4c6':'#2b3240')));
-        var dash=cross?'3 7':(water?'2 7':(mount?'8 5':''));
-        if(!vis)dash='6 6';
-        var ccx=(n.x+m.x)/2+(n.y-m.y)*0.10,ccy=(n.y+m.y)/2+(m.x-n.x)*0.10;
-        var dpath='M '+n.x+' '+n.y+' Q '+ccx.toFixed(1)+' '+ccy.toFixed(1)+' '+m.x+' '+m.y;
-        lines.push('<path d="'+dpath+'" fill="none" stroke="'+col+'" stroke-width="'+((vis?8:4)*strokeScale).toFixed(2)+'" stroke-linecap="round" opacity="'+(vis?'0.18':'0.08')+'"/>');
-        lines.push('<path class="map-road" d="'+dpath+'" fill="none" stroke="'+col+'" stroke-width="'+((vis?(cross?2.4:(water?3:2.8)):1.4)*strokeScale).toFixed(2)+'" stroke-linecap="round" stroke-dasharray="'+(dash?dash.split(' ').map(function(v){return (parseFloat(v)*strokeScale).toFixed(2);}).join(' '):'')+'" opacity="'+(vis?'0.86':'0.42')+'"/>');
+        var dpath=mapRoutePath(n,m,key);
+        var gid='routeGrad'+(gradSeq++);
+        defs.push('<linearGradient id="'+gid+'" gradientUnits="userSpaceOnUse" x1="'+n.x+'" y1="'+n.y+'" x2="'+m.x+'" y2="'+m.y+'"><stop offset="0" stop-color="'+routeColorFor(n)+'"/><stop offset="1" stop-color="'+routeColorFor(m)+'"/></linearGradient>');
+        var dash=routeDashFor(key).split(' ').map(function(v){return (parseFloat(v)*strokeScale).toFixed(2);}).join(' ');
+        var mainW=(vis?(cross?2.7:3.2):1.5)*strokeScale;
+        lines.push('<path d="'+dpath+'" fill="none" stroke="'+routeColorFor(n)+'" stroke-width="'+((vis?9:4)*strokeScale).toFixed(2)+'" stroke-linecap="round" stroke-linejoin="round" opacity="'+(vis?'0.14':'0.045')+'"/>');
+        lines.push('<path class="map-road" d="'+dpath+'" fill="none" stroke="url(#'+gid+')" stroke-width="'+mainW.toFixed(2)+'" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="'+dash+'" opacity="'+(vis?(cross?'0.94':'0.88'):'0.38')+'"/>');
+        if(vis&&!cross)lines.push('<circle cx="'+((n.x+m.x)/2).toFixed(1)+'" cy="'+((n.y+m.y)/2).toFixed(1)+'" r="'+(2.3*strokeScale).toFixed(2)+'" fill="'+routeColorFor(m)+'" opacity=".62"/>');
       }
     }
   }
@@ -4160,12 +4266,12 @@ function renderMap(){
         var a=getRegionDef(ra),b=getRegionDef(rb);
         if(!a||!b)continue;
         var seen=regionIsSeen(a)&&regionIsSeen(b);
-        var mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
-        var dx=b.x-a.x,dy=b.y-a.y;
-        var qx=mx-dy*0.12,qy=my+dx*0.12;
-        var wp='M '+a.x+' '+a.y+' Q '+qx.toFixed(1)+' '+qy.toFixed(1)+' '+b.x+' '+b.y;
-        worldRoutes.push('<path d="'+wp+'" fill="none" stroke="'+(seen?'#c0a46e':'#555b62')+'" stroke-width="'+(seen?7:4)+'" stroke-linecap="round" opacity="'+(seen?'0.10':'0.05')+'"/>');
-        worldRoutes.push('<path class="world-route" d="'+wp+'" fill="none" stroke="'+(seen?'#c9b27a':'#555b62')+'" stroke-width="'+(seen?1.8:1.1)+'" stroke-linecap="round" stroke-dasharray="'+(seen?'11 8':'5 8')+'" opacity="'+(seen?'0.62':'0.3')+'"/>');
+        var wp=mapRoutePath(a,b,'w'+pk);
+        var wgid='worldGrad'+(gradSeq++);
+        defs.push('<linearGradient id="'+wgid+'" gradientUnits="userSpaceOnUse" x1="'+a.x+'" y1="'+a.y+'" x2="'+b.x+'" y2="'+b.y+'"><stop offset="0" stop-color="'+a.accent+'"/><stop offset="1" stop-color="'+b.accent+'"/></linearGradient>');
+        var wdash=routeDashFor('world'+pk);
+        worldRoutes.push('<path d="'+wp+'" fill="none" stroke="'+a.accent+'" stroke-width="'+(seen?7:4)+'" stroke-linecap="round" stroke-linejoin="round" opacity="'+(seen?'0.09':'0.04')+'"/>');
+        worldRoutes.push('<path class="world-route" d="'+wp+'" fill="none" stroke="url(#'+wgid+')" stroke-width="'+(seen?1.8:1.1)+'" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="'+wdash+'" opacity="'+(seen?'0.72':'0.28')+'"/>');
       }
     }
   }
@@ -4196,7 +4302,17 @@ function renderMap(){
   var titleName=worldMode?'天下舆图':(layer==='immortal'?'云海仙图':esc(curRegion.name)+' · 方舆');
   var mark=(!worldMode)?'<div class="map-domain-mark">'+(layer==='immortal'?'云海':esc(curRegion.name))+'</div>':'';
   var hasForeign=false;for(var fk in foreign)if(foreign[fk])hasForeign=true;
-  var legend=worldMode?'<div class="map-legend">点域观图 · 虚线为跨州驿路</div>':(hasForeign?'<div class="map-legend"><i></i>界 · 邻州驿路</div>':'');
+  var anyLocked=false;
+  if(!worldMode){
+    for(var lk=0;lk<displayNodes.length;lk++){
+      var lkn=displayNodes[lk];
+      if(!nodeAccess(lkn).ok||(lkn.type==='dungeon'&&isDungeonLocked(lkn.dungeon))){anyLocked=true;break;}
+    }
+  }
+  var legendText='';
+  if(worldMode)legendText='<div class="map-legend">点域观图 · 虚线为跨州驿路</div>';
+  else if(hasForeign||anyLocked)legendText='<div class="map-legend">'+(hasForeign?'<i></i>界 · 邻州驿路':'')+(hasForeign&&anyLocked?'　':'')+(anyLocked?'<span class="lg-lock">封</span> · 有门槛':'')+'</div>';
+  var legend=legendText;
   var routeSvg=(worldMode?worldRoutes:lines).join('');
   var goal=storyObjective();
   var w=getWeather();
@@ -4208,7 +4324,8 @@ function renderMap(){
       crumb+
       '<canvas class="map-canvas" id="mapCanvas"></canvas>'+
       '<canvas class="map-fog" id="mapFogCanvas"></canvas>'+
-      '<svg class="map-svg" viewBox="'+cam.x0+' '+cam.y0+' '+cam.w+' '+cam.h+'" preserveAspectRatio="none">'+routeSvg+'</svg>'+
+      '<svg class="map-grid-svg" viewBox="'+cam.x0+' '+cam.y0+' '+cam.w+' '+cam.h+'" preserveAspectRatio="none">'+mapGridOverlay()+'</svg>'+
+      '<svg class="map-svg" viewBox="'+cam.x0+' '+cam.y0+' '+cam.w+' '+cam.h+'" preserveAspectRatio="none"><defs>'+defs.join('')+'</defs>'+routeSvg+'</svg>'+
       mark+
       '<div class="node-hover" id="nodeHover"></div>'+
       seals+
@@ -4229,7 +4346,10 @@ function renderMap(){
         else if(adjacent&&n.revealed)el.classList.add('reachable');
         if(!n.revealed)el.classList.add('fog');
         if(foreign[n.id])el.classList.add('foreign');
-        var locked=n.type==='dungeon'&&isDungeonLocked(n.dungeon);
+        var access=nodeAccess(n);
+        var dungeonLocked=n.type==='dungeon'&&isDungeonLocked(n.dungeon);
+        var locked=!access.ok||dungeonLocked;
+        el.style.setProperty('--route',routeColorFor(n));
         if(locked)el.classList.add('locked');
         var npcsHere=getNpcsAtNode(n.id).filter(function(x){return x.met&&!x.recruited;});
         var npcMark='';
@@ -4239,7 +4359,7 @@ function renderMap(){
         }
         var clear=n.type==='dungeon'&&state.clearedDungeons[n.dungeon]?'<span class="clear-mark">平</span>':'';
         var pin=n.id===state.currentId?'<div class="player-pin">侠</div>':'';
-        var lock=locked?'<span class="node-lock">封</span>':'';
+        var lock=locked?'<span class="node-lock" title="'+esc(!access.ok?access.label:dungeonLockLabel(n.dungeon))+'">封</span>':'';
         var sk=SECT_NODE[n.id],sectMark=sk?'<span class="sect-mark">'+SECT_DB[sk].name.charAt(0)+'</span>':'';
         el.innerHTML=pin+'<div class="node-circle">'+(n.revealed?'<span class="nicon">'+nodeIconSVG(n)+'</span>':'<span class="nglyph unknown">？</span>')+sectMark+npcMark+clear+lock+'</div>'+(n.revealed?'<div class="node-label">'+(foreign[n.id]?'<span class="cross-mark">界</span>':'')+esc(n.name)+'</div>':'');
         el.onclick=function(e){e.stopPropagation();onNodeClick(n);};
@@ -4253,7 +4373,10 @@ function renderMap(){
           }else{
             var frgn=foreign[n.id]?' · 邻域 '+regionOfNode(n.id).name:'';
             var arrive=adjacent?'':'<em style="color:#9a7f72">此处非直通，须循相邻地界而行</em>';
-            hv.innerHTML='<b>'+esc(n.name)+'</b><span>'+typeName+(n.tier?' · 险度 '+n.tier:'')+frgn+'</span><p>'+esc(n.desc||'')+'</p><em>相邻 '+esc(neigh)+'</em><em>距此约 '+hd+' 里 · '+hs+' 个时辰</em>'+arrive;
+            var need='';
+            if(!access.ok)need='<em class="req-line">需 '+esc(String(access.label).replace(/^需/,''))+'</em>';
+            else if(dungeonLocked)need='<em class="req-line">'+esc(dungeonLockLabel(n.dungeon))+'</em>';
+            hv.innerHTML='<b>'+esc(n.name)+'</b><span>'+typeName+(n.tier?' · 险度 '+n.tier:'')+frgn+'</span><p>'+esc(n.desc||'')+'</p><em>相邻 '+esc(neigh)+'</em><em>距此约 '+hd+' 里 · '+hs+' 个时辰</em>'+need+arrive;
           }
           hv.style.left=left+'%';
           hv.style.top=top+'%';
@@ -4309,6 +4432,19 @@ function isDungeonLocked(key){
   if(def.minRealm&&getRealmObjNow().id<def.minRealm)return true;
   return false;
 }
+function dungeonLockLabel(key){
+  var def=DUNGEONS[key];
+  if(!def)return '尚不可入';
+  if(key==='blood'){
+    var cleared=Object.keys(state.clearedDungeons).length;
+    if(cleared<2&&P.clues.indexOf('血魔密令')<0)return '需先破两处邪祟';
+  }
+  if(def.minRealm&&getRealmObjNow().id<def.minRealm){
+    var rr=REALMS[def.minRealm];
+    return '需'+(rr?rr.name:'更高境界');
+  }
+  return '尚不可入';
+}
 
 function renderFooter(){
   var sc=state.screen;
@@ -4320,12 +4456,14 @@ function renderFooter(){
   footerEl.style.display='';
   if(state.screen==='map'){
     var cur=getNode(state.currentId);
+    var nodeLock=nodeAccess(cur);
     var npcsHere=getNpcsAtNode(cur.id).filter(function(n){return n.met;});
     var btns='';
-    if(cur.type==='dungeon'){
+    if(!nodeLock.ok){
+      btns+='<button class="fbtn gold" disabled>'+esc(nodeLock.label)+'</button>';
+    }else if(cur.type==='dungeon'){
       var locked=isDungeonLocked(cur.dungeon);
-      var lockLabel='进入秘境';
-      if(locked)lockLabel=(DUNGEONS[cur.dungeon]&&DUNGEONS[cur.dungeon].requiresCleared)?'血雾封锁':'境界不足';
+      var lockLabel=locked?dungeonLockLabel(cur.dungeon):'进入秘境';
       btns+='<button class="fbtn gold" id="btnEnter" '+(locked?'disabled':'')+'>'+lockLabel+'</button>';
     }else if(cur.type==='town'||cur.type==='inn'){
       btns+='<button class="fbtn gold" id="btnTown">城镇设施</button>';
@@ -4443,6 +4581,8 @@ function rollRareEvent(base){
 function onNodeClick(n){
   if(state.screen!=='map')return;
   if(!n.revealed){toast('该地尚未探明');return;}
+  var acc=nodeAccess(n);
+  if(!acc.ok){toast('此地未开 · '+acc.label);return;}
   var cur=getNode(state.currentId);
   if(n.id===state.currentId){
     if(n.type==='dungeon')enterDungeon(n.dungeon);
@@ -5030,6 +5170,11 @@ function finishEvent(){
 function enterDungeon(key){
   var def=DUNGEONS[key];
   if(!def)return;
+  var here=getNode(state.currentId);
+  if(here&&here.dungeon===key){
+    var hereAcc=nodeAccess(here);
+    if(!hereAcc.ok){toast('此地未开 · '+hereAcc.label);return;}
+  }
   if(isDungeonLocked(key)){
     if(def.requiresCleared){
       toast('血雾封锁，需先破两处据点');
@@ -5069,6 +5214,8 @@ var ROOM_ICONS={
 function roomIconSVG(type){
   return '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ROOM_ICONS[type]||ROOM_ICONS.battle)+'</svg>';
 }
+var DUNGEON_GRID={x0:110,x1:890,ys:[80,170,260,350,440]};
+var DROOM_ROUTE_COLORS={entrance:'#d9b66f',battle:'#9fb7c8',elite:'#d18b72',event:'#8fb9c4',treasure:'#d6d06c',rest:'#7fc0a0',secret:'#b08bc4',boss:'#d95c5c'};
 function genDungeonRooms(def){
   var F=Math.max(3,def.floors||3);
   var L=F+1;
@@ -5083,18 +5230,18 @@ function genDungeonRooms(def){
     if(b.links.indexOf(a.id)<0)b.links.push(a.id);
   }
   function byId(id){for(var i=0;i<rooms.length;i++)if(rooms[i].id===id)return rooms[i];return null;}
-  var x0=120,x1=880;var step=(x1-x0)/(L-1);
+  var x0=DUNGEON_GRID.x0,x1=DUNGEON_GRID.x1;var step=(x1-x0)/(L-1);
   var eliteLayer=Math.ceil(F/2);
   for(var li=0;li<L;li++){
     var arr=[];
     if(li===0){
-      arr.push(mk('entrance',0,x0,250));
+      arr.push(mk('entrance',0,x0,DUNGEON_GRID.ys[2]));
     }else if(li===L-1){
-      arr.push(mk('boss',F,x1,250));
+      arr.push(mk('boss',F,x1,DUNGEON_GRID.ys[2]));
     }else{
       var n=(Math.random()<0.5?2:1);
       for(var k=0;k<n;k++){
-        var y=n===1?(250+rndInt(-26,26)):((k===0?160:345)+rndInt(-14,14));
+        var y=n===1?DUNGEON_GRID.ys[2]:(k===0?DUNGEON_GRID.ys[1]:DUNGEON_GRID.ys[3]);
         var type;
         if(li===eliteLayer&&k===0)type='elite';
         else{
@@ -5105,7 +5252,7 @@ function genDungeonRooms(def){
           else if(rr<0.9)type='rest';
           else type='secret';
         }
-        arr.push(mk(type,li,x0+step*li+rndInt(-12,12),y));
+        arr.push(mk(type,li,x0+step*li,y));
       }
     }
     layers.push(arr);
@@ -5128,9 +5275,9 @@ function genDungeonRooms(def){
     if(Math.random()>0.55)continue;
     var par=layers[l3][0];
     if(par.type==='elite')continue;
-    var sy=par.y<250?425:75;
+    var sy=par.y<DUNGEON_GRID.ys[2]?DUNGEON_GRID.ys[4]:DUNGEON_GRID.ys[0];
     var stype=(par.type==='secret'||Math.random()<0.5)?'treasure':'secret';
-    var sr=mk(stype,l3,clamp(par.x+rndInt(-18,18),90,910),sy);
+    var sr=mk(stype,l3,par.x,sy);
     link(par,sr);side++;
   }
   // 血魔教坛必有暗格：真结局的关键线索不能靠地图随机
@@ -5175,6 +5322,16 @@ function renderDungeon(){
   var cur=findRoom(d.rooms,d.currentId)||d.rooms[0];
   var st=getStats();
   var lines=[];var drawn={};
+  var cols=Math.max(2,(def.floors||3)+1);
+  var grid=['<g class="dungeon-grid" aria-hidden="true">'];
+  for(var gc=0;gc<cols;gc++){
+    var gx=DUNGEON_GRID.x0+(DUNGEON_GRID.x1-DUNGEON_GRID.x0)*gc/(cols-1);
+    grid.push('<line x1="'+gx+'" y1="'+DUNGEON_GRID.ys[0]+'" x2="'+gx+'" y2="'+DUNGEON_GRID.ys[4]+'" vector-effect="non-scaling-stroke"/>');
+  }
+  for(var gr=0;gr<DUNGEON_GRID.ys.length;gr++){
+    grid.push('<line x1="'+DUNGEON_GRID.x0+'" y1="'+DUNGEON_GRID.ys[gr]+'" x2="'+DUNGEON_GRID.x1+'" y2="'+DUNGEON_GRID.ys[gr]+'" vector-effect="non-scaling-stroke"/>');
+  }
+  grid.push('</g>');
   for(var i=0;i<d.rooms.length;i++){
     var r=d.rooms[i];
     for(var j=0;j<r.links.length;j++){
@@ -5183,7 +5340,10 @@ function renderDungeon(){
       if(drawn[key])continue;drawn[key]=1;
       var m=findRoom(d.rooms,lid);if(!m)continue;
       var vis=(r.seen||r.visited)&&(m.seen||m.visited);
-      lines.push('<line x1="'+r.x+'" y1="'+r.y+'" x2="'+m.x+'" y2="'+m.y+'" stroke="'+(vis?'#5f7a86':'#232c3c')+'" stroke-width="'+(vis?2.2:1.3)+'" stroke-dasharray="'+(vis?'':'5 5')+'" opacity="'+(vis?0.85:0.5)+'"/>');
+      var rc=DROOM_ROUTE_COLORS[r.type]||'#9fb7c8';
+      var rd=vis?routeDashFor(key):'4 6';
+      lines.push('<line x1="'+r.x+'" y1="'+r.y+'" x2="'+m.x+'" y2="'+m.y+'" stroke="'+rc+'" stroke-width="'+(vis?6:3)+'" stroke-linecap="round" opacity="'+(vis?'0.12':'0.05')+'"/>');
+      lines.push('<line x1="'+r.x+'" y1="'+r.y+'" x2="'+m.x+'" y2="'+m.y+'" stroke="'+rc+'" stroke-width="'+(vis?2:1.1)+'" stroke-linecap="round" stroke-dasharray="'+rd+'" opacity="'+(vis?'0.85':'0.32')+'"/>');
     }
   }
   var content='';
@@ -5230,7 +5390,7 @@ function renderDungeon(){
         '<div class="map-goal">沿通路移动 · 每步耗 1 元气</div>'+
         '<canvas class="map-canvas" id="dungeonCanvas"></canvas>'+
         '<canvas class="map-fog" id="dungeonFogCanvas"></canvas>'+
-        '<svg class="dmap-svg" viewBox="0 0 1000 500" preserveAspectRatio="none">'+lines.join('')+'</svg>'+
+        '<svg class="dmap-svg" viewBox="0 0 1000 500" preserveAspectRatio="none">'+grid.join('')+lines.join('')+'</svg>'+
       '</div>'+
       content+
     '</div>';
