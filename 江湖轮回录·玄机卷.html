@@ -758,7 +758,7 @@ body::after{
 .map-crumb .crumb-sep{color:rgba(200,169,110,.35)}
 .map-crumb .crumb-current{color:#efd9a6;letter-spacing:.16em}
 .map-crumb .crumb-sub{color:#756c5a;font-size:.88em;letter-spacing:.05em}
-.map-domain-mark{
+.map-domain-mark{filter:blur(1.2px);
   position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;pointer-events:none;
   writing-mode:vertical-rl;font-family:var(--font-kai);font-weight:bold;
   font-size:clamp(48px,8.4vw,132px);letter-spacing:.3em;line-height:1.05;
@@ -1573,6 +1573,9 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #ffd28a;outline-
 @media(prefers-reduced-motion:reduce){#sceneCurtain{display:none!important}.modal.scroll-sheet{animation:none!important}}
 .shop-inspect{min-height:44px;margin:0 0 8px;padding:8px 11px;border:1px solid #c9aa6e33;background:linear-gradient(100deg,#0d211f,#102826);color:#c9d6c2;font-size:12px;line-height:1.65;white-space:pre-line;font-family:var(--font-serif)}
 @media(max-width:740px){.shop-inspect{min-height:38px;font-size:11px;padding:6px 8px}}
+.scene-calligraphy{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);font-family:"STXingkai","Xingkai SC","Kaiti SC",KaiTi,"FangSong",serif;font-size:clamp(90px,15vw,260px);letter-spacing:.16em;color:#e8d6a8;opacity:.075;filter:blur(3px);z-index:2;pointer-events:none;white-space:nowrap;text-shadow:0 0 44px #000;user-select:none}
+#townWrap .scene-calligraphy{z-index:6;opacity:.065}
+@media(max-width:740px){.scene-calligraphy{font-size:clamp(56px,18vw,120px);opacity:.08;filter:blur(2px)}}
 </style>
 </head>
 <body>
@@ -4277,6 +4280,16 @@ function maybeTimeEvent(n){
   openEvent({title:title,text:text,options:options},'map');
   return true;
 }
+function startFarTravel(n,route){
+  if(!n||!route)return;
+  state.town=null;state.mapView='region';
+  state.currentId=n.id;state.visited[n.id]=true;revealAround(n.id);
+  passTime(route.time);
+  if(checkLifespan())return;
+  toast('远行 '+route.dist+' 里，历 '+route.time+' 个时辰，抵达 '+n.name);
+  if(maybeTimeEvent(n))return;
+  arriveAtNode(n);
+}
 function openTravelConfirm(n,dist,slots){
   var cur=getNode(state.currentId);
   if(!cur||!n)return;
@@ -4393,6 +4406,33 @@ function initGame(){
 
 /* ================= 本地留卷（多留卷位） ================= */
 var SAVE_PREFIX='jianghu_xuanji_save_v1_slot';
+var META_KEY='jianghu_xuanji_legacy_v1';
+function readMeta(){try{var d=JSON.parse(localStorage.getItem(META_KEY)||'{}');return d&&typeof d==='object'?d:{};}catch(e){return{};}}
+function writeMeta(m){try{localStorage.setItem(META_KEY,JSON.stringify(m));}catch(e){}}
+function recordMeta(kind){
+  var m=readMeta();
+  if(kind==='ironDeath'){m.ironDeaths=(m.ironDeaths||0)+1;writeMeta(m);return;}
+  if(kind==='openDeath'){m.openDeaths=(m.openDeaths||0)+1;writeMeta(m);return;}
+  if(P&&P.mode==='iron')m.ironWins=(m.ironWins||0)+1;else m.openWins=(m.openWins||0)+1;
+  if(kind==='true')m.trueWins=(m.trueWins||0)+1;
+  if(kind==='immortal')m.immortalWins=(m.immortalWins||0)+1;
+  if(P&&P.sixYuan)m.sixYuan=true;
+  m.lastDay=state?state.day:m.lastDay;
+  writeMeta(m);
+}
+function applyLegacy(){
+  var m=readMeta(),got=[];
+  if(P.mode==='open'&&m.ironWins){
+    var n=Math.min(3,m.ironWins);
+    P.pages+=n;P.insight+=n*2;P.gold+=n*20;got.push('残页 +'+n);
+  }
+  if(P.mode==='iron'&&m.openWins){
+    var k=Math.min(3,m.openWins);
+    P.gold+=k*30;P.pages+=Math.min(2,k);got.push('盘缠稍丰');
+  }
+  if(m.sixYuan&&P.mode==='open'){P.insight+=3;got.push('士林遗风');}
+  if(got.length)setTimeout(function(){toast('江湖传承 · '+got.join('，'));},900);
+}
 var LEGACY_SAVE_KEY='jianghu_xuanji_save_v1';
 var SAVE_SLOTS=3;
 var SLOT_NAMES=['一','二','三'];
@@ -5181,6 +5221,7 @@ function render(){
   else if(sc==='map')renderMap();
   else if(sc==='town')renderTownMap();
   else if(sc==='interior')renderInterior();
+  else if(sc==='local')renderLocalMap();
   else if(sc==='exam')renderExam();
   else if(sc==='event')renderEvent();
   else if(sc==='dungeon')renderDungeon();
@@ -5519,7 +5560,7 @@ function renderStart(){
   }else if(startStep==='mode'){
     html+='<div class="start-step-label">'+slotLabel(newGameSlot)+' · 开新篇</div>';
     html+='<div class="mode-grid">'+
-      '<button class="mode-card" data-mode="iron"><span class="mode-glyph">命</span><span class="mode-name">一命通关</span><span class="mode-desc">一命而已，不可中途留卷；身死则此卷俱销。</span></button>'+
+      '<button class="mode-card" data-mode="iron"><span class="mode-glyph">命</span><span class="mode-name">一命通关</span><span class="mode-desc">一命而已，不可中途留卷；敌手更狠，身死则此卷俱销。</span></button>'+
       '<button class="mode-card" data-mode="open"><span class="mode-glyph">游</span><span class="mode-name">半开放江湖</span><span class="mode-desc">可于舆图留卷、读卷；身死犹可返至最近一卷。</span></button>'+
     '</div>';
     html+='<div class="start-back" data-back="save">← 返回选卷</div>';
@@ -5600,6 +5641,7 @@ function startNewGameWithTalent(t,slot,mode){
   P.talent=t.id;
   if(t.id==='luck'){P.gold+=40;P.pages+=2;}
   if(t.id==='qi'){P.energyBonus+=2;P.mp+=20;}
+  applyLegacy();
   state.energy=getMaxEnergy();
   closeModal();
   openingEvent();
@@ -5763,6 +5805,7 @@ function openAtlasOverview(initialRegionKey,startId){
     if(route&&route.dist){
       info+='<div class="at-trip">'+(route.blocked?'沿线尚有封锁':state.layer!==currentLayer()?'本界路程':'行程')+' · '+route.dist+' 里 · '+route.time+' 个时辰</div><div class="at-steps">'+route.steps.map(function(a){return '<button data-spot="'+a.id+'">'+esc(a.name)+'</button>';}).join(' › ')+'</div>';
       if(!route.blocked&&state.screen==='map'&&origin===base&&route.steps[1].revealed)info+='<button class="at-go" id="atGo">启程至'+esc(route.steps[1].name)+'</button>';
+      if(P.mode==='open'&&selected&&selected.revealed&&!route.blocked&&route.steps.length>2&&origin===base)info+='<button class="at-go far" id="atGoFar">远行至'+esc(selected.name)+'（'+route.time+' 个时辰）</button>';
     }else if(n){info+='<div class="at-trip">相通驿路</div><div class="at-steps">'+n.links.map(function(id){return '<button data-spot="'+id+'">'+esc(getNode(id).name)+'</button>';}).join(' · ')+'</div>';}
     detail.innerHTML=info;detail.scrollTop=0;
     size();
@@ -5778,6 +5821,7 @@ function openAtlasOverview(initialRegionKey,startId){
     var zone=btn.getAttribute('data-zone'),spot=btn.getAttribute('data-spot'),extra=btn.getAttribute('data-extra'),land=btn.getAttribute('data-land');
     if(btn.id==='atExit')return closeModal();
     if(btn.id==='atGo'){var next=route.steps[1];closeModal();return onNodeClick(next);}
+    if(btn.id==='atGoFar'){var dest=selected;var rt=route;closeModal();return startFarTravel(dest,rt);}
     if(spot)return locate(getNode(spot));
     if(extra){special=DUNGEONS[extra];selected=null;sky=false;filter='all';return draw();}
     if(btn.id==='atIn'||btn.id==='atOut'||btn.id==='atFit'){
@@ -6084,7 +6128,7 @@ function dungeonLockLabel(key){
 
 function renderFooter(){
   var sc=state.screen;
-  if(!P||sc==='start'||sc==='event'||sc==='town'||sc==='interior'||sc==='exam'||sc==='battle'||sc==='reward'||sc==='result'||sc==='victory'){
+  if(!P||sc==='start'||sc==='event'||sc==='town'||sc==='interior'||sc==='local'||sc==='exam'||sc==='battle'||sc==='reward'||sc==='result'||sc==='victory'){
     footerEl.innerHTML='';
     footerEl.style.display='none';
     return;
@@ -6105,12 +6149,15 @@ function renderFooter(){
       btns+='<button class="fbtn gold" id="btnTown">'+(cur.type==='inn'?'入驿歇脚':'入城走走')+'</button>';
       btns+='<button class="fbtn" id="btnExplore">探索（1元气）</button>';
     }else if(cur.type==='market'){
-      btns+='<button class="fbtn gold" id="btnMarket">鬼市</button>';
+      btns+='<button class="fbtn gold" id="btnLocal">入市走走</button>';
+      btns+='<button class="fbtn" id="btnMarket">鬼市</button>';
       btns+='<button class="fbtn" id="btnExplore">探索（1元气）</button>';
     }else if(cur.type==='valley'){
+      btns+='<button class="fbtn gold" id="btnLocal">入谷看看</button>';
       btns+='<button class="fbtn green" id="btnHerb" '+(state.collectedHerbDay===state.day?'disabled':'')+'>采药</button>';
       btns+='<button class="fbtn" id="btnExplore">探索（1元气）</button>';
     }else{
+      btns+='<button class="fbtn gold" id="btnLocal">入山看看</button>';
       btns+='<button class="fbtn" id="btnExplore">探索（1元气）</button>';
     }
     var sectKey=SECT_NODE[cur.id];
@@ -6129,6 +6176,7 @@ function renderFooter(){
       '<div class="footer-actions">'+btns+'</div>';
     var bind=function(id,fn){var e=document.getElementById(id);if(e)e.onclick=fn;};
     bind('btnExplore',exploreCurrent);
+    bind('btnLocal',function(){openLocalMap(cur);});
     bind('btnEnter',function(){enterDungeon(cur.dungeon);});
     bind('btnTown',function(){openTownMap(cur);});
     bind('btnMarket',openMarket);
@@ -6225,9 +6273,7 @@ function onNodeClick(n){
   if(n.id===state.currentId){
     if(n.type==='dungeon')enterDungeon(n.dungeon);
     else if(n.type==='town'||n.type==='inn')openTownMap(n);
-    else if(n.type==='market')openMarket();
-    else if(n.type==='valley')toast('可采药或探索');
-    else exploreCurrent();
+    else openLocalMap(n);
     return;
   }
   if(cur.links.indexOf(n.id)<0){openAtlasOverview(regionOfNode(n.id).key,n.id);return;}
@@ -6330,7 +6376,7 @@ function collectHerb(){
 
 /* ================= 休息 / 天数联动 ================= */
 function restUntilNextDay(){
-  if(state.screen!=='map'&&state.screen!=='town')return;
+  if(state.screen!=='map'&&state.screen!=='town'&&state.screen!=='local')return;
   var cur=getNode(state.currentId);
   var safe=cur.type==='town'||cur.type==='inn';
   if(safe){
@@ -6949,7 +6995,7 @@ function renderTownMap(){
   }
   var title=sub?sub.name:t.name,subtitle=sub?sub.sub:t.sub;
   stageEl.innerHTML=
-    '<div class="town-wrap" id="townWrap">'+
+    '<div class="town-wrap" id="townWrap">'+'<div class="scene-calligraphy">'+esc(t.name)+'</div>'+
       '<div class="town-title"><b>'+esc(title)+'</b><span>'+esc(subtitle)+'</span></div>'+
       '<svg class="town-svg" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none">'+grid+lines+'</svg>'+
       pins+
@@ -7275,7 +7321,7 @@ function renderInterior(){
     var sp=def.spots[i];
     pins+='<button class="interior-spot" data-i="'+sp.id+'" style="left:'+sp.x+'%;top:'+sp.y+'%" aria-label="'+esc(sp.name)+'"><span class="is-icon">'+esc(sp.icon)+'</span><span class="is-name">'+esc(sp.name)+'</span></button>';
   }
-  stageEl.innerHTML='<div class="interior-wrap theme-'+def.theme+'" id="interiorWrap">'+
+  stageEl.innerHTML='<div class="interior-wrap theme-'+def.theme+'" id="interiorWrap">'+'<div class="scene-calligraphy">'+esc(def.title)+'</div>'+
     '<div class="interior-head"><b>'+esc(def.title)+'</b><span>'+esc(def.sub)+'</span></div>'+
     interiorBackdrop(def.theme)+
     interiorRoutes(def.spots)+
@@ -7569,6 +7615,212 @@ function openMarket(tab){
     P.gold-=cost;P.bagEquip.push(it.id);openMarket(cur);renderTopbar();toast('购得 '+it.name);
   };})(btns[m]);}
 }
+/* ================= 州域内的小场景 ================= */
+var LOCAL_MAPS={
+  n2:{name:'官道荒野',sub:'荒草没膝，旧年兵燹未消',spots:[
+    {id:'road',name:'古道',icon:'道',x:24,y:38,act:'explore',desc:'车辙深陷，荒草从石缝里长出来。'},
+    {id:'stone',name:'路碑',icon:'碑',x:56,y:30,act:'insight',desc:'碑文磨得只剩半个地名。'},
+    {id:'hut',name:'荒屋',icon:'屋',x:42,y:70,act:'event',desc:'半间土屋，门板早被人拆走了。'},
+    {id:'leave',name:'回图',icon:'返',x:80,y:66,act:'leave',desc:'回到州域舆图。'}
+  ]},
+  n4:{name:'迷雾竹林',sub:'竹影如墨，雾里常闻叶响',spots:[
+    {id:'path',name:'竹径',icon:'径',x:26,y:56,act:'explore',desc:'小径被新竹挡了一半。'},
+    {id:'table',name:'石桌',icon:'桌',x:58,y:32,act:'insight',desc:'石桌上刻着半局棋。'},
+    {id:'hut',name:'竹屋',icon:'屋',x:44,y:72,act:'event',desc:'竹屋无门，檐下挂着风铃。'},
+    {id:'leave',name:'回图',icon:'返',x:82,y:62,act:'leave',desc:'回到州域舆图。'}
+  ]},
+  n6:{name:'药王谷',sub:'药香满谷，溪水自石上流',spots:[
+    {id:'field',name:'药田',icon:'药',x:28,y:40,act:'herb',desc:'药畦齐整，像是有人常年打理。'},
+    {id:'stream',name:'溪涧',icon:'溪',x:58,y:60,act:'insight',desc:'溪水清可见底，落花顺流而下。'},
+    {id:'hut',name:'草庐',icon:'庐',x:42,y:74,act:'event',desc:'草庐里晒着切好的药材。'},
+    {id:'leave',name:'回图',icon:'返',x:82,y:60,act:'leave',desc:'回到州域舆图。'}
+  ]},
+  n12:{name:'落雁渡',sub:'江声浩荡，渡口终年有人',spots:[
+    {id:'ferry',name:'渡口',icon:'渡',x:26,y:44,act:'explore',desc:'渡船靠在岸边，缆绳磨得发亮。'},
+    {id:'beach',name:'江滩',icon:'滩',x:58,y:64,act:'insight',desc:'江水退去，滩上留下细密的纹路。'},
+    {id:'house',name:'船屋',icon:'屋',x:44,y:28,act:'event',desc:'船屋低矮，窗里透出一点灯。'},
+    {id:'leave',name:'回图',icon:'返',x:82,y:60,act:'leave',desc:'回到州域舆图。'}
+  ]},
+  n13:{name:'天山雪道',sub:'雪岭横天，风过如刀',spots:[
+    {id:'path',name:'雪径',icon:'径',x:28,y:56,act:'explore',desc:'脚印很快被新雪盖住。'},
+    {id:'cliff',name:'冰崖',icon:'崖',x:60,y:34,act:'insight',desc:'冰层里封着一截旧剑。'},
+    {id:'hut',name:'猎屋',icon:'屋',x:44,y:74,act:'event',desc:'猎屋空着，火塘还有余温。'},
+    {id:'leave',name:'回图',icon:'返',x:82,y:62,act:'leave',desc:'回到州域舆图。'}
+  ]},
+  n14:{name:'幻境竹海',sub:'竹海无风自动，月下有影',spots:[
+    {id:'sea',name:'竹海',icon:'竹',x:28,y:42,act:'explore',desc:'竹梢在头顶合拢，天光碎成一片。'},
+    {id:'pool',name:'镜潭',icon:'潭',x:58,y:62,act:'insight',desc:'潭水映出另一片竹海。'},
+    {id:'tower',name:'竹楼',icon:'楼',x:44,y:28,act:'event',desc:'竹楼悬在半空，梯子垂下来。'},
+    {id:'leave',name:'回图',icon:'返',x:82,y:60,act:'leave',desc:'回到州域舆图。'}
+  ]},
+  n15:{name:'崖底秘境',sub:'崖底无路，石壁藏卷',spots:[
+    {id:'wall',name:'石壁',icon:'壁',x:28,y:36,act:'insight',desc:'石壁上的刻痕像是剑路。'},
+    {id:'stream',name:'溪涧',icon:'溪',x:58,y:62,act:'explore',desc:'溪水从石缝里出来，又钻进石缝。'},
+    {id:'cave',name:'古洞',icon:'洞',x:44,y:72,act:'event',desc:'洞口被藤蔓遮住一半。'},
+    {id:'leave',name:'回图',icon:'返',x:82,y:60,act:'leave',desc:'回到州域舆图。'}
+  ]},
+  n17:{name:'鬼市',sub:'不见天日，奇珍与假货并陈',spots:[
+    {id:'gate',name:'市口',icon:'市',x:26,y:58,act:'market',desc:'一盏白灯挂在市口，照不亮里面。'},
+    {id:'alley',name:'暗巷',icon:'巷',x:56,y:36,act:'explore',desc:'巷子两侧全是摊子，看不清脸。'},
+    {id:'stall',name:'摊后',icon:'摊',x:44,y:72,act:'event',desc:'摊主压着嗓子问你要不要看件东西。'},
+    {id:'leave',name:'回图',icon:'返',x:82,y:60,act:'leave',desc:'回到州域舆图。'}
+  ]},
+  n18:{name:'听风坡',sub:'坡上风长，能听见远处人声',spots:[
+    {id:'top',name:'坡顶',icon:'坡',x:28,y:36,act:'explore',desc:'风从坡顶过，草伏成一片。'},
+    {id:'stone',name:'风石',icon:'石',x:58,y:58,act:'insight',desc:'石头被风磨出许多孔。'},
+    {id:'tea',name:'茶棚',icon:'茶',x:44,y:74,act:'event',desc:'茶棚只挂一张旧帘子。'},
+    {id:'leave',name:'回图',icon:'返',x:82,y:60,act:'leave',desc:'回到州域舆图。'}
+  ]},
+  n19:{name:'寒潭渡',sub:'潭水幽寒，古渡早废',spots:[
+    {id:'pool',name:'寒潭',icon:'潭',x:28,y:50,act:'explore',desc:'潭水黑得看不见底。'},
+    {id:'stele',name:'渡碑',icon:'碑',x:58,y:32,act:'insight',desc:'碑上刻着早已废弃的渡口章程。'},
+    {id:'hut',name:'渔屋',icon:'屋',x:44,y:74,act:'event',desc:'渔屋门虚掩，屋里没有人。'},
+    {id:'leave',name:'回图',icon:'返',x:82,y:62,act:'leave',desc:'回到州域舆图。'}
+  ]},
+  n20:{name:'药王旧圃',sub:'旧圃荒芜，泥土犹带药香',spots:[
+    {id:'field',name:'旧圃',icon:'圃',x:28,y:40,act:'herb',desc:'药畦荒了大半，野草里还藏着几株。'},
+    {id:'well',name:'药井',icon:'井',x:58,y:60,act:'insight',desc:'井水有淡淡药味。'},
+    {id:'hut',name:'圃屋',icon:'屋',x:44,y:74,act:'event',desc:'屋角堆着旧药篓。'},
+    {id:'leave',name:'回图',icon:'返',x:82,y:60,act:'leave',desc:'回到州域舆图。'}
+  ]},
+  n21:{name:'乱葬岗',sub:'荒坟累累，夜有磷火',spots:[
+    {id:'grave',name:'荒坟',icon:'坟',x:28,y:40,act:'explore',desc:'坟头插着断木，字迹全无。'},
+    {id:'stele',name:'残碑',icon:'碑',x:58,y:60,act:'insight',desc:'残碑上只剩一个“义”字。'},
+    {id:'house',name:'义庄',icon:'庄',x:44,y:74,act:'event',desc:'义庄门开着，里面停着几口薄棺。'},
+    {id:'leave',name:'回图',icon:'返',x:82,y:60,act:'leave',desc:'回到州域舆图。'}
+  ]},
+  n23:{name:'落星涧',sub:'涧深如裂，夜有流萤如星',spots:[
+    {id:'bottom',name:'涧底',icon:'涧',x:28,y:52,act:'explore',desc:'涧底水声很急，石头都是黑的。'},
+    {id:'pool',name:'星潭',icon:'潭',x:58,y:34,act:'insight',desc:'潭面浮着细碎的光，像星子。'},
+    {id:'wall',name:'石壁',icon:'壁',x:44,y:72,act:'event',desc:'石壁上有一道极深的剑痕。'},
+    {id:'leave',name:'回图',icon:'返',x:82,y:60,act:'leave',desc:'回到州域舆图。'}
+  ]},
+  n28:{name:'峨眉山',sub:'云绕金顶，庵堂钟声清远',spots:[
+    {id:'path',name:'山径',icon:'径',x:28,y:56,act:'explore',desc:'石阶被香客磨得光滑。'},
+    {id:'cloud',name:'云台',icon:'台',x:58,y:34,act:'insight',desc:'云从脚下过，远处金顶若隐若现。'},
+    {id:'nunnery',name:'庵堂',icon:'庵',x:44,y:72,act:'event',desc:'庵堂里有人在低声诵经。'},
+    {id:'leave',name:'回图',icon:'返',x:82,y:60,act:'leave',desc:'回到州域舆图。'}
+  ]},
+  n30:{name:'杏花林',sub:'花开如雪，酒旗斜挑',spots:[
+    {id:'forest',name:'花林',icon:'花',x:28,y:40,act:'explore',desc:'花瓣落在肩上，香气很淡。'},
+    {id:'table',name:'石桌',icon:'桌',x:58,y:60,act:'insight',desc:'石桌上落满花瓣，像一局残棋。'},
+    {id:'flag',name:'酒旗',icon:'旗',x:44,y:74,act:'event',desc:'酒旗斜斜挑着，后面有一间小店。'},
+    {id:'leave',name:'回图',icon:'返',x:82,y:60,act:'leave',desc:'回到州域舆图。'}
+  ]},
+  n32:{name:'玉门关',sub:'关外风沙漫天，驼铃与马嘶并见',spots:[
+    {id:'tower',name:'关楼',icon:'关',x:28,y:38,act:'explore',desc:'关楼上的旗被风扯得笔直。'},
+    {id:'beacon',name:'烽燧',icon:'烽',x:58,y:32,act:'insight',desc:'烽燧里堆着干柴，多年未点。'},
+    {id:'road',name:'驼道',icon:'驼',x:44,y:72,act:'event',desc:'驼队正要出关，铃声响得很远。'},
+    {id:'leave',name:'回图',icon:'返',x:82,y:62,act:'leave',desc:'回到州域舆图。'}
+  ]},
+  n33:{name:'终南玄墓',sub:'墓门深锁，松风如诉',spots:[
+    {id:'road',name:'墓道',icon:'道',x:28,y:52,act:'explore',desc:'墓道两旁的松树排得极齐。'},
+    {id:'door',name:'石门',icon:'门',x:58,y:34,act:'insight',desc:'石门上刻着看不懂的符纹。'},
+    {id:'house',name:'守墓屋',icon:'屋',x:44,y:72,act:'event',desc:'守墓屋的灯还亮着。'},
+    {id:'leave',name:'回图',icon:'返',x:82,y:60,act:'leave',desc:'回到州域舆图。'}
+  ]},
+  n34:{name:'赤霞峰',sub:'赤霞映雪，圣火不灭',spots:[
+    {id:'slope',name:'峰腰',icon:'峰',x:28,y:46,act:'explore',desc:'山腰的石头被晒得发红。'},
+    {id:'fire',name:'圣火台',icon:'火',x:58,y:32,act:'insight',desc:'台上火苗不动，像画上去的。'},
+    {id:'cave',name:'石室',icon:'室',x:44,y:72,act:'event',desc:'石室门开着，里面有风。'},
+    {id:'leave',name:'回图',icon:'返',x:82,y:62,act:'leave',desc:'回到州域舆图。'}
+  ]},
+  n35:{name:'墨崖',sub:'崖高千仞，崖上棋阁',spots:[
+    {id:'top',name:'崖顶',icon:'崖',x:28,y:34,act:'explore',desc:'崖顶风大，能看见很远的地方。'},
+    {id:'pavilion',name:'棋阁',icon:'阁',x:58,y:56,act:'insight',desc:'棋阁的门窗都开着，里面没人。'},
+    {id:'flat',name:'石坪',icon:'坪',x:44,y:74,act:'event',desc:'石坪上刻着一局棋。'},
+    {id:'leave',name:'回图',icon:'返',x:82,y:60,act:'leave',desc:'回到州域舆图。'}
+  ]},
+  n36:{name:'苍山',sub:'剑潭映月，山祠无声',spots:[
+    {id:'pool',name:'剑潭',icon:'潭',x:28,y:42,act:'explore',desc:'潭水很静，能照见剑影。'},
+    {id:'wall',name:'石壁',icon:'壁',x:58,y:60,act:'insight',desc:'石壁上刻满了人名。'},
+    {id:'shrine',name:'山祠',icon:'祠',x:44,y:74,act:'event',desc:'山祠很小，供着一柄断剑。'},
+    {id:'leave',name:'回图',icon:'返',x:82,y:60,act:'leave',desc:'回到州域舆图。'}
+  ]},
+  n39:{name:'丹霞谷',sub:'丹霞映谷，灵草生于赤石',spots:[
+    {id:'cliff',name:'丹崖',icon:'崖',x:28,y:38,act:'explore',desc:'崖壁红得像晚霞。'},
+    {id:'field',name:'药田',icon:'药',x:58,y:58,act:'herb',desc:'赤石之间的灵草长得极好。'},
+    {id:'cloud',name:'云台',icon:'台',x:44,y:74,act:'event',desc:'云台上有人煮茶。'},
+    {id:'leave',name:'回图',icon:'返',x:82,y:60,act:'leave',desc:'回到州域舆图。'}
+  ]},
+  n41:{name:'雷泽',sub:'雷泽水黑如墨，云中电光游走',spots:[
+    {id:'marsh',name:'雷泽',icon:'泽',x:28,y:52,act:'explore',desc:'水面泛着细小的电弧。'},
+    {id:'water',name:'黑水',icon:'水',x:58,y:34,act:'insight',desc:'黑水里偶尔浮起一盏灯。'},
+    {id:'altar',name:'石台',icon:'台',x:44,y:72,act:'event',desc:'石台上摆着一枚旧星筹。'},
+    {id:'leave',name:'回图',icon:'返',x:82,y:60,act:'leave',desc:'回到州域舆图。'}
+  ]},
+  n43:{name:'太虚渡',sub:'无舟无桥，一线云路横过太虚',spots:[
+    {id:'path',name:'云路',icon:'路',x:28,y:38,act:'explore',desc:'云路由云凝成，踩上去微微下陷。'},
+    {id:'stele',name:'渡碑',icon:'碑',x:58,y:60,act:'insight',desc:'碑上无字，只有一道剑痕。'},
+    {id:'sand',name:'星砂',icon:'沙',x:44,y:74,act:'event',desc:'星砂在脚下流动，像一条河。'},
+    {id:'leave',name:'回图',icon:'返',x:82,y:60,act:'leave',desc:'回到州域舆图。'}
+  ]}
+};
+function openLocalMap(node){
+  if(!node||!LOCAL_MAPS[node.id])return;
+  state.localNode=node.id;state.screen='local';closeModal();render();playSceneTransition('scroll');
+}
+function localSpotAct(sp){
+  if(!sp)return;
+  var node=getNode(state.localNode||state.currentId);
+  if(sp.act==='explore')localExplore();
+  else if(sp.act==='herb')collectHerb();
+  else if(sp.act==='insight')localInsight();
+  else if(sp.act==='event'){render();openEvent(pickEventForNode(node),'local');}
+  else if(sp.act==='market')openMarket();
+  else if(sp.act==='rest')restUntilNextDay();
+  else if(sp.act==='leave'){state.screen='map';render();playSceneTransition('scroll');}
+}
+function localExplore(){
+  if(state.screen!=='local')return;
+  var node=getNode(state.localNode||state.currentId);
+  if(!node)return;
+  if(state.energy<=0){toast('元气不足，先歇息或吃干粮');return;}
+  state.energy--;state.nodeExploreCounts[node.id]=(state.nodeExploreCounts[node.id]||0)+1;
+  checkHiddenByExplore(node);
+  var roll=Math.random();
+  if(roll<0.3){render();openEncounter(encounterForNode(node),{canFlee:true,returnTo:'local'});return;}
+  if(roll<0.62){render();openEvent(pickEventForNode(node),'local');return;}
+  if(roll<0.8){var g=rndInt(6,18);P.gold+=g;render();toast('拾得 '+g+' 两碎银');return;}
+  if(Math.random()<0.4){P.insight++;checkBreakthrough();render();toast('静观片刻，心得 +1');return;}
+  render();toast('四野无声，只有风声');
+}
+function localInsight(){
+  var node=getNode(state.localNode||state.currentId);
+  var flag='localInsight_'+node.id;
+  if(state.flags[flag]===state.day){toast('此地今日已看过一遍');return;}
+  state.flags[flag]=state.day;P.insight+=1;checkBreakthrough();render();toast('细细看过，心得 +1');
+}
+function renderLocalMap(){
+  var node=getNode(state.localNode||state.currentId);
+  var def=node?LOCAL_MAPS[node.id]:null;
+  if(!def){state.screen='map';render();return;}
+  var spots=def.spots;
+  var pins='';
+  for(var i=0;i<spots.length;i++){
+    var sp=spots[i];
+    pins+='<button class="interior-spot" data-ls="'+sp.id+'" style="left:'+sp.x+'%;top:'+sp.y+'%" aria-label="'+esc(sp.name)+'"><span class="is-icon">'+esc(sp.icon)+'</span><span class="is-name">'+esc(sp.name)+'</span></button>';
+  }
+  stageEl.innerHTML='<div class="interior-wrap local-wrap">'+
+    '<div class="scene-calligraphy">'+esc(def.name)+'</div>'+
+    '<div class="interior-head"><b>'+esc(def.name)+'</b><span>'+esc(def.sub)+'</span></div>'+
+    interiorBackdrop('wild')+interiorRoutes(spots)+pins+
+    '<div class="interior-hint">'+esc(def.spots[0]&&def.spots[0].desc||node.desc||'')+'</div>'+
+    '<div class="interior-foot"><button class="fbtn" id="localBack">返回州域</button><button class="fbtn" id="localRest">歇息至次日</button><button class="fbtn green" id="localAtlas">世界地图</button></div>'+
+  '</div>';
+  var els=stageEl.querySelectorAll('[data-ls]');
+  for(var j=0;j<els.length;j++){(function(el){
+    el.onclick=function(){
+      var id=el.getAttribute('data-ls'),sp=null;
+      for(var k=0;k<spots.length;k++)if(spots[k].id===id)sp=spots[k];
+      localSpotAct(sp);
+    };
+  })(els[j]);}
+  $('#localBack').onclick=function(){state.screen='map';render();playSceneTransition('scroll');};
+  $('#localRest').onclick=restUntilNextDay;
+  $('#localAtlas').onclick=function(){openAtlasOverview();};
+}
+
 /* ================= 事件渲染 ================= */
 function classicize(s){
   if(!s)return s;
@@ -7889,7 +8141,7 @@ function renderDungeon(){
     '<div class="panel dungeon-panel">'+
       '<div class="panel-title"><span class="pt-glyph">'+def.icon+'</span> '+def.name+'</div>'+
       '<div class="panel-sub">'+def.desc+'\n已探明 '+seenN+'/'+d.rooms.length+' 间 · 气血 '+P.hp+'/'+st.maxHp+' · 内力 '+P.mp+'/'+st.maxMp+' · 元气 '+state.energy+'/'+getMaxEnergy()+'</div>'+
-      '<div class="dmap-wrap" id="dmapWrap">'+
+      '<div class="dmap-wrap" id="dmapWrap">'+'<div class="scene-calligraphy">'+esc(def.name)+'</div>'+
         '<div class="map-goal">沿通路移动 · 每步耗 1 元气</div>'+
         '<canvas class="map-canvas" id="dungeonCanvas"></canvas>'+
         '<canvas class="map-fog" id="dungeonFogCanvas"></canvas>'+
@@ -8076,7 +8328,7 @@ function openEncounter(enemies,opts){
         return{text:'对方已经发现了你！',battle:enemies,battleOpts:{canFlee:opts.canFlee!==false,bg:'wild',source:'wild'}};
       }}
     ],
-    returnTo:'map'
+    returnTo:opts.returnTo||'map'
   });
 }
 
@@ -8111,9 +8363,10 @@ function startBattle(enemies,opts){
     var o={};
     for(var k in e)o[k]=e[k];
     o.uid=++uidSeq;
-    o.hp=Math.max(1,Math.round(o.hp||10));
+    var ironHard=P&&P.mode==='iron';
+    o.hp=Math.max(1,Math.round((o.hp||10)*(ironHard?1.16:1)));
     o.maxHp=o.hp;
-    o.atk=Math.max(1,Math.round(o.atk||5));
+    o.atk=Math.max(1,Math.round((o.atk||5)*(ironHard?1.1:1)));
     o.def=Math.max(0,Math.round(o.def||0));
     o.poiseMax=Math.max(10,Math.round(o.poiseMax||o.maxHp*0.35));
     o.poise=o.poiseMax;
@@ -8996,6 +9249,7 @@ function winBattle(b){
   },220);
 }
 function defeat(){
+  recordMeta(P&&P.mode==='iron'?'ironDeath':'openDeath');
   setTimeout(function(){
     state.battle=null;
     var iron=P&&P.mode==='iron';
@@ -9069,6 +9323,7 @@ function renderResult(){
   $('#restartBtn').onclick=initGame;
 }
 function showVictory(isTrue,immortal){
+  recordMeta(immortal?'immortal':(isTrue?'true':'normal'));
   state.screen='victory';
   state.isTrueEnd=!!isTrue;
   state.immortalEnd=!!immortal;
