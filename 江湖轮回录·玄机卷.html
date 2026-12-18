@@ -1630,6 +1630,143 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #ffd28a;outline-
 .samsara-boon small{display:block;color:#a9bcab;font-size:12px;line-height:1.5}
 .samsara-actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:4px}
 @media(max-width:740px){.samsara-boons{grid-template-columns:1fr;max-height:39vh;overflow:auto}.samsara-boon{min-height:0;padding:8px 10px}.samsara-life{font-size:13px}.battle-clock{padding:5px 7px;font-size:12px;gap:5px}.battle-clock .bc-hint{display:none}.exam-clock{font-size:12px;gap:6px}.exam-clock .ec-hint{display:none}.trial-grid{gap:5px}.trial-grid .mode-card{flex:1 1 100%;max-width:none;min-height:0;padding:11px 10px}.trial-grid .mode-name{font-size:16px}}
+/* ===== 卷轴 · 印章式交互重塑 ===== */
+:root{--ink-edge:#c8a96e;--ink-paper:#122b29;--ink-paper-hi:#1d3a34;}
+#app .fbtn,#app .small-btn,#app .option-btn,#app .act-btn,.big-btn{
+  position:relative;overflow:hidden;border-radius:16px 5px 16px 5px;
+  border:1px solid #c8a96e66;
+  background-image:linear-gradient(105deg,#284743f2,#102827f7 58%,#0b1e1cf7);
+  box-shadow:inset 3px 0 0 #c8a96e26,inset -3px 0 0 #c8a96e26,inset 0 1px 0 #f8e3b31c,inset 0 0 18px #02151466,0 4px 12px #0214124d;letter-spacing:.06em;
+  transition:transform .18s ease,border-color .18s,box-shadow .18s,filter .18s;
+}
+#app .fbtn::before,#app .small-btn::before,#app .option-btn::before,#app .act-btn::before,.big-btn::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,#ffe6ae5c,transparent);pointer-events:none;
+}
+#app .fbtn::after,#app .small-btn::after,#app .option-btn::after,#app .act-btn::after,.big-btn::after{
+  content:"";position:absolute;top:4px;bottom:4px;right:3px;width:1px;background:linear-gradient(180deg,transparent,#c8a96e66,transparent);pointer-events:none;
+}
+#app .fbtn:hover:not(:disabled),#app .small-btn:hover:not(:disabled),#app .option-btn:hover:not(:disabled),#app .act-btn:hover:not(:disabled),.big-btn:hover:not(:disabled){
+  transform:translateY(-1px);border-color:#e8ce90;filter:brightness(1.06);
+  box-shadow:inset 0 1px 0 #fff0c82e,0 0 18px #c8a96e24,0 7px 15px #0214125c;
+}
+#app .fbtn:active,#app .small-btn:active,#app .option-btn:active,#app .act-btn:active,.big-btn:active{transform:translateY(1px) scale(.994)}
+#app .fbtn.gold,#app .small-btn.gold,#app .option-btn.gold,.big-btn.gold{
+  border-color:#dfbe7c8f;background-image:linear-gradient(105deg,#6a4a2bf2,#3d2c1cf7 62%,#2a1d14f7);color:#ffe4ae;
+}
+#app .fbtn.green,#app .small-btn.green,#app .option-btn.green,.big-btn.green{
+  border-color:#82b89b75;background-image:linear-gradient(105deg,#295a4ef2,#153a35f7 62%,#0f2c29f7);color:#c7edd7;
+}
+#app .fbtn.red,#app .small-btn.red,#app .option-btn.red,.big-btn.red{
+  border-color:#b86d5a75;background-image:linear-gradient(105deg,#4c2b25f2,#2a1917f7 62%,#1e1211f7);color:#f0c5b5;
+}
+#app .fbtn[disabled],#app .small-btn[disabled],#app .option-btn[disabled],#app .act-btn[disabled],.big-btn[disabled]{opacity:.34;filter:grayscale(.3)}
+#app .close-btn{
+  width:38px;height:38px;min-width:38px;padding:0!important;font-size:0!important;line-height:1;
+  display:inline-flex;align-items:center;justify-content:center;overflow:visible;
+  border-radius:50% 46% 52% 48%;border:1px solid #c8a96e88;
+  background:radial-gradient(circle at 38% 30%,#4a3824,#1b1712 68%,#100d0a);
+  box-shadow:inset 0 0 0 2px #0a1414,inset 0 0 16px #000b,0 3px 10px #0007;
+  color:#f4d999;position:relative;
+}
+#app .close-btn::before{content:"阖";font:600 17px var(--font-kai);letter-spacing:0;color:#f4d999;text-shadow:0 1px 2px #000}
+#app .close-btn::after{content:"";position:absolute;inset:4px;border:1px solid #c8a96e44;border-radius:50%;pointer-events:none}
+#app .close-btn:hover{transform:rotate(-4deg) scale(1.04);border-color:#ffe0a0;box-shadow:0 0 16px #c8a96e4d,inset 0 0 16px #000b}
+#app .close-btn:hover::before{content:"收"}
+#app .small-btn{border-radius:11px 3px 11px 3px;padding:6px 11px}
+#app .option-btn{border-radius:4px 16px 4px 16px;padding-left:20px}
+#app .option-btn::before{content:"";position:absolute;left:7px;top:9px;bottom:9px;width:2px;background:linear-gradient(180deg,transparent,#c8a96e88,transparent)}
+#app .act-btn{border-radius:4px 14px 4px 14px}
+#app .act-btn[data-act=attack]{border-color:#e7c17c;background-image:linear-gradient(125deg,#805736,#3e2e20 65%,#2a1f17)}
+.char-tab,.exam-tabs button,.shop-tab{border-radius:12px 3px 12px 3px;transition:border-color .18s,background .18s,transform .18s}
+.char-tab.active,.exam-tabs button.on,.shop-tab.active{background:linear-gradient(180deg,#c8a96e1f,#c8a96e08);box-shadow:inset 0 -2px 0 #c8a96e,0 0 12px #c8a96e12}
+.char-panel.active{animation:inkPanel .28s ease-out both}
+@keyframes inkPanel{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+#modalRoot.show .modal{animation:scrollUnfurl .38s cubic-bezier(.2,.8,.2,1) both!important}
+@keyframes scrollUnfurl{0%{clip-path:inset(0 0 92% 0);opacity:.35;transform:translateY(-7px)}100%{clip-path:inset(0);opacity:1;transform:none}}
+.modal::before,.modal::after{content:"";position:absolute;left:9px;right:9px;height:5px;border-radius:50%;background:linear-gradient(180deg,#d9b56d66,#6f542e22);z-index:8;pointer-events:none}
+.modal::before{top:-2px}.modal::after{bottom:-2px;transform:scaleX(-1)}
+.ink-close-fx{position:fixed;left:50%;top:48%;width:280px;height:280px;margin:-140px 0 0 -140px;border-radius:48% 52% 46% 54%;background:radial-gradient(circle,#c8a96e3d,#0a1b1a1f 38%,transparent 68%);filter:blur(2px);pointer-events:none;z-index:20000;animation:inkDissolve .32s ease-out forwards}
+@keyframes inkDissolve{from{opacity:.8;transform:scale(.35)}to{opacity:0;transform:scale(1.35)}}
+#hintBubble{position:fixed;z-index:30000;max-width:min(300px,78vw);padding:8px 11px;border:1px solid #c8a96e77;border-radius:3px 12px 3px 12px;background:linear-gradient(150deg,#17322ef7,#0a1b1af9);color:#eadfc6;font:13px/1.65 var(--font-kai);letter-spacing:.04em;box-shadow:0 8px 24px #0009,inset 0 0 0 2px #0b1717;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s;pointer-events:none;white-space:normal}
+#hintBubble.show{opacity:1;transform:none}
+[data-hint]{cursor:help}
+#topbar .char-sub{display:none!important}
+#topbar .sect-tag,#topbar .badge{display:none!important}
+#topbar .char-name{white-space:nowrap}
+#topbar .bar-row .tb-hp,#topbar .bar-row .tb-mp,#topbar .bar-row .tb-exp,#topbar .bar-row .tb-en{display:inline-flex;align-items:center;gap:5px;min-width:0}
+#topbar .bar-row .tb-hp>b,#topbar .bar-row .tb-mp>b,#topbar .bar-row .tb-exp>b,#topbar .bar-row .tb-en>b{font:12px var(--font-kai);font-weight:normal;color:#b9cbbc;letter-spacing:.08em}
+#topbar .bar{min-width:44px}
+#footer .loc-desc,#footer .loc-sub,#footer .roam-note{display:none!important}
+#footer .footer-info{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#footer .footer-info[data-hint]{cursor:help}
+#mapWrap .map-goal{width:38px;height:38px;min-height:0;padding:0;display:flex;align-items:center;justify-content:center;font-size:0;border-radius:50% 46% 52% 48%;border-color:#c8a96e88;background:radial-gradient(circle at 38% 30%,#4b3a25,#171510 70%);box-shadow:inset 0 0 0 2px #081616,0 3px 12px #0008;pointer-events:auto;right:80px;bottom:12px;color:#f4d999}
+#mapWrap .map-goal .mg-glyph{font:600 18px var(--font-kai);color:#f4d999;text-shadow:0 1px 2px #000}
+#mapWrap .map-goal:hover{border-color:#ffe2a0;box-shadow:0 0 18px #c8a96e42,inset 0 0 0 2px #081616}
+.stat-seals{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0 7px}
+.stat-seal{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border:1px solid #c8a96e3d;border-radius:12px 3px 12px 3px;background:linear-gradient(145deg,#1a3530,#0d211f);font-family:var(--font-kai);line-height:1.3}
+.stat-seal em{font-style:normal;color:#c8a96e;font-size:12px;letter-spacing:.08em}
+.stat-seal b{font-weight:normal;color:#e8ddc4;font-size:13px}
+.stat-seal:hover{border-color:#e0c07a;background:#1d3b35}
+.char-chronicle{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;cursor:help;display:block}
+.combat-summary.stat-seal{padding:4px 9px}
+#summaryLine{display:none!important}
+.next-goal{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:help}
+.at-go,.at-entry,.atlas .at-switch button,.map-layer-switch button{border-radius:12px 3px 12px 3px;overflow:hidden}
+.at-go{position:relative;background-image:linear-gradient(120deg,#295a4e,#153a35)!important;border-color:#82b89b75!important}
+.at-entry{border-radius:10px 3px 10px 3px}
+#charAmbition{width:auto!important;max-width:240px;display:inline-flex;align-items:center;justify-content:center;margin:7px 0 0;padding:8px 15px;font-size:14px}
+.shop-inspect{min-height:0;padding:6px 10px;border-radius:3px 12px 3px 12px;font-size:12px;line-height:1.6}
+.shop-inspect:empty::before{content:attr(data-ph);color:#8fa39a;font-family:var(--font-kai);letter-spacing:.06em}
+.shop-inspect:not(:empty){border-color:#c8a96e55;background:linear-gradient(100deg,#17322c,#0e211f)}
+#app .fbtn,.modal .fbtn{clip-path:polygon(9px 0,calc(100% - 9px) 0,100% 50%,calc(100% - 9px) 100%,9px 100%,0 50%);border-radius:0;padding-left:15px;padding-right:15px}
+@media(max-width:740px){#app .fbtn,.modal .fbtn{clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 50%,calc(100% - 6px) 100%,6px 100%,0 50%);padding-left:11px;padding-right:11px}}
+.mode-card,.talent-card,.sect-card,.art-card,.equip-slot,.bag-item,.shop-card{border-radius:14px 4px 14px 4px}
+.mode-card,.talent-card,.sect-card,.shop-card{position:relative;overflow:hidden}
+.mode-card::before,.talent-card::before,.sect-card::before,.shop-card::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,#ffe6ae4d,transparent);pointer-events:none}
+@media(min-width:1021px){#topbar{flex-wrap:nowrap;gap:10px}#topbar .char-box{flex:0 0 auto;max-width:270px}#topbar .bar-row{flex:1 1 auto;display:flex;flex-wrap:nowrap;align-items:center;gap:10px;order:0;width:auto;min-width:0}#topbar .bar-row .tb-time{flex:0 0 auto}#topbar .bar-row .term-tag,#topbar .bar-row .weather-tag{flex:0 0 auto}#topbar .bar-row .tb-hp,#topbar .bar-row .tb-mp,#topbar .bar-row .tb-en{flex:1 1 90px;min-width:76px;max-width:180px}#topbar .bar-row .tb-hp .bar,#topbar .bar-row .tb-mp .bar,#topbar .bar-row .tb-en .bar{flex:1 1 auto;width:auto;min-width:38px}#topbar .top-actions{flex:0 0 auto}#topbar .bar-row .tb-exp{display:none!important}}
+#app #atlasBtn{background-image:linear-gradient(145deg,#efd398,#d3a955)!important;color:#2c2819!important;border-color:#ffe1a3!important;text-shadow:none!important;box-shadow:inset 0 0 0 2px #946d393a,0 2px 0 #785a35,0 3px 12px #030e0f55!important}
+#app #atlasBtn svg{color:#2c2819}
+#app #charSaveBtn{width:auto;min-width:38px;padding:0 8px!important}
+#app #charSaveBtn::before{content:"留"}
+#app #charSaveBtn:hover::before{content:"留卷"}
+.shop-card .sc-body small{display:none}
+.shop-card{min-height:52px}
+#app .fbtn .sub,#app .small-btn .sub,#app .option-btn .sub,#app .act-btn .sub{display:none}
+.tb-val{display:none;font-style:normal;font-size:10px;color:#b9cbbc;margin-left:2px}
+@media(max-width:1020px){#topbar .bar{display:none!important}#topbar .tb-val{display:inline}}
+@media(hover:none){#app .fbtn .sub,#app .small-btn .sub,#app .option-btn .sub,#app .act-btn .sub{display:block}.shop-card .sc-body small{display:block}}
+@media(max-width:740px){#mapWrap .map-goal{display:none}#app .close-btn{width:34px;height:34px;min-width:34px}#hintBubble{display:none}}
+@media(prefers-reduced-motion:reduce){#app .fbtn,#app .small-btn,#app .option-btn,#app .act-btn,.big-btn,#app .close-btn,.modal{animation:none!important;transition:none!important}}
+
+
+/* 卷宗内按钮同制 */
+.modal .fbtn,.modal .small-btn,.modal .option-btn,.modal .act-btn{
+  position:relative;overflow:hidden;border-radius:16px 5px 16px 5px;
+  border:1px solid #c8a96e66;
+  background-image:linear-gradient(105deg,#284743f2,#102827f7 58%,#0b1e1cf7);
+  box-shadow:inset 3px 0 0 #c8a96e26,inset -3px 0 0 #c8a96e26,inset 0 1px 0 #f8e3b31c,inset 0 0 18px #02151466,0 4px 12px #0214124d;letter-spacing:.06em;
+}
+.modal .fbtn.gold,.modal .small-btn.gold,.modal .option-btn.gold,.modal .big-btn.gold{border-color:#dfbe7c8f;background-image:linear-gradient(105deg,#6a4a2bf2,#3d2c1cf7 62%,#2a1d14f7);color:#ffe4ae}
+.modal .fbtn.green,.modal .small-btn.green,.modal .option-btn.green,.modal .big-btn.green{border-color:#82b89b75;background-image:linear-gradient(105deg,#295a4ef2,#153a35f7 62%,#0f2c29f7);color:#c7edd7}
+.modal .fbtn.red,.modal .small-btn.red,.modal .option-btn.red,.modal .big-btn.red{border-color:#b86d5a75;background-image:linear-gradient(105deg,#4c2b25f2,#2a1917f7 62%,#1e1211f7);color:#f0c5b5}
+.modal .fbtn:hover:not(:disabled),.modal .small-btn:hover:not(:disabled),.modal .option-btn:hover:not(:disabled),.modal .act-btn:hover:not(:disabled){transform:translateY(-1px);border-color:#e8ce90;filter:brightness(1.05);box-shadow:0 0 18px #c8a96e24,0 7px 15px #0214125c}
+.modal .option-btn{border-radius:4px 16px 4px 16px;padding-left:20px}
+.modal .option-btn::before{content:"";position:absolute;left:7px;top:9px;bottom:9px;width:2px;background:linear-gradient(180deg,transparent,#c8a96e88,transparent)}
+.modal .close-btn,.close-btn{
+  width:38px;height:38px;min-width:38px;padding:0!important;font-size:0!important;line-height:1;
+  display:inline-flex;align-items:center;justify-content:center;overflow:visible;
+  border-radius:50% 46% 52% 48%;border:1px solid #c8a96e88;
+  background:radial-gradient(circle at 38% 30%,#4a3824,#1b1712 68%,#100d0a);
+  box-shadow:inset 0 0 0 2px #0a1414,inset 0 0 16px #000b,0 3px 10px #0007;color:#f4d999;position:relative;
+}
+.close-btn::before{content:"阖";font:600 17px var(--font-kai);letter-spacing:0;color:#f4d999;text-shadow:0 1px 2px #000}
+.close-btn::after{content:"";position:absolute;inset:4px;border:1px solid #c8a96e44;border-radius:50%;pointer-events:none}
+.close-btn:hover{transform:rotate(-4deg) scale(1.04);border-color:#ffe0a0;box-shadow:0 0 16px #c8a96e4d,inset 0 0 16px #000b}
+.close-btn:hover::before{content:"收"}
+#charSaveBtn{width:auto!important;min-width:38px;padding:0 9px!important}
+#charSaveBtn::before{content:"留"}
+#charSaveBtn:hover::before{content:"留卷"}
+@media(hover:hover){.modal .option-btn .sub,.modal .act-btn .sub{display:none}}
 </style>
 </head>
 <body>
@@ -5602,29 +5739,27 @@ function renderTopbar(){
   var w=getWeather();
   var fameCls=P.fame>=0?'fame-pos':'fame-neg';
   var fameTxt=P.fame>=0?('侠名 '+P.fame):('恶名 '+Math.abs(P.fame));
-  var btBtn=checkBreakthrough()&&state.screen==='map'?'<button class="fbtn gold" id="topBreakBtn" style="padding:4px 8px">突破境界</button>':'';
-  var saveBtn=P.mode==='iron'?'':'<button class="fbtn" id="topSaveBtn" title="留卷 / 读卷">留卷</button>';
+  var btBtn=checkBreakthrough()&&state.screen==='map'?'<button class="fbtn gold" id="topBreakBtn" data-hint="修为与心得已足，可尝试破境">破境</button>':'';
+  var saveBtn=P.mode==='iron'?'':'<button class="fbtn" id="topSaveBtn" data-hint="留卷 / 读卷">留卷</button>';
   var menuLabel=P.mode==='iron'?'归去':'归卷';
   var fsOn=!!(document.fullscreenElement||document.webkitFullscreenElement);
   topbarEl.innerHTML=
-    '<div class="char-box" id="charBox" role="button" tabindex="0" aria-label="人物详情">'+
+    '<div class="char-box" id="charBox" role="button" tabindex="0" aria-label="人物详情" data-hint="展开人物卷宗">'+
       '<div class="avatar">'+svgAvatar('player')+'</div>'+
       '<div>'+
         '<div class="char-name">无名剑客 <span class="realm-tag" style="border-color:'+r.color+';color:'+r.color+'">'+r.name+'</span> '+(P.points>0?'<span class="badge">+'+P.points+'点</span>':'')+'<span class="mode-tag '+(P.mode==='iron'?'iron':'open')+'">'+(P.mode==='iron'?'一命':'半开')+'</span>'+(P.mode==='iron'&&(P.reincarnation||1)>1?'<span class="samsara-tag">第'+(P.reincarnation)+'世</span>':'')+(P.sect?'<span class="sect-tag">'+SECT_DB[P.sect].name+' · '+sectRankName()+'</span>':'')+'</div>'+
-        '<div class="char-sub">攻 '+s.atk+' · 防 '+s.def+' · 速 '+s.spd+' · 暴 '+s.crit+' · 银 '+P.gold+' · <span class="'+fameCls+'">'+fameTxt+'</span></div>'+
       '</div>'+
     '</div>'+
     '<div class="bar-row">'+
-      '<span class="tb-time">第 '+state.day+' 天 · '+shichenName()+'</span><span class="term-tag" title="岁时节气">'+solarTermNow()+'</span>'+(state.layer==='immortal'?'<span class="layer-tag">云海</span>':'')+
-      '<span class="weather-tag" title="'+esc(w.desc)+'"><i>天时</i><b>'+weatherGlyph(w.id)+'</b></span>'+
-      '<span class="tb-hp"><span class="bar hp"><i style="width:'+hpPct+'%"></i></span>气血 '+Math.max(0,P.hp)+'/'+s.maxHp+'</span>'+
-      '<span class="tb-mp"><span class="bar mp"><i style="width:'+mpPct+'%"></i></span>内力 '+P.mp+'/'+s.maxMp+'</span>'+
-      '<span class="tb-exp"><span class="bar exp"><i style="width:'+expPct+'%"></i></span>修为 '+(nr?P.cultivation+'/'+nr.needQi:'圆满')+'</span>'+
-      '<span class="tb-en"><span class="bar en"><i style="width:'+enPct+'%"></i></span>元气 '+state.energy+'/'+maxE+'</span>'+
+      '<span class="tb-time" data-hint="第 '+state.day+' 天 · '+shichenName()+'">第 '+state.day+' 天 · '+shichenName()+'</span><span class="term-tag" data-hint="岁时节气 · '+solarTermNow()+'">'+solarTermNow()+'</span>'+(state.layer==='immortal'?'<span class="layer-tag">云海</span>':'')+
+      '<span class="weather-tag" data-hint="天时 · '+esc(w.name)+' · '+esc(w.desc)+'"><b>'+weatherGlyph(w.id)+'</b></span>'+
+      '<span class="tb-hp" data-hint="气血 '+Math.max(0,P.hp)+' / '+s.maxHp+'"><span class="bar hp"><i style="width:'+hpPct+'%"></i></span><b>血</b><em class="tb-val">'+Math.max(0,P.hp)+'/'+s.maxHp+'</em></span>'+
+      '<span class="tb-mp" data-hint="内力 '+P.mp+' / '+s.maxMp+'"><span class="bar mp"><i style="width:'+mpPct+'%"></i></span><b>内</b><em class="tb-val">'+P.mp+'/'+s.maxMp+'</em></span>'+
+      '<span class="tb-en" data-hint="元气 '+state.energy+' / '+maxE+'"><span class="bar en"><i style="width:'+enPct+'%"></i></span><b>元</b><em class="tb-val">'+state.energy+'/'+maxE+'</em></span>'+
     '</div><div class="top-actions">'+btBtn+
-      '<button class="fbtn" id="atlasBtn"><svg viewBox="0 0 32 26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 5L11 2 21 5 30 2V21L21 24 11 21 2 24ZM11 2V21M21 5V24M5 16l3-4 4 3 5-7 6 8 4-2"/></svg>世界地图</button>'+saveBtn+
-      '<button class="fbtn" id="topMenuBtn" title="归卷，回主界面">'+menuLabel+'</button>'+
-      '<button class="fbtn" id="topFullBtn" title="切换全屏">'+(fsOn?'⛶ 退出全屏':'⛶ 全屏')+'</button>'+
+      '<button class="fbtn" id="atlasBtn" data-hint="展开天下舆图，查看驿路与秘境"><svg viewBox="0 0 32 26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 5L11 2 21 5 30 2V21L21 24 11 21 2 24ZM11 2V21M21 5V24M5 16l3-4 4 3 5-7 6 8 4-2"/></svg>舆图</button>'+saveBtn+
+      '<button class="fbtn" id="topMenuBtn" data-hint="'+(P.mode==='iron'?'舍此世，回卷首':'先留卷，再回卷首')+'">'+menuLabel+'</button>'+
+      '<button class="fbtn" id="topFullBtn" data-hint="'+(fsOn?'退出全屏':'全屏游玩')+'">'+(fsOn?'退全':'全屏')+'</button>'+
     '</div>';
   var cb=$('#charBox');
   if(cb){cb.onclick=function(){openCharPanel('overview');};cb.onkeydown=keyActivate;}
@@ -5663,6 +5798,7 @@ function render(){
   renderFooter();
   if(toastEl.classList.contains('show'))positionToast();
   if(sc==='map'){checkMilestones();if(P&&P.mode==='iron')maybeIronStory();else maybeStoryEvent();if(state.screen==='map')scheduleSave();}
+  hydrateHints(document);
 }
 
 /* ================= 主线 / 羁绊剧情 ================= */
@@ -6668,7 +6804,7 @@ function renderMap(){
   stageEl.innerHTML=
     '<div class="map-wrap" id="mapWrap">'+
       '<div class="map-title">'+titleName+' <span class="sep">·</span> 第 '+state.day+' 天 '+shichenName()+' <span class="sep">·</span> <span class="w-mark">'+weatherGlyph(w.id)+'</span></div>'+
-      '<div class="map-goal">'+goal+'</div>'+
+      '<div class="map-goal" data-hint="'+esc(goal)+'"><span class="mg-glyph">志</span></div>'+
       layerSwitch+
       crumb+
       '<canvas class="map-canvas" id="mapCanvas"></canvas>'+
@@ -6826,45 +6962,45 @@ function renderFooter(){
     var npcsHere=getNpcsAtNode(cur.id).filter(function(n){return n.met;});
     var btns='';
     if(!nodeLock.ok){
-      btns+='<button class="fbtn gold" disabled>'+esc(nodeLock.label)+'</button>';
+      btns+='<button class="fbtn gold" disabled data-hint="'+esc(nodeLock.label)+'">未启</button>';
     }else if(cur.type==='dungeon'){
       var locked=isDungeonLocked(cur.dungeon);
       var lockLabel=locked?dungeonLockLabel(cur.dungeon):'进入秘境';
-      btns+='<button class="fbtn gold" id="btnEnter" '+(locked?'disabled':'')+'>'+lockLabel+'</button>';
+      btns+='<button class="fbtn gold" id="btnEnter" data-hint="'+esc(lockLabel)+'" '+(locked?'disabled':'')+'>'+(locked?'未启':'入秘境')+'</button>';
     }else if(cur.type==='town'||cur.type==='inn'){
-      btns+='<button class="fbtn gold" id="btnTown">'+(cur.type==='inn'?'入驿歇脚':'入城走走')+'</button>';
-      btns+='<button class="fbtn" id="btnExplore">探索（1元气）</button>';
+      btns+='<button class="fbtn gold" id="btnTown" data-hint="'+(cur.type==='inn'?'入驿歇脚，听南来北往的消息':'入城走走，探访坊巷与市井')+'">'+(cur.type==='inn'?'入驿':'入城')+'</button>';
+      btns+='<button class="fbtn" id="btnExplore" data-hint="消耗 1 元气，在附近探查奇遇与敌踪">探索</button>';
     }else if(cur.type==='market'){
-      btns+='<button class="fbtn gold" id="btnLocal">入市走走</button>';
-      btns+='<button class="fbtn" id="btnMarket">鬼市</button>';
-      btns+='<button class="fbtn" id="btnExplore">探索（1元气）</button>';
+      btns+='<button class="fbtn gold" id="btnLocal" data-hint="入市走走，市井百态皆在其中">入市</button>';
+      btns+='<button class="fbtn" id="btnMarket" data-hint="鬼市不见天日，真伪各半">鬼市</button>';
+      btns+='<button class="fbtn" id="btnExplore" data-hint="消耗 1 元气，在附近探查奇遇与敌踪">探索</button>';
     }else if(cur.type==='valley'){
-      btns+='<button class="fbtn gold" id="btnLocal">入谷看看</button>';
-      btns+='<button class="fbtn green" id="btnHerb" '+(state.collectedHerbDay===state.day?'disabled':'')+'>采药</button>';
-      btns+='<button class="fbtn" id="btnExplore">探索（1元气）</button>';
+      btns+='<button class="fbtn gold" id="btnLocal" data-hint="入谷看看，草木灵秀，或有隐者">入谷</button>';
+      btns+='<button class="fbtn green" id="btnHerb" data-hint="采一株草药；每日一次" '+(state.collectedHerbDay===state.day?'disabled':'')+'>采药</button>';
+      btns+='<button class="fbtn" id="btnExplore" data-hint="消耗 1 元气，在附近探查奇遇与敌踪">探索</button>';
     }else{
-      btns+='<button class="fbtn gold" id="btnLocal">入山看看</button>';
-      btns+='<button class="fbtn" id="btnExplore">探索（1元气）</button>';
+      btns+='<button class="fbtn gold" id="btnLocal" data-hint="入山看看，山径深处多旧事">入山</button>';
+      btns+='<button class="fbtn" id="btnExplore" data-hint="消耗 1 元气，在附近探查奇遇与敌踪">探索</button>';
     }
     var sectKey=SECT_NODE[cur.id];
     if(sectKey){
-      if(!P.sect)btns+='<button class="fbtn gold" id="btnSectJoin">拜入'+SECT_DB[sectKey].name+'</button>';
-      else if(P.sect===sectKey)btns+='<button class="fbtn gold" id="btnSect">门派 · '+sectRankName()+'</button>';
-      else btns+='<button class="fbtn" id="btnSectSwitch">转投'+SECT_DB[sectKey].name+'</button>';
-      if(P.realmId>=6)btns+='<button class="fbtn gold" id="btnSectImmortal">门派仙缘</button>';
+      if(!P.sect)btns+='<button class="fbtn gold" id="btnSectJoin" data-hint="拜入'+SECT_DB[sectKey].name+'，修习本门心法">拜山</button>';
+      else if(P.sect===sectKey)btns+='<button class="fbtn gold" id="btnSect" data-hint="'+SECT_DB[sectKey].name+' · '+sectRankName()+'">门派</button>';
+      else btns+='<button class="fbtn" id="btnSectSwitch" data-hint="改投'+SECT_DB[sectKey].name+'；须先退出旧门">转投</button>';
+      if(P.realmId>=6)btns+='<button class="fbtn gold" id="btnSectImmortal" data-hint="门派后山的仙缘秘境，每个境界只开一次">仙缘</button>';
     }
     for(var i=0;i<npcsHere.length;i++){
-      btns+='<button class="fbtn" data-npc="'+npcsHere[i].id+'">拜访 '+esc(npcsHere[i].name)+'</button>';
+      btns+='<button class="fbtn" data-npc="'+npcsHere[i].id+'" data-hint="拜访'+esc(npcsHere[i].name)+'，或可结伴同行">访'+esc(npcsHere[i].name)+'</button>';
     }
-    if(P.mode==='open')btns+='<button class="fbtn" id="btnWander">信步江湖</button>';
-    if(P.mode==='iron'&&state.ironRun&&!state.ironRun.done&&!state.ironRun.busy&&((state.ironRun.act||1)>=2||state.day>=6))btns+='<button class="fbtn gold" id="btnIronTower">入劫塔</button>';
-    btns+='<button class="fbtn green" id="btnRest">歇息至次日</button>';
+    if(P.mode==='open')btns+='<button class="fbtn" id="btnWander" data-hint="不系一舟，信步而去，随遇而安">信步</button>';
+    if(P.mode==='iron'&&state.ironRun&&!state.ironRun.done&&!state.ironRun.busy&&((state.ironRun.act||1)>=2||state.day>=6))btns+='<button class="fbtn gold" id="btnIronTower" data-hint="提前入劫塔，三层决生死；亦可等到劫满">劫塔</button>';
+    btns+='<button class="fbtn green" id="btnRest" data-hint="歇息至次日，恢复元气">歇息</button>';
     var neigh=cur.links.map(function(id){var n=getNode(id);return n&&(!n.hidden||n.revealed)?n.name:'???';}).join('、');
     var roam=state.roam&&state.roam.day===state.day?getNode(state.roam.node):null;
     var roamTxt=roam?(state.roam.done?'今日风闻已应':'今日风闻 · '+roam.name):'';
     var ironTxt=P.mode==='iron'&&state.ironRun?(' · 劫期 '+Math.min(state.day,state.ironRun.deadline||12)+'/'+(state.ironRun.deadline||12)):'';
     footerEl.innerHTML=
-      '<div class="footer-info"><span class="loc-mark">'+nodeGlyph(cur)+'</span><b>'+cur.name+'</b><span class="loc-desc">'+cur.desc+'</span><br><span class="loc-sub">相邻</span> '+neigh+(roamTxt?' <span class="roam-note">· '+roamTxt+'</span>':'')+(ironTxt?'<span class="iron-omen">'+ironTxt+'</span>':'')+'</div>'+
+      '<div class="footer-info" data-hint="'+esc(cur.desc+' · 相邻 '+neigh+(roamTxt?' · '+roamTxt:'')+(ironTxt?' · '+ironTxt:''))+'"><span class="loc-mark">'+nodeGlyph(cur)+'</span><b>'+cur.name+'</b>'+(ironTxt?'<span class="iron-omen">'+ironTxt+'</span>':'')+'</div>'+
       '<div class="footer-actions">'+btns+'</div>';
     var bind=function(id,fn){var e=document.getElementById(id);if(e)e.onclick=fn;};
     bind('btnExplore',exploreCurrent);
@@ -6895,10 +7031,10 @@ function renderFooter(){
     var d=state.dungeon,def=DUNGEONS[d.key];
     var seenN=0;for(var di=0;di<d.rooms.length;di++)if(d.rooms[di].seen||d.rooms[di].visited)seenN++;
     footerEl.innerHTML=
-      '<div class="footer-info">秘境【'+def.name+'】已探明 '+seenN+'/'+d.rooms.length+' 间 · 沿路移动耗 1 元气 · 气血 '+P.hp+'/'+getStats().maxHp+' · 元气 '+state.energy+'/'+getMaxEnergy()+'</div>'+
+      '<div class="footer-info" data-hint="秘境【'+def.name+'】已探明 '+seenN+'/'+d.rooms.length+' 间 · 沿路移动耗 1 元气 · 气血 '+P.hp+'/'+getStats().maxHp+' · 元气 '+state.energy+'/'+getMaxEnergy()+'">秘境 <b>'+def.name+'</b> · '+seenN+'/'+d.rooms.length+'</div>'+
       '<div class="footer-actions">'+
-        '<button class="fbtn green" id="btnDungeonRest">打坐过夜</button>'+
-        '<button class="fbtn red" id="btnDungeonLeave">撤离秘境</button>'+
+        '<button class="fbtn green" id="btnDungeonRest" data-hint="在秘境中打坐过夜，恢复气血与元气">打坐</button>'+
+        '<button class="fbtn red" id="btnDungeonLeave" data-hint="撤离秘境，回到入口">撤离</button>'+
       '</div>';
     var dr=document.getElementById('btnDungeonRest');
     if(dr)dr.onclick=dungeonRest;
@@ -8506,9 +8642,9 @@ function openShop(kind,node,tab){
   }
   openModal(
     '<div class="modal-head"><div class="panel-title"><span class="pt-glyph">'+(kind==='potion'?'药':'铸')+'</span> '+title+'</div><button class="close-btn" onclick="window.closeModal()">关闭</button></div>'+
-    '<div class="event-desc">银两 '+P.gold+' · 悬停货品可见详情。'+(kind==='potion'?' · 疗伤药可在战斗中服用。':'')+'</div>'+
+    '<div class="event-desc">银两 '+P.gold+(kind==='potion'?' · 疗伤药可在战斗中服用':'')+'</div>'+
     '<div class="shop-tabs">'+tabs+'</div>'+
-    '<div class="shop-inspect" id="shopInspect">悬停货品，可见其详。</div>'+
+    '<div class="shop-inspect" id="shopInspect" data-ph="悬停货品，可见其详"></div>'+
     '<div class="shop-shelf">'+body+'</div>','scroll-sheet');
   var st=modalRoot.querySelectorAll('[data-stab]');
   for(var b1=0;b1<st.length;b1++){(function(el){el.onclick=function(){openShop(kind,node,el.getAttribute('data-stab'));};})(st[b1]);}
@@ -8524,7 +8660,7 @@ function openShop(kind,node,tab){
   for(var ci=0;ci<cards.length;ci++){(function(el){
     var show=function(){if(inspect)inspect.textContent=el.getAttribute('data-tip')||'';};
     el.onmouseenter=show;el.onfocus=show;
-    el.onmouseleave=function(){if(inspect)inspect.textContent='悬停货品，可见其详。';};
+    el.onmouseleave=function(){if(inspect)inspect.textContent='';};
     el.onblur=el.onmouseleave;
   })(cards[ci]);}
   var eqs=modalRoot.querySelectorAll('[data-buy-equip]');
@@ -8556,9 +8692,9 @@ function openWineShop(tab){
     body+='<div class="shop-card tip" data-tip="'+esc(tip)+'" tabindex="0"><span class="sc-icon">'+w.icon+'</span><span class="sc-body"><b>'+w.name+'</b><small>'+w.desc+'</small></span><button class="small-btn gold" data-drink="'+k+'">'+w.price+' 两</button></div>';
   }
   openModal('<div class="modal-head"><div class="panel-title"><span class="pt-glyph">酒</span> 酒肆</div><button class="close-btn" onclick="window.closeModal()">关闭</button></div>'+
-    '<div class="event-desc">银两 '+P.gold+' · 酒保擦着碗，说书人刚拍过醒木。悬停酒名可见酒性。</div>'+
+    '<div class="event-desc">银两 '+P.gold+' · 酒保擦着碗，说书人刚拍过醒木。</div>'+
     '<div class="shop-tabs">'+tabs+'</div>'+
-    '<div class="shop-inspect" id="shopInspect">悬停酒名，可见酒性。</div>'+
+    '<div class="shop-inspect" id="shopInspect" data-ph="悬停酒名，可见酒性"></div>'+
     '<div class="shop-shelf">'+body+'</div>','scroll-sheet');
   var st=modalRoot.querySelectorAll('[data-wtab]');
   for(var t=0;t<st.length;t++){(function(el){el.onclick=function(){openWineShop(el.getAttribute('data-wtab'));};})(st[t]);}
@@ -8566,7 +8702,7 @@ function openWineShop(tab){
   for(var c=0;c<cards.length;c++){(function(el){
     var show=function(){if(inspect)inspect.textContent=el.getAttribute('data-tip')||'';};
     el.onmouseenter=show;el.onfocus=show;
-    el.onmouseleave=function(){if(inspect)inspect.textContent='悬停酒名，可见酒性。';};
+    el.onmouseleave=function(){if(inspect)inspect.textContent='';};
     el.onblur=el.onmouseleave;
   })(cards[c]);}
   var bs=modalRoot.querySelectorAll('[data-drink]');
@@ -8608,7 +8744,7 @@ function openMarket(tab){
   openModal('<div class="modal-head"><div class="panel-title"><span class="pt-glyph">市</span> 鬼市</div><button class="close-btn" onclick="window.closeModal()">关闭</button></div>'+
     '<div class="event-desc">银两：'+P.gold+' · 武学残页：'+P.pages+' · 此处真假难辨，价格不菲。</div>'+
     '<div class="shop-tabs">'+tabs+'</div>'+
-    '<div class="shop-inspect" id="shopInspect">悬停货品，可见其详。</div>'+
+    '<div class="shop-inspect" id="shopInspect" data-ph="悬停货品，可见其详"></div>'+
     '<div class="shop-shelf">'+body+'</div>','scroll-sheet');
   var st=modalRoot.querySelectorAll('[data-mtab]');
   for(var k=0;k<st.length;k++){(function(el){el.onclick=function(){openMarket(el.getAttribute('data-mtab'));};})(st[k]);}
@@ -8616,7 +8752,7 @@ function openMarket(tab){
   for(var c=0;c<cards.length;c++){(function(el){
     var show=function(){if(inspect)inspect.textContent=el.getAttribute('data-tip')||'';};
     el.onmouseenter=show;el.onfocus=show;
-    el.onmouseleave=function(){if(inspect)inspect.textContent='悬停货品，可见其详。';};
+    el.onmouseleave=function(){if(inspect)inspect.textContent='';};
     el.onblur=el.onmouseleave;
   })(cards[c]);}
   var bp=document.getElementById('buyPage');
@@ -9697,6 +9833,7 @@ function updateBattleUI(){
         };
       })(btns[r]);
     }
+    hydrateHints(ag);
   }
   if(b.busy||b.ended){
     var bf=document.getElementById('bcFill'),bn=document.getElementById('bcNum'),bc=document.getElementById('battleClock');
@@ -10501,14 +10638,13 @@ function openCharPanel(tab){
   var metNpcs=[];
   for(var k in state.npcs){if(state.npcs[k].met)metNpcs.push(state.npcs[k]);}
   var activeSkills=P.activeSkills.filter(function(id){return SKILL_DB[id]&&P.skills[id];});
-  var charSave=P.mode==='iron'?'':'<button class="close-btn" id="charSaveBtn">留卷</button>';
+  var charSave=P.mode==='iron'?'':'<button class="close-btn" id="charSaveBtn" data-hint="留卷 / 读卷">留卷</button>';
   var tabs=[['overview','总览'],['gear','行头'],['skills','武学'],['arts','六艺'],['sect','门派'],['office','仕途'],['people','人物']];
   var html='<div class="modal-head"><div class="panel-title"><span class="pt-glyph">侠</span><span class="ttl-text">无名剑客 · <span class="nowrap">'+realm.name+'</span> <span class="mode-tag '+(P.mode==='iron'?'iron':'open')+'">'+(P.mode==='iron'?'一命':'半开')+'</span></span></div><span class="modal-head-actions">'+charSave+'<button class="close-btn" onclick="window.closeModal()">关闭</button></span></div>';
   html+='<div class="npc-head">'+
     '<div class="meet-figure hero-figure">'+portraitFigure('player')+'</div>'+
     '<div class="panel-sub" style="margin:0">'+
-      '可分配根骨：<b style="color:#f0d078">'+P.points+'</b> · 天赋：'+(P.talent?getTalentName(P.talent):'无')+'<br>'+
-      '气血 '+P.hp+'/'+s.maxHp+' · 内力 '+P.mp+'/'+s.maxMp+' · 元气 '+state.energy+'/'+getMaxEnergy()+' · 心得 '+P.insight+' · 侠名 '+P.fame+' · 仙缘 '+(P.spirit||0)+
+      '可分配根骨：<b style="color:#f0d078">'+P.points+'</b> · 天赋：'+(P.talent?getTalentName(P.talent):'无')+
     '</div>'+
   '</div>';
   html+='<div class="char-tabs">';
@@ -10526,25 +10662,32 @@ function openCharPanel(tab){
     if(!state.flags['ms_'+mm.id])nextMs.push(mm);
     if(nextMs.length>=2)break;
   }
-  var counters='<div class="fame-strip">'+
-    '<span class="tip" data-tip="侠名越高，坊间物价与传闻皆会不同。" tabindex="0">侠名 '+P.fame+' · '+fameRankName()+'</span>'+
-    '<span class="tip" data-tip="已习得的武学，主动与内功合计。" tabindex="0">武学 '+skillCount+'/'+SKILL_KEYS.length+'</span>'+
-    '<span class="tip" data-tip="琴棋书画茶诗，修习后化为武学底蕴。" tabindex="0">六艺 '+artN+'/'+ART_KEYS.length+'</span>'+
-    '<span class="tip" data-tip="已得兵刃、护甲与佩饰。" tabindex="0">行头 '+equipCount+'/'+EQUIP_DB.length+'</span>'+
-    '<span class="tip" data-tip="可同行的江湖故人。" tabindex="0">同伴 '+bondCount+'/'+Object.keys(NPCS_DEF).length+'</span>'+
-    '<span class="tip" data-tip="已探破的秘境。" tabindex="0">秘境 '+clearCount+'/'+Object.keys(DUNGEONS).length+'</span>'+
-    (P.sect?'<span class="tip" data-tip="门派声望随秘境首领而增。" tabindex="0">门派 '+sectRankName()+'</span>':'')+
-    '<span class="tip" data-tip="此生志向，影响所得与人生评。" tabindex="0">志向 '+(P.ambition?ambitionName(P.ambition):'未定')+'</span>'+
-    '<span class="tip" data-tip="大昭文、武两途，各记功名。" tabindex="0">文阶 '+RANK_NAMES[P.rank]+' · 武阶 '+MIL_RANK_NAMES[P.militaryRank||0]+'</span>'+
-    '<span class="tip" data-tip="年岁渐长，寿元尽则此卷终；天人境后与修仙皆可增寿。" tabindex="0">寿元 '+P.age+'/'+getLifespan()+'</span>'+
-  '</div>';
-  var overview=realmProgress()+'<div class="event-desc" style="margin:2px 0 8px;color:#cfd5e4;font-size:12px">【江湖纪事】'+storyObjective()+'</div>'+counters;
-  if(nextMs.length){
-    overview+='<div class="next-goal">下一个名望：'+nextMs.map(function(m2){return m2.title+'（'+m2.progress()+'）';}).join(' · ')+'</div>';
-  }else{
-    overview+='<div class="next-goal">江湖名望已传遍四方。</div>';
+  function statSeal(g,v,h){
+    return '<span class="stat-seal" data-hint="'+esc(h)+'"><em>'+g+'</em><b>'+v+'</b></span>';
   }
-  overview+='<div class="combat-summary">命中 '+s.hitRate.toFixed(0)+'% · 闪避 '+s.dodge.toFixed(0)+'% · 连击 '+s.combo.toFixed(0)+'% · 暴击 '+s.critRate.toFixed(0)+'% · 暴伤 '+s.critDmg.toFixed(0)+'% · 减伤 '+s.dmgReduce.toFixed(0)+'%</div>';
+  var counters='<div class="stat-seals">'+
+    statSeal('侠',P.fame,'侠名 '+P.fame+' · '+fameRankName()+'；侠名越高，坊间物价与传闻皆会不同。')+
+    statSeal('心',P.insight,'心得 '+P.insight+'；破境需修为与心得俱足。')+
+    statSeal('仙',(P.spirit||0),'仙缘 '+(P.spirit||0)+'；来自云海灵物、门派仙缘与奇遇。')+
+    statSeal('武',skillCount+'/'+SKILL_KEYS.length,'已习得的武学，主动与内功合计。')+
+    statSeal('艺',artN+'/'+ART_KEYS.length,'琴棋书画茶诗，修习后化为武学底蕴。')+
+    statSeal('装',equipCount+'/'+EQUIP_DB.length,'已得兵刃、护甲与佩饰。')+
+    statSeal('友',bondCount+'/'+Object.keys(NPCS_DEF).length,'可同行的江湖故人。')+
+    statSeal('秘',clearCount+'/'+Object.keys(DUNGEONS).length,'已探破的秘境。')+
+    (P.sect?statSeal('门',sectRankName(),'门派 '+SECT_DB[P.sect].name+' · '+sectRankName()+'；门派声望随秘境首领而增。'):'')+
+    statSeal('志',P.ambition?ambitionName(P.ambition):'未定','此生志向，影响所得与人生评。')+
+    statSeal('阶',RANK_NAMES[P.rank||0]+'/'+MIL_RANK_NAMES[P.militaryRank||0],'大昭文、武两途，各记功名。')+
+    statSeal('寿',P.age+'/'+getLifespan(),'年岁渐长，寿元尽则此卷终；天人境后与修仙皆可增寿。')+
+  '</div>';
+  var chronicle='<div class="event-desc char-chronicle" data-hint="'+esc(storyObjective())+'" style="margin:2px 0 8px;color:#cfd5e4;font-size:12px">【江湖纪事】'+esc(storyObjective())+'</div>';
+  var overview=realmProgress()+chronicle+counters;
+  if(nextMs.length){
+    overview+='<div class="next-goal" data-hint="'+esc(nextMs.map(function(m2){return m2.title+'（'+m2.progress()+'）';}).join(' · '))+'">名望 · '+nextMs[0].title+'</div>';
+  }else{
+    overview+='<div class="next-goal">名望已满 · 江湖皆知君名</div>';
+  }
+  var combatHint='命中 '+s.hitRate.toFixed(0)+'% · 闪避 '+s.dodge.toFixed(0)+'% · 连击 '+s.combo.toFixed(0)+'% · 暴击 '+s.critRate.toFixed(0)+'% · 暴伤 '+s.critDmg.toFixed(0)+'% · 减伤 '+s.dmgReduce.toFixed(0)+'%';
+  overview+='<div class="combat-summary stat-seal" data-hint="'+esc(combatHint)+'"><em>战</em><b>'+s.hitRate.toFixed(0)+'%</b></div>';
   if(P.mode!=='iron'&&!P.ambition)overview+='<button class="option-btn gold" id="charAmbition">择定此生志向<span class="sub">只定一次，定下此生的行事与所得</span></button>';
 
   overview+='<div class="attr-grid">'+
@@ -10985,6 +11128,67 @@ function openComprehend(){
   }
 }
 
+/* 卷中提示：说明收进悬浮，按钮只留筋骨 */
+var hintBubble=null;
+function ensureHintBubble(){
+  if(hintBubble&&hintBubble.isConnected)return hintBubble;
+  hintBubble=document.getElementById('hintBubble');
+  if(!hintBubble){
+    hintBubble=document.createElement('div');
+    hintBubble.id='hintBubble';
+    document.body.appendChild(hintBubble);
+  }
+  return hintBubble;
+}
+function showHintFor(el){
+  if(!el)return;
+  var text=el.getAttribute('data-hint')||el.getAttribute('title');
+  if(!text)return;
+  var b=ensureHintBubble();
+  b.textContent=text;
+  b.classList.add('show');
+  var r=el.getBoundingClientRect();
+  var bw=b.offsetWidth||220,bh=b.offsetHeight||36;
+  var left=clamp(r.left+r.width/2-bw/2,8,(window.innerWidth||document.documentElement.clientWidth||1200)-bw-8);
+  var top=r.top-bh-9;
+  if(top<8)top=r.bottom+9;
+  b.style.left=left+'px';b.style.top=top+'px';
+}
+function hideHint(){if(hintBubble)hintBubble.classList.remove('show');}
+function hydrateHints(root){
+  if(!root||!root.querySelectorAll)return;
+  var els=root.querySelectorAll('.close-btn,.option-btn,.act-btn,.small-btn,.fbtn,[data-hint]');
+  for(var i=0;i<els.length;i++){
+    var el=els[i];
+    if(el.classList&&el.classList.contains('close-btn')&&!el.getAttribute('data-hint'))el.setAttribute('data-hint','掩卷收卷');
+    var sub=el.querySelector?el.querySelector('.sub'):null;
+    if(sub&&!el.getAttribute('data-hint'))el.setAttribute('data-hint',sub.textContent.trim());
+    if(!el.getAttribute('data-hint')&&el.getAttribute&&el.getAttribute('title'))el.setAttribute('data-hint',el.getAttribute('title'));
+  }
+}
+document.addEventListener('mouseover',function(e){
+  var el=e.target&&e.target.closest?e.target.closest('[data-hint]'):null;
+  if(el)showHintFor(el);
+});
+document.addEventListener('mouseout',function(e){
+  var el=e.target&&e.target.closest?e.target.closest('[data-hint]'):null;
+  if(el&&(!e.relatedTarget||!el.contains(e.relatedTarget)))hideHint();
+});
+document.addEventListener('focusin',function(e){
+  var el=e.target&&e.target.closest?e.target.closest('[data-hint]'):null;
+  if(el)showHintFor(el);
+});
+document.addEventListener('focusout',hideHint);
+document.addEventListener('scroll',hideHint,true);
+function inkCloseFx(){
+  try{
+    if(!document.body)return;
+    var fx=document.createElement('div');fx.className='ink-close-fx';
+    document.body.appendChild(fx);
+    setTimeout(function(){if(fx.parentNode)fx.parentNode.removeChild(fx);},360);
+  }catch(e){}
+}
+
 /* ================= 模态框 ================= */
 function openModal(html,cls){
   modalRoot.innerHTML='<div class="modal'+(cls?' '+cls:'')+'">'+html+'</div>';
@@ -11002,9 +11206,11 @@ function openModal(html,cls){
     })(cbs[ci]);
   }
   modalRoot.classList.add('show');
+  hydrateHints(modalRoot);
   scheduleSave();
 }
 function closeModal(){
+  if(modalRoot.classList.contains('show'))inkCloseFx();
   modalRoot.classList.remove('show');
   modalRoot.innerHTML='';
 }
