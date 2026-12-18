@@ -618,6 +618,15 @@ body::after{
 .start-note{font-family:var(--font-kai);color:#c9b98f;font-size:var(--fs-sm);letter-spacing:1px;margin:7px auto 10px;max-width:760px;padding:6px 11px;background:#0a1d1e99;border-left:2px solid #c8a96e66;line-height:1.7;text-align:center}
 .trial-grid{width:100%;max-width:820px;margin:2px auto 0}
 .trial-grid .mode-card{flex:1 1 220px;max-width:260px;min-height:148px}
+.prep-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;max-width:820px;margin:4px auto 10px}
+.prep-card{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:9px 10px;border:1px solid #c8a96e55;background:linear-gradient(150deg,#17302c,#0e1d1d);color:#d8ceb2;font-family:var(--font-kai);cursor:pointer;text-align:left;border-radius:2px;min-height:82px}
+.prep-card:hover:not(:disabled){border-color:#e2c07a;transform:translateY(-1px);background:#1d3a34}
+.prep-card.off{opacity:.38;cursor:not-allowed}
+.prep-card b{color:#ffe2a6;font-size:15px;letter-spacing:.05em}
+.prep-card span{color:#a9bcab;font-size:12px;line-height:1.45}
+.prep-card em{color:#d8b46a;font-style:normal;font-size:11px;margin-top:auto}
+.prep-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+@media(max-width:740px){.prep-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.prep-card{min-height:74px;padding:7px 8px}}
 .fan-note{font-family:var(--font-kai);color:#655c4c;font-size:10px;line-height:1.7;letter-spacing:.5px;margin-top:10px;opacity:.8}
 .start-step-label{
   font-family:var(--font-kai);color:#c5b184;letter-spacing:3px;font-size:var(--fs-md);
@@ -699,6 +708,8 @@ body::after{
 .map-layer-switch button{padding:3px 12px;border-radius:16px;border:1px solid transparent;background:transparent;color:#8f99aa;font-family:var(--font-kai);font-size:11px;letter-spacing:.12em;cursor:pointer}
 .map-layer-switch button.active{color:#efd9a6;border-color:rgba(200,169,110,.45);background:rgba(200,169,110,.10);box-shadow:0 0 12px rgba(200,169,110,.12)}
 .layer-tag{display:inline-block;font-size:9px;padding:0 5px;border:1px solid rgba(150,210,235,.35);border-radius:6px;color:#a8ddcf;font-family:var(--font-kai);margin-left:4px}
+.term-tag{display:inline-block;font-size:10px;padding:0 6px;border:1px solid #c8a96e33;border-radius:7px;color:#c9b98f;font-family:var(--font-kai);letter-spacing:.08em;margin-left:4px}
+@media(max-width:740px){.term-tag{display:none}}
 .map-title,.map-goal{
   background:linear-gradient(180deg,rgba(21,21,17,.92),rgba(8,10,9,.92));
   border:1px solid rgba(200,169,110,.3);border-radius:1px;
@@ -1405,6 +1416,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #ffd28a;outline-
 #topbar .tb-time{grid-area:1/1}#topbar .weather-tag{grid-area:2/1;color:#efd8a6;justify-self:center;padding:0 8px}#topbar .layer-tag{display:none}#topbar .bar-row>span:not(.tb-time,.weather-tag,.layer-tag){display:flex;align-items:center;gap:8px}#topbar .bar{flex:auto;height:6px;border:0;min-width:18px;width:auto;box-shadow:0 0 0 1px #061310,0 1px 0 #c1ae7952;background:#071c1f;border-radius:12px;overflow:hidden}.bar.hp i{background:linear-gradient(90deg,#b24436,#fa8f69)}.bar.mp i{background:linear-gradient(90deg,#3579a3,#82c9e5)}.bar.en i{background:linear-gradient(90deg,#458d79,#a9e3b1)}
 .top-actions,.footer-actions{display:flex;align-items:center;justify-content:flex-end;gap:7px}.top-actions{flex:none}.footer-actions{max-width:64%;flex-wrap:wrap}.footer-info{color:#ddd4b4;min-width:0;line-height:1.55;font-size:clamp(12px,.85vw,15px)}.footer-info b{font:600 clamp(17px,1.3vw,25px) var(--font-kai);color:#ffe4ac}.loc-mark{color:#efc582}.loc-desc{color:#ccdbc8}.loc-sub{color:#90c5b4}
 .roam-note{color:#e0c07a;border-bottom:1px dotted #c8a96e66;white-space:normal}
+.iron-omen{color:#e88a6a;margin-left:6px;font-family:var(--font-kai)}
 #atlasBtn{display:flex;align-items:center;gap:6px;background:linear-gradient(145deg,#efd398,#d3a955);font-weight:600;color:#2c2819;border-color:#ffe1a3;text-shadow:none;box-shadow:inset 0 0 0 2px #946d393a,0 2px 0 #785a35,0 3px 12px #030e0f55}#atlasBtn svg{width:21px;height:21px;flex:none}#atlasBtn:hover{filter:brightness(1.1)}
 #app .fbtn,.small-btn,.close-btn,.option-btn,.act-btn{border-radius:3px;letter-spacing:.06em;font-family:var(--font-kai)}#app .fbtn,.small-btn,.close-btn{padding:8px 12px;font-size:clamp(14px,1vw,17px);white-space:nowrap}
 #app .fbtn:not(.gold,.green,.red,#atlasBtn),.option-btn:not(.gold,.green,.red),.small-btn:not(.red,.gold,.green),.close-btn,.act-btn:not(.danger,.skill){color:#ead9ae;background:linear-gradient(140deg,#284543,#102827);border:1px solid #bbaa724f;box-shadow:inset 0 1px #f9df9621,0 3px 7px #01161542}
@@ -1521,6 +1533,10 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #ffd28a;outline-
 .exam-note{margin-top:12px;color:#b9ae95;line-height:1.7;font-size:13px}
 .exam-note.right{color:#a8e6c0}.exam-note.wrong{color:#e8a08a}
 .exam-foot{display:flex;gap:8px;justify-content:center;margin-top:12px;padding-top:4px;flex-wrap:wrap}
+.exam-tabs{display:flex;gap:6px;justify-content:center;margin:0 auto 9px;max-width:880px}
+.exam-tabs button{padding:6px 16px;border:1px solid #c9aa6e44;background:#112725;color:#b9c9b8;font-family:var(--font-kai);font-size:14px;letter-spacing:.08em;cursor:pointer;border-radius:2px}
+.exam-tabs button:hover{border-color:#e0c07a;color:#ffe6ae}
+.exam-tabs button.on{background:#c8a96e1f;color:#ffe6ae;border-color:#c8a96e88;box-shadow:inset 0 -2px 0 #c8a96e}
 .exam-result{text-align:center}
 .er-title{font:600 clamp(30px,3.4vw,48px) var(--font-kai);color:#f6d98e;letter-spacing:.32em;margin:8px 0}
 .exam-result.fail .er-title{color:#c98c78}
@@ -1735,7 +1751,7 @@ function restoreCultivation(p,flags){
     }
   }
   if(p.examStage==null)p.examStage=p.rank>=4?6:p.rank===3?5:p.rank===2?4:p.rank===1?3:0;
-  if(p.rank>=4)p.immortalInvite=true;
+
   p.realmId=clamp(Math.floor(+p.realmId||0),0,REALMS.length-1);
   p.cultivation=Math.max(0,Math.floor(+p.cultivation||0));
   delete p.level;delete p.exp;delete p.expNext;
@@ -1949,10 +1965,22 @@ function joinSect(key){
   return true;
 }
 function openSectJoin(key){
+  if(P&&P.mode==='iron'){toast('一命之中，只问手中剑，不拜山门');return;}
   var s=SECT_DB[key],cur=getNode(state.currentId);
   if(!s)return;
   if(cur.id!==s.node){toast('须亲至'+s.name+'山门');return;}
-  if(P.sect){toast('已有师门，不可再拜');return;}
+  if(P.sect){
+    var old=SECT_DB[P.sect];
+    openModal(
+      '<div class="modal-head"><div class="panel-title"><span class="pt-glyph">门</span> 已入师门</div><button class="close-btn" onclick="window.closeModal()">关闭</button></div>'+
+      '<div class="event-desc">君已拜入'+old.name+'，位列'+sectRankName()+'。\n江湖门规，一世只奉一师；若要改投'+s.name+'，须先退出旧门。旧门心法可留于身，然门中声望与侠名必有折损。</div>'+
+      '<button class="option-btn red" id="sectGoLeave">退出门派 · '+old.name+'</button>'+
+      '<button class="option-btn" id="sectStay">仍留旧门</button>'
+    );
+    $('#sectGoLeave').onclick=function(){closeModal();openLeaveSect();};
+    $('#sectStay').onclick=closeModal;
+    return;
+  }
   openModal(
     '<div class="modal-head"><div class="panel-title"><span class="pt-glyph">门</span> '+s.name+' · 拜山</div><button class="close-btn" onclick="window.closeModal()">关闭</button></div>'+
     '<div class="event-desc">'+s.master+'立于山门前，袖手看你：\n「'+s.creed+'」</div>'+
@@ -1963,6 +1991,28 @@ function openSectJoin(key){
   );
   $('#sectJoinYes').onclick=function(){joinSect(key);};
   $('#sectJoinNo').onclick=closeModal;
+}
+function openLeaveSect(){
+  if(!P||!P.sect)return;
+  var d=SECT_DB[P.sect];
+  openModal(
+    '<div class="modal-head"><div class="panel-title"><span class="pt-glyph">门</span> 退出门派</div><button class="close-btn" onclick="window.closeModal()">关闭</button></div>'+
+    '<div class="event-desc">君今在'+d.name+'位列'+sectRankName()+'。\n退出之后，门派贡献与身份俱消，侠名折损；已习得的本门心法仍留于身。此后可另投他门，但一世仍只奉一师。</div>'+
+    '<button class="option-btn red" id="sectLeaveYes">确认退出</button>'+
+    '<button class="option-btn" id="sectLeaveNo">仍留此门</button>'
+  );
+  $('#sectLeaveYes').onclick=function(){leaveSectNow();closeModal();openCharPanel('sect');};
+  $('#sectLeaveNo').onclick=closeModal;
+}
+function leaveSectNow(){
+  if(!P||!P.sect)return;
+  var key=P.sect,d=SECT_DB[key],rank=sectRankName(),fame=P.sectFame||0;
+  P.sectHistory=P.sectHistory||[];
+  P.sectHistory.push({id:key,name:d.name,rank:rank,day:state.day,fame:fame});
+  P.sect=null;P.sectFame=0;P.fame=Math.max(0,(P.fame||0)-8);
+  renderTopbar();
+  toast('退出'+d.name+' · 侠名 -8，旧日心法仍留于身');
+  render();
 }
 
 var EQUIP_DB=[
@@ -2081,7 +2131,7 @@ var NODE_DEFS=[
   {id:'n42',name:'星陨台',icon:'星',gx:6,gy:2,reqAnySkill:['taixuan','jiuyinzhen'],reqHint:'需玄门心法',type:'dungeon',dungeon:'star_altar',layer:'immortal',hidden:true,desc:'陨星为台，台上刻着星图，夜半可闻天外之音。',links:['n39','n40','n41','n43']},
   {id:'n43',name:'太虚渡',icon:'渡',gx:6,gy:5,reqRealm:8,reqHint:'需化神境',type:'wild',tier:5,layer:'immortal',hidden:true,desc:'无舟无桥，唯有一线云路横过太虚，渡口有去无回。',links:['n39','n41','n42','n44','n45']},
   {id:'n44',name:'太虚天门',icon:'门',gx:8,gy:1,reqAnySkill:['jiuyinzhen','taixuan'],reqHint:'需太阴或玄石真解',type:'dungeon',dungeon:'tianmen',layer:'immortal',hidden:true,desc:'天门高悬，门后是仙是劫，无人知晓。',links:['n43','n45']},
-  {id:'n45',name:'玄都仙京',icon:'都',gx:10,gy:3,type:'town',town:3,layer:'immortal',hidden:true,desc:'云海之上的仙朝都城，玉阶千级，仙官往来。',links:['n38','n43','n44']}
+  {id:'n45',name:'云海仙墟',icon:'墟',gx:10,gy:3,type:'town',town:3,layer:'immortal',hidden:true,desc:'云海深处的一处旧墟，偶有仙缘，不见宫阙。',links:['n38','n43','n44']}
 ];
 
 /* 地图共用棋盘：列、行皆从 1 起；地点与州域均落在交叉点。 */
@@ -4230,7 +4280,9 @@ var EVENTS=[
 var P=null,state=null,uidSeq=0,battleToken=0;
 var charTab='overview';
 var SHICHEN=['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
+var SOLAR_TERMS=['立春','雨水','惊蛰','春分','清明','谷雨','立夏','小满','芒种','夏至','小暑','大暑','立秋','处暑','白露','秋分','寒露','霜降','立冬','小雪','大雪','冬至','小寒','大寒'];
 function shichenName(){return SHICHEN[(state&&state.shichen)||0]+'时';}
+function solarTermNow(){if(!state)return'';return SOLAR_TERMS[Math.floor(((state.day-1)%360)/15)%24];}
 function passTime(slots){
   if(!state)return;
   state.shichen=(state.shichen||0)+(slots||0);
@@ -4402,11 +4454,33 @@ function newPlayer(){
     skills:{},activeSkills:[],arts:{qin:0,qi:0,shu:0,hua:0,cha:0,shi:0},talent:null,energyBonus:0,mode:'open',
     sect:null,sectFame:0,spirit:0,
     totalKills:0,bossKills:0,fame:0,animAttack:0,
-    learning:0,rank:0,salaryDay:0,lastExamDay:0,examStage:0,examFirsts:0,sixYuan:false,immortalInvite:false,
-    age:18,ageDays:0,lifeBonus:0,immortalRank:0,immortalSalaryDay:0,
+    learning:0,rank:0,salaryDay:0,lastExamDay:0,examStage:0,examFirsts:0,sixYuan:false,wenZhuangyuan:false,
+    militaryStage:0,militaryRank:0,militaryFirsts:0,militarySalaryDay:0,militarySix:false,wuZhuangyuan:false,wenwu:false,
+    sectHistory:[],
+    age:18,ageDays:0,lifeBonus:0,cloudTrial:0,
     ironTrial:'jian',reincarnation:1,samsaraBoons:[],arenaDay:0,arenaWins:0,arenaTitle:'',wanderCount:0,examNext:{}
   };
 }
+var IRON_PREP=[
+  {id:'hp',name:'淬体',cost:2,desc:'气血上限 +25，入世回满。'},
+  {id:'atk',name:'磨剑',cost:2,desc:'攻击 +3。'},
+  {id:'def',name:'固甲',cost:2,desc:'防御 +2。'},
+  {id:'crit',name:'养锋',cost:2,desc:'暴击 +2。'},
+  {id:'gold',name:'盘缠',cost:1,desc:'银两 +100。'},
+  {id:'potion',name:'药囊',cost:1,desc:'金创药 +2，静心丹 +1。'},
+  {id:'insight',name:'宿慧',cost:2,desc:'心得 +5。'},
+  {id:'pages',name:'旧卷',cost:2,desc:'武学残页 +3。'}
+];
+var IRON_UPGRADES=[
+  {id:'hp',name:'淬体',desc:'气血上限 +18，回复 18。'},
+  {id:'atk',name:'砺剑',desc:'攻击 +2。'},
+  {id:'def',name:'横练',desc:'防御 +1，身法 +1。'},
+  {id:'crit',name:'锋锐',desc:'暴击 +2。'},
+  {id:'heal',name:'回息',desc:'气血与内力全满。'},
+  {id:'gold',name:'拾遗',desc:'银两 +45。'},
+  {id:'insight',name:'明心',desc:'心得 +3。'},
+  {id:'page',name:'残页',desc:'武学残页 +2。'}
+];
 var SAMSARA_BOONS=[
   {id:'blood',icon:'血',name:'前世血气',desc:'气血上限 +12，入世即带伤愈之息。'},
   {id:'blade',icon:'刃',name:'前世剑意',desc:'攻击 +2，出手时似有旧剑随行。'},
@@ -4427,8 +4501,9 @@ function samsaraBoon(id){
 }
 function samsaraMeta(){
   var m=readMeta();
-  if(!m.samsara||typeof m.samsara!=='object')m.samsara={lives:0,marks:0,boons:[],bestDay:0,bestRealm:0};
+  if(!m.samsara||typeof m.samsara!=='object')m.samsara={lives:0,openLives:0,marks:0,boons:[],openBoons:[],bestDay:0,bestRealm:0};
   if(!m.samsara.boons)m.samsara.boons=[];
+  if(!m.samsara.openBoons)m.samsara.openBoons=[];
   return m;
 }
 function applySamsaraBoon(id,quiet){
@@ -4448,11 +4523,37 @@ function applySamsaraBoon(id,quiet){
   }
   if(!quiet&&samsaraBoon(id))toast('前世遗泽 · '+samsaraBoon(id).name);
 }
+function applyIronPrep(id){
+  switch(id){
+    case 'hp':P.maxHp+=25;P.hp=P.maxHp;break;
+    case 'atk':P.atk+=3;break;
+    case 'def':P.def+=2;break;
+    case 'crit':P.crit+=2;break;
+    case 'gold':P.gold+=100;break;
+    case 'potion':P.bag.potion=(P.bag.potion||0)+2;P.bag.manaPotion=(P.bag.manaPotion||0)+1;break;
+    case 'insight':P.insight+=5;break;
+    case 'pages':P.pages+=3;break;
+  }
+}
+function applyIronUpgrade(id){
+  switch(id){
+    case 'hp':P.maxHp+=18;P.hp=Math.min(P.maxHp,P.hp+18);break;
+    case 'atk':P.atk+=2;break;
+    case 'def':P.def+=1;P.spd+=1;break;
+    case 'crit':P.crit+=2;break;
+    case 'heal':var st=getStats();P.hp=st.maxHp;P.mp=st.maxMp;break;
+    case 'gold':P.gold+=45;break;
+    case 'insight':P.insight+=3;break;
+    case 'page':P.pages+=2;break;
+  }
+}
 function applySamsara(){
-  if(!P||P.mode!=='iron')return;
+  if(!P)return;
   var m=samsaraMeta(),sam=m.samsara;
-  P.reincarnation=(sam.lives||0)+1;
-  P.samsaraBoons=(sam.boons||[]).slice();
+  var livesKey=P.mode==='iron'?'lives':'openLives';
+  var boonsKey=P.mode==='iron'?'boons':'openBoons';
+  P.reincarnation=(sam[livesKey]||0)+1;
+  P.samsaraBoons=(sam[boonsKey]||[]).slice();
   for(var i=0;i<P.samsaraBoons.length;i++)applySamsaraBoon(P.samsaraBoons[i],true);
   if(P.samsaraBoons.length)setTimeout(function(){toast('第'+P.reincarnation+'世 · 前世遗泽 '+P.samsaraBoons.length+' 道');},820);
 }
@@ -4462,23 +4563,41 @@ function pickSamsaraChoices(){
   return pool.slice(0,3);
 }
 function openSamsara(){
-  if(!P||P.mode!=='iron')return;
+  if(!P)return;
+  var mode=P.mode==='iron'?'iron':'open';
   var st=state.deathStats||{};
   var day=st.day||state.day||1,kills=st.kills!==undefined?st.kills:(P.totalKills||0);
   var cleared=st.cleared!==undefined?st.cleared:Object.keys(state.clearedDungeons).length;
-  var base=1+Math.floor(day/12)+Math.floor(kills/12)+cleared+(P.rank||0);
-  var mult=P.ironTrial==='jue'?2:(P.ironTrial==='jian'?1.5:1);
+  var base=1+Math.floor(day/12)+Math.floor(kills/12)+cleared+(P.rank||0)+(P.militaryRank||0);
+  var mult=mode==='iron'?(P.ironTrial==='jue'?2:(P.ironTrial==='jian'?1.5:1)):1;
   var marks=clamp(Math.round(base*mult),1,15);
   var m=samsaraMeta(),sam=m.samsara;
-  sam.lives=(sam.lives||0)+1;
+  var livesKey=mode==='iron'?'lives':'openLives';
+  sam[livesKey]=(sam[livesKey]||0)+1;
   sam.marks=(sam.marks||0)+marks;
   sam.bestDay=Math.max(sam.bestDay||0,day);
   sam.bestRealm=Math.max(sam.bestRealm||0,st.realmId!==undefined?st.realmId:(P.realmId||0));
   m.samsara=sam;writeMeta(m);
   var worthy=day>=2||kills>0||cleared>0;
-  state.samsara={marks:marks,total:sam.marks,choices:worthy?pickSamsaraChoices():[],chosen:null,worthy:worthy,lives:sam.lives,day:day,kills:kills,cleared:cleared,rank:P.rank||0};
+  state.samsara={mode:mode,marks:marks,total:sam.marks,choices:worthy?pickSamsaraChoices():[],chosen:null,worthy:worthy,lives:sam[livesKey],day:day,kills:kills,cleared:cleared,rank:P.rank||0,militaryRank:P.militaryRank||0};
   state.screen='samsara';
   render();
+}
+function confirmRebirth(){
+  if(!P||P.mode==='iron'){toast('一命自有劫数，不必在此转世');return;}
+  if(state.day<10){toast('此世尚浅，至少行至第十日，方可静心转世');return;}
+  openModal(
+    '<div class="modal-head"><div class="panel-title"><span class="pt-glyph">轮</span> 转世重修</div><button class="close-btn" id="rebirthNo">关闭</button></div>'+
+    '<div class="event-desc">君今第 '+state.day+' 天，文阶'+RANK_NAMES[P.rank||0]+'，武阶'+MIL_RANK_NAMES[P.militaryRank||0]+'。<br>转世之后，功名、门派、剧情与这一世的行囊皆归尘土；前世遗泽与轮回点留下。<br>来世可另择一条路：读书、习武、入仕、拜山，或只做一个过客。</div>'+
+    '<button class="option-btn gold" id="rebirthYes">入轮回 · 再世为人</button>'+
+    '<button class="option-btn" id="rebirthNo2">再留此世</button>'
+  );
+  $('#rebirthNo').onclick=closeModal;
+  $('#rebirthNo2').onclick=closeModal;
+  $('#rebirthYes').onclick=function(){
+    state.deathStats={day:state.day,realmId:P.realmId,mode:'open',cleared:Object.keys(state.clearedDungeons).length,npcs:Object.keys(state.npcs).filter(function(k){return state.npcs[k].recruited;}).length,kills:P.totalKills||0,reason:'转世'};
+    closeModal();openSamsara();
+  };
 }
 function renderSamsara(){
   var ss=state.samsara;
@@ -4495,13 +4614,13 @@ function renderSamsara(){
     '<div class="panel samsara-panel">'+
       '<div class="samsara-seal">輪</div>'+
       '<div class="result-title death">一世已尽 · 轮回未息</div>'+
-      '<div class="samsara-life">第 '+ss.lives+' 世 · 存活 '+ss.day+' 天 · 境界 '+getRealmObjNow().name+'<br>击败 '+ss.kills+' 人 · 探破秘境 '+ss.cleared+' 处 · 功名 '+RANK_NAMES[ss.rank||0]+'</div>'+
+      '<div class="samsara-life">第 '+ss.lives+' 世 · 存活 '+ss.day+' 天 · 境界 '+getRealmObjNow().name+'<br>击败 '+ss.kills+' 人 · 探破秘境 '+ss.cleared+' 处 · 文阶 '+RANK_NAMES[ss.rank||0]+' · 武阶 '+MIL_RANK_NAMES[ss.militaryRank||0]+'</div>'+
       '<div class="samsara-marks">此生结印 <b>+'+ss.marks+'</b> · 累计 <b>'+ss.total+'</b> · 已承前世遗泽 '+total+' 道</div>'+
       '<div class="samsara-sub">'+(ss.choices.length?'择一念，带入下世':'此生尚浅，魂魄未凝，无念可携')+'</div>'+
       '<div class="samsara-boons">'+(boons||'<div class="samsara-life" style="grid-column:1/-1">此世太短，尚不足以结成遗泽。再入轮回，从头走一遭。</div>')+'</div>'+
       '<div class="samsara-actions">'+
         (ss.choices.length?'<button class="big-btn blue" id="samsaraReroll" '+(ss.total<2?'disabled':'')+'>洗念 · 耗 2 印</button>':'')+
-        '<button class="big-btn gold" id="samsaraNext" '+(ss.choices.length&&!ss.chosen?'disabled':'')+'>再入轮回 · 第'+(ss.lives+1)+'世</button>'+
+        '<button class="big-btn gold" id="samsaraNext" '+(ss.choices.length&&!ss.chosen?'disabled':'')+'>'+(ss.mode==='iron'?'再入轮回 · 劫前准备':'再入轮回 · 第'+(ss.lives+1)+'世')+'</button>'+
         '<button class="big-btn blue" id="samsaraTitle">归于卷首</button>'+
       '</div>'+
       '<div class="result-text" style="margin-top:12px">「生者必灭，会者定离；唯有剑意，随念再来。」</div>'+
@@ -4518,29 +4637,40 @@ function renderSamsara(){
     renderSamsara();
   };
   $('#samsaraNext').onclick=function(){if(!ss.choices.length||ss.chosen)reincarnate();};
-  $('#samsaraTitle').onclick=function(){returnToTitle(true);};
+  $('#samsaraTitle').onclick=function(){returnToTitle(P&&P.mode==='iron');};
 }
 function reincarnate(){
   var ss=state.samsara;
   if(!ss||(ss.choices.length&&!ss.chosen))return;
+  var mode=(P&&P.mode==='iron')?'iron':'open';
   if(ss.chosen){
     var m=samsaraMeta(),sam=m.samsara;
-    sam.boons=(sam.boons||[]).concat([ss.chosen]);
+    var boonsKey=mode==='iron'?'boons':'openBoons';
+    sam[boonsKey]=(sam[boonsKey]||[]).concat([ss.chosen]);
     m.samsara=sam;writeMeta(m);
   }
   var talent=P.talent,trial=P.ironTrial,slot=currentSlot;
+  if(mode==='iron'){
+    clearSave(slot);
+    P=null;state=newState();
+    currentSlot=slot;newGameSlot=slot;newGameMode='iron';newGameTrial=trial;newGameBuys=[];startStep='prepare';
+    closeModal();render();
+    setTimeout(function(){toast('前世已结 · 可花轮回点备装，再入劫');},500);
+    return;
+  }
+  clearSave(slot);
   P=newPlayer();state=newState();
-  P.mode='iron';P.talent=talent;P.ironTrial=trial;
+  P.mode='open';P.talent=talent;
   currentSlot=slot;newGameSlot=slot;
   applyLegacy();applySamsara();
   state.visited.n1=true;state.weather=rollWeather();revealAround('n1');refreshDaily(true);state.energy=getMaxEnergy();
   state.flags.openingDone=true;
   openEvent({
-    title:'轮回 · 第'+P.reincarnation+'世',
-    text:'晨雾又起，仍是落霞镇口。你睁开眼，掌心还留着上一世剑锋的凉意。<br>'+(P.samsaraBoons.length?'识海深处，有几缕旧念不肯散去——那是你前世结下的因。':'前世太短，识海空空，只有一声未尽的剑鸣。')+'<br>远处有人自檐角翻下，笑问：「君面生得很，是来闯江湖的？」',
+    title:'转世 · 又见落霞',
+    text:'一梦醒来，又是落霞镇的清晨。街市、酒旗、檐下滴水，都与前世一般无二；只是你袖中多了一点旧年的温度。<br>'+(P.samsaraBoons.length?'识海里有几缕不肯散去的旧念——那是你前世结下的遗泽。':'前世如烟，识海空空；好在江湖还长，此世仍可重头。')+'<br>你可以再做一次选择：习武、读书、应举、入仕，或只做一个无名过客。',
     options:[
-      {label:'握紧这双手',fn:function(){return{text:'骨节分明，血气尚新。此世，还可再走一遭。'};}},
-      {label:'先看一眼天色',fn:function(){return{text:'天光初开，云薄如纸。江湖仍在，故人未识。'};}}
+      {label:'推开窗，看这一世的天',fn:function(){return{text:'天光正好。你忽然觉得，这一世可以走一条与前世不同的路。'};}},
+      {label:'先去镇口走一走',fn:function(){return{text:'镇口老槐还在，树下却没有等你的人。江湖重新开始。'};}}
     ]
   },'map');
 }
@@ -4577,12 +4707,12 @@ function newState(){
     },
     visited:{},nodeExploreCounts:{},collectedHerbDay:0,rarePity:0,cultureDay:0,
     bounties:[],rumors:[],roam:null,
-    rewardData:null,afterReward:null,deathStats:null,victoryMsg:'',isTrueEnd:false,immortalEnd:false,
+    rewardData:null,afterReward:null,deathStats:null,victoryMsg:'',isTrueEnd:false,immortalEnd:false,ironRun:null,
     breakthroughReady:false
   };
 }
 function initGame(){
-  newGameSlot=0;newGameMode='open';newGameTrial='jian';startStep='save';charTab='overview';
+  newGameSlot=0;newGameMode='open';newGameTrial='jian';newGameBuys=[];startStep='save';charTab='overview';
   P=newPlayer();
   state=newState();
   state.visited['n1']=true;
@@ -4610,6 +4740,7 @@ function recordMeta(kind){
   if(kind==='true')m.trueWins=(m.trueWins||0)+1;
   if(kind==='immortal')m.immortalWins=(m.immortalWins||0)+1;
   if(P&&P.sixYuan)m.sixYuan=true;
+  if(P&&P.wenwu)m.wenwu=true;
   m.lastDay=state?state.day:m.lastDay;
   writeMeta(m);
 }
@@ -4629,7 +4760,7 @@ function applyLegacy(){
 var LEGACY_SAVE_KEY='jianghu_xuanji_save_v1';
 var SAVE_SLOTS=3;
 var SLOT_NAMES=['一','二','三'];
-var currentSlot=1,newGameSlot=0,newGameMode='open',newGameTrial='jian',startStep='save';
+var currentSlot=1,newGameSlot=0,newGameMode='open',newGameTrial='jian',startStep='save',newGameBuys=[];
 var saveTimer=null;
 function slotKey(i){return SAVE_PREFIX+i;}
 function slotLabel(i){return '卷'+(SLOT_NAMES[i-1]||i);}
@@ -4680,7 +4811,7 @@ function saveSummary(d){
   return {
     realm:(REALMS[p.realmId]||REALMS[0]).name,day:st.day||1,
     loc:node?node.name:'江湖',
-    mode:(p.mode==='iron'?('一命'+(p.reincarnation>1?' · 第'+p.reincarnation+'世':'')):'半开放'),iron:p.mode==='iron',
+    mode:(p.mode==='iron'?('一命'+(p.reincarnation>1?' · 第'+p.reincarnation+'世':'')):('半开放'+(p.reincarnation>1?' · 第'+p.reincarnation+'世':''))),iron:p.mode==='iron',
     time:(d&&d.updatedAt)?new Date(d.updatedAt).toLocaleString('zh-CN',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}):''
   };
 }
@@ -4710,6 +4841,7 @@ function confirmReturnTitle(){
 function endIronLife(){
   if(!P||P.mode!=='iron')return;
   if(state.screen==='samsara'){toast('此世已结，择一念再入轮回');return;}
+  if(state.screen==='ironResult'||state.screen==='victory'||(state.ironRun&&state.ironRun.done)){returnToTitle(true);return;}
   if(state.screen==='battle'){toast('战中不能坐化，先了结此战');return;}
   recordMeta('ironDeath');
   clearSave(currentSlot);
@@ -4741,7 +4873,7 @@ function saveGame(slot,force){
       nodes:state.nodes.map(function(n){return {id:n.id,revealed:!!n.revealed,hidden:!!n.hidden};}),
       npcs:state.npcs,clearedDungeons:state.clearedDungeons,flags:state.flags,
       visited:state.visited,nodeExploreCounts:state.nodeExploreCounts,collectedHerbDay:state.collectedHerbDay,rarePity:state.rarePity||0,cultureDay:state.cultureDay||0,
-      bounties:state.bounties,rumors:state.rumors,roam:state.roam,talentChoices:state.talentChoices,isTrueEnd:!!state.isTrueEnd,immortalEnd:!!state.immortalEnd
+      bounties:state.bounties,rumors:state.rumors,roam:state.roam,ironRun:state.ironRun,talentChoices:state.talentChoices,isTrueEnd:!!state.isTrueEnd,immortalEnd:!!state.immortalEnd
     };
     localStorage.setItem(slotKey(target),JSON.stringify({v:2,P:P,st:st,updatedAt:Date.now()}));
     currentSlot=target;newGameSlot=target;
@@ -4764,7 +4896,9 @@ function loadGame(slot){
   if(!raw)return false;
   try{
     var baseP=newPlayer();
+    var hadCloud=raw.P.cloudTrial!==undefined;var oldCloudRank=raw.P.immortalRank;
     for(var k in baseP)if(raw.P[k]===undefined)raw.P[k]=baseP[k];
+    if(!hadCloud&&oldCloudRank)raw.P.cloudTrial=oldCloudRank;
     P=raw.P;
     state=newState();
     var s=raw.st;
@@ -4802,6 +4936,7 @@ function loadGame(slot){
     if(s.rumors)state.rumors=s.rumors;
     if(s.roam)state.roam=s.roam;
     if(!state.roam||state.roam.day!==state.day)state.roam=makeDailyRoam();
+    if(s.ironRun)state.ironRun=s.ironRun;
     if(s.talentChoices&&s.talentChoices.length)state.talentChoices=s.talentChoices;
     state.isTrueEnd=!!s.isTrueEnd;
     state.immortalEnd=!!s.immortalEnd;
@@ -5437,12 +5572,12 @@ function renderTopbar(){
     '<div class="char-box" id="charBox" role="button" tabindex="0" aria-label="人物详情">'+
       '<div class="avatar">'+svgAvatar('player')+'</div>'+
       '<div>'+
-        '<div class="char-name">无名剑客 <span class="realm-tag" style="border-color:'+r.color+';color:'+r.color+'">'+r.name+'</span> '+(P.points>0?'<span class="badge">+'+P.points+'点</span>':'')+'<span class="mode-tag '+(P.mode==='iron'?'iron':'open')+'">'+(P.mode==='iron'?'一命':'半开')+'</span>'+(P.mode==='iron'&&(P.reincarnation||1)>1?'<span class="samsara-tag">第'+(P.reincarnation)+'世</span>':'')+(P.sect?'<span class="sect-tag">'+SECT_DB[P.sect].name+' · '+sectRankName()+'</span>':'')+'</div>'+
+        '<div class="char-name">无名剑客 <span class="realm-tag" style="border-color:'+r.color+';color:'+r.color+'">'+r.name+'</span> '+(P.points>0?'<span class="badge">+'+P.points+'点</span>':'')+'<span class="mode-tag '+(P.mode==='iron'?'iron':'open')+'">'+(P.mode==='iron'?'一命':'半开')+'</span>'+((P.reincarnation||1)>1?'<span class="samsara-tag">第'+(P.reincarnation)+'世</span>':'')+(P.sect?'<span class="sect-tag">'+SECT_DB[P.sect].name+' · '+sectRankName()+'</span>':'')+'</div>'+
         '<div class="char-sub">攻 '+s.atk+' · 防 '+s.def+' · 速 '+s.spd+' · 暴 '+s.crit+' · 银 '+P.gold+' · <span class="'+fameCls+'">'+fameTxt+'</span></div>'+
       '</div>'+
     '</div>'+
     '<div class="bar-row">'+
-      '<span class="tb-time">第 '+state.day+' 天 · '+shichenName()+'</span>'+(state.layer==='immortal'?'<span class="layer-tag">云海</span>':'')+
+      '<span class="tb-time">第 '+state.day+' 天 · '+shichenName()+'</span><span class="term-tag" title="岁时节气">'+solarTermNow()+'</span>'+(state.layer==='immortal'?'<span class="layer-tag">云海</span>':'')+
       '<span class="weather-tag" title="'+esc(w.desc)+'"><i>天时</i><b>'+weatherGlyph(w.id)+'</b></span>'+
       '<span class="tb-hp"><span class="bar hp"><i style="width:'+hpPct+'%"></i></span>气血 '+Math.max(0,P.hp)+'/'+s.maxHp+'</span>'+
       '<span class="tb-mp"><span class="bar mp"><i style="width:'+mpPct+'%"></i></span>内力 '+P.mp+'/'+s.maxMp+'</span>'+
@@ -5480,6 +5615,7 @@ function render(){
   else if(sc==='local')renderLocalMap();
   else if(sc==='exam')renderExam();
   else if(sc==='samsara')renderSamsara();
+  else if(sc==='ironResult')renderIronResult();
   else if(sc==='event')renderEvent();
   else if(sc==='dungeon')renderDungeon();
   else if(sc==='battle'){if($('#battleCanvas'))updateBattleUI();else renderBattleDOM();}
@@ -5488,11 +5624,20 @@ function render(){
   else if(sc==='victory')renderVictory();
   renderFooter();
   if(toastEl.classList.contains('show'))positionToast();
-  if(sc==='map'){checkMilestones();maybeStoryEvent();if(state.screen==='map')scheduleSave();}
+  if(sc==='map'){checkMilestones();if(P&&P.mode==='iron')maybeIronStory();else maybeStoryEvent();if(state.screen==='map')scheduleSave();}
 }
 
 /* ================= 主线 / 羁绊剧情 ================= */
 function storyObjective(){
+  if(P&&P.mode==='iron'){
+    var ir=state.ironRun||{act:1,deadline:12};
+    var left=Math.max(0,(ir.deadline||12)-state.day);
+    if(ir.done)return '旧名已断，此世无憾。';
+    if(ir.omen||left<=0)return '劫期已满，追命客已至；入劫塔，做个了断。';
+    if(ir.act===1)return '劫期余 '+left+' 日；雨夜落霞，巷口有个旧人认出了你。';
+    if(ir.act===2)return '劫期余 '+left+' 日；旧名未死，半截断剑正等着你去取回。';
+    return '劫期余 '+left+' 日；旧名尽头，劫塔已在眼前。';
+  }
   if(state.layer==='immortal'){
     if(state.immortalEnd)return '天门已开，仙路在前。';
     if(Object.keys(state.clearedDungeons).indexOf('tianmen')>=0)return '太虚天门已破，仙路就在眼前。';
@@ -5512,6 +5657,7 @@ function storyObjective(){
 }
 function maybeStoryEvent(){
   if(!P||state.screen!=='map')return;
+  if(P.mode==='iron')return;
   if(state.isTrueEnd)return;
   var n=Object.keys(state.clearedDungeons).length;
   if(n>=1&&!state.flags.story1Done){
@@ -5539,6 +5685,173 @@ function maybeStoryEvent(){
     return;
   }
 }
+function pickIronUpgrades(){
+  var pool=IRON_UPGRADES.slice();
+  for(var i=pool.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=pool[i];pool[i]=pool[j];pool[j]=t;}
+  return pool.slice(0,3);
+}
+function openIronUpgrade(title,after){
+  var ch=pickIronUpgrades();
+  var opts=[];
+  for(var i=0;i<ch.length;i++){
+    (function(u){
+      opts.push({label:u.name+' · '+u.desc,fn:function(){
+        applyIronUpgrade(u.id);
+        return{text:'你于劫中得悟：'+u.name+'。'+u.desc};
+      }});
+    })(ch[i]);
+  }
+  openEvent({title:'劫中顿悟 · '+title,text:'刀锋暂歇，识海里却有一线清明。<br>生死之间，最容易看清自己。',options:opts},'map',after);
+}
+function ironTowerBattle(floor){
+  var foes;
+  if(floor<=1){
+    foes=[ironFoe('lost_swordsman',0.46,0.46,{name:'塔中 · 旧影'}),ironFoe('bandit_scar',0.40,0.42,{name:'塔中 · 刀客'})];
+  }else if(floor===2){
+    foes=[ironFoe('shadow_puppet',0.62,0.58,{name:'塔中 · 断念',elite:true})];
+  }else{
+    foes=[ironFoe('shadow_ghost',0.84,0.72,{name:'旧名 · 白衣客',boss:true})];
+  }
+  return{battle:foes,battleOpts:{canFlee:false,bg:floor>=3?'cliff':'wild',afterWin:function(){ironTowerCleared(floor);}}};
+}
+function startIronTower(floor){
+  var r=ironTowerBattle(floor);
+  startBattle(r.battle,r.battleOpts);
+}
+function ironTowerCleared(floor){
+  if(floor>=3){
+    openIronUpgrade('劫塔 · 顶层',function(){ironSettlement();});
+  }else{
+    openIronUpgrade('劫塔 · 第 '+floor+' 层',function(){setTimeout(function(){startIronTower(floor+1);},120);});
+  }
+}
+function ironSettlement(){
+  closeModal();
+  var ir=state.ironRun||{},ps=getStats();
+  var score=Math.max(0,((ir.deadline||12)-state.day)*10+40)+(P.totalKills||0)*6+(P.realmId||0)*20+Math.round(clamp(P.hp/ps.maxHp,0,1)*20);
+  var grade=score>=180?'S':score>=135?'A':score>=95?'B':'C';
+  var gain=3+Math.floor(score/40)+(P.ironTrial==='jue'?2:P.ironTrial==='jian'?1:0);
+  var m=samsaraMeta(),sam=m.samsara;
+  sam.marks=(sam.marks||0)+gain;
+  sam.ironBestScore=Math.max(sam.ironBestScore||0,score);
+  var grOrder={C:0,B:1,A:2,S:3};
+  if(!sam.ironBestGrade||grOrder[grade]>grOrder[sam.ironBestGrade])sam.ironBestGrade=grade;
+  m.samsara=sam;writeMeta(m);
+  ir.done=true;ir.act=5;state.ironRun=ir;
+  recordMeta('normal');
+  state.ironResult={score:score,grade:grade,gain:gain,day:state.day,kills:P.totalKills||0,realm:getRealmObjNow().name,hp:P.hp,maxHp:ps.maxHp,trial:P.ironTrial||'jian',best:sam.ironBestScore||score};
+  state.screen='ironResult';render();
+}
+function renderIronResult(){
+  var r=state.ironResult;
+  if(!r){state.screen='start';render();return;}
+  var total=(samsaraMeta().samsara.marks||0);
+  stageEl.innerHTML=
+    '<div class="panel samsara-panel">'+
+      '<div class="samsara-seal">劫</div>'+
+      '<div class="result-title">劫尽 · 旧名已断</div>'+
+      '<div class="samsara-life">此世第 '+r.day+' 天 · '+r.realm+' · 斩敌 '+r.kills+' 人 · 余血 '+Math.max(0,r.hp)+'/'+r.maxHp+'</div>'+
+      '<div class="samsara-marks">此劫评 <b>'+r.grade+'</b> · 劫分 <b>'+r.score+'</b> · 得轮回点 <b>+'+r.gain+'</b></div>'+
+      '<div class="samsara-life">现有轮回点 '+total+' · 此世最高劫分 '+r.best+'</div>'+
+      '<div class="result-text">白衣客的剑落在云海里。你终于想起自己的名字，却不再需要它。<br>从此江湖上少了一个无名剑客，多了一段无人知晓的旧事。</div>'+
+      '<div class="samsara-actions">'+
+        '<button class="big-btn gold" id="ironResultTitle">归去卷首 · 准备下一世</button>'+
+      '</div>'+
+    '</div>';
+  $('#ironResultTitle').onclick=function(){returnToTitle(true);};
+}
+function ironFoe(key,hpRatio,atkRatio,extra){
+  var ps=getStats();
+  var base=E_T[key]||E_T.lost_swordsman;
+  var hp=Math.max(55,Math.round(ps.maxHp*hpRatio));
+  var atk=Math.max(7,Math.round(ps.atk*atkRatio));
+  var def=Math.max(1,Math.round(ps.def*0.7));
+  var e=cloneEnemy(key,1,{
+    name:(extra&&extra.name)||base.name,
+    hp:hp,maxHp:hp,atk:atk,def:def,
+    realm:Math.min(6,(P.realmId||0)+1),
+    poiseMax:Math.round(hp*0.4),poise:Math.round(hp*0.4),
+    isElite:!!(extra&&extra.elite),isBoss:!!(extra&&extra.boss),
+    gold:[12,28]
+  });
+  if(extra){for(var k in extra)if(k!=='name')e[k]=extra[k];}
+  return e;
+}
+function ironStoryBattle(act){
+  var foe=act===1?ironFoe('lost_swordsman',0.56,0.56,{name:'旧名 · 蒙面客',elite:false})
+    :act===2?ironFoe('shadow_puppet',0.70,0.62,{name:'旧名 · 断剑客',elite:true})
+    :ironFoe('shadow_ghost',0.88,0.74,{name:'旧名 · 白衣客',boss:true});
+  return{battle:[foe],battleOpts:{canFlee:false,bg:act===3?'cliff':'wild',afterWin:function(){
+    var ir=state.ironRun||{act:1,done:false,deadline:12};
+    if(act>=3){
+      ir.done=true;ir.act=4;state.ironRun=ir;
+      P.insight+=4;P.pages+=3;P.fame+=12;
+      state.screen='map';render();showVictory(false);
+    }else{
+      openIronUpgrade('旧名 · 第 '+act+' 劫',function(){
+        ir.act=act+1;ir.waitDay=state.day;state.ironRun=ir;
+        P.insight+=2;P.pages+=1;P.gold+=30;
+        state.screen='map';render();toast('旧名 · 第 '+act+' 劫已过');
+      });
+    }
+  }}};
+}
+function maybeIronStory(){
+  if(!P||P.mode!=='iron'||state.screen!=='map')return;
+  if(!state.ironRun)state.ironRun={act:1,done:false,waitDay:0,deadline:12};
+  var ir=state.ironRun;
+  if(!ir.deadline)ir.deadline=12;
+  if(ir.done||ir.busy)return;
+  if(ir.waitDay&&state.day<=ir.waitDay)return;
+  if(state.day>=ir.deadline&&!ir.omen){
+    ir.omen=true;ir.busy=true;
+    openEvent({
+      title:'劫满 · 追命',
+      text:'劫期已满，天边压下一线黑云。<br>巷口、屋顶、桥头，同时响起脚步声。那个白衣客没有再来，来的是一整座城的旧账。<br>「无名，该还了。」',
+      options:[
+        {label:'迎劫入塔，做个了断',fn:function(){ir.busy=true;return ironTowerBattle(1);}}
+      ]
+    },'map');
+    return;
+  }
+  if(ir.act===1&&(P.totalKills>=1||state.day>=2)){
+    ir.busy=true;
+    openEvent({
+      title:'一命 · 旧名',
+      text:'雨夜，巷口撑伞的人终于抬起头。<br>「你果然还活着。」他声音很轻，像怕惊动旧年的亡灵，「当年那一剑，你忘了，我可没忘。」<br>伞沿下露出一截剑柄，缠着褪色的青麻。',
+      options:[
+        {label:'拔剑，认下旧名',fn:function(){ir.busy=false;return ironStoryBattle(1);}},
+        {label:'绕道而行',fn:function(){ir.busy=false;ir.waitDay=state.day;return{text:'你从巷口另一侧走过。他没有追，只在雨里站了很久。'};}}
+      ]
+    },'map');
+    return;
+  }
+  if(ir.act===2&&(P.totalKills>=4||state.day>=4)){
+    ir.busy=true;
+    openEvent({
+      title:'一命 · 断剑',
+      text:'酒肆里，一个卖酒的老者把半截断剑搁在桌上。<br>「有人托我交给一个使旧剑的人。」他顿了顿，「他还说，断剑重续之日，就是旧账两清之时。」<br>断口处新磨的锋，映着灯花。',
+      options:[
+        {label:'接剑，问他在何处',fn:function(){ir.busy=false;return ironStoryBattle(2);}},
+        {label:'不接，先饮一碗',fn:function(){ir.busy=false;ir.waitDay=state.day;return{text:'你把碗中酒饮尽。老者收起断剑，叹了口气。'};}}
+      ]
+    },'map');
+    return;
+  }
+  if(ir.act===3&&(P.totalKills>=7||state.day>=6)){
+    ir.busy=true;
+    openEvent({
+      title:'一命 · 劫塔',
+      text:'白衣客没有在崖上等你。他留了一座塔。<br>塔门无匾，只刻着三个字：「旧名尽」。<br>塔里传来三层脚步声，一层比一层近。',
+      options:[
+        {label:'推门入塔',fn:function(){ir.busy=true;return ironTowerBattle(1);}},
+        {label:'绕塔而过',fn:function(){ir.busy=false;ir.waitDay=state.day;return{text:'你从塔下走过。塔中风铃响了一声，像是在笑。'};}}
+      ]
+    },'map');
+    return;
+  }
+}
+
 var NPC_BOND={
   lu:{text:'未央卸尺，示君以背。其上刻一行小字，磨得只余半句。\n「先父渡水，一去不返。吾幼时常想，倘彼岸有桥……」\n她取刻刀，将那半句补全。原是《诗》中旧语，『谁谓河广？一苇杭之。』',result:'未央以木尺抵君腕间，授以顺水卸劲之法。防御 +2，心得 +2。',apply:function(){P.def+=2;P.insight+=2;}},
   heng:{text:'铜仪腹中藏一封未寄之书，纸上只写「汛前必归」。\n「吾昔掌历，计得日食分秒，便道世事皆可先知。谁料一场夜雨，误了故人归期。」\n衡星取火，照罢，又将信收好。',result:'一夜看尽星辰，君已能于动中见静。命中 +3，心得 +2。',apply:function(){P.hit+=3;P.insight+=2;}},
@@ -5794,7 +6107,7 @@ function startHeader(full){
 }
 function renderStart(){
   footerEl.innerHTML='';
-  if(startStep!=='save'&&startStep!=='mode'&&startStep!=='trial'&&startStep!=='talent')startStep='save';
+  if(startStep!=='save'&&startStep!=='mode'&&startStep!=='trial'&&startStep!=='prepare'&&startStep!=='talent')startStep='save';
   var html='<div class="panel title-panel">'+startHeader(startStep==='save');
   if(startStep==='save'){
     html+='<div class="start-section-title">择一卷江湖</div><div class="start-slots">';
@@ -5832,6 +6145,24 @@ function renderStart(){
       '<button class="mode-card" data-trial="jue"><span class="mode-glyph">绝</span><span class="mode-name">绝命</span><span class="mode-desc">敌手如狼似虎，唯快剑可生；轮回印 ×2。败者无葬身之地。</span></button>'+
     '</div>';
     html+='<div class="start-back" data-back="mode">← 重选模式</div>';
+  }else if(startStep==='prepare'){
+    var pm=samsaraMeta(),pts=pm.samsara.marks||0,spent=0;
+    for(var bj=0;bj<newGameBuys.length;bj++){var bp=IRON_PREP.filter(function(x){return x.id===newGameBuys[bj];})[0];if(bp)spent+=bp.cost;}
+    var avail=Math.max(0,pts-spent);
+    var trialName={you:'游侠',jian:'惊变',jue:'绝命'}[newGameTrial]||'惊变';
+    html+='<div class="start-step-label">'+slotLabel(newGameSlot)+' · 一命通关 · '+trialName+' · 入劫准备</div>';
+    html+='<div class="start-note">轮回点 '+pts+' · 可用 '+avail+'。劫前可备装；入劫之后，生死各安天命。'+(pm.samsara.ironBestGrade?'　最高劫评 '+pm.samsara.ironBestGrade+(pm.samsara.ironBestScore?' · 劫分 '+pm.samsara.ironBestScore:''):'')+'</div>';
+    html+='<div class="prep-grid">';
+    for(var pj=0;pj<IRON_PREP.length;pj++){
+      var pr=IRON_PREP[pj],pc=0;
+      for(var bk=0;bk<newGameBuys.length;bk++)if(newGameBuys[bk]===pr.id)pc++;
+      var canBuy=avail>=pr.cost;
+      html+='<button class="prep-card'+(canBuy?'':' off')+'" data-prep="'+pr.id+'" '+(canBuy?'':'disabled')+'>'+
+        '<b>'+pr.name+(pc?' ×'+pc:'')+'</b><span>'+pr.desc+'</span><em>耗 '+pr.cost+' 印</em></button>';
+    }
+    html+='</div>';
+    html+='<div class="start-back" data-back="trial">← 重择劫数</div>';
+    html+='<div class="prep-actions"><button class="big-btn gold" id="prepStart">踏入此世</button><button class="small-btn" id="prepClear">清空准备</button></div>';
   }else{
     html+='<div class="start-step-label">'+slotLabel(newGameSlot)+' · '+(newGameMode==='iron'?'一命通关':'半开放江湖')+'</div>';
     html+='<div class="menu-label">择一天赋 · 踏入江湖</div>';
@@ -5843,7 +6174,7 @@ function renderStart(){
         '<span class="talent-arrow">入</span>'+
       '</div>';
     }
-    html+='<div class="start-back" data-back="'+(newGameMode==='iron'?'trial':'mode')+'">← '+(newGameMode==='iron'?'重择劫数':'重选模式')+'</div>';
+    html+='<div class="start-back" data-back="'+(newGameMode==='iron'?'prepare':'mode')+'">← '+(newGameMode==='iron'?'回入劫准备':'重选模式')+'</div>';
     html+='<div class="title-foot">择路而行，落子无悔</div>';
   }
   html+='</div>';
@@ -5883,9 +6214,25 @@ function renderStart(){
   var trials=stageEl.querySelectorAll('[data-trial]');
   for(var tr1=0;tr1<trials.length;tr1++){
     (function(btn){
-      btn.onclick=function(){ newGameTrial=btn.getAttribute('data-trial');startStep='talent';renderStart(); };
+      btn.onclick=function(){ newGameTrial=btn.getAttribute('data-trial');newGameBuys=[];startStep='prepare';renderStart(); };
     })(trials[tr1]);
   }
+  var preps=stageEl.querySelectorAll('[data-prep]');
+  for(var pp=0;pp<preps.length;pp++){
+    (function(btn){
+      btn.onclick=function(){
+        var id=btn.getAttribute('data-prep'),it=null;
+        for(var z=0;z<IRON_PREP.length;z++)if(IRON_PREP[z].id===id)it=IRON_PREP[z];
+        if(!it)return;
+        var pm2=samsaraMeta(),pts2=pm2.samsara.marks||0,sp2=0;
+        for(var b2=0;b2<newGameBuys.length;b2++){var q2=IRON_PREP.filter(function(x){return x.id===newGameBuys[b2];})[0];if(q2)sp2+=q2.cost;}
+        if(pts2-sp2<it.cost)return;
+        newGameBuys.push(id);renderStart();
+      };
+    })(preps[pp]);
+  }
+  var pst=$('#prepStart');if(pst)pst.onclick=function(){startStep='talent';renderStart();};
+  var pcl=$('#prepClear');if(pcl)pcl.onclick=function(){newGameBuys=[];renderStart();};
   var backs=stageEl.querySelectorAll('[data-back]');
   for(var b1=0;b1<backs.length;b1++){
     (function(btn){
@@ -5915,10 +6262,22 @@ function startOverwriteConfirm(slot){
 }
 function startNewGameWithTalent(t,slot,mode){
   currentSlot=slot||1;newGameSlot=currentSlot;newGameMode=mode||'open';charTab='overview';
+  if(!P){
+    P=newPlayer();state=newState();
+    state.visited['n1']=true;state.weather=rollWeather();revealAround('n1');refreshDaily(true);state.energy=getMaxEnergy();
+  }
   P.mode=newGameMode;
   P.talent=t.id;
   if(P.mode==='iron'){
+    state.ironRun={act:1,done:false,waitDay:0,deadline:12};
     P.ironTrial=newGameTrial;
+    if(newGameBuys.length){
+      var gm=samsaraMeta(),gs=gm.samsara,cost=0;
+      for(var gb=0;gb<newGameBuys.length;gb++){var gp=IRON_PREP.filter(function(x){return x.id===newGameBuys[gb];})[0];if(gp)cost+=gp.cost;}
+      gs.marks=Math.max(0,(gs.marks||0)-cost);gm.samsara=gs;writeMeta(gm);
+      for(var ga=0;ga<newGameBuys.length;ga++)applyIronPrep(newGameBuys[ga]);
+      newGameBuys=[];
+    }
     if(newGameTrial==='you'){P.bag.potion=(P.bag.potion||0)+1;P.gold+=20;}
     if(newGameTrial==='jue'){P.bag.potion=1;P.atk+=1;P.spd+=1;}
   }
@@ -5933,6 +6292,17 @@ function startNewGameWithTalent(t,slot,mode){
 function openingEvent(){
   if(state.flags.openingDone)return;
   state.flags.openingDone=true;
+  if(P.mode==='iron'){
+    openEvent({
+      title:'一命 · 雨夜落霞',
+      text:'雨打落霞镇的青瓦，檐角滴水如更漏。<br>你没有名字，只有一柄旧剑。镇口卖伞的老翁看了你一眼，忽然道：「客官这身杀气，像是从很远的地方带回来的。」<br>远处巷口，有人撑伞而立，伞沿压得很低。',
+      options:[
+        {label:'按剑，走入雨中',fn:function(){return{text:'雨水顺着剑鞘流下。你听见自己的脚步，也听见巷口那人轻轻笑了一声。'};}},
+        {label:'先问老翁，此镇近况',fn:function(){return{text:'老翁摇头：「近来不太平。夜里有白衣人问路，问的都是一些不该问的旧事。」'};}}
+      ]
+    },'map');
+    return;
+  }
   openEvent({
     title:'落霞镇 · 启程',
     text:'落霞镇口，晨雾未散。\n一黄衣少年自檐角翻下，笑问：「君面生得很，是来闯江湖的？吾名阿翎，此镇之事，无有不知。」',
@@ -6412,7 +6782,7 @@ function dungeonLockLabel(key){
 
 function renderFooter(){
   var sc=state.screen;
-  if(!P||sc==='start'||sc==='event'||sc==='town'||sc==='interior'||sc==='local'||sc==='exam'||sc==='battle'||sc==='reward'||sc==='result'||sc==='victory'||sc==='samsara'){
+  if(!P||sc==='start'||sc==='event'||sc==='town'||sc==='interior'||sc==='local'||sc==='exam'||sc==='battle'||sc==='reward'||sc==='result'||sc==='victory'||sc==='samsara'||sc==='ironResult'){
     footerEl.innerHTML='';
     footerEl.style.display='none';
     return;
@@ -6448,18 +6818,21 @@ function renderFooter(){
     if(sectKey){
       if(!P.sect)btns+='<button class="fbtn gold" id="btnSectJoin">拜入'+SECT_DB[sectKey].name+'</button>';
       else if(P.sect===sectKey)btns+='<button class="fbtn gold" id="btnSect">门派 · '+sectRankName()+'</button>';
+      else btns+='<button class="fbtn" id="btnSectSwitch">转投'+SECT_DB[sectKey].name+'</button>';
       if(P.realmId>=6)btns+='<button class="fbtn gold" id="btnSectImmortal">门派仙缘</button>';
     }
     for(var i=0;i<npcsHere.length;i++){
       btns+='<button class="fbtn" data-npc="'+npcsHere[i].id+'">拜访 '+esc(npcsHere[i].name)+'</button>';
     }
     if(P.mode==='open')btns+='<button class="fbtn" id="btnWander">信步江湖</button>';
+    if(P.mode==='iron'&&state.ironRun&&!state.ironRun.done&&!state.ironRun.busy&&((state.ironRun.act||1)>=2||state.day>=6))btns+='<button class="fbtn gold" id="btnIronTower">入劫塔</button>';
     btns+='<button class="fbtn green" id="btnRest">歇息至次日</button>';
     var neigh=cur.links.map(function(id){var n=getNode(id);return n&&(!n.hidden||n.revealed)?n.name:'???';}).join('、');
     var roam=state.roam&&state.roam.day===state.day?getNode(state.roam.node):null;
     var roamTxt=roam?(state.roam.done?'今日风闻已应':'今日风闻 · '+roam.name):'';
+    var ironTxt=P.mode==='iron'&&state.ironRun?(' · 劫期 '+Math.min(state.day,state.ironRun.deadline||12)+'/'+(state.ironRun.deadline||12)):'';
     footerEl.innerHTML=
-      '<div class="footer-info"><span class="loc-mark">'+nodeGlyph(cur)+'</span><b>'+cur.name+'</b><span class="loc-desc">'+cur.desc+'</span><br><span class="loc-sub">相邻</span> '+neigh+(roamTxt?' <span class="roam-note">· '+roamTxt+'</span>':'')+'</div>'+
+      '<div class="footer-info"><span class="loc-mark">'+nodeGlyph(cur)+'</span><b>'+cur.name+'</b><span class="loc-desc">'+cur.desc+'</span><br><span class="loc-sub">相邻</span> '+neigh+(roamTxt?' <span class="roam-note">· '+roamTxt+'</span>':'')+(ironTxt?'<span class="iron-omen">'+ironTxt+'</span>':'')+'</div>'+
       '<div class="footer-actions">'+btns+'</div>';
     var bind=function(id,fn){var e=document.getElementById(id);if(e)e.onclick=fn;};
     bind('btnExplore',exploreCurrent);
@@ -6469,9 +6842,14 @@ function renderFooter(){
     bind('btnMarket',openMarket);
     bind('btnHerb',collectHerb);
     bind('btnSectJoin',function(){openSectJoin(SECT_NODE[cur.id]);});
+    bind('btnSectSwitch',function(){openSectJoin(SECT_NODE[cur.id]);});
     bind('btnSect',function(){openCharPanel('sect');});
     bind('btnSectImmortal',function(){openSectImmortal(SECT_NODE[cur.id]);});
     bind('btnWander',wanderOpenWorld);
+    bind('btnIronTower',function(){
+      var ir=state.ironRun;if(!ir||ir.done||ir.busy)return;
+      ir.busy=true;startIronTower(1);
+    });
     bind('btnRest',restUntilNextDay);
     var npcBtns=footerEl.querySelectorAll('[data-npc]');
     for(var j=0;j<npcBtns.length;j++){
@@ -7023,14 +7401,13 @@ var TOWN_MAPS={
     {id:'office',name:'衙署',icon:'榜',type:'bounty',x:6,y:1,act:'bounty',desc:'门前贴着海捕文书。'},
     {id:'gongyuan',name:'贡院',icon:'贡',type:'exam',x:3,y:3,act:'exam',desc:'朱门铜环，号舍深处传来翻卷声。'}
   ]},
-  n45:{name:'玄都仙京',sub:'云海仙朝，玉阶千级',spots:[
-    {id:'gate',name:'宫门',icon:'门',type:'gate',x:1,y:3,act:'gate',desc:'出京，回到云海。'},
-    {id:'office',name:'仙籍司',icon:'籍',type:'immortalOffice',x:2,y:2,act:'immortalOffice',desc:'玉册高悬，仙官录名。'},
-    {id:'trial',name:'云台',icon:'台',type:'immortalTrial',x:3,y:4,act:'immortalTrial',desc:'云台百丈，试仙之所。'},
-    {id:'pill',name:'丹房',icon:'丹',type:'immortalPill',x:4,y:2,act:'immortalPill',desc:'丹炉不熄，药香如雾。'},
-    {id:'sword',name:'剑阁',icon:'剑',type:'equip',x:5,y:4,act:'equip',desc:'仙家剑器，寒光如水。'},
-    {id:'market',name:'星市',icon:'市',type:'potion',x:6,y:2,act:'potion',desc:'星砂、灵药与旧法器并列。'},
-    {id:'bridge',name:'云桥',icon:'桥',type:'event',x:6,y:4,act:'event',arg:'immortalBridge',desc:'桥下无渊，远处有仙乐。'}
+  n45:{name:'云海仙墟',sub:'云海深处，偶有仙缘',spots:[
+    {id:'gate',name:'墟门',icon:'门',type:'gate',x:1,y:3,act:'gate',desc:'出墟，回到云海。'},
+    {id:'trial',name:'问心台',icon:'问',type:'immortalTrial',x:2,y:2,act:'immortalTrial',desc:'云台百丈，问心不问仙阶。'},
+    {id:'pill',name:'丹房',icon:'丹',type:'immortalPill',x:2,y:4,act:'immortalPill',desc:'一炉云火，偶得一丸。'},
+    {id:'sword',name:'剑阁',icon:'剑',type:'equip',x:5,y:2,act:'equip',desc:'旧剑无主，寒光如水。'},
+    {id:'market',name:'星市',icon:'市',type:'potion',x:5,y:4,act:'potion',desc:'星砂、灵药与旧法器并列。'},
+    {id:'bridge',name:'云桥',icon:'桥',type:'event',x:6,y:3,act:'event',arg:'immortalBridge',desc:'桥下无渊，远处有仙乐。'}
   ]},
   n38:{name:'蓬莱坊',sub:'云海浮岛上的仙家坊市',spots:[
     {id:'gate',name:'坊门',icon:'门',type:'gate',x:1,y:3,act:'gate',desc:'出坊，回到云海。'},
@@ -7415,13 +7792,38 @@ var DYNASTY={name:'大昭',era:'承平',year:3};
 var RANK_NAMES=['白身','秀才','举人','贡士','进士'];
 var OFFICE_NAMES=['布衣','廪生','候补县丞','候补知县','翰林编修'];
 var SALARY=[0,10,25,45,80];
+var MIL_RANK_NAMES=['白身','武生员','武举人','武贡士','武进士'];
+var MIL_OFFICE_NAMES=['布衣','团练教头','巡检','候补守备','都尉'];
+var MIL_SALARY=[0,12,30,55,95];
 var EXAM_LEVELS=[
   {id:'xian',name:'县试',stage:1,rank:0,needStage:0,fee:10,pass:60,first:90,qs:4,firstDay:3,every:15,window:3,secs:45,firstTitle:'县案首',desc:'县衙试帖，取中者入府试。'},
   {id:'fu',name:'府试',stage:2,rank:0,needStage:1,fee:20,pass:70,first:100,qs:4,firstDay:18,every:30,window:3,secs:50,firstTitle:'府案首',desc:'府城复试，第一名称府案首。'},
   {id:'yuan',name:'院试',stage:3,rank:1,needStage:2,fee:30,pass:80,first:110,qs:5,firstDay:33,every:45,window:4,secs:55,firstTitle:'案首',desc:'学政临院，取中者入泮为秀才。'},
   {id:'xiang',name:'乡试',stage:4,rank:2,needStage:3,fee:60,pass:95,first:130,qs:5,firstDay:48,every:60,window:4,secs:65,firstTitle:'解元',desc:'秋闱三场，取中者为举人，第一名称解元。'},
   {id:'hui',name:'会试',stage:5,rank:3,needStage:4,fee:120,pass:110,first:145,qs:6,firstDay:63,every:90,window:5,secs:75,firstTitle:'会元',desc:'春闱会试，取中者为贡士，第一名称会元。'},
-  {id:'dian',name:'殿试',stage:6,rank:4,needStage:5,fee:180,pass:125,first:160,qs:6,firstDay:78,every:120,window:5,secs:90,firstTitle:'状元',desc:'天子临轩，一甲第一名状元。'}
+  {id:'dian',name:'殿试',stage:6,rank:4,needStage:5,fee:180,pass:125,first:160,qs:6,firstDay:78,every:120,window:5,secs:90,firstTitle:'文状元',desc:'天子临轩，一甲第一名文状元。'}
+];
+var MIL_EXAM_LEVELS=[
+  {id:'w_xian',name:'县武试',stage:1,rank:0,needStage:0,fee:12,pass:60,first:90,qs:3,firstDay:6,every:15,window:3,secs:40,firstTitle:'县武案首',foe:'bandit_scar',desc:'校场试弓马刀石，取中者入府武试。'},
+  {id:'w_fu',name:'府武试',stage:2,rank:0,needStage:1,fee:24,pass:70,first:100,qs:4,firstDay:21,every:30,window:3,secs:45,firstTitle:'府武案首',foe:'lost_swordsman',desc:'府城校场复试，步射、马射、刀石并试。'},
+  {id:'w_yuan',name:'院武试',stage:3,rank:1,needStage:2,fee:36,pass:80,first:110,qs:4,firstDay:36,every:45,window:4,secs:50,firstTitle:'武案首',foe:'vajra_monk',desc:'学政临场，取中者入泮为武生员。'},
+  {id:'w_xiang',name:'乡武试',stage:4,rank:2,needStage:3,fee:70,pass:95,first:130,qs:5,firstDay:51,every:60,window:4,secs:60,firstTitle:'武解元',foe:'huashan_swordsman',desc:'秋闱武科，取中者为武举人，第一名称武解元。'},
+  {id:'w_hui',name:'会武试',stage:5,rank:3,needStage:4,fee:130,pass:110,first:145,qs:6,firstDay:66,every:90,window:5,secs:70,firstTitle:'武会元',foe:'shaolin_elder',desc:'春闱武科，取中者为武贡士，第一名称武会元。'},
+  {id:'w_dian',name:'殿武试',stage:6,rank:4,needStage:5,fee:190,pass:125,first:160,qs:6,firstDay:81,every:120,window:5,secs:80,firstTitle:'武状元',foe:'yue_buqun',desc:'天子临轩，校场决胜，一甲第一名称武状元。'}
+];
+var MIL_QUESTION_BANK=[
+  {q:'「知彼知己，百战不殆」出自何书？',o:['《孙子兵法》','《吴子》','《六韬》','《司马法》'],a:0,n:'《孙子兵法·谋攻篇》。'},
+  {q:'「不战而屈人之兵」下一句是？',o:['善之善者也','攻其无备','全国为上','以逸待劳'],a:0,n:'《孙子兵法·谋攻篇》。'},
+  {q:'「兵者，国之大事，死生之地」下一句是？',o:['存亡之道，不可不察也','攻守之机，不可不审也','胜败之数，不可不察也','安危之本，不可不慎也'],a:0,n:'《孙子兵法·始计篇》。'},
+  {q:'「攻其无备，出其不意」出自何书？',o:['《孙子兵法》','《尉缭子》','《三略》','《李卫公问对》'],a:0,n:'《孙子兵法·始计篇》。'},
+  {q:'「投之亡地然后存」下一句是？',o:['陷之死地然后生','置之死地而后生','困之绝地而后存','逼之险地而后安'],a:0,n:'《孙子兵法·九地篇》。'},
+  {q:'「内修文德，外治武备」出自何书？',o:['《吴子》','《孙子兵法》','《六韬》','《司马法》'],a:0,n:'《吴子·图国》。'},
+  {q:'「国虽大，好战必亡」下一句是？',o:['天下虽安，忘战必危','兵虽强，轻用必败','民虽众，失道必散','地虽广，无备必失'],a:0,n:'《司马法·仁本》。'},
+  {q:'「全胜不斗，大兵无创」出自何书？',o:['《六韬》','《三略》','《吴子》','《尉缭子》'],a:0,n:'《六韬·武韬》。'},
+  {q:'「兵者，以武为植，以文为种」出自何书？',o:['《尉缭子》','《司马法》','《孙子兵法》','《三略》'],a:0,n:'《尉缭子·兵令上》。'},
+  {q:'「柔能制刚，弱能制强」出自何书？',o:['《三略》','《老子》','《庄子》','《六韬》'],a:0,n:'《三略·上略》。'},
+  {q:'「师出以律，否臧凶」出自何书？',o:['《周易》','《尚书》','《诗经》','《春秋》'],a:0,n:'《周易·师卦》。'},
+  {q:'「足食，足兵，民信之矣」出自何书？',o:['《论语》','《孟子》','《荀子》','《管子》'],a:0,n:'《论语·颜渊》。'}
 ];
 function stageToRank(stage){return stage>=6?4:stage>=5?3:stage>=4?2:stage>=3?1:0;}
 var QUESTION_BANK=[
@@ -7449,11 +7851,24 @@ function examStageNow(){
 function examBonus(){
   return Math.min(60,P.learning*2+artLevel('shu')*3+artLevel('shi')*2);
 }
+function milStageNow(){return P.militaryStage||0;}
+function stageToMilRank(stage){return stage>=6?4:stage>=5?3:stage>=4?2:stage>=3?1:0;}
+function milBonus(){
+  var st=getStats();
+  return Math.min(60,Math.floor(st.atk/3)+Math.floor(st.def/4)+artLevel('qi')*2+Math.floor((P.learning||0)/2));
+}
+function milFirstCount(){return P.militaryFirsts||0;}
+function mixQuestion(item){
+  var opts=item.o.slice(),correct=opts[item.a];
+  for(var i=opts.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=opts[i];opts[i]=opts[j];opts[j]=t;}
+  return{q:item.q,o:opts,a:opts.indexOf(correct),n:item.n};
+}
 function ensureExamCalendar(){
   if(!P)return;
   if(!P.examNext||typeof P.examNext!=='object')P.examNext={};
-  for(var i=0;i<EXAM_LEVELS.length;i++){
-    var e=EXAM_LEVELS[i];
+  var all=EXAM_LEVELS.concat(MIL_EXAM_LEVELS);
+  for(var i=0;i<all.length;i++){
+    var e=all[i];
     if(typeof P.examNext[e.id]!=='number')P.examNext[e.id]=e.firstDay||1;
   }
 }
@@ -7471,9 +7886,11 @@ function examDue(e){
 }
 function examFirstCount(){return P.examFirsts||0;
 }
-function openExam(){
+function openExam(track){
+  if(P&&P.mode==='iron'){toast('一命快意，不赴科场；若问功名，且入半开放江湖');return;}
   clearExamClock();
   state.exam=null;
+  state.examTrack=track==='mil'?'mil':'civil';
   state.screen='exam';
   closeModal();
   render();playSceneTransition('scroll');
@@ -7482,6 +7899,7 @@ function startExam(levelId){
   var ev=null;
   for(var i=0;i<EXAM_LEVELS.length;i++)if(EXAM_LEVELS[i].id===levelId)ev=EXAM_LEVELS[i];
   if(!ev)return;
+  if(P.mode==='iron'){toast('一命快意，不赴科场');return;}
   var stage=examStageNow();
   if(stage<ev.needStage){toast('尚需先过'+EXAM_LEVELS[ev.needStage-1].name);return;}
   if(stage>=ev.stage){toast('此科已过，可赴更高一场');return;}
@@ -7490,10 +7908,50 @@ function startExam(levelId){
   if(P.gold<ev.fee){toast('盘缠不足，需 '+ev.fee+' 两');return;}
   P.gold-=ev.fee;P.lastExamDay=state.day;
   P.examNext[ev.id]=win.next+ev.every;
-  var pool=QUESTION_BANK.slice();
+  state.examTrack='civil';
+  var pool=QUESTION_BANK.map(mixQuestion);
   for(var j=pool.length-1;j>0;j--){var k=Math.floor(Math.random()*(j+1));var t=pool[j];pool[j]=pool[k];pool[k]=t;}
   var count=ev.qs||5;
-  state.exam={level:ev,qs:pool.slice(0,count),idx:0,correct:0,score:0,answered:false,chosen:-1,done:false,passed:false,timedOut:false,deadline:Date.now()+ev.secs*1000};
+  state.exam={track:'civil',level:ev,qs:pool.slice(0,count),idx:0,correct:0,score:0,answered:false,chosen:-1,done:false,passed:false,timedOut:false,deadline:Date.now()+ev.secs*1000};
+  render();
+  startExamClock(state.exam);
+}
+function startMilExam(levelId){
+  var ev=null;
+  for(var i=0;i<MIL_EXAM_LEVELS.length;i++)if(MIL_EXAM_LEVELS[i].id===levelId)ev=MIL_EXAM_LEVELS[i];
+  if(!ev)return;
+  if(P.mode==='iron'){toast('一命快意，不赴科场；武举只在校场，不在黄泉路上');return;}
+  var stage=milStageNow();
+  if(stage<ev.needStage){toast('尚需先过'+MIL_EXAM_LEVELS[ev.needStage-1].name);return;}
+  if(stage>=ev.stage){toast('此科已过，可赴更高一场');return;}
+  var win=examWindow(ev);
+  if(!win.open){toast('本科尚未开科，尚余 '+win.days+' 日');return;}
+  if(P.gold<ev.fee){toast('盘缠不足，需 '+ev.fee+' 两');return;}
+  P.gold-=ev.fee;P.lastExamDay=state.day;
+  P.examNext[ev.id]=win.next+ev.every;
+  state.examTrack='mil';
+  var ps=getStats();
+  var foeHp=Math.max(60,Math.round(ps.maxHp*(0.52+ev.stage*0.045)));
+  var foeAtk=Math.max(8,Math.round(ps.atk*(0.52+ev.stage*0.045)));
+  var foeDef=Math.max(1,Math.round(ps.def*0.7));
+  var base=E_T[ev.foe]||E_T.bandit_scar;
+  var foe=cloneEnemy(ev.foe||'bandit_scar',1,{
+    name:'武举校尉 · '+ev.name,
+    hp:foeHp,maxHp:foeHp,atk:foeAtk,def:foeDef,
+    realm:Math.min(6,Math.floor(ev.stage/2)+1),
+    poiseMax:Math.round(foeHp*0.4),poise:Math.round(foeHp*0.4),
+    isElite:ev.stage>=4,isBoss:ev.stage>=6,
+    gold:[8+ev.stage*4,18+ev.stage*8]
+  });
+  closeModal();
+  startBattle([foe],{canFlee:false,bg:'town',nonLethal:true,examLevel:ev,afterWin:function(){openMilQuiz(ev);}});
+}
+function openMilQuiz(ev){
+  var pool=MIL_QUESTION_BANK.map(mixQuestion);
+  for(var j=pool.length-1;j>0;j--){var k=Math.floor(Math.random()*(j+1));var t=pool[j];pool[j]=pool[k];pool[k]=t;}
+  state.examTrack='mil';
+  state.exam={track:'mil',level:ev,qs:pool.slice(0,ev.qs||3),idx:0,correct:0,score:0,answered:false,chosen:-1,done:false,passed:false,timedOut:false,deadline:Date.now()+ev.secs*1000};
+  state.screen='exam';
   render();
   startExamClock(state.exam);
 }
@@ -7551,10 +8009,32 @@ function nextExamQuestion(){
   render();
   startExamClock(ex);
 }
+function checkWenwu(){
+  if(P.wenZhuangyuan&&P.wuZhuangyuan&&!P.wenwu){
+    P.wenwu=true;P.fame+=50;P.lifeBonus=(P.lifeBonus||0)+10;P.spirit=(P.spirit||0)+3;
+    toast('文武双全 · 文状元兼武状元，大昭士林与军中皆传其名');
+  }
+}
 function finishExam(){
   clearExamClock();
   var ex=state.exam;
   if(!ex||ex.done)return;
+  if(ex.track==='mil'){
+    var mt=ex.score+milBonus();
+    ex.total=mt;ex.done=true;ex.passed=mt>=ex.level.pass;
+    if(ex.passed){
+      P.militaryStage=ex.level.stage;
+      P.militaryRank=stageToMilRank(ex.level.stage);
+      if(!P.militaryFirsts)P.militaryFirsts=0;
+      if(mt>=ex.level.first){P.militaryFirsts++;P.milFirst=ex.level.firstTitle||P.milFirst;state.flags['milFirst_'+ex.level.id]=true;}
+      if(P.militaryStage>=6&&mt>=ex.level.first)P.wuZhuangyuan=true;
+      var mg=[0,45,100,175,280][P.militaryRank]+ex.level.stage*12;
+      P.gold+=mg;P.pages+=Math.max(1,P.militaryRank);P.insight+=2+P.militaryRank;P.fame+=5+P.militaryRank*2;
+      if(P.militaryFirsts>=6&&!P.militarySix){P.militarySix=true;P.lifeBonus=(P.lifeBonus||0)+20;P.spirit=(P.spirit||0)+5;P.fame+=30;}
+      checkWenwu();checkBreakthrough();
+    }
+    render();return;
+  }
   var total=ex.score+examBonus();
   ex.total=total;ex.done=true;ex.passed=total>=ex.level.pass;
   if(ex.passed){
@@ -7562,11 +8042,11 @@ function finishExam(){
     P.rank=stageToRank(ex.level.stage);
     if(!P.examFirsts)P.examFirsts=0;
     if(ex.total>=ex.level.first){P.examFirsts++;P.examFirst=ex.level.firstTitle||P.examFirst;state.flags['examFirst_'+ex.level.id]=true;}
-    if(P.examStage>=6){P.immortalInvite=true;}
+    if(P.examStage>=6&&total>=ex.level.first)P.wenZhuangyuan=true;
     var g=[0,40,90,160,260][P.rank]+ex.level.stage*10;
     P.gold+=g;P.pages+=Math.max(1,P.rank);P.insight+=2+P.rank;P.fame+=4+P.rank*2;
     if(P.examFirsts>=6&&!P.sixYuan){P.sixYuan=true;P.lifeBonus=(P.lifeBonus||0)+20;P.spirit=(P.spirit||0)+5;P.fame+=30;}
-    checkBreakthrough();
+    checkWenwu();checkBreakthrough();
   }
   render();
 }
@@ -7577,69 +8057,104 @@ function leaveExam(){
   render();
 }
 function claimSalary(){
-  if(P.rank<=0){toast('尚无官身，领不得俸禄');return;}
+  if(P.mode==='iron'){toast('一命快意，不领人间俸禄');return;}
+  if(P.rank<=0){toast('尚无文官身，领不得文俸');return;}
   var due=7-(state.day-(P.salaryDay||0));
-  if(due>0&&P.salaryDay){toast('俸禄尚欠 '+due+' 日');return;}
+  if(due>0&&P.salaryDay){toast('文俸尚欠 '+due+' 日');return;}
   var g=SALARY[P.rank];
   P.gold+=g;P.salaryDay=state.day;
-  toast('支领俸禄 '+g+' 两（'+RANK_NAMES[P.rank]+'）');
+  toast('支领文俸 '+g+' 两（'+RANK_NAMES[P.rank]+'）');
+  render();
+}
+function claimMilitarySalary(){
+  if(P.mode==='iron'){toast('一命快意，不领人间俸禄');return;}
+  if(P.militaryRank<=0){toast('尚无武官身，领不得武俸');return;}
+  var due=7-(state.day-(P.militarySalaryDay||0));
+  if(due>0&&P.militarySalaryDay){toast('武俸尚欠 '+due+' 日');return;}
+  var g=MIL_SALARY[P.militaryRank];
+  P.gold+=g;P.militarySalaryDay=state.day;
+  toast('支领武俸 '+g+' 两（'+MIL_RANK_NAMES[P.militaryRank]+'）');
   render();
 }
 function renderExam(){
   var ex=state.exam;
-  var head='<div class="exam-head"><div class="exam-title"><b>贡院</b><span>'+DYNASTY.name+' · '+DYNASTY.era+DYNASTY.year+'年</span></div>'+
-    '<div class="exam-status">今第 '+state.day+' 日 · 功名 <b>'+RANK_NAMES[P.rank]+'</b> · 科场 '+examStageNow()+'/6 · 连中 '+examFirstCount()+' 元 · 文才 +'+examBonus()+'</div></div>';
+  var track=ex?(ex.track||'civil'):(state.examTrack||'civil');
+  var mil=track==='mil';
+  var levels=mil?MIL_EXAM_LEVELS:EXAM_LEVELS;
+  var stage=mil?milStageNow():examStageNow();
+  var rankNames=mil?MIL_RANK_NAMES:RANK_NAMES;
+  var curRank=mil?(P.militaryRank||0):(P.rank||0);
+  var firsts=mil?milFirstCount():examFirstCount();
+  var bonus=mil?milBonus():examBonus();
+  var head='<div class="exam-head"><div class="exam-title"><b>'+(mil?'校场 · 武举':'贡院 · 文举')+'</b><span>'+DYNASTY.name+' · '+DYNASTY.era+DYNASTY.year+'年</span></div>'+
+    '<div class="exam-status">今第 '+state.day+' 日 · '+(mil?'武阶':'功名')+' <b>'+rankNames[curRank]+'</b> · '+(mil?'武科':'科场')+' '+stage+'/6 · 连中 '+firsts+' 元 · '+(mil?'武略':'文才')+' +'+bonus+'</div></div>';
+  var tabs='<div class="exam-tabs"><button data-exam-track="civil" class="'+(mil?'':'on')+'">文举 · 贡院</button><button data-exam-track="mil" class="'+(mil?'on':'')+'">武举 · 校场</button></div>';
   if(!ex){
     var list='';
-    for(var i=0;i<EXAM_LEVELS.length;i++){
-      var e=EXAM_LEVELS[i];
-      var stage=examStageNow();
+    for(var i=0;i<levels.length;i++){
+      var e=levels[i];
       var win=examWindow(e);
-      var status=stage>=e.stage?'已过':(stage<e.needStage?'需先过'+EXAM_LEVELS[e.needStage-1].name:(win.open?'开科中 · 余'+win.left+'日':'尚余'+win.days+'日开科'));
-      list+='<div class="exam-row"><span class="er-name">'+e.name+'<small>'+(e.rank?'取'+RANK_NAMES[e.rank]:'过场')+'</small></span>'+
+      var status=stage>=e.stage?'已过':(stage<e.needStage?'需先过'+levels[e.needStage-1].name:(win.open?'开科中 · 余'+win.left+'日':'尚余'+win.days+'日开科'));
+      list+='<div class="exam-row"><span class="er-name">'+e.name+'<small>'+(e.rank?'取'+rankNames[e.rank]:'过场')+'</small></span>'+
         '<span class="er-desc">'+e.desc+'</span>'+
         '<span class="er-state">'+status+'</span>'+
-        '<button class="small-btn gold" data-exam="'+e.id+'" '+(stage<e.needStage||stage>=e.stage||!win.open||P.gold<e.fee?'disabled':'')+'>'+(win.open?'应考（'+e.fee+'两）':'候考 '+win.days+'日')+'</button></div>';
+        '<button class="small-btn gold" data-exam="'+e.id+'" data-track="'+(mil?'mil':'civil')+'" '+(stage<e.needStage||stage>=e.stage||!win.open||P.gold<e.fee?'disabled':'')+'>'+(win.open?'应考（'+e.fee+'两）':'候考 '+win.days+'日')+'</button></div>';
     }
-    stageEl.innerHTML='<div class="exam-wrap">'+head+
-      '<div class="exam-paper"><div class="exam-intro">三更灯火五更鸡，正是男儿读书时。\n大昭以文取士，按日开科：县试十五日一科，府试三十日一科，院试四十五日，乡试六十日，会试九十日，殿试一百二十日；每科开三至五日，逾期须候下科；未至开科，可回城歇息，逐日候之。君若无意功名，亦可只来听一听檐下铃声。</div>'+list+'</div>'+
-      '<div class="exam-foot"><button class="fbtn" id="examLeave">离开贡院</button></div></div>';
+    var intro=mil
+      ?'大昭武举，试以弓马刀石，兼问兵略。\n县武试十五日一科，府武试三十日，院武试四十五日，乡武试六十日，会武试九十日，殿武试一百二十日；每科开三至五日，逾期须候下科。\n未至开科，可回城歇息，逐日候之。武举不问出身，只问手中刀剑与胸中甲兵。'
+      :'三更灯火五更鸡，正是男儿读书时。\n大昭以文取士，按日开科：县试十五日一科，府试三十日一科，院试四十五日，乡试六十日，会试九十日，殿试一百二十日；每科开三至五日，逾期须候下科；未至开科，可回城歇息，逐日候之。君若无意功名，亦可只来听一听檐下铃声。';
+    stageEl.innerHTML='<div class="exam-wrap">'+head+tabs+
+      '<div class="exam-paper"><div class="exam-intro">'+intro+'</div>'+list+'</div>'+
+      '<div class="exam-foot"><button class="fbtn" id="examLeave">离开'+(mil?'校场':'贡院')+'</button></div></div>';
+    var tbs=stageEl.querySelectorAll('[data-exam-track]');
+    for(var tb=0;tb<tbs.length;tb++){(function(el){el.onclick=function(){openExam(el.getAttribute('data-exam-track'));};})(tbs[tb]);}
     var btns=stageEl.querySelectorAll('[data-exam]');
-    for(var b=0;b<btns.length;b++){(function(el){el.onclick=function(){startExam(el.getAttribute('data-exam'));};})(btns[b]);}
+    for(var b=0;b<btns.length;b++){(function(el){el.onclick=function(){
+      if(el.getAttribute('data-track')==='mil')startMilExam(el.getAttribute('data-exam'));
+      else startExam(el.getAttribute('data-exam'));
+    };})(btns[b]);}
     $('#examLeave').onclick=leaveExam;
     return;
   }
   if(ex.done){
     var pass=ex.passed;
     var first=pass&&ex.total>=ex.level.first;
-    var title=pass?(first?(ex.level.firstTitle||'第一'):'中第'):'落第';
+    var title=pass?(first?(ex.level.firstTitle||'第一'):'中第'):(ex.battleLost?'比武落败':'落第');
     var line=pass
-      ?(first?'唱名之声自丹墀上传下，满城皆闻。':(ex.level.stage>=6?'殿上传胪，君名在二甲之前。':'榜下人头攒动，你的名字在墨痕里发亮。'))
-      :'贡院门外的槐树又落了一层叶。';
+      ?(first?(mil?'校场旗落，三军喝彩，主考官亲递花红。':'唱名之声自丹墀上传下，满城皆闻。'):(ex.level.stage>=6?(mil?'殿前演武，君名列一甲。':'殿上传胪，君名在二甲之前。'):(mil?'校场尘埃落定，你的名字写进武榜。':'榜下人头攒动，你的名字在墨痕里发亮。')))
+      :(ex.battleLost?'校场之上，刀剑无眼；你抱拳退下，记下今日之败。':'贡院门外的槐树又落了一层叶。');
+    var rankName=rankNames[curRank];
+    var officeName=mil?MIL_OFFICE_NAMES[curRank]:OFFICE_NAMES[curRank];
+    var scoreLine=ex.battleLost?'校场比武未胜，未及兵略策问。':'答对 '+ex.correct+' / '+ex.qs.length+' 题 · 卷面 '+ex.score+' · '+(mil?'武略':'文才')+' +'+bonus+' · 总评 '+ex.total+'（取中须 '+ex.level.pass+'）';
+    var reward=pass
+      ?'赐'+rankName+'出身，授'+(officeName||'职')+'。银两、残页与心得已入行囊。'+(mil&&P.militaryStage>=6?'校场夺魁，武名已传于天下。':(!mil&&P.examStage>=6?'殿试登第，文名已传于天下。':''))
+      :(ex.battleLost?'养好伤势，来日再下场。':'温书再试，来日方长。');
+    var sixLine=mil?(P.militarySix?'<div class="er-reward">武科六元，校场传为佳话。寿元与仙缘俱增。</div>':''):(P.sixYuan?'<div class="er-reward">六元及第，士林传为佳话。寿元与仙缘俱增。</div>':'');
     stageEl.innerHTML='<div class="exam-wrap">'+head+
       '<div class="exam-paper exam-result '+(pass?'pass':'fail')+'">'+
         '<div class="er-title">'+title+'</div>'+
         '<div class="er-line">'+line+'</div>'+
-        '<div class="er-score">答对 '+ex.correct+' / '+ex.qs.length+' 题 · 卷面 '+ex.score+' · 文才 +'+examBonus()+' · 总评 '+ex.total+'（取中须 '+ex.level.pass+'）</div>'+
-        (pass?'<div class="er-reward">赐'+RANK_NAMES[P.rank]+'出身，授'+(OFFICE_NAMES[P.rank]||'职')+'。银两、残页与心得已入行囊。'+(P.examStage>=6?'朝廷另赐仙籍引，可往云海玄都一行。':'')+'</div>':'<div class="er-reward">温书再试，来日方长。</div>')+
-        (P.sixYuan?'<div class="er-reward">六元及第，士林传为佳话。寿元与仙缘俱增。</div>':'')+
+        '<div class="er-score">'+scoreLine+'</div>'+
+        (pass?'<div class="er-reward">'+reward+'</div>':'<div class="er-reward">'+reward+'</div>')+
+        sixLine+
       '</div>'+
-      '<div class="exam-foot"><button class="fbtn gold" id="examLeave">退出贡院</button>'+(pass&&P.rank<4?'<button class="fbtn green" id="examMore">再赴一科</button>':'')+'</div></div>';
+      '<div class="exam-foot"><button class="fbtn gold" id="examLeave">退出'+(mil?'校场':'贡院')+'</button>'+(pass&&curRank<4?'<button class="fbtn green" id="examMore">再赴一科</button>':'')+'</div></div>';
     $('#examLeave').onclick=leaveExam;
     var more=$('#examMore');if(more)more.onclick=function(){state.exam=null;render();};
     return;
   }
   var q=ex.qs[ex.idx];
+  if(!q){state.exam=null;render();return;}
   var opts='';
   for(var o=0;o<q.o.length;o++){
     var cls='exam-opt';
     if(ex.answered){if(o===q.a)cls+=' right';else if(o===ex.chosen)cls+=' wrong';}
     opts+='<button class="'+cls+'" data-opt="'+o+'" '+(ex.answered?'disabled':'')+'>'+String.fromCharCode(65+o)+'　'+q.o[o]+'</button>';
   }
-  var feedback=ex.answered?(ex.timedOut?'<div class="exam-note wrong">时辰已尽，此卷未及落笔。'+q.n+'</div>':'<div class="exam-note '+(ex.chosen===q.a?'right':'wrong')+'">'+(ex.chosen===q.a?'正解。':'错解，正解为 '+String.fromCharCode(65+q.a)+'。')+q.n+'</div>'):'<div class="exam-note">落笔前，先想一想。</div>';
+  var feedback=ex.answered?(ex.timedOut?'<div class="exam-note wrong">时辰已尽，此题未及落笔。'+q.n+'</div>':'<div class="exam-note '+(ex.chosen===q.a?'right':'wrong')+'">'+(ex.chosen===q.a?'正解。':'错解，正解为 '+String.fromCharCode(65+q.a)+'。')+q.n+'</div>'):'<div class="exam-note">'+(mil?'兵者，国之大事；落笔前，先观全局。':'落笔前，先想一想。')+'</div>';
   stageEl.innerHTML='<div class="exam-wrap">'+head+
     '<div class="exam-paper">'+
-      '<div class="exam-progress">第 '+(ex.idx+1)+' / '+ex.qs.length+' 题 · '+ex.level.name+'</div>'+
+      '<div class="exam-progress">第 '+(ex.idx+1)+' / '+ex.qs.length+' 题 · '+ex.level.name+(mil?' · 兵略策问':'')+'</div>'+
       (ex.answered?'':'<div class="exam-clock" id="examClock"><span class="ec-label">答题余时</span><span class="ec-bar"><i id="ecFill" style="width:100%"></i></span><b id="ecNum">'+(ex.level.secs||60)+'</b><span class="ec-hint">时尽则此题作废</span></div>')+
       '<div class="exam-q">'+q.q+'</div>'+
       '<div class="exam-opts">'+opts+'</div>'+feedback+
@@ -7650,7 +8165,6 @@ function renderExam(){
   var nx=$('#examNext');if(nx)nx.onclick=nextExamQuestion;
   var lv=$('#examLeave');if(lv)lv.onclick=leaveExam;
 }
-
 /* ================= 城中室内 ================= */
 var INTERIOR_DEFS={
   inn:{title:'客栈',sub:'一盏灯，半壶酒，江湖人歇脚处',theme:'inn',spots:[
@@ -7691,21 +8205,15 @@ var INTERIOR_DEFS={
     {id:'story',name:'说书',icon:'书',x:78,y:42,act:'rumor',line:'醒木一拍，满堂俱静。'},
     {id:'exit',name:'出门',icon:'门',x:50,y:92,act:'exit',line:'门外就是街市。'}
   ]},
-  immortalOffice:{title:'仙籍司',sub:'玉册注名，仙凡有别',theme:'immortal',spots:[
-    {id:'clerk',name:'仙籍官',icon:'籍',x:34,y:52,act:'registry',line:'「大昭殿试的仙籍引，可在本司注名。」'},
-    {id:'salary',name:'仙俸',icon:'俸',x:60,y:66,act:'immortalSalary',line:'玉盘里盛着星砂与清露。'},
-    {id:'book',name:'玉册',icon:'册',x:80,y:40,act:'talk',line:'玉册上列着历代飞升者的名讳，末尾留着一页空白。'},
-    {id:'exit',name:'出门',icon:'门',x:50,y:92,act:'exit',line:'门外就是仙京长街。'}
-  ]},
-  immortalTrial:{title:'云台',sub:'云海之上，试仙台',theme:'immortal',spots:[
-    {id:'stage',name:'试仙台',icon:'试',x:50,y:54,act:'trial',line:'台上刻着一行字：「心不摇，则云不散。」'},
+  immortalTrial:{title:'问心台',sub:'云海问心，不问仙阶',theme:'immortal',spots:[
+    {id:'stage',name:'问心台',icon:'问',x:50,y:54,act:'trial',line:'台上刻着一行字：「心不摇，则云不散。」'},
     {id:'cloud',name:'观云',icon:'云',x:78,y:70,act:'talk',line:'云海翻涌，远处有鹤影掠过。'},
-    {id:'exit',name:'出门',icon:'门',x:24,y:80,act:'exit',line:'回到仙京长街。'}
+    {id:'exit',name:'出门',icon:'门',x:24,y:80,act:'exit',line:'回到云海仙墟。'}
   ]},
-  immortalPill:{title:'丹房',sub:'九转丹炉，药香如雾',theme:'immortal',spots:[
+  immortalPill:{title:'丹房',sub:'云海丹火，偶得一炉',theme:'immortal',spots:[
     {id:'furnace',name:'丹炉',icon:'炉',x:34,y:56,act:'lifePill',line:'炉中一粒丹丸缓缓转动。'},
     {id:'shelf',name:'药架',icon:'架',x:72,y:46,act:'lifePill',line:'架上玉瓶成列，签上写着「延年」。'},
-    {id:'exit',name:'出门',icon:'门',x:50,y:92,act:'exit',line:'回到仙京长街。'}
+    {id:'exit',name:'出门',icon:'门',x:50,y:92,act:'exit',line:'回到云海仙墟。'}
   ]},
   heal:{title:'清修之所',sub:'一炷香，半日闲',theme:'temple',spots:[
     {id:'incense',name:'香炉',icon:'香',x:36,y:58,act:'heal',line:'香炉里青烟一线，直直上升。'},
@@ -7798,9 +8306,7 @@ function renderInterior(){
       if(sp.act==='salary'){claimSalary();return;}
       if(sp.act==='exam'){openExam();return;}
       if(sp.act==='heal'){townHeal();return;}
-      if(sp.act==='registry'){registerImmortal();return;}
-      if(sp.act==='immortalSalary'){immortalSalary();return;}
-      if(sp.act==='trial'){immortalTrial();return;}
+      if(sp.act==='trial'){cloudTrial();return;}
       if(sp.act==='lifePill'){lifePill();return;}
       if(sp.act==='wineShop'){openWineShop();return;}
     };
@@ -7809,26 +8315,12 @@ function renderInterior(){
   $('#interiorAtlas').onclick=function(){openAtlasOverview();};
 }
 
-function registerImmortal(){
-  if(P.immortalRank){toast('仙籍已注，玉册有名');return;}
-  if(!P.immortalInvite){toast('尚无仙籍引，需先于大昭殿试登第');return;}
-  if(P.realmId<6){toast('未至天人境，仙籍难注');return;}
-  P.immortalRank=1;P.lifeBonus=(P.lifeBonus||0)+30;P.spirit=(P.spirit||0)+5;P.fame+=10;P.immortalSalaryDay=0;
-  toast('仙籍已注，寿元 +30，仙缘 +5');render();
-}
-function immortalSalary(){
-  if(!P.immortalRank){toast('未注仙籍，领不得仙俸');return;}
-  var due=30-(state.day-(P.immortalSalaryDay||0));
-  if(due>0&&P.immortalSalaryDay){toast('仙俸尚欠 '+due+' 日');return;}
-  P.gold+=120;P.spirit=(P.spirit||0)+2;P.immortalSalaryDay=state.day;
-  toast('支领仙俸：银两 +120，仙缘 +2');render();
-}
-function immortalTrial(){
-  if(!P.immortalRank){toast('先注仙籍，方可试仙');return;}
-  if(P.immortalRank>=3){toast('仙阶已极，云台无试');return;}
-  startBattle([cloneEnemy('immortal_guard',1.15+0.1*P.immortalRank)],{canFlee:false,bg:'cliff',afterWin:function(){
-    P.immortalRank++;P.lifeBonus=(P.lifeBonus||0)+20;P.spirit=(P.spirit||0)+3;
-    state.screen='interior';render();toast('云台试过，仙阶 '+P.immortalRank+'，寿元 +20');
+function cloudTrial(){
+  if(P.realmId<6){toast('未至天人境，问心台不启');return;}
+  if((P.cloudTrial||0)>=3){toast('问心三问已过，云台无试');return;}
+  startBattle([cloneEnemy('immortal_guard',1.15+0.1*(P.cloudTrial||0))],{canFlee:false,bg:'cliff',afterWin:function(){
+    P.cloudTrial=(P.cloudTrial||0)+1;P.lifeBonus=(P.lifeBonus||0)+20;P.spirit=(P.spirit||0)+3;
+    state.screen='interior';render();toast('问心第 '+P.cloudTrial+' 问已过，寿元 +20，仙缘 +3');
   }});
 }
 function lifePill(){
@@ -7838,6 +8330,7 @@ function lifePill(){
 }
 var SECT_IMMORTAL={shaolin:'达摩洞',wudang:'紫霄崖',emei:'金顶云海',huashan:'思过崖',gaibang:'君山旧渡'};
 function openSectImmortal(key){
+  if(P&&P.mode==='iron'){toast('一命之中，仙缘也须放一放');return;}
   var d=SECT_DB[key];if(!d)return;
   var flag='sectImmortal_'+key+'_'+P.realmId;
   if(state.flags[flag]){toast('此境仙缘已过，待更高境界再来');return;}
@@ -8892,7 +9385,7 @@ function startBattle(enemies,opts){
     canFlee:opts.canFlee!==false,source:opts.source||'wild',
     isBoss:!!opts.isBoss,dungeonKey:opts.dungeonKey||null,
     dropBonus:!!opts.dropBonus,afterWin:opts.afterWin||null,
-    bg:opts.bg||'wild',allyActiveUid:null,
+    bg:opts.bg||'wild',allyActiveUid:null,nonLethal:!!opts.nonLethal,examLevel:opts.examLevel||null,
     token:battleToken
   };
   state.battle=b;
@@ -9334,13 +9827,26 @@ function finishTurnSequence(b,token){
 function safeUnlock(b){
   if(b&&state.battle===b&&!b.ended){b.busy=false;updateBattleUI();}
 }
+function nonLethalDefeat(b){
+  state.battle=null;P.hp=Math.max(1,P.hp||1);
+  if(b&&b.examLevel){
+    state.exam={track:'mil',level:b.examLevel,qs:[],idx:0,correct:0,score:0,total:0,done:true,passed:false,answered:false,chosen:-1,battleLost:true};
+    state.screen='exam';render();toast('校场落败，此科不取');
+  }else{
+    state.screen='map';render();
+  }
+}
 function checkBattleEnd(b){
   if(!b)return true;
   if(b.ended)return true;
   var any=false;
   for(var i=0;i<b.enemies.length;i++)if(b.enemies[i].alive){any=true;break;}
   if(!any){b.ended=true;clearBattleClock();winBattle(b);return true;}
-  if(P.hp<=0){b.ended=true;clearBattleClock();defeat();return true;}
+  if(P.hp<=0){
+    b.ended=true;clearBattleClock();
+    if(b.nonLethal){nonLethalDefeat(b);return true;}
+    defeat();return true;
+  }
   return false;
 }
 
@@ -9828,24 +10334,30 @@ function renderResult(){
         '存活 '+(st.day||state.day)+' 天 · 境界 '+getRealmObjNow().name+'\n'+
         '攻击 '+s.atk+' · 防御 '+s.def+' · 连击 '+s.combo.toFixed(0)+'% · 暴击 '+s.critRate.toFixed(0)+'%\n'+
         '击败敌人 '+(st.kills!==undefined?st.kills:P.totalKills)+' · 探破秘境 '+(st.cleared!==undefined?st.cleared:Object.keys(state.clearedDungeons).length)+' 个 · 同行 '+(st.npcs!==undefined?st.npcs:0)+' 人\n\n'+
-        (iron?'一命已尽，江湖再无你的传说。':'此身虽死，江湖仍有退路。')+'\n\n'+
+        (iron?'一命已尽，江湖再无你的传说。':'此身虽死，江湖仍有退路；可回卷，也可入轮回再世为人。')+'\n\n'+
         (aged?'「人生天地间，忽如远行客。」':(iron?'「风萧萧兮易水寒，壮士一去兮不复还。」':'「人固有一死，或重于泰山，或轻于鸿毛。」'))+
       '</div>'+
       (hasSave?'<button class="big-btn" id="loadDeathSave">回到最近留卷</button>':'')+
+      '<button class="big-btn gold" id="reincarnateBtn">入轮回 · 再世为人</button>'+
       '<button class="big-btn'+(hasSave?' blue':'')+'" id="restartBtn">重入江湖</button>'+
       '<button class="big-btn" id="resultTitleBtn">归于卷首</button>'+
     '</div>';
   var ldb=$('#loadDeathSave');
   if(ldb)ldb.onclick=function(){ if(!loadGame(deathSlot))toast('留卷读取失败'); };
   $('#restartBtn').onclick=initGame;
+  $('#reincarnateBtn').onclick=openSamsara;
   $('#resultTitleBtn').onclick=function(){returnToTitle(false);};
 }
 function showVictory(isTrue,immortal){
   recordMeta(immortal?'immortal':(isTrue?'true':'normal'));
+  var ironDone=P&&P.mode==='iron'&&state.ironRun&&state.ironRun.done;
+  if(ironDone){
+    state.victoryMsg='白衣客的剑落在云海里。你终于想起自己的名字，却不再需要它。<br>从此江湖上少了一个无名剑客，多了一段无人知晓的旧事。';
+  }
   state.screen='victory';
   state.isTrueEnd=!!isTrue;
   state.immortalEnd=!!immortal;
-  state.victoryMsg=immortal
+  if(!ironDone)state.victoryMsg=immortal
     ?'云海天门大开，仙乐自九霄而落。你将佩剑留在人间，踏光而去。'
     :(isTrue
       ?'血魔真身彻底消散，天地间仿佛清明了几分。你的名字，从此响彻江湖。'
@@ -9864,7 +10376,7 @@ function renderVictory(){
   stageEl.innerHTML=
     '<div class="panel">'+
       '<div class="result-seal">'+(immortal?'仙':'名')+'</div>'+
-      '<div class="result-title">'+(immortal?'羽化 · 登仙':(state.isTrueEnd?'传说 · 名扬天下':'名扬天下'))+'</div>'+
+      '<div class="result-title">'+(P.mode==='iron'&&state.ironRun&&state.ironRun.done?'一命 · 旧名已断':(immortal?'羽化 · 登仙':(state.isTrueEnd?'传说 · 名扬天下':'名扬天下')))+'</div>'+
       '<div class="result-text">'+
         state.victoryMsg+'\n\n'+
         '存活 '+state.day+' 天 · 境界 '+getRealmObjNow().name+'\n'+
@@ -9929,7 +10441,7 @@ function openCharPanel(tab){
     '<span class="tip" data-tip="可同行的江湖故人。" tabindex="0">同伴 '+bondCount+'/'+Object.keys(NPCS_DEF).length+'</span>'+
     '<span class="tip" data-tip="已探破的秘境。" tabindex="0">秘境 '+clearCount+'/'+Object.keys(DUNGEONS).length+'</span>'+
     (P.sect?'<span class="tip" data-tip="门派声望随秘境首领而增。" tabindex="0">门派 '+sectRankName()+'</span>':'')+
-    '<span class="tip" data-tip="大昭功名，可在贡院应考。" tabindex="0">功名 '+RANK_NAMES[P.rank]+'</span>'+
+    '<span class="tip" data-tip="大昭文、武两途，各记功名。" tabindex="0">文阶 '+RANK_NAMES[P.rank]+' · 武阶 '+MIL_RANK_NAMES[P.militaryRank||0]+'</span>'+
     '<span class="tip" data-tip="年岁渐长，寿元尽则此卷终；天人境后与修仙皆可增寿。" tabindex="0">寿元 '+P.age+'/'+getLifespan()+'</span>'+
   '</div>';
   var overview=realmProgress()+'<div class="event-desc" style="margin:2px 0 8px;color:#cfd5e4;font-size:12px">【江湖纪事】'+storyObjective()+'</div>'+counters;
@@ -9939,6 +10451,7 @@ function openCharPanel(tab){
     overview+='<div class="next-goal">江湖名望已传遍四方。</div>';
   }
   overview+='<div class="combat-summary">命中 '+s.hitRate.toFixed(0)+'% · 闪避 '+s.dodge.toFixed(0)+'% · 连击 '+s.combo.toFixed(0)+'% · 暴击 '+s.critRate.toFixed(0)+'% · 暴伤 '+s.critDmg.toFixed(0)+'% · 减伤 '+s.dmgReduce.toFixed(0)+'%</div>';
+  if(P.mode!=='iron')overview+='<button class="option-btn" id="charRebirth">入轮回 · 转世重修<span class="sub">保留前世遗泽与轮回点，重置功名、门派与这一世的行囊</span></button>';
   overview+='<div class="attr-grid">'+
     attrCard('攻击','atk',s.atk,'每点 +2 攻击')+
     attrCard('防御','def',s.def,'每点 +1 防御')+
@@ -10053,6 +10566,7 @@ function openCharPanel(tab){
     sect+='<div class="event-desc">'+sd.master+'：「'+sd.creed+'」\n'+sd.quote+'</div>';
     sect+='<div class="panel-sub">本门心法：'+SKILL_DB[sd.skill].name+' · '+sd.desc+'</div>';
     sect+='<div class="panel-sub">'+(sn!==null?'距下一阶尚需 '+(sn-fame)+' 点贡献。':'已列长老之位，门派声望已极。')+'</div>';
+    sect+='<button class="option-btn red" id="sectLeaveBtn">退出'+sd.name+' · 另投他门</button>';
   }else{
     sect+='<div class="panel-sub">尚未拜入师门。亲至少林、武当、峨眉、华山、丐帮山门，方可拜山。</div><div class="sect-grid">';
     var skList=Object.keys(SECT_DB);
@@ -10063,19 +10577,31 @@ function openCharPanel(tab){
     sect+='</div>';
   }
   sect+='</div>';
+  if(P.sectHistory&&P.sectHistory.length){
+    sect+='<div class="sub-title" style="margin-top:10px">旧日门墙</div>';
+    for(var shi=0;shi<P.sectHistory.length;shi++){
+      var sh=P.sectHistory[shi];
+      sect+='<div class="item-row"><span class="l">'+esc(sh.name)+' · '+esc(sh.rank)+'</span><span class="r">第 '+(sh.day||'?')+' 天退出</span></div>';
+    }
+  }
   html+='<div class="char-panel'+(charTab==='sect'?' active':'')+'" data-char-panel="sect">'+sect+'</div>';
 
   var office='<div class="sub-section"><div class="sub-title">仕途 · '+DYNASTY.name+' '+DYNASTY.era+'</div>'+
     '<div class="fame-strip">'+
-      '<span class="tip" data-tip="科举功名：县、府、院、乡、会、殿六场。" tabindex="0">功名 '+RANK_NAMES[P.rank]+'</span>'+
-      '<span class="tip" data-tip="连中六元：六场皆取第一。" tabindex="0">科场 '+examStageNow()+'/6 · 连中 '+examFirstCount()+' 元</span>'+
-      '<span class="tip" data-tip="中第后授官，可在衙署支领俸禄。" tabindex="0">官职 '+(OFFICE_NAMES[P.rank]||'布衣')+'</span>'+
-      '<span class="tip" data-tip="学识与书、诗二艺，可在考场助你发挥。" tabindex="0">学识 '+P.learning+'</span>'+
-      '<span class="tip" data-tip="每七日可领一次俸禄。" tabindex="0">俸禄 '+SALARY[P.rank]+' 两 / 七日</span>'+
+      '<span class="tip" data-tip="文举功名：县、府、院、乡、会、殿六场。" tabindex="0">文阶 '+RANK_NAMES[P.rank]+'</span>'+
+      '<span class="tip" data-tip="文举连中六元：六场皆取第一。" tabindex="0">文场 '+examStageNow()+'/6 · 连中 '+examFirstCount()+' 元</span>'+
+      '<span class="tip" data-tip="武举功名：县、府、院、乡、会、殿六场，先比武，再问兵略。" tabindex="0">武阶 '+MIL_RANK_NAMES[P.militaryRank||0]+'</span>'+
+      '<span class="tip" data-tip="武举连中六元：六场皆取第一。" tabindex="0">武场 '+milStageNow()+'/6 · 连中 '+milFirstCount()+' 元</span>'+
+      '<span class="tip" data-tip="中第后授官，可在衙署支领俸禄。" tabindex="0">文职 '+(OFFICE_NAMES[P.rank]||'布衣')+' · 武职 '+(MIL_OFFICE_NAMES[P.militaryRank||0]||'布衣')+'</span>'+
     '</div>'+
-    '<div class="event-desc">大昭以文取士，贡院设于长安、洛阳。若无意功名，也可在书院听讲、临帖、观碑，慢慢积些学识。\n「书中自有黄金屋，书中自有颜如玉。」此语虽旧，倒也实在。</div>'+
-    '<div class="panel-sub">文才加成：+'+examBonus()+'（学识与书、诗二艺）'+(P.salaryDay?' · 上次支俸：第 '+P.salaryDay+' 天':'')+'</div>'+
-    '<button class="option-btn gold" id="officeGoExam">赴贡院应试<span class="sub">长安、洛阳皆有贡院</span></button></div>';
+    '<div class="event-desc">大昭分文、武两途：文举以经义策论取士，武举以弓马刀石与兵略取士。\n文官治民，武官守土；一人可兼修文武，然功名各记、俸禄各领。\n「文武之道，一张一弛。」此语出自《礼记》，今日观之，仍是治世之理。</div>'+
+    '<div class="panel-sub">文才 +'+examBonus()+'（学识与书、诗二艺） · 武略 +'+milBonus()+'（攻防、棋艺与学识）'+(P.wenwu?' · <b style="color:#f0d078">文武双全</b>':'')+'</div>'+
+    '<div class="panel-sub">'+(P.salaryDay?'文俸上次支领：第 '+P.salaryDay+' 天':'文俸尚未支领')+' · '+(P.militarySalaryDay?'武俸上次支领：第 '+P.militarySalaryDay+' 天':'武俸尚未支领')+'</div>'+
+    '<button class="option-btn gold" id="officeGoExam">赴贡院应文举<span class="sub">长安、洛阳皆有贡院</span></button>'+
+    '<button class="option-btn green" id="officeGoMilExam">赴校场应武举<span class="sub">先胜校尉，再答兵略</span></button>'+
+    (P.rank>0?'<button class="option-btn" id="officeClaimCivil">领文俸 '+SALARY[P.rank]+' 两<span class="sub">每七日一次</span></button>':'')+
+    (P.militaryRank>0?'<button class="option-btn" id="officeClaimMil">领武俸 '+MIL_SALARY[P.militaryRank]+' 两<span class="sub">每七日一次</span></button>':'')+
+    '</div>';
   html+='<div class="char-panel'+(charTab==='office'?' active':'')+'" data-char-panel="office">'+office+'</div>';
 
   var people='<div class="sub-section"><div class="sub-title">江湖人物</div>';
@@ -10115,6 +10641,8 @@ function openCharPanel(tab){
     })(tabBtns[ti]);
   }
 
+  var slb=$('#sectLeaveBtn');if(slb)slb.onclick=openLeaveSect;
+  var crb=$('#charRebirth');if(crb)crb.onclick=confirmRebirth;
   var sectJoinBtns=modalRoot.querySelectorAll('[data-sect-join]');
   for(var sj=0;sj<sectJoinBtns.length;sj++){
     (function(btn){btn.onclick=function(){openSectJoin(btn.getAttribute('data-sect-join'));};})(sectJoinBtns[sj]);
@@ -10219,7 +10747,10 @@ function openCharPanel(tab){
   var comp=$('#btnComprehend');
   if(comp)comp.onclick=openComprehend;
   var cbb=$('#charBreakBtn');if(cbb)cbb.onclick=doBreakthrough;
-  var oge=$('#officeGoExam');if(oge)oge.onclick=function(){closeModal();openExam();};
+  var oge=$('#officeGoExam');if(oge)oge.onclick=function(){closeModal();openExam('civil');};
+  var ogm=$('#officeGoMilExam');if(ogm)ogm.onclick=function(){closeModal();openExam('mil');};
+  var occ=$('#officeClaimCivil');if(occ)occ.onclick=function(){claimSalary();openCharPanel('office');};
+  var ocm=$('#officeClaimMil');if(ocm)ocm.onclick=function(){claimMilitarySalary();openCharPanel('office');};
   var csb=$('#charSaveBtn');
   if(csb)csb.onclick=function(){openSavePanel('game');};
 }
