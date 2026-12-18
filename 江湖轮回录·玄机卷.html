@@ -1491,6 +1491,54 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #ffd28a;outline-
 .town-foot{position:absolute;left:14px;right:14px;bottom:10px;z-index:7;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
 @media(max-width:740px){#stage .town-wrap{min-height:420px}.town-title{left:8px;top:8px;padding:4px 8px;gap:6px}.town-title b{font-size:15px}.town-title span{display:none}.town-legend{display:none}.town-foot{left:8px;right:8px;bottom:8px;gap:5px;justify-content:center}.town-foot .fbtn{font-size:12px;padding:6px 8px}.ts-icon{width:40px}.ts-name{font-size:10px;padding:0 4px}.town-spot{gap:2px}}
 @media(max-height:520px){#stage .town-wrap{min-height:300px}.town-title span{display:none}}
+/* 贡院科举 */
+#stage .exam-wrap{position:relative;flex:1 1 auto;min-height:340px;overflow:auto;padding:clamp(10px,1.6vw,24px);background:radial-gradient(ellipse at 30% 12%,#24302c,#0a1618 70%);border:1px solid #c9aa6e44}
+.exam-head,.exam-paper,.exam-foot{flex:none}
+.exam-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.exam-title{display:flex;align-items:baseline;gap:12px}
+.exam-title b{font:600 clamp(22px,2.1vw,34px) var(--font-kai);color:#f3d99a;letter-spacing:.22em}
+.exam-title span{font:13px var(--font-kai);color:#9fb5a7;letter-spacing:.08em}
+.exam-status{font:13px var(--font-kai);color:#cbbf9f}
+.exam-status b{color:#ffe2a2}
+.exam-paper{max-width:880px;width:100%;margin:0 auto;background:linear-gradient(160deg,#1e2b27,#101c1c 70%);border:1px solid #c9aa6e66;box-shadow:inset 0 0 0 3px #08191a,inset 0 0 0 4px #c9aa6e22;padding:clamp(14px,2vw,30px)}
+.exam-intro{white-space:pre-line;color:#cfc3a4;line-height:1.95;margin-bottom:14px;font-family:var(--font-kai)}
+.exam-row{display:grid;grid-template-columns:92px minmax(0,1fr) 88px auto;gap:10px;align-items:center;border-bottom:1px dashed #c9aa6e33;padding:10px 4px}
+.exam-row:last-child{border-bottom:0}
+.er-name{font:600 17px var(--font-kai);color:#f0d9a4}
+.er-name small{display:block;font-weight:normal;font-size:11px;color:#8fa39a;letter-spacing:.04em}
+.er-desc{font-size:12px;color:#b6b29c;line-height:1.5}
+.er-state{font:12px var(--font-kai);color:#9fb5a7;text-align:right}
+.exam-progress{font:12px var(--font-kai);color:#9fb5a7;letter-spacing:.1em}
+.exam-q{font:500 clamp(19px,1.55vw,26px) var(--font-kai);color:#f6e7c2;line-height:1.9;margin:12px 0 18px}
+.exam-opts{display:grid;gap:8px}
+.exam-opt{text-align:left;padding:11px 14px;background:linear-gradient(120deg,#1b2f2b,#112324);border:1px solid #c9aa6e44;color:#e8dfc6;cursor:pointer;font:15px var(--font-kai);line-height:1.5;border-radius:2px}
+.exam-opt:hover:not(:disabled){border-color:#e6c684;background:#24403a}
+.exam-opt.right{border-color:#7fc0a0;background:#1f4a3d;color:#d6f2df}
+.exam-opt.wrong{border-color:#c06a5a;background:#4a2620;color:#f0c8bb}
+.exam-note{margin-top:12px;color:#b9ae95;line-height:1.7;font-size:13px}
+.exam-note.right{color:#a8e6c0}.exam-note.wrong{color:#e8a08a}
+.exam-foot{display:flex;gap:8px;justify-content:center;margin-top:12px;padding-top:4px;flex-wrap:wrap}
+.exam-result{text-align:center}
+.er-title{font:600 clamp(30px,3.4vw,48px) var(--font-kai);color:#f6d98e;letter-spacing:.32em;margin:8px 0}
+.exam-result.fail .er-title{color:#c98c78}
+.er-line{color:#cfc3a4;font-family:var(--font-kai);line-height:1.9;margin-bottom:10px}
+.er-score{color:#9fb5a7;font-size:13px;line-height:1.8}
+.er-reward{color:#e2c98c;font-family:var(--font-kai);margin-top:8px}
+/* 城中室内 */
+#stage .interior-wrap{position:relative;flex:1 1 auto;min-height:340px;overflow:hidden;border:1px solid #c9aa6e33;background:#100c09}
+.interior-svg{position:absolute;inset:0;width:100%;height:100%}
+.interior-head{position:absolute;left:14px;top:12px;z-index:4;display:flex;align-items:baseline;gap:10px;padding:5px 12px;background:#0b1f20dd;border:1px solid #c9aa6e55;font-family:var(--font-kai)}
+.interior-head b{font:600 clamp(17px,1.5vw,24px) var(--font-kai);color:#ffe6ae;letter-spacing:.14em}
+.interior-head span{font-size:12px;color:#a9b8a8}
+.interior-spot{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;cursor:pointer;z-index:5;font-family:var(--font-kai);padding:4px}
+.is-icon{width:clamp(42px,4.6vw,60px);aspect-ratio:1;border-radius:50%;border:1px solid #c8a96eaa;background:radial-gradient(circle at 34% 26%,#3a2f22,#1a1410 62%,#0c0907);display:flex;align-items:center;justify-content:center;font-size:clamp(18px,1.8vw,26px);color:#f0dfb5;box-shadow:0 0 0 2px #080604,inset 0 0 16px #000c,0 6px 14px #0009;transition:transform .18s,box-shadow .18s,border-color .18s}
+.is-name{font-size:clamp(11px,.9vw,14px);line-height:1.25;background:#0b1716e8;border:1px solid #c9ae7a7a;padding:1px 7px;color:#e8dcbb;white-space:nowrap;letter-spacing:.06em}
+.interior-spot:hover .is-icon,.interior-spot:focus-visible .is-icon{transform:translateY(-3px) scale(1.07);border-color:#ffd98e;box-shadow:0 0 0 2px #080604,0 0 22px #e8c07366,0 9px 18px #0009}
+.interior-spot:hover .is-name{color:#ffe9b8;border-color:#e8c073aa}
+.interior-hint{position:absolute;left:14px;right:14px;bottom:54px;z-index:4;font:13px var(--font-kai);color:#c9bda2;text-shadow:0 1px 3px #000;line-height:1.6}
+.interior-foot{position:absolute;right:14px;bottom:12px;z-index:6;display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:740px){#stage .interior-wrap,#stage .exam-wrap{min-height:420px}.interior-head{left:8px;top:8px;padding:4px 8px;gap:6px}.interior-head b{font-size:16px}.interior-head span{display:none}.interior-hint{left:8px;right:8px;bottom:48px;font-size:11px}.interior-foot{right:8px;bottom:8px;gap:5px}.interior-foot .fbtn{font-size:12px;padding:6px 8px}.is-icon{width:40px}.is-name{font-size:10px;padding:0 4px}.interior-spot{gap:2px}
+.exam-head{gap:6px}.exam-title b{font-size:20px}.exam-status{font-size:11px}.exam-paper{padding:12px 10px}.exam-row{grid-template-columns:74px minmax(0,1fr) auto;gap:6px}.er-desc{display:none}.er-name{font-size:15px}.exam-q{font-size:18px;line-height:1.75}.exam-opt{font-size:14px;padding:10px 10px}.exam-foot .fbtn{font-size:13px;padding:7px 10px}}
 </style>
 </head>
 <body>
@@ -4235,7 +4283,8 @@ function newPlayer(){
     pages:1,clues:[],weapon:null,armor:null,accessory:null,bagEquip:[],
     skills:{},activeSkills:[],arts:{qin:0,qi:0,shu:0,hua:0,cha:0,shi:0},talent:null,energyBonus:0,mode:'open',
     sect:null,sectFame:0,spirit:0,
-    totalKills:0,bossKills:0,fame:0,animAttack:0
+    totalKills:0,bossKills:0,fame:0,animAttack:0,
+    learning:0,rank:0,salaryDay:0,lastExamDay:0
   };
 }
 function newNpcs(){
@@ -5075,6 +5124,8 @@ function render(){
   if(sc==='start')renderStart();
   else if(sc==='map')renderMap();
   else if(sc==='town')renderTownMap();
+  else if(sc==='interior')renderInterior();
+  else if(sc==='exam')renderExam();
   else if(sc==='event')renderEvent();
   else if(sc==='dungeon')renderDungeon();
   else if(sc==='battle'){if($('#battleCanvas'))updateBattleUI();else renderBattleDOM();}
@@ -5976,7 +6027,7 @@ function dungeonLockLabel(key){
 
 function renderFooter(){
   var sc=state.screen;
-  if(!P||sc==='start'||sc==='event'||sc==='town'||sc==='battle'||sc==='reward'||sc==='result'||sc==='victory'){
+  if(!P||sc==='start'||sc==='event'||sc==='town'||sc==='interior'||sc==='exam'||sc==='battle'||sc==='reward'||sc==='result'||sc==='victory'){
     footerEl.innerHTML='';
     footerEl.style.display='none';
     return;
@@ -6505,6 +6556,7 @@ var TOWN_MAPS={
     {id:'potion',name:'药铺',icon:'药',type:'potion',x:5,y:2,act:'potion',desc:'药柜高到屋顶。'},
     {id:'equip',name:'铁铺',icon:'铁',type:'equip',x:5,y:3,act:'equip',desc:'砧声一下一下，火星四溅。'},
     {id:'office',name:'衙署',icon:'榜',type:'bounty',x:5,y:4,act:'bounty',desc:'门前榜文层层叠叠。'},
+    {id:'gongyuan',name:'贡院',icon:'贡',type:'exam',x:4,y:3,act:'exam',desc:'号舍成排，槐荫深重。'},
     {id:'well',name:'古井',icon:'井',type:'dungeon',x:3,y:5,act:'dungeon',arg:'changan_well',hidden:true,desc:'井口青苔深厚，井下似有风。'}
   ]},
   n24:{name:'襄阳城',sub:'南北通衢，城头烽火未熄',spots:[
@@ -6541,7 +6593,7 @@ var TOWN_MAPS={
     {id:'west',name:'西市',icon:'市',type:'equip',x:2,y:2,act:'equip',desc:'胡商云集，珍玩兵器皆有。'},
     {id:'east',name:'东市',icon:'药',type:'potion',x:2,y:4,act:'potion',desc:'药行林立，丸散膏丹俱全。'},
     {id:'academy',name:'长安书院',icon:'书',type:'scene',x:3,y:1,act:'scene',scene:{name:'长安书院',sub:'古槐夹道，书声琅琅',spots:[
-      {id:'hall',name:'讲堂',icon:'讲',type:'insight',desc:'讲堂空着，案上摊着一卷《春秋》。'},
+      {id:'hall',name:'讲堂',icon:'讲',type:'study',act:'study',desc:'讲堂空着，案上摊着一卷《春秋》。'},
       {id:'library',name:'藏书楼',icon:'藏',type:'skill',arg:'bizhen',art:'shu',need:2,desc:'楼中藏帖万卷，尘封已久。'},
       {id:'yard',name:'后院古槐',icon:'槐',type:'event',arg:'academy',desc:'古槐之下，埋着一只旧匣。'},
       {id:'back',name:'出门',icon:'返',type:'back',desc:'回到长安街市。'}
@@ -6555,7 +6607,8 @@ var TOWN_MAPS={
     ]},desc:'茶肆不大，却坐满了人。'},
     {id:'wine',name:'酒肆',icon:'酒',type:'rumor',x:5,y:4,act:'rumor',desc:'酒气冲天，消息也最多。'},
     {id:'well',name:'古井',icon:'井',type:'dungeon',x:6,y:3,act:'dungeon',arg:'changan_well',hidden:true,desc:'井栏上刻着旧朝年号。'},
-    {id:'office',name:'衙署',icon:'榜',type:'bounty',x:6,y:1,act:'bounty',desc:'门前贴着海捕文书。'}
+    {id:'office',name:'衙署',icon:'榜',type:'bounty',x:6,y:1,act:'bounty',desc:'门前贴着海捕文书。'},
+    {id:'gongyuan',name:'贡院',icon:'贡',type:'exam',x:3,y:3,act:'exam',desc:'朱门铜环，号舍深处传来翻卷声。'}
   ]},
   n38:{name:'蓬莱坊',sub:'云海浮岛上的仙家坊市',spots:[
     {id:'gate',name:'坊门',icon:'门',type:'gate',x:1,y:3,act:'gate',desc:'出坊，回到云海。'},
@@ -6713,6 +6766,7 @@ function townSpotAct(sp){
   var node=getNode(state.town.id);
   if(sp.scene){state.town.sub=sp.scene;render();return;}
   if(sp.hidden&&!state.flags['town_'+state.town.id+'_'+sp.id])return;
+  if(['inn','potion','equip','culture','bounty','heal'].indexOf(sp.type)>=0){openPlace(state.town.id,sp);return;}
   switch(sp.act||sp.type){
     case 'gate':townLeave();break;
     case 'back':townBackOne();break;
@@ -6727,12 +6781,14 @@ function townSpotAct(sp){
     case 'skill':townLearn(sp.arg,sp.art,sp.need);break;
     case 'pages':townBuyPages();break;
     case 'insight':if(P.gold<8){toast('银两不足');break;}P.gold-=8;P.insight+=1;checkBreakthrough();toast('静坐半日，心得 +1');render();break;
-    case 'art':if(P.gold<15){toast('银两不足');break;}P.gold-=15;gainArt(sp.arg,1);toast('雅艺精进');render();break;
+    case 'art':if(P.gold<15){toast('银两不足');break;}P.gold-=15;gainArt(sp.arg,1);if(sp.arg==='shu')P.learning+=1;toast('雅艺精进'+(sp.arg==='shu'?'，学识 +1':''));render();break;
     case 'battle':{
       startBattle([cloneEnemy('bandit',1),cloneEnemy('rogue',1)],{canFlee:true,bg:'wild',afterWin:function(){state.screen='town';render();toast('教头收招，抱拳道：「好身手。」');}});
       break;
     }
     case 'event':townEvent(sp.arg,node);break;
+    case 'exam':openExam();break;
+    case 'study':if(P.gold<8){toast('银两不足');break;}P.gold-=8;P.learning+=2;P.insight+=1;checkBreakthrough();toast('听讲半日，学识 +2，心得 +1');render();break;
     case 'explore':townExplore();break;
     default:toast('此处尚无可为');
   }
@@ -6758,13 +6814,44 @@ function renderTownMap(){
       lines+='<path d="'+d+'" fill="none" stroke="'+ROUTE_COLORS[li%ROUTE_COLORS.length]+'" stroke-width="1.5" stroke-dasharray="3 6" opacity=".45"/>';
     }
   }else{
-    var streetY=spy({x:1,y:3});
-    lines+='<path d="M 60 '+streetY+' H 940" fill="none" stroke="#d8bd7e" stroke-width="2.2" stroke-dasharray="10 5" opacity=".5"/>';
-    lines+='<path d="M 60 '+(streetY+4)+' H 940" fill="none" stroke="#0a1c1d" stroke-width="4" opacity=".35"/>';
-    for(var li2=0;li2<laid.length;li2++){
-      var sp0=laid[li2];
-      if(sp0.y===3)continue;
-      lines+='<path d="M '+spx(sp0)+' '+spy(sp0)+' V '+streetY+'" fill="none" stroke="'+ROUTE_COLORS[li2%ROUTE_COLORS.length]+'" stroke-width="1.5" stroke-dasharray="'+(li2%2?'2 6':'7 5')+'" opacity=".5"/>';
+    // 城墙之内，横街纵巷，各坊依街而列。
+    var rowN={},colN={};
+    for(var li0=0;li0<laid.length;li0++){
+      rowN[laid[li0].y]=(rowN[laid[li0].y]||0)+1;
+      colN[laid[li0].x]=(colN[laid[li0].x]||0)+1;
+    }
+    lines+='<rect x="58" y="62" width="884" height="524" fill="none" stroke="#c8a96e" stroke-width="2" stroke-dasharray="16 7" opacity=".20"/>';
+    lines+='<rect x="70" y="74" width="860" height="500" fill="none" stroke="#c8a96e" stroke-width="1" opacity=".10"/>';
+    [[58,62],[942,62],[58,586],[942,586]].forEach(function(p){
+      lines+='<rect x="'+(p[0]-9)+'" y="'+(p[1]-9)+'" width="18" height="18" fill="none" stroke="#c8a96e" stroke-width="1.6" opacity=".3"/>';
+    });
+    for(var yy in rowN){
+      if(rowN[yy]<2)continue;
+      var yline=spy({x:1,y:+yy});
+      lines+='<path d="M 72 '+yline+' H 928" fill="none" stroke="#c8a96e" stroke-width="1.8" stroke-dasharray="9 6" opacity=".28"/>';
+      lines+='<path d="M 72 '+(yline+3)+' H 928" fill="none" stroke="#07191a" stroke-width="3" opacity=".22"/>';
+    }
+    for(var xx in colN){
+      if(colN[xx]<2)continue;
+      var xline=spx({x:+xx,y:1});
+      lines+='<path d="M '+xline+' 76 V 572" fill="none" stroke="#c8a96e" stroke-width="1.6" stroke-dasharray="8 6" opacity=".22"/>';
+    }
+    for(var li3=0;li3<laid.length;li3++){
+      var sp0=laid[li3];
+      var col=ROUTE_COLORS[li3%ROUTE_COLORS.length];
+      var ox=spx(sp0),oy=spy(sp0);
+      if(rowN[sp0.y]>=2||colN[sp0.x]>=2)continue;
+      var nearY=spy({x:1,y:3});
+      lines+='<path d="M '+ox+' '+oy+' V '+nearY+'" fill="none" stroke="'+col+'" stroke-width="1.4" stroke-dasharray="2 6" opacity=".42"/>';
+    }
+    // 城墙望楼与街边树影
+    for(var d=0;d<7;d++){
+      var rx=110+d*122;
+      lines+='<path d="M '+rx+' 92 l14 -14 14 14 Z" fill="#3a2a1c" opacity=".45"/><rect x="'+(rx+5)+'" y="92" width="18" height="10" fill="#2a1d14" opacity=".5"/>';
+    }
+    for(var tr=0;tr<8;tr++){
+      var tx=92+tr*116,ty=568;
+      lines+='<path d="M '+tx+' '+ty+' l0 -18 M '+(tx-6)+' '+(ty-8)+' l6 -8 6 8 M '+(tx-5)+' '+(ty-15)+' l5 -7 5 7" stroke="#3c4b3a" stroke-width="2" fill="none" opacity=".5"/>';
     }
   }
   var grid='';
@@ -6802,6 +6889,306 @@ function renderTownMap(){
   $('#townExplore').onclick=townExplore;
   $('#townRest').onclick=restUntilNextDay;
   $('#townAtlas').onclick=function(){openAtlasOverview();};
+}
+
+/* ================= 大昭 · 科举与仕途 ================= */
+var DYNASTY={name:'大昭',era:'承平',year:3};
+var RANK_NAMES=['白身','秀才','举人','贡士','进士'];
+var OFFICE_NAMES=['布衣','廪生','候补县丞','候补知县','翰林编修'];
+var SALARY=[0,10,25,45,80];
+var EXAM_LEVELS=[
+  {id:'tong',name:'童试',rank:1,needRank:0,fee:20,pass:70,desc:'县府院三试，取中者为秀才。'},
+  {id:'xiang',name:'乡试',rank:2,needRank:1,fee:50,pass:90,desc:'秋闱三日，取中者为举人。'},
+  {id:'hui',name:'会试',rank:3,needRank:2,fee:100,pass:110,desc:'春闱会天下举子，取中者为贡士。'},
+  {id:'dian',name:'殿试',rank:4,needRank:3,fee:150,pass:130,desc:'天子临轩策问，一甲三名，赐进士及第。'}
+];
+var QUESTION_BANK=[
+  {q:'「学而时习之，不亦说乎」出自何书？',o:['《论语》','《孟子》','《大学》','《中庸》'],a:0,n:'《论语·学而》开篇。'},
+  {q:'「关关雎鸠，在河之洲」出自何书？',o:['《楚辞》','《诗经》','《乐府》','《文选》'],a:1,n:'《诗经·周南·关雎》。'},
+  {q:'「天行健，君子以自强不息」出自何书？',o:['《尚书》','《周易》','《春秋》','《礼记》'],a:1,n:'《周易·乾卦·象传》。'},
+  {q:'「大学之道，在明明德」下一句是？',o:['在亲民，在止于至善','在格物，在致良知','在修身，在齐家','在博学，在审问'],a:0,n:'《大学》三纲领。'},
+  {q:'「己所不欲」下一句是？',o:['勿施于人','勿听于耳','勿言之口','勿存于心'],a:0,n:'《论语·颜渊》。'},
+  {q:'「海内存知己」下一句是？',o:['天涯若比邻','千里共婵娟','孤帆远影碧空尽','西出阳关无故人'],a:0,n:'王勃《送杜少府之任蜀州》。'},
+  {q:'「会当凌绝顶」下一句是？',o:['一览众山小','直挂云帆济沧海','不畏浮云遮望眼','更上一层楼'],a:0,n:'杜甫《望岳》。'},
+  {q:'「先天下之忧而忧」下一句是？',o:['后天下之乐而乐','处江湖之远则忧其君','不以物喜，不以己悲','微斯人，吾谁与归'],a:0,n:'范仲淹《岳阳楼记》。'},
+  {q:'「三人行，必有我师焉」出自何书？',o:['《论语》','《荀子》','《韩非子》','《墨子》'],a:0,n:'《论语·述而》。'},
+  {q:'「民为贵，社稷次之」下一句是？',o:['君为轻','礼为先','法为上','士为贵'],a:0,n:'《孟子·尽心下》。'},
+  {q:'「路漫漫其修远兮」下一句是？',o:['吾将上下而求索','吾将远走而高飞','吾将归隐于山林','吾将问道于东海'],a:0,n:'屈原《离骚》。'},
+  {q:'「落霞与孤鹜齐飞」下一句是？',o:['秋水共长天一色','长天共秋水一色','白云与孤鹤同游','暮山与晚照相连'],a:0,n:'王勃《滕王阁序》。'},
+  {q:'「不积跬步，无以至千里」出自何书？',o:['《荀子》','《庄子》','《老子》','《列子》'],a:0,n:'《荀子·劝学》。'},
+  {q:'「知之为知之，不知为不知」下一句是？',o:['是知也','是智也','是学也','是明也'],a:0,n:'《论语·为政》。'},
+  {q:'「穷则独善其身」下一句是？',o:['达则兼济天下','富则广施于人','贵则不忘旧交','隐则不问世事'],a:0,n:'《孟子·尽心上》。'},
+  {q:'「桃之夭夭」下一句是？',o:['灼灼其华','其叶蓁蓁','有蕡其实','宜其室家'],a:0,n:'《诗经·周南·桃夭》。'}
+];
+function examBonus(){
+  return Math.min(60,P.learning*2+artLevel('shu')*3+artLevel('shi')*2);
+}
+function examDue(){
+  return !P.lastExamDay||state.day-P.lastExamDay>=1;
+}
+function openExam(){
+  state.exam=null;
+  state.screen='exam';
+  closeModal();
+  render();
+}
+function startExam(levelId){
+  var ev=null;
+  for(var i=0;i<EXAM_LEVELS.length;i++)if(EXAM_LEVELS[i].id===levelId)ev=EXAM_LEVELS[i];
+  if(!ev)return;
+  if(P.rank<ev.needRank){toast('尚需先中'+RANK_NAMES[ev.needRank]);return;}
+  if(P.rank>=ev.rank){toast('此科已中，可赴更高一场');return;}
+  if(!examDue()){toast('本科已考过，明日再来');return;}
+  if(P.gold<ev.fee){toast('盘缠不足，需 '+ev.fee+' 两');return;}
+  P.gold-=ev.fee;P.lastExamDay=state.day;
+  var pool=QUESTION_BANK.slice();
+  for(var j=pool.length-1;j>0;j--){var k=Math.floor(Math.random()*(j+1));var t=pool[j];pool[j]=pool[k];pool[k]=t;}
+  var count=ev.rank>=3?6:5;
+  state.exam={level:ev,qs:pool.slice(0,count),idx:0,correct:0,score:0,answered:false,chosen:-1,done:false,passed:false};
+  render();
+}
+function answerExam(i){
+  var ex=state.exam;
+  if(!ex||ex.done||ex.answered)return;
+  var q=ex.qs[ex.idx];
+  ex.chosen=i;ex.answered=true;
+  if(i===q.a){ex.correct++;ex.score+=20;}
+  render();
+}
+function nextExamQuestion(){
+  var ex=state.exam;
+  if(!ex||!ex.answered)return;
+  if(ex.idx+1>=ex.qs.length){finishExam();return;}
+  ex.idx++;ex.answered=false;ex.chosen=-1;
+  render();
+}
+function finishExam(){
+  var ex=state.exam;
+  if(!ex||ex.done)return;
+  var total=ex.score+examBonus();
+  ex.total=total;ex.done=true;ex.passed=total>=ex.level.pass;
+  if(ex.passed){
+    P.rank=ex.level.rank;
+    var g=[0,40,90,160,260][P.rank];
+    P.gold+=g;P.pages+=P.rank;P.insight+=2+P.rank;P.fame+=4+P.rank*2;
+    checkBreakthrough();
+  }
+  render();
+}
+function leaveExam(){
+  state.exam=null;
+  state.screen=state.town?'town':'map';
+  render();
+}
+function claimSalary(){
+  if(P.rank<=0){toast('尚无官身，领不得俸禄');return;}
+  var due=7-(state.day-(P.salaryDay||0));
+  if(due>0&&P.salaryDay){toast('俸禄尚欠 '+due+' 日');return;}
+  var g=SALARY[P.rank];
+  P.gold+=g;P.salaryDay=state.day;
+  toast('支领俸禄 '+g+' 两（'+RANK_NAMES[P.rank]+'）');
+  render();
+}
+function renderExam(){
+  var ex=state.exam;
+  var head='<div class="exam-head"><div class="exam-title"><b>贡院</b><span>'+DYNASTY.name+' · '+DYNASTY.era+DYNASTY.year+'年</span></div>'+
+    '<div class="exam-status">功名 <b>'+RANK_NAMES[P.rank]+'</b> · 学识 '+P.learning+' · 文才加成 +'+examBonus()+'</div></div>';
+  if(!ex){
+    var list='';
+    for(var i=0;i<EXAM_LEVELS.length;i++){
+      var e=EXAM_LEVELS[i];
+      var status=P.rank>=e.rank?'已中':(P.rank<e.needRank?'需先中'+RANK_NAMES[e.needRank]:(examDue()?'可应考':'明日再考'));
+      list+='<div class="exam-row"><span class="er-name">'+e.name+'<small>'+(e.rank===1?'取秀才':'取第'+e.rank+'名')+'</small></span>'+
+        '<span class="er-desc">'+e.desc+'</span>'+
+        '<span class="er-state">'+status+'</span>'+
+        '<button class="small-btn gold" data-exam="'+e.id+'" '+(P.rank<e.needRank||P.rank>=e.rank||!examDue()||P.gold<e.fee?'disabled':'')+'>应考（'+e.fee+'两）</button></div>';
+    }
+    stageEl.innerHTML='<div class="exam-wrap">'+head+
+      '<div class="exam-paper"><div class="exam-intro">三更灯火五更鸡，正是男儿读书时。\n大昭以文取士，贡院每岁开科。君若无意功名，亦可只来听一听檐下铃声。</div>'+list+'</div>'+
+      '<div class="exam-foot"><button class="fbtn" id="examLeave">离开贡院</button></div></div>';
+    var btns=stageEl.querySelectorAll('[data-exam]');
+    for(var b=0;b<btns.length;b++){(function(el){el.onclick=function(){startExam(el.getAttribute('data-exam'));};})(btns[b]);}
+    $('#examLeave').onclick=leaveExam;
+    return;
+  }
+  if(ex.done){
+    var pass=ex.passed;
+    var title=pass?'中第':'落第';
+    var line=pass
+      ?(ex.level.rank===4?'殿上传胪，君名在二甲之前。':'榜下人头攒动，你的名字在墨痕里发亮。')
+      :'贡院门外的槐树又落了一层叶。';
+    stageEl.innerHTML='<div class="exam-wrap">'+head+
+      '<div class="exam-paper exam-result '+(pass?'pass':'fail')+'">'+
+        '<div class="er-title">'+title+'</div>'+
+        '<div class="er-line">'+line+'</div>'+
+        '<div class="er-score">答对 '+ex.correct+' / '+ex.qs.length+' 题 · 卷面 '+ex.score+' · 文才 +'+examBonus()+' · 总评 '+ex.total+'（取中须 '+ex.level.pass+'）</div>'+
+        (pass?'<div class="er-reward">赐'+RANK_NAMES[P.rank]+'出身，授'+(OFFICE_NAMES[P.rank]||'职')+'。银两、残页与心得已入行囊。</div>':'<div class="er-reward">温书再试，来日方长。</div>')+
+      '</div>'+
+      '<div class="exam-foot"><button class="fbtn gold" id="examLeave">退出贡院</button>'+(pass&&P.rank<4?'<button class="fbtn green" id="examMore">再赴一科</button>':'')+'</div></div>';
+    $('#examLeave').onclick=leaveExam;
+    var more=$('#examMore');if(more)more.onclick=function(){state.exam=null;render();};
+    return;
+  }
+  var q=ex.qs[ex.idx];
+  var opts='';
+  for(var o=0;o<q.o.length;o++){
+    var cls='exam-opt';
+    if(ex.answered){if(o===q.a)cls+=' right';else if(o===ex.chosen)cls+=' wrong';}
+    opts+='<button class="'+cls+'" data-opt="'+o+'" '+(ex.answered?'disabled':'')+'>'+String.fromCharCode(65+o)+'　'+q.o[o]+'</button>';
+  }
+  var feedback=ex.answered?'<div class="exam-note '+(ex.chosen===q.a?'right':'wrong')+'">'+(ex.chosen===q.a?'正解。':'错解，正解为 '+String.fromCharCode(65+q.a)+'。')+q.n+'</div>':'<div class="exam-note">落笔前，先想一想。</div>';
+  stageEl.innerHTML='<div class="exam-wrap">'+head+
+    '<div class="exam-paper">'+
+      '<div class="exam-progress">第 '+(ex.idx+1)+' / '+ex.qs.length+' 题 · '+ex.level.name+'</div>'+
+      '<div class="exam-q">'+q.q+'</div>'+
+      '<div class="exam-opts">'+opts+'</div>'+feedback+
+    '</div>'+
+    '<div class="exam-foot">'+(ex.answered?'<button class="fbtn gold" id="examNext">'+(ex.idx+1>=ex.qs.length?'交卷':'下一题')+'</button>':'<button class="fbtn" id="examLeave">离开</button>')+'</div></div>';
+  var obs=stageEl.querySelectorAll('[data-opt]');
+  for(var oi=0;oi<obs.length;oi++){(function(el){el.onclick=function(){answerExam(parseInt(el.getAttribute('data-opt'),10));};})(obs[oi]);}
+  var nx=$('#examNext');if(nx)nx.onclick=nextExamQuestion;
+  var lv=$('#examLeave');if(lv)lv.onclick=leaveExam;
+}
+
+/* ================= 城中室内 ================= */
+var INTERIOR_DEFS={
+  inn:{title:'客栈',sub:'一盏灯，半壶酒，江湖人歇脚处',theme:'inn',spots:[
+    {id:'host',name:'掌柜',icon:'掌',x:34,y:52,act:'talk',line:'「客官打尖还是住店？灶上还温着姜汤。」'},
+    {id:'counter',name:'柜台',icon:'柜',x:18,y:66,act:'inn',line:'柜台后挂着房牌，价钱写在木牌上。'},
+    {id:'stairs',name:'客房',icon:'梯',x:76,y:30,act:'inn',line:'楼梯通向楼上客房，窗纸透出灯火。'},
+    {id:'table',name:'堂中',icon:'桌',x:55,y:70,act:'talk',line:'堂中坐满行商镖客，说的都是远路消息。'},
+    {id:'exit',name:'出门',icon:'门',x:50,y:90,act:'exit',line:'门外就是街市。'}
+  ]},
+  potion:{title:'药肆',sub:'草木有性，丸散有方',theme:'potion',spots:[
+    {id:'clerk',name:'药童',icon:'童',x:30,y:54,act:'shopPotion',line:'药童正用戥子称药，头也不抬。'},
+    {id:'shelf',name:'药柜',icon:'柜',x:70,y:40,act:'shopPotion',line:'药柜高到梁上，每一格都写着一味药。'},
+    {id:'herbs',name:'晾药',icon:'草',x:84,y:62,act:'talk',line:'檐下晾着新采的草药，风一吹满室清苦。'},
+    {id:'exit',name:'出门',icon:'门',x:50,y:90,act:'exit',line:'门外就是街市。'}
+  ]},
+  equip:{title:'铁铺',sub:'炉火不熄，砧声不绝',theme:'forge',spots:[
+    {id:'smith',name:'铁匠',icon:'匠',x:32,y:52,act:'shopEquip',line:'铁匠赤着上身，锤子落处火星四溅。'},
+    {id:'rack',name:'兵器架',icon:'兵',x:74,y:38,act:'shopEquip',line:'架上刀剑成排，刃口映着炉火。'},
+    {id:'forge',name:'炉火',icon:'炉',x:18,y:64,act:'talk',line:'炉膛里炭火正红，热浪扑面。'},
+    {id:'exit',name:'出门',icon:'门',x:50,y:90,act:'exit',line:'门外就是街市。'}
+  ]},
+  culture:{title:'茶楼',sub:'一壶茶里，可听半部江湖',theme:'tea',spots:[
+    {id:'teaman',name:'茶博士',icon:'茶',x:28,y:54,act:'culture',line:'茶博士长嘴壶一倾，茶水不溅分毫。'},
+    {id:'seat',name:'雅座',icon:'座',x:62,y:64,act:'culture',line:'临窗雅座空着，桌上摆着棋枰与旧书。'},
+    {id:'story',name:'说书',icon:'书',x:80,y:40,act:'rumor',line:'说书人醒木一拍，满堂俱静。'},
+    {id:'exit',name:'出门',icon:'门',x:50,y:90,act:'exit',line:'门外就是街市。'}
+  ]},
+  bounty:{title:'衙署',sub:'明镜高悬，榜文森然',theme:'office',spots:[
+    {id:'board',name:'榜文',icon:'榜',x:24,y:42,act:'bounty',line:'影壁前贴着今日榜文与海捕文书。'},
+    {id:'clerk',name:'吏员',icon:'吏',x:48,y:56,act:'salary',line:'吏员翻着俸禄册，笔尖在纸上顿了顿。'},
+    {id:'exam',name:'贡院门',icon:'贡',x:74,y:40,act:'exam',line:'侧门通向贡院，隐约传来号舍开门的声响。'},
+    {id:'plaque',name:'明镜匾',icon:'匾',x:56,y:28,act:'talk',line:'匾上「明镜高悬」四字，漆色已旧。'},
+    {id:'exit',name:'出门',icon:'门',x:50,y:92,act:'exit',line:'门外就是街市。'}
+  ]},
+  heal:{title:'清修之所',sub:'一炷香，半日闲',theme:'temple',spots:[
+    {id:'incense',name:'香炉',icon:'香',x:36,y:58,act:'heal',line:'香炉里青烟一线，直直上升。'},
+    {id:'altar',name:'神龛',icon:'龛',x:64,y:44,act:'heal',line:'龛中神像低眉，似看非看。'},
+    {id:'mat',name:'蒲团',icon:'垫',x:50,y:72,act:'talk',line:'蒲团上余温尚在。'},
+    {id:'exit',name:'出门',icon:'门',x:50,y:92,act:'exit',line:'门外就是街市。'}
+  ]}
+};
+function interiorBackdrop(theme){
+  var wall='<rect x="0" y="0" width="1000" height="620" fill="url(#iw)"/><rect x="0" y="470" width="1000" height="150" fill="#1a1510"/>';
+  var common='<defs><linearGradient id="iw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2118"/><stop offset="1" stop-color="#120e0b"/></linearGradient></defs>'+
+    '<path d="M0 120 H1000" stroke="#5a4326" stroke-width="10" opacity=".5"/><path d="M0 140 H1000" stroke="#2a1c12" stroke-width="6" opacity=".8"/>'+
+    '<path d="M120 470 V120 M420 470 V120 M700 470 V120 M920 470 V120" stroke="#3a2a1c" stroke-width="12" opacity=".55"/>';
+  var lights='';
+  for(var i=0;i<4;i++){
+    var lx=120+i*250;
+    lights+='<circle cx="'+lx+'" cy="70" r="26" fill="#f0b45a" opacity=".10"/><rect x="'+(lx-9)+'" y="44" width="18" height="26" fill="#c8863f" opacity=".8"/><rect x="'+(lx-12)+'" y="68" width="24" height="4" fill="#7a4a22"/>';
+  }
+  var extra='';
+  if(theme==='inn'){
+    extra='<rect x="90" y="300" width="250" height="120" fill="#3b2a1c"/><rect x="90" y="292" width="250" height="12" fill="#6b4d2e"/><path d="M120 330 H300 M120 356 H270" stroke="#8a6a44" stroke-width="3" opacity=".6"/>'+
+      '<path d="M640 470 V190 H840 V470" fill="#241a12" opacity=".9"/><path d="M660 470 V210 H820 V470" fill="none" stroke="#6b4d2e" stroke-width="6"/>'+
+      '<path d="M650 240 H830 M650 300 H830 M650 360 H830 M650 420 H830" stroke="#4a3521" stroke-width="4"/>'+
+      '<rect x="380" y="380" width="120" height="90" fill="#332417"/><rect x="380" y="372" width="120" height="10" fill="#5e4428"/><ellipse cx="440" cy="360" rx="22" ry="8" fill="#c8a96e" opacity=".5"/>';
+  }else if(theme==='potion'){
+    extra='<rect x="560" y="150" width="340" height="330" fill="#2a1f16"/><path d="M560 210 H900 M560 280 H900 M560 350 H900 M560 420 H900" stroke="#6b4d2e" stroke-width="5"/>';
+    for(var s=0;s<16;s++){
+      var sx=580+(s%4)*80,sy=175+Math.floor(s/4)*70;
+      extra+='<rect x="'+sx+'" y="'+(sy+10)+'" width="34" height="42" rx="6" fill="#7d8a6a" opacity=".8"/><rect x="'+(sx+10)+'" y="'+sy+'" width="14" height="12" fill="#4a3a24"/>';
+    }
+    extra+='<rect x="90" y="330" width="300" height="100" fill="#3b2a1c"/><rect x="90" y="322" width="300" height="12" fill="#6b4d2e"/><path d="M120 360 H360" stroke="#8a6a44" stroke-width="3" opacity=".6"/>';
+  }else if(theme==='forge'){
+    extra='<rect x="60" y="330" width="220" height="140" fill="#1d1712"/><ellipse cx="150" cy="360" rx="70" ry="26" fill="#d1662e" opacity=".55"/><ellipse cx="150" cy="360" rx="42" ry="14" fill="#ffd07a" opacity=".8"/>'+
+      '<rect x="330" y="380" width="150" height="60" fill="#2b2a28"/><path d="M350 380 Q405 330 460 380" fill="#3d3c39"/>'+
+      '<rect x="650" y="180" width="300" height="250" fill="#241a12"/><path d="M660 220 H940 M660 280 H940 M660 340 H940" stroke="#5a4326" stroke-width="4"/>';
+    for(var w=0;w<6;w++)extra+='<path d="M'+(690+w*40)+' 220 L'+(700+w*40)+' 380" stroke="#9aa6ad" stroke-width="4" opacity=".7"/>';
+  }else if(theme==='tea'){
+    extra='<path d="M60 200 H380 V420 H60Z" fill="#1c2a2b" opacity=".9"/><path d="M80 220 H360 V400 H80Z" fill="none" stroke="#6b4d2e" stroke-width="6"/><path d="M100 260 H340 M100 310 H340 M100 360 H340" stroke="#3d5a4d" stroke-width="4"/>'+
+      '<rect x="520" y="360" width="140" height="60" fill="#332417"/><rect x="520" y="352" width="140" height="10" fill="#5e4428"/><ellipse cx="590" cy="342" rx="28" ry="10" fill="#8a9b7a" opacity=".7"/>'+
+      '<rect x="720" y="380" width="140" height="50" fill="#332417"/><rect x="720" y="372" width="140" height="10" fill="#5e4428"/>';
+  }else if(theme==='office'){
+    extra='<rect x="330" y="90" width="340" height="80" fill="#1c1712" stroke="#c8a96e" stroke-width="3"/><text x="500" y="142" text-anchor="middle" font-size="46" fill="#d9b878" font-family="KaiTi,serif">明镜高悬</text>'+
+      '<rect x="300" y="340" width="400" height="90" fill="#3b2a1c"/><rect x="300" y="332" width="400" height="12" fill="#6b4d2e"/>'+
+      '<rect x="60" y="220" width="180" height="240" fill="#241a12"/><path d="M80 250 H220 M80 300 H220 M80 350 H220 M80 400 H220" stroke="#6b4d2e" stroke-width="6"/>'+
+      '<rect x="760" y="220" width="180" height="240" fill="#241a12"/><path d="M780 250 H920 M780 300 H920 M780 350 H920 M780 400 H920" stroke="#6b4d2e" stroke-width="6"/>';
+  }else if(theme==='temple'){
+    extra='<rect x="380" y="140" width="240" height="250" fill="#1c1712" stroke="#a98a52" stroke-width="4"/>'+
+      '<circle cx="500" cy="230" r="52" fill="#3a2f22" stroke="#c8a96e" stroke-width="3"/><circle cx="500" cy="230" r="24" fill="#c8a96e" opacity=".25"/>'+
+      '<rect x="420" y="300" width="160" height="60" fill="#2b2118"/><path d="M440 300 V260 M560 300 V260" stroke="#c8a96e" stroke-width="4" opacity=".5"/>'+
+      '<rect x="700" y="360" width="120" height="80" fill="#2b2118"/><ellipse cx="760" cy="350" rx="22" ry="8" fill="#c8a96e" opacity=".4"/>';
+  }
+  return '<svg class="interior-svg" viewBox="0 0 1000 620" preserveAspectRatio="none" aria-hidden="true">'+common+wall+lights+extra+'</svg>';
+}
+function openPlace(townId,spot){
+  if(!spot)return;
+  var def=INTERIOR_DEFS[spot.type];
+  if(!def){townSpotAct(spot);return;}
+  state.place={town:townId,spot:spot.id};
+  state.screen='interior';
+  closeModal();
+  render();
+}
+function interiorSpot(){
+  if(!state.place)return null;
+  var t=TOWN_MAPS[state.place.town];if(!t)return null;
+  for(var i=0;i<t.spots.length;i++)if(t.spots[i].id===state.place.spot)return t.spots[i];
+  return null;
+}
+function renderInterior(){
+  var spot=interiorSpot();
+  if(!spot){state.screen='town';render();return;}
+  var def=INTERIOR_DEFS[spot.type];
+  var node=getNode(state.place.town);
+  var pins='';
+  for(var i=0;i<def.spots.length;i++){
+    var sp=def.spots[i];
+    pins+='<button class="interior-spot" data-i="'+sp.id+'" style="left:'+sp.x+'%;top:'+sp.y+'%" aria-label="'+esc(sp.name)+'"><span class="is-icon">'+esc(sp.icon)+'</span><span class="is-name">'+esc(sp.name)+'</span></button>';
+  }
+  stageEl.innerHTML='<div class="interior-wrap theme-'+def.theme+'" id="interiorWrap">'+
+    '<div class="interior-head"><b>'+esc(def.title)+'</b><span>'+esc(def.sub)+'</span></div>'+
+    interiorBackdrop(def.theme)+
+    pins+
+    '<div class="interior-hint">'+esc(spot.desc||'')+'</div>'+
+    '<div class="interior-foot"><button class="fbtn" id="interiorBack">回到街市</button><button class="fbtn green" id="interiorAtlas">世界地图</button></div>'+
+  '</div>';
+  var els=stageEl.querySelectorAll('[data-i]');
+  for(var j=0;j<els.length;j++){(function(el){
+    el.onclick=function(){
+      var id=el.getAttribute('data-i'),sp=null;
+      for(var k=0;k<def.spots.length;k++)if(def.spots[k].id===id)sp=def.spots[k];
+      if(!sp)return;
+      if(sp.act==='exit'){state.screen='town';render();return;}
+      if(sp.act==='talk'){toast(sp.line||'此处安静，只闻风声');return;}
+      if(sp.act==='inn'){restUntilNextDay();return;}
+      if(sp.act==='shopPotion'){openShop('potion',node);return;}
+      if(sp.act==='shopEquip'){openShop('equip',node);return;}
+      if(sp.act==='culture'){openCultureMenu(node);return;}
+      if(sp.act==='rumor'){townGossip();return;}
+      if(sp.act==='bounty'){townBounty(node);return;}
+      if(sp.act==='salary'){claimSalary();return;}
+      if(sp.act==='exam'){openExam();return;}
+      if(sp.act==='heal'){townHeal();return;}
+    };
+  })(els[j]);}
+  $('#interiorBack').onclick=function(){state.screen='town';render();};
+  $('#interiorAtlas').onclick=function(){openAtlasOverview();};
 }
 
 function openCultureMenu(node){
@@ -8482,7 +8869,7 @@ function renderVictory(){
 /* ================= 角色面板 + 武学参悟/融合 ================= */
 function openCharPanel(tab){
   if(tab)charTab=tab;
-  var validTabs=['overview','gear','skills','arts','sect','people'];
+  var validTabs=['overview','gear','skills','arts','sect','office','people'];
   if(validTabs.indexOf(charTab)<0)charTab='overview';
   var oldModal=modalRoot.querySelector('.modal');
   var prevScroll=(oldModal&&oldModal.querySelector('.char-tabs'))?oldModal.scrollTop:0;
@@ -8492,7 +8879,7 @@ function openCharPanel(tab){
   for(var k in state.npcs){if(state.npcs[k].met)metNpcs.push(state.npcs[k]);}
   var activeSkills=P.activeSkills.filter(function(id){return SKILL_DB[id]&&P.skills[id];});
   var charSave=P.mode==='iron'?'':'<button class="close-btn" id="charSaveBtn">留卷</button>';
-  var tabs=[['overview','总览'],['gear','行头'],['skills','武学'],['arts','六艺'],['sect','门派'],['people','人物']];
+  var tabs=[['overview','总览'],['gear','行头'],['skills','武学'],['arts','六艺'],['sect','门派'],['office','仕途'],['people','人物']];
   var html='<div class="modal-head"><div class="panel-title"><span class="pt-glyph">侠</span><span class="ttl-text">无名剑客 · <span class="nowrap">'+realm.name+'</span> <span class="mode-tag '+(P.mode==='iron'?'iron':'open')+'">'+(P.mode==='iron'?'一命':'半开')+'</span></span></div><span class="modal-head-actions">'+charSave+'<button class="close-btn" onclick="window.closeModal()">关闭</button></span></div>';
   html+='<div class="npc-head">'+
     '<div class="meet-figure hero-figure">'+portraitFigure('player')+'</div>'+
@@ -8524,6 +8911,7 @@ function openCharPanel(tab){
     '<span class="tip" data-tip="可同行的江湖故人。" tabindex="0">同伴 '+bondCount+'/'+Object.keys(NPCS_DEF).length+'</span>'+
     '<span class="tip" data-tip="已探破的秘境。" tabindex="0">秘境 '+clearCount+'/'+Object.keys(DUNGEONS).length+'</span>'+
     (P.sect?'<span class="tip" data-tip="门派声望随秘境首领而增。" tabindex="0">门派 '+sectRankName()+'</span>':'')+
+    '<span class="tip" data-tip="大昭功名，可在贡院应考。" tabindex="0">功名 '+RANK_NAMES[P.rank]+'</span>'+
   '</div>';
   var overview=realmProgress()+'<div class="event-desc" style="margin:2px 0 8px;color:#cfd5e4;font-size:12px">【江湖纪事】'+storyObjective()+'</div>'+counters;
   if(nextMs.length){
@@ -8657,6 +9045,18 @@ function openCharPanel(tab){
   }
   sect+='</div>';
   html+='<div class="char-panel'+(charTab==='sect'?' active':'')+'" data-char-panel="sect">'+sect+'</div>';
+
+  var office='<div class="sub-section"><div class="sub-title">仕途 · '+DYNASTY.name+' '+DYNASTY.era+'</div>'+
+    '<div class="fame-strip">'+
+      '<span class="tip" data-tip="科举功名：童试、乡试、会试、殿试。" tabindex="0">功名 '+RANK_NAMES[P.rank]+'</span>'+
+      '<span class="tip" data-tip="中第后授官，可在衙署支领俸禄。" tabindex="0">官职 '+(OFFICE_NAMES[P.rank]||'布衣')+'</span>'+
+      '<span class="tip" data-tip="学识与书、诗二艺，可在考场助你发挥。" tabindex="0">学识 '+P.learning+'</span>'+
+      '<span class="tip" data-tip="每七日可领一次俸禄。" tabindex="0">俸禄 '+SALARY[P.rank]+' 两 / 七日</span>'+
+    '</div>'+
+    '<div class="event-desc">大昭以文取士，贡院设于长安、洛阳。若无意功名，也可在书院听讲、临帖、观碑，慢慢积些学识。\n「书中自有黄金屋，书中自有颜如玉。」此语虽旧，倒也实在。</div>'+
+    '<div class="panel-sub">文才加成：+'+examBonus()+'（学识与书、诗二艺）'+(P.salaryDay?' · 上次支俸：第 '+P.salaryDay+' 天':'')+'</div>'+
+    '<button class="option-btn gold" id="officeGoExam">赴贡院应试<span class="sub">长安、洛阳皆有贡院</span></button></div>';
+  html+='<div class="char-panel'+(charTab==='office'?' active':'')+'" data-char-panel="office">'+office+'</div>';
 
   var people='<div class="sub-section"><div class="sub-title">江湖人物</div>';
   if(metNpcs.length){
@@ -8799,6 +9199,7 @@ function openCharPanel(tab){
   var comp=$('#btnComprehend');
   if(comp)comp.onclick=openComprehend;
   var cbb=$('#charBreakBtn');if(cbb)cbb.onclick=doBreakthrough;
+  var oge=$('#officeGoExam');if(oge)oge.onclick=function(){closeModal();openExam();};
   var csb=$('#charSaveBtn');
   if(csb)csb.onclick=function(){openSavePanel('game');};
 }
