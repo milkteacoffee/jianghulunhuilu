@@ -1762,6 +1762,37 @@ function restoreCultivation(p,flags){
   }
 }
 
+var AMBITIONS=[
+  {id:'xia',name:'江湖侠名',glyph:'侠',desc:'以三尺剑问不平，侠名与战斗所得更盛。',result:'你握紧剑柄。阿翎一笑：「好，江湖上又多一个爱管闲事的人。」侠名 +5，攻击 +1，暴击 +1。'},
+  {id:'miao',name:'庙堂功名',glyph:'朝',desc:'读圣贤书，取功名，治一方水土。',result:'你把剑往肩上一搁，先问镇上可有书肆。阿翎啧了一声：「原来是个要做官的。」学识 +5，心得 +3。'},
+  {id:'zong',name:'门派宗师',glyph:'宗',desc:'以一山一门为家，承一脉衣钵。',result:'你望向远山。阿翎顺着你的目光看去：「山门里的人，规矩可多。」残页 +3，防御 +1。'},
+  {id:'xiao',name:'逍遥自在',glyph:'游',desc:'读万卷书，行万里路，不为谁留。',result:'你把行囊往背上一甩。阿翎笑：「这个好，天大地大，何处去不得？」心得 +4，元气上限 +1。'}
+];
+function ambitionName(id){
+  for(var i=0;i<AMBITIONS.length;i++)if(AMBITIONS[i].id===id)return AMBITIONS[i].name;
+  return '未定';
+}
+function applyAmbition(id){
+  if(!P)return;
+  P.ambition=id;
+  if(id==='xia'){P.fame+=5;P.atk+=1;P.crit+=1;}
+  else if(id==='miao'){P.learning+=5;P.insight+=3;}
+  else if(id==='zong'){P.pages+=3;P.def+=1;}
+  else if(id==='xiao'){P.insight+=4;P.energyBonus+=1;if(state)state.energy=Math.max(state.energy||0,getMaxEnergy());}
+}
+function openAmbitionChoice(){
+  if(!P)return;
+  if(P.mode==='iron'){toast('一命自有劫数，不必择志');return;}
+  if(P.ambition){toast('此生志向已定：'+ambitionName(P.ambition));return;}
+  openModal(
+    '<div class="modal-head"><div class="panel-title"><span class="pt-glyph">志</span> 择定此生志向</div><button class="close-btn" id="ambClose">关闭</button></div>'+
+    '<div class="event-desc">志向只定一次；它不改你的出身，只改你此后看江湖、看庙堂、看山门的心眼。</div>'+
+    AMBITIONS.map(function(a){return '<button class="option-btn" data-amb="'+a.id+'"><span class="opt-glyph">'+a.glyph+'</span>'+a.name+'<span class="sub">'+a.desc+'</span></button>';}).join('')
+  );
+  $('#ambClose').onclick=closeModal;
+  var bs=modalRoot.querySelectorAll('[data-amb]');
+  for(var i=0;i<bs.length;i++){(function(el){el.onclick=function(){applyAmbition(el.getAttribute('data-amb'));closeModal();toast('此生志向 · '+ambitionName(P.ambition));openCharPanel('overview');};})(bs[i]);}
+}
 var TALENTS=[
   {id:'sword',name:'剑心通明',desc:'攻击 +3，暴击 +2，暴伤 +10%'},
   {id:'body',name:'铜皮铁骨',desc:'防御 +2，气血上限 +20'},
@@ -1942,6 +1973,7 @@ function sectRank(){
   return r;
 }
 function sectRankName(){
+  if(P&&P.sect&&P.sectMaster)return '掌门';
   var names=['外门弟子','内门弟子','真传弟子','长老'];
   return names[sectRank()]||names[0];
 }
@@ -1950,6 +1982,7 @@ function sectFameNext(){
 }
 function gainSectFame(n){
   if(!P||!P.sect)return;
+  if(P.ambition==='zong')n=(n||1)+1;
   var old=sectRank();
   P.sectFame=(P.sectFame||0)+(n||1);
   var now=sectRank();
@@ -1958,7 +1991,7 @@ function gainSectFame(n){
 function joinSect(key){
   var s=SECT_DB[key];
   if(!s||!P||P.sect)return false;
-  P.sect=key;P.sectFame=0;
+  P.sect=key;P.sectFame=0;P.sectMaster=false;
   if(!P.skills[s.skill])learnSkill(s.skill);else P.pages+=2;
   closeModal();renderTopbar();render();
   toast('拜入'+s.name+'，成为外门弟子');
@@ -1992,8 +2025,28 @@ function openSectJoin(key){
   $('#sectJoinYes').onclick=function(){joinSect(key);};
   $('#sectJoinNo').onclick=closeModal;
 }
+function becomeSectMaster(){
+  if(!P||!P.sect){toast('尚无师门');return;}
+  if(P.sectMaster){toast('已是掌门');return;}
+  if(sectRank()<3){toast('须先列长老之位，方可接掌门户');return;}
+  var d=SECT_DB[P.sect];
+  openModal(
+    '<div class="modal-head"><div class="panel-title"><span class="pt-glyph">门</span> 接掌 '+d.name+'</div><button class="close-btn" id="masterNo">关闭</button></div>'+
+    '<div class="event-desc">门中长老齐聚，将掌门信物放在案上。<br>「门中不可一日无主。君今日接不接？」</div>'+
+    '<button class="option-btn gold" id="masterYes">接掌门户</button>'+
+    '<button class="option-btn" id="masterNo2">再思一思</button>'
+  );
+  $('#masterNo').onclick=closeModal;
+  $('#masterNo2').onclick=closeModal;
+  $('#masterYes').onclick=function(){
+    P.sectMaster=true;P.fame+=20;P.maxHp+=30;P.hp+=30;P.insight+=5;
+    closeModal();toast(d.name+' · 掌门');
+    openCharPanel('sect');
+  };
+}
 function openLeaveSect(){
   if(!P||!P.sect)return;
+  if(P.sectMaster){toast('掌门不可轻离；若要另立门户，须先传位');return;}
   var d=SECT_DB[P.sect];
   openModal(
     '<div class="modal-head"><div class="panel-title"><span class="pt-glyph">门</span> 退出门派</div><button class="close-btn" onclick="window.closeModal()">关闭</button></div>'+
@@ -2005,7 +2058,7 @@ function openLeaveSect(){
   $('#sectLeaveNo').onclick=closeModal;
 }
 function leaveSectNow(){
-  if(!P||!P.sect)return;
+  if(!P||!P.sect||P.sectMaster)return;
   var key=P.sect,d=SECT_DB[key],rank=sectRankName(),fame=P.sectFame||0;
   P.sectHistory=P.sectHistory||[];
   P.sectHistory.push({id:key,name:d.name,rank:rank,day:state.day,fame:fame});
@@ -4415,7 +4468,7 @@ function arriveAtNode(n){
   if(state.roam&&!state.roam.done&&state.roam.day===state.day&&state.roam.node===n.id){
     state.roam.done=true;
     var roGold=12+Math.floor((P.realmId||0)*4);
-    P.gold+=roGold;P.insight+=2;
+    P.gold+=roGold;P.insight+=2+(P.ambition==='xiao'?1:0);
     var roPage=Math.random()<0.45;
     if(roPage)P.pages+=1;
     toast('今日风闻应验 · '+n.name+'：心得 +2，银两 +'+roGold+(roPage?'，残页 +1':''));
@@ -4452,7 +4505,7 @@ function newPlayer(){
     gold:60,bag:{potion:2,manaPotion:1,ration:2,bigPotion:0,antidote:0},
     pages:1,clues:[],weapon:null,armor:null,accessory:null,bagEquip:[],
     skills:{},activeSkills:[],arts:{qin:0,qi:0,shu:0,hua:0,cha:0,shi:0},talent:null,energyBonus:0,mode:'open',
-    sect:null,sectFame:0,spirit:0,
+    sect:null,sectFame:0,spirit:0,ambition:null,civilMerit:0,militaryMerit:0,dutyDay:0,sectMaster:false,
     totalKills:0,bossKills:0,fame:0,animAttack:0,
     learning:0,rank:0,salaryDay:0,lastExamDay:0,examStage:0,examFirsts:0,sixYuan:false,wenZhuangyuan:false,
     militaryStage:0,militaryRank:0,militaryFirsts:0,militarySalaryDay:0,militarySix:false,wuZhuangyuan:false,wenwu:false,
@@ -4548,7 +4601,7 @@ function applyIronUpgrade(id){
   }
 }
 function applySamsara(){
-  if(!P)return;
+  if(!P||P.mode!=='iron')return;
   var m=samsaraMeta(),sam=m.samsara;
   var livesKey=P.mode==='iron'?'lives':'openLives';
   var boonsKey=P.mode==='iron'?'boons':'openBoons';
@@ -4563,7 +4616,7 @@ function pickSamsaraChoices(){
   return pool.slice(0,3);
 }
 function openSamsara(){
-  if(!P)return;
+  if(!P||P.mode!=='iron')return;
   var mode=P.mode==='iron'?'iron':'open';
   var st=state.deathStats||{};
   var day=st.day||state.day||1,kills=st.kills!==undefined?st.kills:(P.totalKills||0);
@@ -4582,22 +4635,6 @@ function openSamsara(){
   state.samsara={mode:mode,marks:marks,total:sam.marks,choices:worthy?pickSamsaraChoices():[],chosen:null,worthy:worthy,lives:sam[livesKey],day:day,kills:kills,cleared:cleared,rank:P.rank||0,militaryRank:P.militaryRank||0};
   state.screen='samsara';
   render();
-}
-function confirmRebirth(){
-  if(!P||P.mode==='iron'){toast('一命自有劫数，不必在此转世');return;}
-  if(state.day<10){toast('此世尚浅，至少行至第十日，方可静心转世');return;}
-  openModal(
-    '<div class="modal-head"><div class="panel-title"><span class="pt-glyph">轮</span> 转世重修</div><button class="close-btn" id="rebirthNo">关闭</button></div>'+
-    '<div class="event-desc">君今第 '+state.day+' 天，文阶'+RANK_NAMES[P.rank||0]+'，武阶'+MIL_RANK_NAMES[P.militaryRank||0]+'。<br>转世之后，功名、门派、剧情与这一世的行囊皆归尘土；前世遗泽与轮回点留下。<br>来世可另择一条路：读书、习武、入仕、拜山，或只做一个过客。</div>'+
-    '<button class="option-btn gold" id="rebirthYes">入轮回 · 再世为人</button>'+
-    '<button class="option-btn" id="rebirthNo2">再留此世</button>'
-  );
-  $('#rebirthNo').onclick=closeModal;
-  $('#rebirthNo2').onclick=closeModal;
-  $('#rebirthYes').onclick=function(){
-    state.deathStats={day:state.day,realmId:P.realmId,mode:'open',cleared:Object.keys(state.clearedDungeons).length,npcs:Object.keys(state.npcs).filter(function(k){return state.npcs[k].recruited;}).length,kills:P.totalKills||0,reason:'转世'};
-    closeModal();openSamsara();
-  };
 }
 function renderSamsara(){
   var ss=state.samsara;
@@ -4640,6 +4677,7 @@ function renderSamsara(){
   $('#samsaraTitle').onclick=function(){returnToTitle(P&&P.mode==='iron');};
 }
 function reincarnate(){
+  if(!P||P.mode!=='iron')return;
   var ss=state.samsara;
   if(!ss||(ss.choices.length&&!ss.chosen))return;
   var mode=(P&&P.mode==='iron')?'iron':'open';
@@ -4811,7 +4849,7 @@ function saveSummary(d){
   return {
     realm:(REALMS[p.realmId]||REALMS[0]).name,day:st.day||1,
     loc:node?node.name:'江湖',
-    mode:(p.mode==='iron'?('一命'+(p.reincarnation>1?' · 第'+p.reincarnation+'世':'')):('半开放'+(p.reincarnation>1?' · 第'+p.reincarnation+'世':''))),iron:p.mode==='iron',
+    mode:(p.mode==='iron'?('一命'+(p.reincarnation>1?' · 第'+p.reincarnation+'世':'')):'半开放'),iron:p.mode==='iron',
     time:(d&&d.updatedAt)?new Date(d.updatedAt).toLocaleString('zh-CN',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}):''
   };
 }
@@ -5572,7 +5610,7 @@ function renderTopbar(){
     '<div class="char-box" id="charBox" role="button" tabindex="0" aria-label="人物详情">'+
       '<div class="avatar">'+svgAvatar('player')+'</div>'+
       '<div>'+
-        '<div class="char-name">无名剑客 <span class="realm-tag" style="border-color:'+r.color+';color:'+r.color+'">'+r.name+'</span> '+(P.points>0?'<span class="badge">+'+P.points+'点</span>':'')+'<span class="mode-tag '+(P.mode==='iron'?'iron':'open')+'">'+(P.mode==='iron'?'一命':'半开')+'</span>'+((P.reincarnation||1)>1?'<span class="samsara-tag">第'+(P.reincarnation)+'世</span>':'')+(P.sect?'<span class="sect-tag">'+SECT_DB[P.sect].name+' · '+sectRankName()+'</span>':'')+'</div>'+
+        '<div class="char-name">无名剑客 <span class="realm-tag" style="border-color:'+r.color+';color:'+r.color+'">'+r.name+'</span> '+(P.points>0?'<span class="badge">+'+P.points+'点</span>':'')+'<span class="mode-tag '+(P.mode==='iron'?'iron':'open')+'">'+(P.mode==='iron'?'一命':'半开')+'</span>'+(P.mode==='iron'&&(P.reincarnation||1)>1?'<span class="samsara-tag">第'+(P.reincarnation)+'世</span>':'')+(P.sect?'<span class="sect-tag">'+SECT_DB[P.sect].name+' · '+sectRankName()+'</span>':'')+'</div>'+
         '<div class="char-sub">攻 '+s.atk+' · 防 '+s.def+' · 速 '+s.spd+' · 暴 '+s.crit+' · 银 '+P.gold+' · <span class="'+fameCls+'">'+fameTxt+'</span></div>'+
       '</div>'+
     '</div>'+
@@ -6303,17 +6341,11 @@ function openingEvent(){
     },'map');
     return;
   }
+  var jiuNpc=state.npcs.jiu;if(jiuNpc&&!jiuNpc.met){jiuNpc.met=true;jiuNpc.favor+=12;}
   openEvent({
-    title:'落霞镇 · 启程',
-    text:'落霞镇口，晨雾未散。\n一黄衣少年自檐角翻下，笑问：「君面生得很，是来闯江湖的？吾名阿翎，此镇之事，无有不知。」',
-    options:[
-      {label:'与阿翎结识',fn:function(){
-        var npc=state.npcs.jiu;
-        if(!npc.met){npc.met=true;npc.favor+=18;}
-        return{text:'阿翎拍胸曰：「他日有难，但来寻我。」（阿翎已结识）'};
-      }},
-      {label:'先四处观之',fn:function(){return{text:'阿翎不恼：「君自去逛，记得回来寻我。」'};}}
-    ]
+    title:'落霞镇 · 择志',
+    text:'落霞镇口，晨雾未散。<br>一黄衣少年自檐角翻下，笑问：「君面生得很，是来闯江湖的？吾名阿翎，此镇之事，无有不知。」<br>他歪头看你：「不过，江湖路多，君此世想做什么样的人？」',
+    options:AMBITIONS.map(function(a){return{label:a.glyph+' '+a.name+' · '+a.desc,fn:function(){applyAmbition(a.id);return{text:a.result};}};})
   },'map');
 }
 
@@ -7849,7 +7881,9 @@ function examStageNow(){
   return P.rank>=4?6:P.rank===3?5:P.rank===2?4:P.rank===1?3:0;
 }
 function examBonus(){
-  return Math.min(60,P.learning*2+artLevel('shu')*3+artLevel('shi')*2);
+  var b=Math.min(60,P.learning*2+artLevel('shu')*3+artLevel('shi')*2);
+  if(P.ambition==='miao')b=Math.min(75,b+10);
+  return b;
 }
 function milStageNow(){return P.militaryStage||0;}
 function stageToMilRank(stage){return stage>=6?4:stage>=5?3:stage>=4?2:stage>=3?1:0;}
@@ -8061,7 +8095,7 @@ function claimSalary(){
   if(P.rank<=0){toast('尚无文官身，领不得文俸');return;}
   var due=7-(state.day-(P.salaryDay||0));
   if(due>0&&P.salaryDay){toast('文俸尚欠 '+due+' 日');return;}
-  var g=SALARY[P.rank];
+  var g=SALARY[P.rank];if(P.ambition==='miao')g=Math.round(g*1.25);
   P.gold+=g;P.salaryDay=state.day;
   toast('支领文俸 '+g+' 两（'+RANK_NAMES[P.rank]+'）');
   render();
@@ -8071,10 +8105,58 @@ function claimMilitarySalary(){
   if(P.militaryRank<=0){toast('尚无武官身，领不得武俸');return;}
   var due=7-(state.day-(P.militarySalaryDay||0));
   if(due>0&&P.militarySalaryDay){toast('武俸尚欠 '+due+' 日');return;}
-  var g=MIL_SALARY[P.militaryRank];
+  var g=MIL_SALARY[P.militaryRank];if(P.ambition==='miao')g=Math.round(g*1.25);
   P.gold+=g;P.militarySalaryDay=state.day;
   toast('支领武俸 '+g+' 两（'+MIL_RANK_NAMES[P.militaryRank]+'）');
   render();
+}
+function officeMeritTitle(track){
+  var m=track==='civil'?(P.civilMerit||0):(P.militaryMerit||0);
+  if(track==='civil')return m>=9?'能臣':m>=6?'干吏':m>=3?'循吏':'';
+  return m>=9?'柱石':m>=6?'干城':m>=3?'练达':'';
+}
+function checkOfficeMerit(track){
+  var m=track==='civil'?(P.civilMerit||0):(P.militaryMerit||0);
+  if(m===3||m===6||m===9){
+    P.fame+=5;P.insight+=2;
+    toast((track==='civil'?'官声':'武望')+' · '+officeMeritTitle(track)+'（'+m+'）');
+  }
+}
+function doOfficeDuty(track){
+  if(P.mode==='iron'){toast('一命快意，不点卯');return;}
+  if(P.dutyDay===state.day){toast('今日已点过卯，明日再来');return;}
+  if(track==='civil'&&(P.rank||0)<=0){toast('尚无文官身，点不得卯');return;}
+  if(track==='military'&&(P.militaryRank||0)<=0){toast('尚无武官身，点不得卯');return;}
+  closeModal();
+  var civil=track==='civil';
+  var opts=civil?[
+    {label:'升堂断案',fn:function(){
+      P.dutyDay=state.day;P.civilMerit=(P.civilMerit||0)+1;P.gold+=30+(P.rank||0)*12;P.insight+=1;P.fame+=1;
+      checkOfficeMerit('civil');
+      return{text:'堂下两造各执一词。你按律细问，寻出半句破绽。案结，衙外有人低声道：「这位官人，倒是个明白人。」'};
+    }},
+    {label:'巡田劝农',fn:function(){
+      P.dutyDay=state.day;P.civilMerit=(P.civilMerit||0)+1;P.learning+=1;P.insight+=2;P.gold+=20;
+      checkOfficeMerit('civil');
+      return{text:'田埂上泥水没过靴面。你与老农说了半日水利，回衙时袖中多了一把新麦。'};
+    }}
+  ]:[
+    {label:'校场练兵',fn:function(){
+      P.dutyDay=state.day;P.militaryMerit=(P.militaryMerit||0)+1;P.gold+=28+(P.militaryRank||0)*12;P.insight+=1;P.fame+=1;
+      checkOfficeMerit('military');
+      return{text:'校场尘土飞扬。你把一队新卒练得队列齐整，最后一趟冲阵，连老兵也点了头。'};
+    }},
+    {label:'巡防边境',fn:function(){
+      P.dutyDay=state.day;P.militaryMerit=(P.militaryMerit||0)+1;P.gold+=35;P.insight+=2;P.fame+=2;
+      checkOfficeMerit('military');
+      return{text:'你带人巡过一段荒塞。风里有马蹄声，却没有来犯之敌。回营时，旗角还挂着霜。'};
+    }}
+  ];
+  openEvent({
+    title:civil?'衙署 · 点卯':'校场 · 点卯',
+    text:civil?'卯时鼓响，衙门前已排了半条街的人。<br>案上卷宗堆到灯下，师爷把笔递给你：「今日这两桩，都等着官人一句话。」':'卯时号角，校场上旌旗未干。<br>值日官把名册一合：「今日练兵还是巡防，请官人示下。」',
+    options:opts
+  },state.town?'town':'map');
 }
 function renderExam(){
   var ex=state.exam;
@@ -10325,27 +10407,38 @@ function renderResult(){
   }
   var hasSave=!!deathSave;
   var aged=st.reason==='寿尽';
+  var cleared=st.cleared!==undefined?st.cleared:Object.keys(state.clearedDungeons).length;
+  var companions=Object.keys(state.npcs).filter(function(k){return state.npcs[k].recruited;}).length;
+  var amb=P.ambition?ambitionName(P.ambition):'未定';
+  var sectTxt=P.sect?(SECT_DB[P.sect].name+' · '+sectRankName()):'无门无派';
+  var officeTxt='文 '+RANK_NAMES[P.rank||0]+' · 武 '+MIL_RANK_NAMES[P.militaryRank||0];
+  var lifeMeta='';
+  if(!iron){
+    var lifeScore=Math.round((P.fame||0)*0.8)+(P.rank||0)*18+(P.militaryRank||0)*18+(P.sectMaster?25:0)+((P.civilMerit||0)+(P.militaryMerit||0))*3+cleared*5+artCount()*4+companions*4;
+    var grade=lifeScore>=220?'S':lifeScore>=160?'A':lifeScore>=100?'B':'C';
+    var lifeTitle=P.ambition==='xia'?((P.fame||0)>=30?'江湖名侠':'江湖游侠'):P.ambition==='miao'?(((P.rank||0)+(P.militaryRank||0))>0?'庙堂名臣':'庙堂志士'):P.ambition==='zong'?(P.sectMaster?'武林宗师':(P.sect?'门派耆宿':'江湖过客')):P.ambition==='xiao'?'逍遥客':'江湖过客';
+    lifeMeta='<div class="samsara-life">志向 '+amb+' · '+sectTxt+'<br>'+officeTxt+' · 政绩 '+(P.civilMerit||0)+' · 军功 '+(P.militaryMerit||0)+'</div>'+
+      '<div class="samsara-marks">此生评 <b>'+grade+'</b> · '+lifeTitle+' · 人生分 '+lifeScore+'</div>';
+  }
   stageEl.innerHTML=
     '<div class="panel">'+
       '<div class="result-seal seal-death">'+(aged?'寿':'殁')+'</div>'+
       '<div class="result-title death">'+(aged?'寿终正寝':'身死道消')+'</div>'+
       '<div class="result-text">'+
-        (aged?'灯尽油枯，你于榻上合眼。窗外江湖，仍在刀光剑影里。\n':'无名剑客倒在了江湖路上。\n')+
-        '存活 '+(st.day||state.day)+' 天 · 境界 '+getRealmObjNow().name+'\n'+
-        '攻击 '+s.atk+' · 防御 '+s.def+' · 连击 '+s.combo.toFixed(0)+'% · 暴击 '+s.critRate.toFixed(0)+'%\n'+
-        '击败敌人 '+(st.kills!==undefined?st.kills:P.totalKills)+' · 探破秘境 '+(st.cleared!==undefined?st.cleared:Object.keys(state.clearedDungeons).length)+' 个 · 同行 '+(st.npcs!==undefined?st.npcs:0)+' 人\n\n'+
-        (iron?'一命已尽，江湖再无你的传说。':'此身虽死，江湖仍有退路；可回卷，也可入轮回再世为人。')+'\n\n'+
+        (aged?'灯尽油枯，你于榻上合眼。窗外江湖，仍在刀光剑影里。':'无名剑客倒在了江湖路上。')+'<br>'+
+        '存活 '+(st.day||state.day)+' 天 · 境界 '+getRealmObjNow().name+'<br>'+
+        '攻击 '+s.atk+' · 防御 '+s.def+' · 连击 '+s.combo.toFixed(0)+'% · 暴击 '+s.critRate.toFixed(0)+'%<br>'+
+        '击败敌人 '+(st.kills!==undefined?st.kills:P.totalKills)+' · 探破秘境 '+cleared+' 个 · 同行 '+companions+' 人<br><br>'+
+        (iron?'一命已尽，江湖再无你的传说。':'一世已尽。江湖仍在，后来者自会替你走完剩下的路。')+'<br><br>'+
         (aged?'「人生天地间，忽如远行客。」':(iron?'「风萧萧兮易水寒，壮士一去兮不复还。」':'「人固有一死，或重于泰山，或轻于鸿毛。」'))+
-      '</div>'+
+      '</div>'+lifeMeta+
       (hasSave?'<button class="big-btn" id="loadDeathSave">回到最近留卷</button>':'')+
-      '<button class="big-btn gold" id="reincarnateBtn">入轮回 · 再世为人</button>'+
       '<button class="big-btn'+(hasSave?' blue':'')+'" id="restartBtn">重入江湖</button>'+
       '<button class="big-btn" id="resultTitleBtn">归于卷首</button>'+
     '</div>';
   var ldb=$('#loadDeathSave');
   if(ldb)ldb.onclick=function(){ if(!loadGame(deathSlot))toast('留卷读取失败'); };
   $('#restartBtn').onclick=initGame;
-  $('#reincarnateBtn').onclick=openSamsara;
   $('#resultTitleBtn').onclick=function(){returnToTitle(false);};
 }
 function showVictory(isTrue,immortal){
@@ -10441,6 +10534,7 @@ function openCharPanel(tab){
     '<span class="tip" data-tip="可同行的江湖故人。" tabindex="0">同伴 '+bondCount+'/'+Object.keys(NPCS_DEF).length+'</span>'+
     '<span class="tip" data-tip="已探破的秘境。" tabindex="0">秘境 '+clearCount+'/'+Object.keys(DUNGEONS).length+'</span>'+
     (P.sect?'<span class="tip" data-tip="门派声望随秘境首领而增。" tabindex="0">门派 '+sectRankName()+'</span>':'')+
+    '<span class="tip" data-tip="此生志向，影响所得与人生评。" tabindex="0">志向 '+(P.ambition?ambitionName(P.ambition):'未定')+'</span>'+
     '<span class="tip" data-tip="大昭文、武两途，各记功名。" tabindex="0">文阶 '+RANK_NAMES[P.rank]+' · 武阶 '+MIL_RANK_NAMES[P.militaryRank||0]+'</span>'+
     '<span class="tip" data-tip="年岁渐长，寿元尽则此卷终；天人境后与修仙皆可增寿。" tabindex="0">寿元 '+P.age+'/'+getLifespan()+'</span>'+
   '</div>';
@@ -10451,7 +10545,8 @@ function openCharPanel(tab){
     overview+='<div class="next-goal">江湖名望已传遍四方。</div>';
   }
   overview+='<div class="combat-summary">命中 '+s.hitRate.toFixed(0)+'% · 闪避 '+s.dodge.toFixed(0)+'% · 连击 '+s.combo.toFixed(0)+'% · 暴击 '+s.critRate.toFixed(0)+'% · 暴伤 '+s.critDmg.toFixed(0)+'% · 减伤 '+s.dmgReduce.toFixed(0)+'%</div>';
-  if(P.mode!=='iron')overview+='<button class="option-btn" id="charRebirth">入轮回 · 转世重修<span class="sub">保留前世遗泽与轮回点，重置功名、门派与这一世的行囊</span></button>';
+  if(P.mode!=='iron'&&!P.ambition)overview+='<button class="option-btn gold" id="charAmbition">择定此生志向<span class="sub">只定一次，定下此生的行事与所得</span></button>';
+
   overview+='<div class="attr-grid">'+
     attrCard('攻击','atk',s.atk,'每点 +2 攻击')+
     attrCard('防御','def',s.def,'每点 +1 防御')+
@@ -10566,7 +10661,9 @@ function openCharPanel(tab){
     sect+='<div class="event-desc">'+sd.master+'：「'+sd.creed+'」\n'+sd.quote+'</div>';
     sect+='<div class="panel-sub">本门心法：'+SKILL_DB[sd.skill].name+' · '+sd.desc+'</div>';
     sect+='<div class="panel-sub">'+(sn!==null?'距下一阶尚需 '+(sn-fame)+' 点贡献。':'已列长老之位，门派声望已极。')+'</div>';
-    sect+='<button class="option-btn red" id="sectLeaveBtn">退出'+sd.name+' · 另投他门</button>';
+    if(!P.sectMaster&&sectRank()>=3)sect+='<button class="option-btn gold" id="sectMasterBtn">接掌'+sd.name+'门户<span class="sub">成为一派掌门，江湖身份自此不同</span></button>';
+    if(P.sectMaster)sect+='<div class="panel-sub" style="color:#f0d078">君已接掌'+sd.name+'，门中上下皆听号令。</div>';
+    else sect+='<button class="option-btn red" id="sectLeaveBtn">退出'+sd.name+' · 另投他门</button>';
   }else{
     sect+='<div class="panel-sub">尚未拜入师门。亲至少林、武当、峨眉、华山、丐帮山门，方可拜山。</div><div class="sect-grid">';
     var skList=Object.keys(SECT_DB);
@@ -10596,10 +10693,13 @@ function openCharPanel(tab){
     '</div>'+
     '<div class="event-desc">大昭分文、武两途：文举以经义策论取士，武举以弓马刀石与兵略取士。\n文官治民，武官守土；一人可兼修文武，然功名各记、俸禄各领。\n「文武之道，一张一弛。」此语出自《礼记》，今日观之，仍是治世之理。</div>'+
     '<div class="panel-sub">文才 +'+examBonus()+'（学识与书、诗二艺） · 武略 +'+milBonus()+'（攻防、棋艺与学识）'+(P.wenwu?' · <b style="color:#f0d078">文武双全</b>':'')+'</div>'+
+    '<div class="panel-sub">政绩 '+(P.civilMerit||0)+'（'+((officeMeritTitle('civil'))||'未入流')+'） · 军功 '+(P.militaryMerit||0)+'（'+((officeMeritTitle('military'))||'未入流')+'） · 一日一点卯</div>'+
     '<div class="panel-sub">'+(P.salaryDay?'文俸上次支领：第 '+P.salaryDay+' 天':'文俸尚未支领')+' · '+(P.militarySalaryDay?'武俸上次支领：第 '+P.militarySalaryDay+' 天':'武俸尚未支领')+'</div>'+
     '<button class="option-btn gold" id="officeGoExam">赴贡院应文举<span class="sub">长安、洛阳皆有贡院</span></button>'+
     '<button class="option-btn green" id="officeGoMilExam">赴校场应武举<span class="sub">先胜校尉，再答兵略</span></button>'+
+    (P.rank>0?'<button class="option-btn" id="officeDutyCivil">赴衙署点卯（文）<span class="sub">断案、劝农；积政绩，长官声</span></button>':'')+
     (P.rank>0?'<button class="option-btn" id="officeClaimCivil">领文俸 '+SALARY[P.rank]+' 两<span class="sub">每七日一次</span></button>':'')+
+    (P.militaryRank>0?'<button class="option-btn" id="officeDutyMil">赴校场点卯（武）<span class="sub">练兵、巡防；积军功，长武望</span></button>':'')+
     (P.militaryRank>0?'<button class="option-btn" id="officeClaimMil">领武俸 '+MIL_SALARY[P.militaryRank]+' 两<span class="sub">每七日一次</span></button>':'')+
     '</div>';
   html+='<div class="char-panel'+(charTab==='office'?' active':'')+'" data-char-panel="office">'+office+'</div>';
@@ -10641,8 +10741,9 @@ function openCharPanel(tab){
     })(tabBtns[ti]);
   }
 
+  var smb=$('#sectMasterBtn');if(smb)smb.onclick=becomeSectMaster;
   var slb=$('#sectLeaveBtn');if(slb)slb.onclick=openLeaveSect;
-  var crb=$('#charRebirth');if(crb)crb.onclick=confirmRebirth;
+  var amb=$('#charAmbition');if(amb)amb.onclick=openAmbitionChoice;
   var sectJoinBtns=modalRoot.querySelectorAll('[data-sect-join]');
   for(var sj=0;sj<sectJoinBtns.length;sj++){
     (function(btn){btn.onclick=function(){openSectJoin(btn.getAttribute('data-sect-join'));};})(sectJoinBtns[sj]);
@@ -10749,6 +10850,8 @@ function openCharPanel(tab){
   var cbb=$('#charBreakBtn');if(cbb)cbb.onclick=doBreakthrough;
   var oge=$('#officeGoExam');if(oge)oge.onclick=function(){closeModal();openExam('civil');};
   var ogm=$('#officeGoMilExam');if(ogm)ogm.onclick=function(){closeModal();openExam('mil');};
+  var odc=$('#officeDutyCivil');if(odc)odc.onclick=function(){doOfficeDuty('civil');};
+  var odm=$('#officeDutyMil');if(odm)odm.onclick=function(){doOfficeDuty('military');};
   var occ=$('#officeClaimCivil');if(occ)occ.onclick=function(){claimSalary();openCharPanel('office');};
   var ocm=$('#officeClaimMil');if(ocm)ocm.onclick=function(){claimMilitarySalary();openCharPanel('office');};
   var csb=$('#charSaveBtn');
