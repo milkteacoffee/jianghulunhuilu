@@ -1540,6 +1540,39 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #ffd28a;outline-
 @media(max-width:740px){#stage .interior-wrap,#stage .exam-wrap{min-height:420px}.interior-head{left:8px;top:8px;padding:4px 8px;gap:6px}.interior-head b{font-size:16px}.interior-head span{display:none}.interior-hint{left:8px;right:8px;bottom:48px;font-size:11px}.interior-foot{right:8px;bottom:8px;gap:5px}.interior-foot .fbtn{font-size:12px;padding:6px 8px}.is-icon{width:40px}.is-name{font-size:10px;padding:0 4px}.interior-spot{gap:2px}
 .exam-head{gap:6px}.exam-title b{font-size:20px}.exam-status{font-size:11px}.exam-paper{padding:12px 10px}.exam-row{grid-template-columns:74px minmax(0,1fr) auto;gap:6px}.er-desc{display:none}.er-name{font-size:15px}.exam-q{font-size:18px;line-height:1.75}.exam-opt{font-size:14px;padding:10px 10px}.exam-foot .fbtn{font-size:13px;padding:7px 10px}}
 .meet-figure svg,.party-face svg,.scene-cameo svg,.journey-mini svg{width:100%;height:auto;display:block}
+/* 星河棋盘内景 */
+.interior-svg{z-index:1}
+.interior-routes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;filter:drop-shadow(0 0 4px #7fd8e866)}
+/* 分类商铺 */
+.shop-tabs{display:flex;gap:4px;margin:8px 0 10px;padding-bottom:7px;border-bottom:1px solid #c9aa6e33;flex-wrap:wrap}
+.shop-tab{font:14px var(--font-kai);padding:5px 14px;border:1px solid #c9aa6e33;background:#122826;color:#b9c9b8;cursor:pointer;border-radius:2px;letter-spacing:.08em}
+.shop-tab:hover{border-color:#e0c07a;color:#ffe6ae}
+.shop-tab.active{background:#c8a96e1f;color:#ffe6ae;border-color:#c8a96e88;box-shadow:inset 0 -2px 0 #c8a96e}
+.shop-shelf{display:grid;gap:6px;max-height:52vh;overflow-y:auto;overflow-x:hidden;padding:2px 4px 2px 2px;scrollbar-width:thin}
+.shop-card{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:9px 10px;border:1px solid #c9aa6e2e;background:linear-gradient(100deg,#17302c,#0f2221);border-radius:2px;cursor:default}
+.shop-card:hover,.shop-card:focus-visible{border-color:#e0c07a;background:#1d3b35}
+.sc-icon{width:38px;height:38px;border-radius:50%;border:1px solid #c9aa6e66;display:flex;align-items:center;justify-content:center;color:#f0dfb5;background:#0d211f;font-family:var(--font-kai);font-size:17px}
+.sc-body b{display:block;color:#f2e2bb;font-family:var(--font-kai);font-size:15px;font-weight:600;letter-spacing:.04em}
+.sc-body small{display:block;color:#9fb5a7;font-size:11px;line-height:1.45;margin-top:1px}
+.sc-own{font-size:11px;color:#8fa39a;white-space:nowrap}
+.shop-card .small-btn{white-space:nowrap}
+.shop-card.tip::after{display:none}
+/* 开卷、开门 */
+.modal.scroll-sheet{animation:sheetUnroll .5s cubic-bezier(.2,.8,.2,1) both;transform-origin:50% 0}
+@keyframes sheetUnroll{from{clip-path:inset(0 0 96% 0);opacity:.35}to{clip-path:inset(0 0 0 0);opacity:1}}
+#sceneCurtain{position:fixed;inset:0;z-index:140;pointer-events:none;display:none}
+#sceneCurtain.play{display:block}
+#sceneCurtain.door::before,#sceneCurtain.door::after{content:"";position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(90deg,#160e08,#3a2717 48%,#1b1109);box-shadow:inset 0 0 110px #000,0 0 40px #000;background-image:repeating-linear-gradient(90deg,transparent 0 22px,rgba(255,255,255,.045) 22px 23px)}
+#sceneCurtain.door::before{left:0;animation:doorLeft .68s cubic-bezier(.2,.8,.2,1) forwards}
+#sceneCurtain.door::after{right:0;animation:doorRight .68s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes doorLeft{from{transform:translateX(0)}to{transform:translateX(-102%)}}
+@keyframes doorRight{from{transform:translateX(0)}to{transform:translateX(102%)}}
+#sceneCurtain.scroll::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#ead9ad,#c9ae78 45%,#b0915c);box-shadow:inset 0 0 140px rgba(90,60,24,.55);animation:scrollUnroll .72s cubic-bezier(.2,.8,.2,1) forwards;transform-origin:50% 0;border-bottom:2px solid #6b4a24}
+@keyframes scrollUnroll{from{transform:scaleY(1);opacity:1}to{transform:scaleY(0);opacity:.15}}
+@media(max-width:740px){.shop-card{grid-template-columns:36px minmax(0,1fr) auto;gap:6px;padding:8px}.sc-own{display:none}.shop-shelf{max-height:44vh}.shop-tab{padding:4px 9px;font-size:13px}.shop-card.tip::after{left:auto;right:0;top:calc(100% + 4px);bottom:auto;max-width:min(280px,86vw)}}
+@media(prefers-reduced-motion:reduce){#sceneCurtain{display:none!important}.modal.scroll-sheet{animation:none!important}}
+.shop-inspect{min-height:44px;margin:0 0 8px;padding:8px 11px;border:1px solid #c9aa6e33;background:linear-gradient(100deg,#0d211f,#102826);color:#c9d6c2;font-size:12px;line-height:1.65;white-space:pre-line;font-family:var(--font-serif)}
+@media(max-width:740px){.shop-inspect{min-height:38px;font-size:11px;padding:6px 8px}}
 </style>
 </head>
 <body>
@@ -6660,13 +6693,21 @@ var TOWN_MAPS={
     ]},desc:'石壁上的篆字比人还高。'}
   ]}
 };
+function playSceneTransition(kind){
+  var el=document.getElementById('sceneCurtain');
+  if(!el){el=document.createElement('div');el.id='sceneCurtain';document.body.appendChild(el);}
+  el.className=kind||'scroll';
+  void el.offsetWidth;
+  el.classList.add('play');
+  setTimeout(function(){el.className='';},720);
+}
 function openTownMap(node){
   if(!node)return;
   if(!TOWN_MAPS[node.id]){openTownMenu(node);return;}
   state.town={id:node.id,sub:null};
   state.screen='town';
   closeModal();
-  render();
+  render();playSceneTransition('scroll');
 }
 function townLeave(){
   state.town=null;state.screen='map';render();
@@ -6983,7 +7024,7 @@ function openExam(){
   state.exam=null;
   state.screen='exam';
   closeModal();
-  render();
+  render();playSceneTransition('scroll');
 }
 function startExam(levelId){
   var ev=null;
@@ -7170,51 +7211,38 @@ var INTERIOR_DEFS={
   ]}
 };
 function interiorBackdrop(theme){
-  var wall='<rect x="0" y="0" width="1000" height="620" fill="url(#iw)"/><rect x="0" y="470" width="1000" height="150" fill="#1a1510"/>';
-  var common='<defs><linearGradient id="iw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2118"/><stop offset="1" stop-color="#120e0b"/></linearGradient></defs>'+
-    '<path d="M0 120 H1000" stroke="#5a4326" stroke-width="10" opacity=".5"/><path d="M0 140 H1000" stroke="#2a1c12" stroke-width="6" opacity=".8"/>'+
-    '<path d="M120 470 V120 M420 470 V120 M700 470 V120 M920 470 V120" stroke="#3a2a1c" stroke-width="12" opacity=".55"/>';
-  var lights='';
-  for(var i=0;i<4;i++){
-    var lx=120+i*250;
-    lights+='<circle cx="'+lx+'" cy="70" r="26" fill="#f0b45a" opacity=".10"/><rect x="'+(lx-9)+'" y="44" width="18" height="26" fill="#c8863f" opacity=".8"/><rect x="'+(lx-12)+'" y="68" width="24" height="4" fill="#7a4a22"/>';
+  var stars='',i;
+  for(i=0;i<130;i++){
+    var sx=(hash01(i*3.7+1)*1000).toFixed(1),sy=(hash01(i*7.9+2)*620).toFixed(1);
+    var sr=(0.7+hash01(i*2.3+3)*1.8).toFixed(2),so=(0.25+hash01(i*5.1+4)*0.65).toFixed(2);
+    stars+='<circle cx="'+sx+'" cy="'+sy+'" r="'+sr+'" fill="#dfe9ff" opacity="'+so+'"/>';
   }
-  var extra='';
-  if(theme==='inn'){
-    extra='<rect x="90" y="300" width="250" height="120" fill="#3b2a1c"/><rect x="90" y="292" width="250" height="12" fill="#6b4d2e"/><path d="M120 330 H300 M120 356 H270" stroke="#8a6a44" stroke-width="3" opacity=".6"/>'+
-      '<path d="M640 470 V190 H840 V470" fill="#241a12" opacity=".9"/><path d="M660 470 V210 H820 V470" fill="none" stroke="#6b4d2e" stroke-width="6"/>'+
-      '<path d="M650 240 H830 M650 300 H830 M650 360 H830 M650 420 H830" stroke="#4a3521" stroke-width="4"/>'+
-      '<rect x="380" y="380" width="120" height="90" fill="#332417"/><rect x="380" y="372" width="120" height="10" fill="#5e4428"/><ellipse cx="440" cy="360" rx="22" ry="8" fill="#c8a96e" opacity=".5"/>';
-  }else if(theme==='potion'){
-    extra='<rect x="560" y="150" width="340" height="330" fill="#2a1f16"/><path d="M560 210 H900 M560 280 H900 M560 350 H900 M560 420 H900" stroke="#6b4d2e" stroke-width="5"/>';
-    for(var s=0;s<16;s++){
-      var sx=580+(s%4)*80,sy=175+Math.floor(s/4)*70;
-      extra+='<rect x="'+sx+'" y="'+(sy+10)+'" width="34" height="42" rx="6" fill="#7d8a6a" opacity=".8"/><rect x="'+(sx+10)+'" y="'+sy+'" width="14" height="12" fill="#4a3a24"/>';
-    }
-    extra+='<rect x="90" y="330" width="300" height="100" fill="#3b2a1c"/><rect x="90" y="322" width="300" height="12" fill="#6b4d2e"/><path d="M120 360 H360" stroke="#8a6a44" stroke-width="3" opacity=".6"/>';
-  }else if(theme==='forge'){
-    extra='<rect x="60" y="330" width="220" height="140" fill="#1d1712"/><ellipse cx="150" cy="360" rx="70" ry="26" fill="#d1662e" opacity=".55"/><ellipse cx="150" cy="360" rx="42" ry="14" fill="#ffd07a" opacity=".8"/>'+
-      '<rect x="330" y="380" width="150" height="60" fill="#2b2a28"/><path d="M350 380 Q405 330 460 380" fill="#3d3c39"/>'+
-      '<rect x="650" y="180" width="300" height="250" fill="#241a12"/><path d="M660 220 H940 M660 280 H940 M660 340 H940" stroke="#5a4326" stroke-width="4"/>';
-    for(var w=0;w<6;w++)extra+='<path d="M'+(690+w*40)+' 220 L'+(700+w*40)+' 380" stroke="#9aa6ad" stroke-width="4" opacity=".7"/>';
-  }else if(theme==='tea'){
-    extra='<path d="M60 200 H380 V420 H60Z" fill="#1c2a2b" opacity=".9"/><path d="M80 220 H360 V400 H80Z" fill="none" stroke="#6b4d2e" stroke-width="6"/><path d="M100 260 H340 M100 310 H340 M100 360 H340" stroke="#3d5a4d" stroke-width="4"/>'+
-      '<rect x="520" y="360" width="140" height="60" fill="#332417"/><rect x="520" y="352" width="140" height="10" fill="#5e4428"/><ellipse cx="590" cy="342" rx="28" ry="10" fill="#8a9b7a" opacity=".7"/>'+
-      '<rect x="720" y="380" width="140" height="50" fill="#332417"/><rect x="720" y="372" width="140" height="10" fill="#5e4428"/>';
-  }else if(theme==='office'){
-    extra='<rect x="330" y="90" width="340" height="80" fill="#1c1712" stroke="#c8a96e" stroke-width="3"/><text x="500" y="142" text-anchor="middle" font-size="46" fill="#d9b878" font-family="KaiTi,serif">明镜高悬</text>'+
-      '<rect x="300" y="340" width="400" height="90" fill="#3b2a1c"/><rect x="300" y="332" width="400" height="12" fill="#6b4d2e"/>'+
-      '<rect x="60" y="220" width="180" height="240" fill="#241a12"/><path d="M80 250 H220 M80 300 H220 M80 350 H220 M80 400 H220" stroke="#6b4d2e" stroke-width="6"/>'+
-      '<rect x="760" y="220" width="180" height="240" fill="#241a12"/><path d="M780 250 H920 M780 300 H920 M780 350 H920 M780 400 H920" stroke="#6b4d2e" stroke-width="6"/>';
-  }else if(theme==='immortal'){
-    extra='<rect x="330" y="90" width="340" height="80" fill="#102a2e" stroke="#9fd8c0" stroke-width="3"/><text x="500" y="142" text-anchor="middle" font-size="42" fill="#bff0d8" font-family="KaiTi,serif">玄都仙京</text>'+'<path d="M120 470 V150 M880 470 V150" stroke="#4f8a7a" stroke-width="12" opacity=".65"/>'+'<path d="M120 210 H880 M120 300 H880" stroke="#3d6f66" stroke-width="4" opacity=".5"/>'+'<rect x="380" y="330" width="240" height="120" fill="#173b3c" stroke="#8fd0b8" stroke-width="2"/><circle cx="500" cy="390" r="36" fill="none" stroke="#c8e8d0" stroke-width="2" opacity=".55"/>'+'<path d="M420 470 H580 L560 500 H440 Z" fill="#2b5a52" opacity=".7"/>'+'<circle cx="250" cy="160" r="3" fill="#d8f0e0" opacity=".8"/><circle cx="740" cy="190" r="2.4" fill="#d8f0e0" opacity=".7"/>';
-  }else if(theme==='temple'){
-    extra='<rect x="380" y="140" width="240" height="250" fill="#1c1712" stroke="#a98a52" stroke-width="4"/>'+
-      '<circle cx="500" cy="230" r="52" fill="#3a2f22" stroke="#c8a96e" stroke-width="3"/><circle cx="500" cy="230" r="24" fill="#c8a96e" opacity=".25"/>'+
-      '<rect x="420" y="300" width="160" height="60" fill="#2b2118"/><path d="M440 300 V260 M560 300 V260" stroke="#c8a96e" stroke-width="4" opacity=".5"/>'+
-      '<rect x="700" y="360" width="120" height="80" fill="#2b2118"/><ellipse cx="760" cy="350" rx="22" ry="8" fill="#c8a96e" opacity=".4"/>';
+  var grid='';
+  for(var gx=100;gx<=900;gx+=100)grid+='<line x1="'+gx+'" y1="80" x2="'+gx+'" y2="560" stroke="#9fd8e8" stroke-width="1" stroke-dasharray="2 9" opacity=".10"/>';
+  for(var gy=80;gy<=560;gy+=96)grid+='<line x1="80" y1="'+gy+'" x2="920" y2="'+gy+'" stroke="#9fd8e8" stroke-width="1" stroke-dasharray="2 9" opacity=".10"/>';
+  return '<svg class="interior-svg" viewBox="0 0 1000 620" preserveAspectRatio="none" aria-hidden="true">'+
+    '<defs><linearGradient id="istar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071824"/><stop offset=".55" stop-color="#0a1e29"/><stop offset="1" stop-color="#050d14"/></linearGradient>'+
+    '<linearGradient id="imw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6fc8d8" stop-opacity="0"/><stop offset=".45" stop-color="#8fe0e8" stop-opacity=".28"/><stop offset="1" stop-color="#4a7fa8" stop-opacity="0"/></linearGradient></defs>'+
+    '<rect width="1000" height="620" fill="url(#istar)"/>'+stars+
+    '<path d="M-40 380 Q180 300 360 350 T760 320 T1040 380 V470 Q760 520 520 470 T-40 480 Z" fill="url(#imw)" opacity=".55"/>'+
+    '<path d="M-20 420 Q200 360 380 400 T780 380 T1020 430" fill="none" stroke="#9fe8f0" stroke-width="1.2" opacity=".22"/>'+
+    grid+
+    '<path d="M40 60 H960 V560 H40 Z" fill="none" stroke="#9fd8e8" stroke-width="1.2" stroke-dasharray="14 8" opacity=".16"/>'+
+    '</svg>';
+}
+function interiorRoutes(spotDefs){
+  var pts=[],i;
+  for(i=0;i<spotDefs.length;i++)pts.push({x:spotDefs[i].x*10,y:spotDefs[i].y*6.2});
+  var out='';
+  for(i=1;i<pts.length;i++){
+    var d=mapRoutePath(pts[i-1],pts[i],'inner'+i);
+    out+='<path d="'+d+'" fill="none" stroke="#7fd8e8" stroke-width="1.5" stroke-dasharray="7 5" opacity=".36"/>';
   }
-  return '<svg class="interior-svg" viewBox="0 0 1000 620" preserveAspectRatio="none" aria-hidden="true">'+common+wall+lights+extra+'</svg>';
+  if(pts.length>2){
+    var d2=mapRoutePath(pts[pts.length-1],pts[0],'innerLoop');
+    out+='<path d="'+d2+'" fill="none" stroke="#b8a9ff" stroke-width="1.1" stroke-dasharray="3 8" opacity=".22"/>';
+  }
+  return '<svg class="interior-routes" viewBox="0 0 1000 620" preserveAspectRatio="none" aria-hidden="true">'+out+'</svg>';
 }
 function openPlace(townId,spot){
   if(!spot)return;
@@ -7223,7 +7251,7 @@ function openPlace(townId,spot){
   state.place={town:townId,spot:spot.id};
   state.screen='interior';
   closeModal();
-  render();
+  render();playSceneTransition('door');
 }
 function interiorSpot(){
   if(!state.place)return null;
@@ -7244,6 +7272,7 @@ function renderInterior(){
   stageEl.innerHTML='<div class="interior-wrap theme-'+def.theme+'" id="interiorWrap">'+
     '<div class="interior-head"><b>'+esc(def.title)+'</b><span>'+esc(def.sub)+'</span></div>'+
     interiorBackdrop(def.theme)+
+    interiorRoutes(def.spots)+
     pins+
     '<div class="interior-hint">'+esc(spot.desc||'')+'</div>'+
     '<div class="interior-foot"><button class="fbtn" id="interiorBack">回到街市</button><button class="fbtn green" id="interiorAtlas">世界地图</button></div>'+
@@ -7349,109 +7378,152 @@ function openCultureMenu(node){
   });};
   $('#cul_shi').onclick=function(){train('shi',15,function(){P.insight+=1;P.fame+=1;});};
 }
-function openShop(kind,node){
+var shopTab='heal';
+function openShop(kind,node,tab){
+  var cats,title;
   if(kind==='potion'){
-    var pp=shopPrice(ITEM_DEF.potion.price),mp=shopPrice(ITEM_DEF.manaPotion.price),
-        rp=shopPrice(ITEM_DEF.ration.price),bp=shopPrice(ITEM_DEF.bigPotion.price),ap=shopPrice(ITEM_DEF.antidote.price);
-    openModal(
-      '<div class="modal-head"><div class="panel-title">药肆</div><button class="close-btn" onclick="window.closeModal()">关闭</button></div>'+
-      '<div class="event-desc">银两：'+P.gold+' · 金创药 '+(P.bag.potion||0)+' · 静心丹 '+(P.bag.manaPotion||0)+' · 干粮 '+(P.bag.ration||0)+' · 大还丹 '+(P.bag.bigPotion||0)+'\n侠名高低，价有增减。</div>'+
-      '<div class="shop-grid">'+
-        '<button class="option-btn" id="buyPotion"><span class="opt-glyph">伤</span>金创药（'+pp+' 两）<span class="sub">恢复 35% 气血</span></button>'+
-        '<button class="option-btn" id="buyMana"><span class="opt-glyph">气</span>静心丹（'+mp+' 两）<span class="sub">恢复 30 内力</span></button>'+
-        '<button class="option-btn" id="buyRation"><span class="opt-glyph">粮</span>干粮（'+rp+' 两）<span class="sub">非战斗使用，恢复 4 元气</span></button>'+
-        '<button class="option-btn" id="buyBig"><span class="opt-glyph">丹</span>大还丹（'+bp+' 两）<span class="sub">恢复 60% 气血</span></button>'+
-        '<button class="option-btn" id="buyAntidote"><span class="opt-glyph">清</span>清心散（'+ap+' 两）<span class="sub">清心解毒，涤荡邪火</span></button>'+
-      '</div>'
-    );
-    var buy=function(key,cost){
-      if(P.gold<cost){toast('银两不足');return;}
-      P.gold-=cost;P.bag[key]=(P.bag[key]||0)+1;
-      openShop('potion',node);renderTopbar();toast('获得 '+ITEM_DEF[key].name);
-    };
-    $('#buyPotion').onclick=function(){buy('potion',pp);};
-    $('#buyMana').onclick=function(){buy('manaPotion',mp);};
-    $('#buyRation').onclick=function(){buy('ration',rp);};
-    $('#buyBig').onclick=function(){buy('bigPotion',bp);};
-    $('#buyAntidote').onclick=function(){buy('antidote',ap);};
-    return;
+    title='药肆';
+    cats=[
+      {id:'heal',name:'疗伤',keys:['potion','bigPotion']},
+      {id:'mana',name:'内息',keys:['manaPotion','antidote']},
+      {id:'food',name:'干粮',keys:['ration']}
+    ];
+  }else{
+    var t=node.town;
+    title=t===2?'珍玩阁':'铸剑铺';
+    var pool=t===2?EQUIP_DB.filter(function(e){return e.rank==='精'||e.rank==='绝';}):EQUIP_DB.filter(function(e){return e.rank==='凡'||e.rank==='良';});
+    cats=[
+      {id:'weapon',name:'兵刃',list:pool.filter(function(e){return e.slot==='weapon';})},
+      {id:'armor',name:'护甲',list:pool.filter(function(e){return e.slot==='armor';})},
+      {id:'accessory',name:'佩饰',list:pool.filter(function(e){return e.slot==='accessory';})}
+    ];
   }
-  var t=node.town;
-  var list=t===2?EQUIP_DB.filter(function(e){return e.rank==='精'||e.rank==='绝';}):EQUIP_DB.filter(function(e){return e.rank==='凡'||e.rank==='良';});
-  var html='<div class="modal-head"><div class="panel-title">'+(t===2?'珍玩阁':'铸剑铺')+'</div><button class="close-btn" onclick="window.closeModal()">关闭</button></div>'+
-    '<div class="event-desc">银两：'+P.gold+' · 点选购之，收入行囊；可于角色面板佩用。</div>'+
-    '<div class="shop-grid">';
-  for(var i=0;i<list.length;i++){
-    var it=list[i];
-    var pr=shopPrice(it.price);
-    html+='<div class="item-row shop-item"><span class="l" style="color:'+RANK_COLOR[it.rank]+'">'+it.name+' <span style="font-size:10px">['+it.rank+']</span><br><span style="font-weight:normal;color:#95a0b5;font-size:11px">'+it.desc+'</span></span>'+
-      '<button class="small-btn gold" data-buy="'+it.id+'" data-price="'+pr+'">'+pr+' 两</button></div>';
+  var cur=tab||shopTab;
+  var has=false;for(var c0=0;c0<cats.length;c0++)if(cats[c0].id===cur)has=true;
+  if(!has)cur=cats[0].id;
+  shopTab=cur;
+  var tabs='';
+  for(var c=0;c<cats.length;c++){
+    tabs+='<button class="shop-tab'+(cats[c].id===cur?' active':'')+'" data-stab="'+cats[c].id+'">'+cats[c].name+'</button>';
   }
-  html+='</div>';
-  openModal(html);
-  var btns=modalRoot.querySelectorAll('[data-buy]');
-  for(var j=0;j<btns.length;j++){
-    (function(btn){
-      btn.onclick=function(){
-        var it=EQUIP_BY_ID[btn.getAttribute('data-buy')];if(!it)return;
-        var pr=parseInt(btn.getAttribute('data-price'),10);
-        if(P.gold<pr){toast('银两不足');return;}
-        if(P.bagEquip.indexOf(it.id)>=0){toast('背包中已有此物');return;}
-        P.gold-=pr;P.bagEquip.push(it.id);
-        openShop('equip',node);renderTopbar();toast('购得 '+it.name+'，已放入背包');
-      };
-    })(btns[j]);
+  var body='';
+  if(kind==='potion'){
+    var cat=null;for(var c1=0;c1<cats.length;c1++)if(cats[c1].id===cur)cat=cats[c1];
+    for(var k=0;k<cat.keys.length;k++){
+      var key=cat.keys[k],it=ITEM_DEF[key],pr=shopPrice(it.price),own=P.bag[key]||0;
+      var tip=it.name+'\n'+it.desc+'\n价钱：'+pr+' 两\n囊中：'+own;
+      body+='<div class="shop-card tip" data-tip="'+esc(tip)+'" tabindex="0"><span class="sc-icon">'+it.icon+'</span><span class="sc-body"><b>'+it.name+'</b><small>'+it.desc+'</small></span><span class="sc-own">存 '+own+'</span><button class="small-btn gold" data-buy-item="'+key+'" data-price="'+pr+'">'+pr+' 两</button></div>';
+    }
+  }else{
+    var cat2=null;for(var c2=0;c2<cats.length;c2++)if(cats[c2].id===cur)cat2=cats[c2];
+    if(!cat2.list.length)body='<div class="panel-sub">此柜暂无货。</div>';
+    for(var i=0;i<cat2.list.length;i++){
+      var it2=cat2.list[i],pr2=shopPrice(it2.price);
+      var stats=[];if(it2.atk)stats.push('攻击 +'+it2.atk);if(it2.def)stats.push('防御 +'+it2.def);if(it2.maxHp)stats.push('气血 +'+it2.maxHp);if(it2.spd)stats.push('攻速 +'+it2.spd);if(it2.crit)stats.push('暴击 +'+it2.crit);if(it2.hit)stats.push('命中 +'+it2.hit);if(it2.critDmg)stats.push('暴伤 +'+it2.critDmg+'%');
+      var tip2=it2.name+'['+it2.rank+']\n'+it2.desc+'\n价钱：'+pr2+' 两';
+      body+='<div class="shop-card tip" data-tip="'+esc(tip2)+'" tabindex="0"><span class="sc-icon">'+(it2.slot==='weapon'?'刃':it2.slot==='armor'?'甲':'佩')+'</span><span class="sc-body"><b style="color:'+RANK_COLOR[it2.rank]+'">'+it2.name+' <small>['+it2.rank+']</small></b><small>'+it2.desc+'</small></span><button class="small-btn gold" data-buy-equip="'+it2.id+'" data-price="'+pr2+'">'+pr2+' 两</button></div>';
+    }
   }
+  openModal(
+    '<div class="modal-head"><div class="panel-title"><span class="pt-glyph">'+(kind==='potion'?'药':'铸')+'</span> '+title+'</div><button class="close-btn" onclick="window.closeModal()">关闭</button></div>'+
+    '<div class="event-desc">银两 '+P.gold+' · 悬停货品可见详情。'+(kind==='potion'?' · 疗伤药可在战斗中服用。':'')+'</div>'+
+    '<div class="shop-tabs">'+tabs+'</div>'+
+    '<div class="shop-inspect" id="shopInspect">悬停货品，可见其详。</div>'+
+    '<div class="shop-shelf">'+body+'</div>','scroll-sheet');
+  var st=modalRoot.querySelectorAll('[data-stab]');
+  for(var b1=0;b1<st.length;b1++){(function(el){el.onclick=function(){openShop(kind,node,el.getAttribute('data-stab'));};})(st[b1]);}
+  var buys=modalRoot.querySelectorAll('[data-buy-item]');
+  for(var b2=0;b2<buys.length;b2++){(function(btn){btn.onclick=function(){
+    var key=btn.getAttribute('data-buy-item'),pr=parseInt(btn.getAttribute('data-price'),10);
+    if(P.gold<pr){toast('银两不足');return;}
+    P.gold-=pr;P.bag[key]=(P.bag[key]||0)+1;
+    renderTopbar();openShop(kind,node,cur);toast('获得 '+ITEM_DEF[key].name);
+  };})(buys[b2]);}
+  var inspect=document.getElementById('shopInspect');
+  var cards=modalRoot.querySelectorAll('.shop-card');
+  for(var ci=0;ci<cards.length;ci++){(function(el){
+    var show=function(){if(inspect)inspect.textContent=el.getAttribute('data-tip')||'';};
+    el.onmouseenter=show;el.onfocus=show;
+    el.onmouseleave=function(){if(inspect)inspect.textContent='悬停货品，可见其详。';};
+    el.onblur=el.onmouseleave;
+  })(cards[ci]);}
+  var eqs=modalRoot.querySelectorAll('[data-buy-equip]');
+  for(var b3=0;b3<eqs.length;b3++){(function(btn){btn.onclick=function(){
+    var it=EQUIP_BY_ID[btn.getAttribute('data-buy-equip')];if(!it)return;
+    var pr=parseInt(btn.getAttribute('data-price'),10);
+    if(P.gold<pr){toast('银两不足');return;}
+    if(P.bagEquip.indexOf(it.id)>=0){toast('背包中已有此物');return;}
+    P.gold-=pr;P.bagEquip.push(it.id);
+    renderTopbar();openShop(kind,node,cur);toast('购得 '+it.name+'，已放入背包');
+  };})(eqs[b3]);}
 }
-function openMarket(){
-  var list=EQUIP_DB.filter(function(e){return e.rank==='绝'||e.rank==='精';});
-  var html='<div class="modal-head"><div class="panel-title"><span class="pt-glyph">市</span> 鬼市</div><button class="close-btn" onclick="window.closeModal()">关闭</button></div>'+
-    '<div class="event-desc">银两：'+P.gold+' · 武学残页：'+P.pages+' · 这里真假难辨，价格不菲。</div>'+
-    '<div class="shop-grid">'+
-      '<button class="option-btn" id="buyPage"><span class="opt-glyph">卷</span>武学残页 ×1（50 两）<span class="sub">可用于参悟</span></button>'+
+var marketTab='weapon';
+function openMarket(tab){
+  var cats=[
+    {id:'weapon',name:'兵刃',slot:'weapon'},
+    {id:'armor',name:'护甲',slot:'armor'},
+    {id:'accessory',name:'佩饰',slot:'accessory'},
+    {id:'misc',name:'杂项'}
+  ];
+  var cur=tab||marketTab,ok=false;
+  for(var i=0;i<cats.length;i++)if(cats[i].id===cur)ok=true;
+  if(!ok)cur='weapon';
+  marketTab=cur;
+  var tabs='';
+  for(var t=0;t<cats.length;t++)tabs+='<button class="shop-tab'+(cats[t].id===cur?' active':'')+'" data-mtab="'+cats[t].id+'">'+cats[t].name+'</button>';
+  var body='';
+  if(cur==='misc'){
+    body='<button class="option-btn" id="buyPage"><span class="opt-glyph">卷</span>武学残页 ×1（50 两）<span class="sub">可用于参悟</span></button>'+
       '<button class="option-btn" id="buyBigP"><span class="opt-glyph">丹</span>大还丹 ×1（50 两）</button>'+
       '<button class="option-btn" id="buyMystery"><span class="opt-glyph">秘</span>神秘残卷（80 两）<span class="sub">可能是秘籍，也可能是废纸</span></button>';
-  for(var i=0;i<list.length;i++){
-    var it=list[i];
-    html+='<div class="item-row shop-item"><span class="l" style="color:'+RANK_COLOR[it.rank]+'">'+it.name+' <span style="font-size:10px">['+it.rank+']</span><br><span style="font-weight:normal;color:#95a0b5;font-size:11px">'+it.desc+'</span></span>'+
-      '<button class="small-btn gold" data-buy="'+it.id+'">'+(it.price+35)+' 两</button></div>';
+  }else{
+    var slot='weapon';
+    for(var c0=0;c0<cats.length;c0++)if(cats[c0].id===cur)slot=cats[c0].slot;
+    var list=EQUIP_DB.filter(function(e){return (e.rank==='绝'||e.rank==='精')&&e.slot===slot;});
+    if(!list.length)body='<div class="panel-sub">此柜暂无货。</div>';
+    for(var j=0;j<list.length;j++){
+      var it=list[j],cost=it.price+35;
+      var tip=it.name+'['+it.rank+'] · '+it.desc+' · 价钱 '+cost+' 两';
+      body+='<div class="shop-card tip" data-tip="'+esc(tip)+'" tabindex="0"><span class="sc-icon">'+(it.slot==='weapon'?'刃':it.slot==='armor'?'甲':'佩')+'</span><span class="sc-body"><b style="color:'+RANK_COLOR[it.rank]+'">'+it.name+' <small>['+it.rank+']</small></b><small>'+it.desc+'</small></span><button class="small-btn gold" data-buy="'+it.id+'">'+cost+' 两</button></div>';
+    }
   }
-  html+='</div>';
-  openModal(html);
-  $('#buyPage').onclick=function(){
-    if(P.gold<50){toast('银两不足');return;}
-    P.gold-=50;P.pages++;openMarket();renderTopbar();toast('获得武学残页 ×1');
-  };
-  $('#buyBigP').onclick=function(){
-    if(P.gold<50){toast('银两不足');return;}
-    P.gold-=50;P.bag.bigPotion=(P.bag.bigPotion||0)+1;openMarket();renderTopbar();toast('获得大还丹 ×1');
-  };
-  $('#buyMystery').onclick=function(){
+  openModal('<div class="modal-head"><div class="panel-title"><span class="pt-glyph">市</span> 鬼市</div><button class="close-btn" onclick="window.closeModal()">关闭</button></div>'+
+    '<div class="event-desc">银两：'+P.gold+' · 武学残页：'+P.pages+' · 此处真假难辨，价格不菲。</div>'+
+    '<div class="shop-tabs">'+tabs+'</div>'+
+    '<div class="shop-inspect" id="shopInspect">悬停货品，可见其详。</div>'+
+    '<div class="shop-shelf">'+body+'</div>','scroll-sheet');
+  var st=modalRoot.querySelectorAll('[data-mtab]');
+  for(var k=0;k<st.length;k++){(function(el){el.onclick=function(){openMarket(el.getAttribute('data-mtab'));};})(st[k]);}
+  var cards=modalRoot.querySelectorAll('.shop-card'),inspect=document.getElementById('shopInspect');
+  for(var c=0;c<cards.length;c++){(function(el){
+    var show=function(){if(inspect)inspect.textContent=el.getAttribute('data-tip')||'';};
+    el.onmouseenter=show;el.onfocus=show;
+    el.onmouseleave=function(){if(inspect)inspect.textContent='悬停货品，可见其详。';};
+    el.onblur=el.onmouseleave;
+  })(cards[c]);}
+  var bp=document.getElementById('buyPage');
+  if(bp)bp.onclick=function(){if(P.gold<50){toast('银两不足');return;}P.gold-=50;P.pages++;openMarket('misc');renderTopbar();toast('获得武学残页 ×1');};
+  var bb=document.getElementById('buyBigP');
+  if(bb)bb.onclick=function(){if(P.gold<50){toast('银两不足');return;}P.gold-=50;P.bag.bigPotion=(P.bag.bigPotion||0)+1;openMarket('misc');renderTopbar();toast('获得大还丹 ×1');};
+  var bm=document.getElementById('buyMystery');
+  if(bm)bm.onclick=function(){
     if(P.gold<80){toast('银两不足');return;}
     P.gold-=80;
     var r=Math.random();
-    if(r<0.4){
-      var pool=unlearnedSkills();
-      if(pool.length){var id=pick(pool);learnSkill(id);toast('残卷中记载着【'+SKILL_DB[id].name+'】！');}
-      else{P.pages+=3;toast('残卷已旧，只拆出 3 张残页。');}
-    }else if(r<0.7){P.pages+=2;toast('残卷残缺，整理出 2 张残页。');}
+    if(r<0.4){var pool=unlearnedSkills();if(pool.length){var id=pick(pool);learnSkill(id);toast('残卷中记载着【'+SKILL_DB[id].name+'】！');}else{P.pages+=3;toast('残卷已旧，只拆出 3 张残页。');}}
+    else if(r<0.7){P.pages+=2;toast('残卷残缺，整理出 2 张残页。');}
     else{P.hp=Math.max(1,P.hp-12);toast('残卷浸毒，翻开后头晕目眩，气血 -12。');}
-    openMarket();renderTopbar();
+    openMarket('misc');renderTopbar();
   };
   var btns=modalRoot.querySelectorAll('[data-buy]');
-  for(var j=0;j<btns.length;j++){
-    (function(btn){
-      btn.onclick=function(){
-        var it=EQUIP_BY_ID[btn.getAttribute('data-buy')];if(!it)return;
-        var cost=it.price+35;
-        if(P.gold<cost){toast('银两不足');return;}
-        if(P.bagEquip.indexOf(it.id)>=0){toast('已有此物');return;}
-        P.gold-=cost;P.bagEquip.push(it.id);openMarket();renderTopbar();toast('购得 '+it.name);
-      };
-    })(btns[j]);
-  }
+  for(var m=0;m<btns.length;m++){(function(btn){btn.onclick=function(){
+    var it=EQUIP_BY_ID[btn.getAttribute('data-buy')];if(!it)return;
+    var cost=it.price+35;
+    if(P.gold<cost){toast('银两不足');return;}
+    if(P.bagEquip.indexOf(it.id)>=0){toast('已有此物');return;}
+    P.gold-=cost;P.bagEquip.push(it.id);openMarket(cur);renderTopbar();toast('购得 '+it.name);
+  };})(btns[m]);}
 }
-
 /* ================= 事件渲染 ================= */
 function classicize(s){
   if(!s)return s;
@@ -7584,7 +7656,7 @@ function enterDungeon(key){
   }
   var rooms=genDungeonRooms(def);
   var d={key:key,rooms:rooms,currentId:rooms[0].id};
-  state.dungeon=d;state.screen='dungeon';render();
+  state.dungeon=d;state.screen='dungeon';render();playSceneTransition('door');
 }
 function findRoom(rooms,id){
   for(var i=0;i<rooms.length;i++)if(rooms[i].id===id)return rooms[i];
