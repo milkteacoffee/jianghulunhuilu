@@ -1544,6 +1544,15 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #ffd28a;outline-
 .exam-intro{white-space:pre-line;color:#cfc3a4;line-height:1.95;margin-bottom:14px;font-family:var(--font-kai)}
 .exam-row{display:grid;grid-template-columns:92px minmax(0,1fr) 88px auto;gap:10px;align-items:center;border-bottom:1px dashed #c9aa6e33;padding:10px 4px}
 .exam-row:last-child{border-bottom:0}
+.exam-rules{margin:0 0 12px;padding:9px 11px;border:1px solid #c9aa6e44;background:#0d211f;border-radius:3px 12px 3px 12px;font:12px/1.7 var(--font-kai);color:#c9d6c2}
+.exam-rules b{display:block;color:#f0d078;font-size:13px;letter-spacing:.08em;margin-bottom:2px}
+.exam-rules span{display:block;color:#aabbb0}
+.exam-board{text-align:center}
+.exam-board .er-line{color:#c9bda2}
+.exam-board-list{margin:12px auto;max-width:620px;border-top:1px solid #c9aa6e33;border-bottom:1px solid #c9aa6e33;padding:5px 0}
+.exam-board-row{display:grid;grid-template-columns:38px minmax(0,1fr) 70px 48px;gap:8px;align-items:center;padding:5px 8px;color:#c9d6c2;font:13px var(--font-kai)}
+.exam-board-row.me{background:#c8a96e1a;color:#ffe6ae;border-radius:2px}
+.eb-rank{color:#d8b46a;text-align:center}.eb-name{text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.eb-score{text-align:right;color:#e8d6a8}.eb-cut{font-size:11px;color:#8fa39a}.exam-board-row.me .eb-cut{color:#8fd0b0}
 .er-name{font:600 17px var(--font-kai);color:#f0d9a4}
 .er-name small{display:block;font-weight:normal;font-size:11px;color:#8fa39a;letter-spacing:.04em}
 .er-desc{font-size:12px;color:#b6b29c;line-height:1.5}
@@ -1769,6 +1778,24 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #ffd28a;outline-
 .office-actions .option-btn{margin:0;min-width:0}
 .office-note{margin-top:5px!important;color:#8fa39a}
 @media(max-width:740px){.office-actions{grid-template-columns:1fr}}
+.codex-modal{width:100%;max-width:min(1020px,96vw);max-height:calc(100vh - 34px);overflow:hidden;display:flex;flex-direction:column}
+.codex-tabs{flex:none;margin:0 0 8px}
+.codex-body{overflow-y:auto;overflow-x:hidden;scrollbar-width:none;overscroll-behavior:contain;min-height:0;padding:2px 2px 4px}
+.codex-body::-webkit-scrollbar{width:0;height:0;display:none}
+.codex-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.codex-card{display:flex;align-items:center;gap:7px;min-height:62px;padding:7px 8px;border:1px solid #c8a96e33;border-radius:12px 3px 12px 3px;background:linear-gradient(130deg,#17302c,#0e211f);text-align:left;color:#eadfc4;cursor:default}
+.codex-overview .codex-card{cursor:pointer;min-height:76px}
+.codex-card:hover{border-color:#e0c07a;background:#1d3b35}
+.codex-card-main{min-width:0;flex:1}
+.codex-card b{display:block;font:14px var(--font-kai);color:#eadfc4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.codex-card strong{display:block;font:15px var(--font-kai);color:#f0d078;margin-top:1px}
+.codex-card small{display:block;font-size:10px;line-height:1.4;color:#8fa39a;margin-top:1px}
+.codex-card .codex-tag{display:inline-block;margin-top:2px;font-size:10px;color:#8fd0b0}
+.codex-card.known{border-color:#c8a96e55}
+.codex-skill{min-height:58px}
+.codex-arts .codex-card{min-height:84px}
+.codex-sects .codex-card{min-height:76px}
+@media(max-width:740px){.codex-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.codex-modal{max-height:calc(100vh - 16px)}.codex-card{min-height:56px}}
 .quest-list{display:grid;gap:6px}
 .quest-row{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(130px,auto) auto;gap:10px;align-items:center;padding:8px 10px;border:1px solid #c8a96e2e;border-radius:12px 3px 12px 3px;background:linear-gradient(110deg,#17302c,#0e211f)}
 .quest-row.ready{border-color:#d9b56d77;background:linear-gradient(110deg,#203d33,#122725)}
@@ -2016,7 +2043,7 @@ function tickAge(){
   if(state.day<=P.ageDay)return;
   P.ageDays=(P.ageDays||0)+(state.day-P.ageDay);
   P.ageDay=state.day;
-  P.age=8+Math.floor(P.ageDays/45);
+  P.age=8+Math.floor(P.ageDays/30);
   if(P.age>=18&&(P.aptAgeMark||0)<18){P.aptAgeMark=18;P.points=(P.points||0)+1;setTimeout(function(){toast('年岁渐长 · 天赋点 +1，可于人物卷宗分配');},500);}
   else if(P.age>=(P.aptAgeMark||18)+10){P.aptAgeMark=(P.aptAgeMark||18)+10;P.points=(P.points||0)+1;setTimeout(function(){toast('岁月沉淀 · 天赋点 +1');},500);}
 }
@@ -2399,10 +2426,68 @@ function gainSectFame(n){
   var now=sectRank();
   if(now>old)toast('门派晋升 · '+SECT_DB[P.sect].name+' · '+sectRankName());
 }
+function sixDoorsRankName(){
+  if(!P||!P.sixDoors)return '未入';
+  var f=P.sixDoorsFame||0;
+  if(P.sixDoorsTrack==='civil')return f>=9?'提刑按察':f>=6?'推官':f>=3?'刑名书吏':'候补推官';
+  return f>=9?'镇抚使':f>=6?'捕头':f>=3?'缉捕校尉':'候补校尉';
+}
+function joinSixDoors(track){
+  if(!P||P.sixDoors)return false;
+  if((P.rank||0)<=0&&(P.militaryRank||0)<=0){toast('六扇门只从在职官员中选人');return false;}
+  if(P.sect){toast('山门中人不可入六扇门；先退出师门');return false;}
+  var useMil=track==='mil';
+  if(useMil&&(P.militaryRank||0)<=0){toast('尚无武官身，入不得缉捕一途');return false;}
+  if(!useMil&&(P.rank||0)<=0){toast('尚无文官身，入不得推官一途');return false;}
+  P.sixDoors=true;P.sixDoorsTrack=useMil?'mil':'civil';P.sixDoorsFame=0;P.sixDoorsDay=0;
+  closeModal();renderTopbar();render();
+  openEvent({
+    title:'六扇门 · 入衙',
+    text:useMil?'六扇门不是山门，是朝廷法司。你以武官身入缉捕房，领腰牌、佩短刀；从此查的是案，拿的是人，不问江湖恩怨。':'六扇门不是山门，是朝廷法司。你以文官身入推官厅，掌刑名、核卷宗；从此断的是案，护的是法，不奉江湖师门。',
+    options:[
+      {label:'接下第一桩差事',fn:function(){P.sixDoorsFame=1;P.insight+=1;return{text:'案上卷宗还带着墨香。你翻开第一页，门外鼓声正响。六扇门声望 +1，心得 +1。'};}},
+      {label:'先看衙门规矩',fn:function(){P.insight+=2;return{text:'墙上十二条禁条，第一条是「不得以江湖规矩断朝廷案子」。心得 +2。'};}}
+    ]
+  },'map');
+  return true;
+}
+function openSixDoors(){
+  if(!P||((P.rank||0)<=0&&(P.militaryRank||0)<=0)){toast('需先入仕，六扇门才收人');return;}
+  if(P.sect){toast('山门中人不可入六扇门；先退出师门');return;}
+  if(!P.sixDoors){
+    var opts='';
+    if((P.rank||0)>0)opts+='<button class="option-btn gold" id="sixCivil">以文官入推官厅<span class="sub">掌刑名、核卷宗；文官路线</span></button>';
+    if((P.militaryRank||0)>0)opts+='<button class="option-btn green" id="sixMil">以武官入缉捕房<span class="sub">查案、拿人；武官路线</span></button>';
+    openModal('<div class="modal-head"><div class="panel-title"><span class="pt-glyph">捕</span> 六扇门</div><button class="close-btn" onclick="window.closeModal()">关闭</button></div>'+
+      '<div class="event-desc">六扇门直属朝廷，不列江湖门派。文官入推官厅，武官入缉捕房；两条路办案方式不同，但都归朝廷法司。</div>'+opts);
+    var sc=$('#sixCivil');if(sc)sc.onclick=function(){joinSixDoors('civil');};
+    var sm=$('#sixMil');if(sm)sm.onclick=function(){joinSixDoors('mil');};
+    return;
+  }
+  var due=P.sixDoorsDay===state.day;
+  openModal('<div class="modal-head"><div class="panel-title"><span class="pt-glyph">捕</span> 六扇门 · '+sixDoorsRankName()+'</div><button class="close-btn" onclick="window.closeModal()">关闭</button></div>'+
+    '<div class="event-desc">'+(P.sixDoorsTrack==='civil'?'推官厅':'缉捕房')+' · 声望 '+(P.sixDoorsFame||0)+' · 六扇门是朝廷法司，不是江湖门派。</div>'+
+    '<button class="option-btn gold" id="sixDuty" '+(due?'disabled':'')+'>'+(due?'今日差事已毕':'接一桩差事')+'<span class="sub">'+(P.sixDoorsTrack==='civil'?'核卷、验案、问供':'巡夜、缉凶、拿人')+'；积六扇门声望与心得</span></button>'+
+    '<button class="option-btn" id="sixGovSkill">六扇门武学<span class="sub">官府武艺，只授在职差官</span></button>');
+  var sd=$('#sixDuty');if(sd)sd.onclick=doSixDoorsDuty;
+  var sg=$('#sixGovSkill');if(sg)sg.onclick=openGovMartial;
+}
+function doSixDoorsDuty(){
+  if(!P||!P.sixDoors)return;
+  if(P.sixDoorsDay===state.day){toast('今日差事已毕');return;}
+  P.sixDoorsDay=state.day;
+  var civil=P.sixDoorsTrack==='civil';
+  var g=45+(P.sixDoorsFame||0)*8;
+  P.gold+=g;P.insight+=2;P.sixDoorsFame=(P.sixDoorsFame||0)+1;
+  if(civil)P.civilMerit=(P.civilMerit||0)+1;else P.militaryMerit=(P.militaryMerit||0)+1;
+  if(P.sixDoorsFame===3||P.sixDoorsFame===6||P.sixDoorsFame===9)toast('六扇门晋升 · '+sixDoorsRankName());
+  closeModal();renderTopbar();render();
+  toast(civil?'六扇门 · 核案：银两 +'+g+'，心得 +2，政绩 +1':'六扇门 · 缉凶：银两 +'+g+'，心得 +2，军功 +1');
+}
 function openGovMartial(){
-  if(!P||((P.rank||0)<=0&&(P.militaryRank||0)<=0)){toast('需先入仕，方可入六扇门习艺');return;}
+  if(!P||!P.sixDoors){toast('需先入六扇门当差，方可习官府武学');return;}
   var html='<div class="modal-head"><div class="panel-title"><span class="pt-glyph">捕</span> 六扇门 · 官府武学</div><button class="close-btn" onclick="window.closeModal()">关闭</button></div>'+
-    '<div class="event-desc">六扇门直属朝廷，不列江湖门派；在职官员可习官家武艺，辞官后方可再拜山门。</div>';
+    '<div class="event-desc">六扇门直属朝廷，不列江湖门派；入衙当差后，方可习官家武艺。辞官去职，便不再领六扇门武学。</div>';
   for(var i=0;i<GOV_SKILLS.length;i++){
     var id=GOV_SKILLS[i],sk=SKILL_DB[id],known=!!P.skills[id],cost=120+skillGrade(id)*40;
     html+='<div class="item-row"><span class="l">'+gameIcon('skill_'+id,sk.icon,skillColor(id),'sm')+' '+sk.name+' '+skillGradeTag(id)+' <small style="color:#95a0b5">'+sk.desc+'</small></span><span>'+(known?'<span style="color:#8fd0b0">已习</span>':'<button class="small-btn gold" data-gov-learn="'+id+'" data-cost="'+cost+'">'+cost+' 两</button>')+'</span></div>';
@@ -5014,11 +5099,11 @@ function newPlayer(){
     sect:null,sectFame:0,spirit:0,ambition:null,civilMerit:0,militaryMerit:0,dutyDay:0,sectMaster:false,
     totalKills:0,bossKills:0,fame:0,animAttack:0,
     learning:0,rank:0,salaryDay:0,lastExamDay:0,examStage:0,examFirsts:0,sixYuan:false,wenZhuangyuan:false,
-    militaryStage:0,militaryRank:0,militaryFirsts:0,militarySalaryDay:0,militarySix:false,wuZhuangyuan:false,wenwu:false,
+    militaryStage:0,militaryRank:0,militaryFirsts:0,militarySalaryDay:0,militarySix:false,wuZhuangyuan:false,wenwu:false,sixDoors:false,sixDoorsTrack:null,sixDoorsFame:0,sixDoorsDay:0,
     sectHistory:[],
     questClaimed:{},herbCount:0,studyCount:0,shopStock:{},
     apt:{bone:5,wu:5,fu:5,xin:5,mai:5,shen:5},aptMarks:[],aptAgeMark:8,aptTalentApplied:false,
-    age:8,ageDays:0,lifeBonus:0,cloudTrial:0,
+    age:8,ageDays:0,lifeBonus:0,cloudTrial:0,married:false,
     ironTrial:'jian',reincarnation:1,samsaraBoons:[],arenaDay:0,arenaWins:0,arenaTitle:'',wanderCount:0,examNext:{}
   };
 }
@@ -6147,12 +6232,14 @@ function renderTopbar(){
       '<span class="tb-mp" data-hint="内力 '+P.mp+' / '+s.maxMp+'"><span class="bar mp"><i style="width:'+mpPct+'%"></i></span><b>内</b><em class="tb-val">'+P.mp+'/'+s.maxMp+'</em></span>'+
       '<span class="tb-en" data-hint="元气 '+state.energy+' / '+maxE+'"><span class="bar en"><i style="width:'+enPct+'%"></i></span><b>元</b><em class="tb-val">'+state.energy+'/'+maxE+'</em></span>'+
     '</div><div class="top-actions">'+btBtn+
+      '<button class="fbtn" id="codexBtn" data-hint="图鉴：武学、六艺、兵刃、人物、秘境、门派与任务">图鉴</button>'+
       '<button class="fbtn" id="atlasBtn" data-hint="展开天下舆图，查看驿路与秘境"><svg viewBox="0 0 32 26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 5L11 2 21 5 30 2V21L21 24 11 21 2 24ZM11 2V21M21 5V24M5 16l3-4 4 3 5-7 6 8 4-2"/></svg>舆图</button>'+saveBtn+
       '<button class="fbtn" id="topMenuBtn" data-hint="'+(P.mode==='iron'?'舍此世，回卷首':'先留卷，再回卷首')+'">'+menuLabel+'</button>'+
       '<button class="fbtn" id="topFullBtn" data-hint="'+(fsOn?'退出全屏':'全屏游玩')+'">'+(fsOn?'退全':'全屏')+'</button>'+
     '</div>';
   var cb=$('#charBox');
   if(cb){cb.onclick=function(){openCharPanel('overview');};cb.onkeydown=keyActivate;}
+  var codexBtn=$('#codexBtn');if(codexBtn)codexBtn.onclick=function(){if(state.screen==='battle'||state.screen==='samsara'||state.screen==='exam'){toast('此刻不能翻图鉴');return;}openCodex();};
   var atlasBtn=$('#atlasBtn');if(atlasBtn)atlasBtn.onclick=function(){if(state.screen==='battle'||state.screen==='samsara'||state.screen==='exam'){toast('此刻不能观图');return;}openAtlasOverview();};
   var bb=$('#topBreakBtn');
   if(bb)bb.onclick=doBreakthrough;
@@ -6187,7 +6274,7 @@ function render(){
   else if(sc==='victory')renderVictory();
   renderFooter();
   if(toastEl.classList.contains('show'))positionToast();
-  if(sc==='map'){checkMilestones();if(P&&P.mode==='iron')maybeIronStory();else maybeStoryEvent();if(state.screen==='map')scheduleSave();}
+  if(sc==='map'){checkMilestones();if(P&&P.mode==='iron')maybeIronStory();else maybeStoryEvent();if(state.screen==='map')maybeAgeStory();if(state.screen==='map')scheduleSave();}
   hydrateHints(document);
 }
 
@@ -6418,6 +6505,26 @@ function openQuestLog(page){
   for(var qb=0;qb<qbs.length;qb++){(function(btn){btn.onclick=function(){claimQuest(btn.getAttribute('data-quest-claim'));};})(qbs[qb]);}
   var qps=modalRoot.querySelectorAll('[data-qpage]');
   for(var qp=0;qp<qps.length;qp++){(function(btn){btn.onclick=function(){openQuestLog(parseInt(btn.getAttribute('data-qpage'),10)||0);};})(qps[qp]);}
+}
+function maybeAgeStory(){
+  if(!P||P.mode==='iron')return false;
+  if(P.age>=10&&!state.flags.ageTen){
+    state.flags.ageTen=true;
+    setTimeout(function(){toast('十岁 · 已可赴童子试；若要习武，也可去山门看看。');},350);
+  }
+  if(P.age>=14&&!state.flags.ageFourteen){
+    state.flags.ageFourteen=true;
+    openEvent({
+      title:'十四 · 议亲',
+      text:'十四岁这年，镇上有媒人登门。<br>大昭风俗，男女十四便可议亲；成家之后，心定一些，路也稳一些。但江湖未走，功名未成，也有人选择先立业。',
+      options:[
+        {label:'成家，先安一段日子',fn:function(){P.married=true;P.lifeBonus=(P.lifeBonus||0)+3;P.insight+=2;var st=getStats();P.hp=st.maxHp;return{text:'红烛不亮，只一盏清茶。你与故人相对坐了半夜，窗外的江湖忽然不那么急了。寿元 +3，心得 +2。'};}},
+        {label:'先立业，婚事暂缓',fn:function(){P.insight+=2;P.fame+=1;return{text:'你把媒人送到门口，回身拿起剑。故人只说：「去吧，别把命丢在外头。」心得 +2，侠名 +1。'};}}
+      ]
+    },'map');
+    return true;
+  }
+  return false;
 }
 function maybeStoryEvent(){
   if(!P||state.screen!=='map')return;
@@ -7057,8 +7164,8 @@ function startNewGameWithTalent(t,slot,mode){
 }
 function finishChildhood(){
   state.flags.childhoodDone=true;
-  P.age=16;
-  P.ageDays=(16-8)*45;
+  P.age=8;
+  P.ageDays=0;
   P.ageDay=state.day;
   P.points=(P.points||0)+2;
   var st=getStats();P.hp=st.maxHp;P.mp=st.maxMp;
@@ -7069,7 +7176,7 @@ function openingEvent(){
     P.apt=P.apt||{bone:5,wu:5,fu:5,xin:5,mai:5,shen:5};
     openEvent({
       title:'总角 · 落霞镇',
-      text:'你今年八岁，住在落霞镇。<br>镇口的槐树比你高得多，江湖是茶馆里说书人的一段惊堂木，也是雨夜里偶尔路过的刀光。<br>大人们说，再过八年，你就要自己选择这一生怎么走了。',
+      text:'你今年八岁，住在落霞镇。<br>镇口的槐树比你高得多，江湖是茶馆里说书人的一段惊堂木，也是雨夜里偶尔路过的刀光。<br>大人们说，往后的路，要你自己选。',
       options:[
         {label:'常随药婆上山采药',fn:function(){P.apt.bone++;return{text:'你识得几十种草叶，也摔出了一身结实筋骨。根骨 +1。'};}},
         {label:'整日在屋顶巷口乱跑',fn:function(){P.apt.shen++;return{text:'你能从屋檐这头跳到那头，镇上的狗都追不上。身法 +1。'};}},
@@ -7078,13 +7185,7 @@ function openingEvent(){
       ]
     },'map',function(){
       finishChildhood();
-      setTimeout(function(){
-        openEvent({
-          title:'八年 · 风起落霞',
-          text:'八年过去，你已十六岁。<br>镇口的老槐换了几茬叶子，说书人换了一个，江湖却还是那个江湖。<br>今日风里有铁器与酒的味道——该你走出去了。',
-          options:[{label:'推门，入江湖',fn:function(){return{text:'你回头看了一眼生活了十六年的小院，然后一步跨进晨雾里。'};}}]
-        },'map',function(){state.flags.openingDone=false;openingEvent();});
-      },80);
+      setTimeout(function(){state.flags.openingDone=false;openingEvent();},80);
     });
     return;
   }
@@ -8726,19 +8827,19 @@ var MIL_OFFICE_NAMES=['布衣','团练教头','巡检','候补守备','都尉'];
 var MIL_SALARY=[0,12,30,55,95];
 var EXAM_LEVELS=[
   {id:'xian',name:'县试',stage:1,rank:0,needStage:0,fee:10,pass:60,first:90,qs:4,firstDay:3,every:15,window:3,secs:45,firstTitle:'县案首',desc:'县衙试帖，取中者入府试。'},
-  {id:'fu',name:'府试',stage:2,rank:0,needStage:1,fee:20,pass:70,first:100,qs:4,firstDay:18,every:30,window:3,secs:50,firstTitle:'府案首',desc:'府城复试，第一名称府案首。'},
-  {id:'yuan',name:'院试',stage:3,rank:1,needStage:2,fee:30,pass:80,first:110,qs:5,firstDay:33,every:45,window:4,secs:55,firstTitle:'案首',desc:'学政临院，取中者入泮为秀才。'},
-  {id:'xiang',name:'乡试',stage:4,rank:2,needStage:3,fee:60,pass:95,first:130,qs:5,firstDay:48,every:60,window:4,secs:65,firstTitle:'解元',desc:'秋闱三场，取中者为举人，第一名称解元。'},
-  {id:'hui',name:'会试',stage:5,rank:3,needStage:4,fee:120,pass:110,first:145,qs:6,firstDay:63,every:90,window:5,secs:75,firstTitle:'会元',desc:'春闱会试，取中者为贡士，第一名称会元。'},
-  {id:'dian',name:'殿试',stage:6,rank:4,needStage:5,fee:180,pass:125,first:160,qs:6,firstDay:78,every:120,window:5,secs:90,firstTitle:'文状元',desc:'天子临轩，一甲第一名文状元。'}
+  {id:'fu',name:'府试',stage:2,rank:0,needStage:1,fee:20,pass:70,first:100,qs:5,firstDay:18,every:30,window:3,secs:55,firstTitle:'府案首',desc:'府城复试，第一名称府案首。'},
+  {id:'yuan',name:'院试',stage:3,rank:1,needStage:2,fee:30,pass:80,first:110,qs:6,firstDay:33,every:45,window:4,secs:70,firstTitle:'案首',desc:'学政临院，取中者入泮为秀才。'},
+  {id:'xiang',name:'乡试',stage:4,rank:2,needStage:3,fee:60,pass:95,first:130,qs:8,firstDay:48,every:60,window:4,secs:95,firstTitle:'解元',desc:'秋闱三场，取中者为举人，第一名称解元。'},
+  {id:'hui',name:'会试',stage:5,rank:3,needStage:4,fee:120,pass:110,first:145,qs:10,firstDay:63,every:90,window:5,secs:120,firstTitle:'会元',desc:'春闱会试，取中者为贡士，第一名称会元。'},
+  {id:'dian',name:'殿试',stage:6,rank:4,needStage:5,fee:180,pass:125,first:160,qs:12,firstDay:78,every:120,window:5,secs:150,firstTitle:'文状元',desc:'天子临轩，一甲第一名文状元。'}
 ];
 var MIL_EXAM_LEVELS=[
   {id:'w_xian',name:'县武试',stage:1,rank:0,needStage:0,fee:12,pass:60,first:90,qs:3,firstDay:6,every:15,window:3,secs:40,firstTitle:'县武案首',foe:'bandit_scar',desc:'校场试弓马刀石，取中者入府武试。'},
-  {id:'w_fu',name:'府武试',stage:2,rank:0,needStage:1,fee:24,pass:70,first:100,qs:4,firstDay:21,every:30,window:3,secs:45,firstTitle:'府武案首',foe:'lost_swordsman',desc:'府城校场复试，步射、马射、刀石并试。'},
-  {id:'w_yuan',name:'院武试',stage:3,rank:1,needStage:2,fee:36,pass:80,first:110,qs:4,firstDay:36,every:45,window:4,secs:50,firstTitle:'武案首',foe:'vajra_monk',desc:'学政临场，取中者入泮为武生员。'},
-  {id:'w_xiang',name:'乡武试',stage:4,rank:2,needStage:3,fee:70,pass:95,first:130,qs:5,firstDay:51,every:60,window:4,secs:60,firstTitle:'武解元',foe:'huashan_swordsman',desc:'秋闱武科，取中者为武举人，第一名称武解元。'},
-  {id:'w_hui',name:'会武试',stage:5,rank:3,needStage:4,fee:130,pass:110,first:145,qs:6,firstDay:66,every:90,window:5,secs:70,firstTitle:'武会元',foe:'shaolin_elder',desc:'春闱武科，取中者为武贡士，第一名称武会元。'},
-  {id:'w_dian',name:'殿武试',stage:6,rank:4,needStage:5,fee:190,pass:125,first:160,qs:6,firstDay:81,every:120,window:5,secs:80,firstTitle:'武状元',foe:'yue_buqun',desc:'天子临轩，校场决胜，一甲第一名称武状元。'}
+  {id:'w_fu',name:'府武试',stage:2,rank:0,needStage:1,fee:24,pass:70,first:100,qs:4,firstDay:21,every:30,window:3,secs:50,firstTitle:'府武案首',foe:'lost_swordsman',desc:'府城校场复试，步射、马射、刀石并试。'},
+  {id:'w_yuan',name:'院武试',stage:3,rank:1,needStage:2,fee:36,pass:80,first:110,qs:5,firstDay:36,every:45,window:4,secs:65,firstTitle:'武案首',foe:'vajra_monk',desc:'学政临场，取中者入泮为武生员。'},
+  {id:'w_xiang',name:'乡武试',stage:4,rank:2,needStage:3,fee:70,pass:95,first:130,qs:6,firstDay:51,every:60,window:4,secs:80,firstTitle:'武解元',foe:'huashan_swordsman',desc:'秋闱武科，取中者为武举人，第一名称武解元。'},
+  {id:'w_hui',name:'会武试',stage:5,rank:3,needStage:4,fee:130,pass:110,first:145,qs:8,firstDay:66,every:90,window:5,secs:100,firstTitle:'武会元',foe:'shaolin_elder',desc:'春闱武科，取中者为武贡士，第一名称武会元。'},
+  {id:'w_dian',name:'殿武试',stage:6,rank:4,needStage:5,fee:190,pass:125,first:160,qs:10,firstDay:81,every:120,window:5,secs:120,firstTitle:'武状元',foe:'yue_buqun',desc:'天子临轩，校场决胜，一甲第一名称武状元。'}
 ];
 var MIL_QUESTION_BANK=[
   {q:'「知彼知己，百战不殆」出自何书？',o:['《孙子兵法》','《吴子》','《六韬》','《司马法》'],a:0,n:'《孙子兵法·谋攻篇》。'},
@@ -8752,8 +8853,15 @@ var MIL_QUESTION_BANK=[
   {q:'「兵者，以武为植，以文为种」出自何书？',o:['《尉缭子》','《司马法》','《孙子兵法》','《三略》'],a:0,n:'《尉缭子·兵令上》。'},
   {q:'「柔能制刚，弱能制强」出自何书？',o:['《三略》','《老子》','《庄子》','《六韬》'],a:0,n:'《三略·上略》。'},
   {q:'「师出以律，否臧凶」出自何书？',o:['《周易》','《尚书》','《诗经》','《春秋》'],a:0,n:'《周易·师卦》。'},
-  {q:'「足食，足兵，民信之矣」出自何书？',o:['《论语》','《孟子》','《荀子》','《管子》'],a:0,n:'《论语·颜渊》。'}
+  {q:'「足食，足兵，民信之矣」出自何书？',o:['《论语》','《孟子》','《荀子》','《管子》'],a:0,n:'《论语·颜渊》。'},
+  {q:'「凡战者，以正合」下一句是？',o:['以奇胜','以众胜','以势胜','以谋胜'],a:0,n:'《孙子兵法·势篇》。',d:3},
+  {q:'「上兵伐谋」下一句是？',o:['其次伐交','其次伐兵','其次攻城','其次伐国'],a:0,n:'《孙子兵法·谋攻篇》。',d:2},
+  {q:'「善战者，致人而不致于人」出自何书？',o:['《孙子兵法》','《吴子》','《六韬》','《尉缭子》'],a:0,n:'《孙子兵法·虚实篇》。',d:3},
+  {q:'「围师必阙」下一句是？',o:['穷寇勿迫','归师勿遏','饵兵勿食','锐卒勿攻'],a:0,n:'《孙子兵法·军争篇》。',d:3},
+  {q:'「兵贵胜，不贵久」出自何书？',o:['《孙子兵法》','《司马法》','《三略》','《李卫公问对》'],a:0,n:'《孙子兵法·作战篇》。',d:2},
+  {q:'「知可以战与不可以战者胜」出自何书？',o:['《孙子兵法》','《吴子》','《六韬》','《孙膑兵法》'],a:0,n:'《孙子兵法·谋攻篇》。',d:2}
 ];
+MIL_QUESTION_BANK.forEach(function(q,i){if(q.d===undefined)q.d=i<4?1:(i<8?2:3);});
 function stageToRank(stage){return stage>=6?4:stage>=5?3:stage>=4?2:stage>=3?1:0;}
 var QUESTION_BANK=[
   {q:'「学而时习之，不亦说乎」出自何书？',o:['《论语》','《孟子》','《大学》','《中庸》'],a:0,n:'《论语·学而》开篇。'},
@@ -8771,8 +8879,21 @@ var QUESTION_BANK=[
   {q:'「不积跬步，无以至千里」出自何书？',o:['《荀子》','《庄子》','《老子》','《列子》'],a:0,n:'《荀子·劝学》。'},
   {q:'「知之为知之，不知为不知」下一句是？',o:['是知也','是智也','是学也','是明也'],a:0,n:'《论语·为政》。'},
   {q:'「穷则独善其身」下一句是？',o:['达则兼济天下','富则广施于人','贵则不忘旧交','隐则不问世事'],a:0,n:'《孟子·尽心上》。'},
-  {q:'「桃之夭夭」下一句是？',o:['灼灼其华','其叶蓁蓁','有蕡其实','宜其室家'],a:0,n:'《诗经·周南·桃夭》。'}
+  {q:'「桃之夭夭」下一句是？',o:['灼灼其华','其叶蓁蓁','有蕡其实','宜其室家'],a:0,n:'《诗经·周南·桃夭》。'},
+  {q:'「为政以德，譬如北辰」下一句是？',o:['居其所而众星共之','施其政而天下归之','正其心而万民化之','修其身而四海平之'],a:0,n:'《论语·为政》。',d:3},
+  {q:'「富贵不能淫」下一句是？',o:['贫贱不能移，威武不能屈','贫贱不能欺，威武不能夺','得失不能动，生死不能易','荣辱不能惊，利害不能惑'],a:0,n:'《孟子·滕文公下》。',d:3},
+  {q:'「老吾老以及人之老」下一句是？',o:['幼吾幼以及人之幼','亲吾亲以及人之亲','敬吾敬以及人之敬','爱吾爱以及人之爱'],a:0,n:'《孟子·梁惠王上》。',d:2},
+  {q:'「锲而不舍，金石可镂」出自何书？',o:['《荀子》','《韩非子》','《庄子》','《墨子》'],a:0,n:'《荀子·劝学》。',d:2},
+  {q:'「千磨万击还坚劲」下一句是？',o:['任尔东西南北风','只留清气满乾坤','要留清白在人间','不教胡马度阴山'],a:0,n:'郑燮《竹石》。',d:2},
+  {q:'「位卑未敢忘忧国」出自谁的诗？',o:['陆游','辛弃疾','文天祥','杜甫'],a:0,n:'陆游《病起书怀》。',d:3},
+  {q:'「博学之，审问之」之后是？',o:['慎思之，明辨之，笃行之','笃行之，明辨之，慎思之','审问之，慎思之，明辨之','明辨之，慎思之，笃行之'],a:0,n:'《礼记·中庸》。',d:3},
+  {q:'「水能载舟，亦能覆舟」常用来比喻？',o:['民心向背','将帅得失','天时变化','法令宽严'],a:0,n:'《荀子·王制》有「水则载舟，水则覆舟」；唐太宗亦引以论民。',d:3},
+  {q:'「勿以恶小而为之」下一句是？',o:['勿以善小而不为','勿以善小而弃之','勿以过小而掩之','勿以功小而不赏'],a:0,n:'《三国志·蜀书·先主传》。',d:2},
+  {q:'「读书破万卷」下一句是？',o:['下笔如有神','文章本天成','书山有路勤为径','腹有诗书气自华'],a:0,n:'杜甫《奉赠韦左丞丈二十二韵》。',d:2},
+  {q:'「纸上得来终觉浅」下一句是？',o:['绝知此事要躬行','事非经过不知难','书中自有黄金屋','少壮工夫老始成'],a:0,n:'陆游《冬夜读书示子聿》。',d:2},
+  {q:'「江山代有才人出」下一句是？',o:['各领风骚数百年','长江后浪推前浪','一代新人换旧人','不尽长江滚滚来'],a:0,n:'赵翼《论诗》。',d:2}
 ];
+QUESTION_BANK.forEach(function(q,i){if(q.d===undefined)q.d=i<6?1:(i<12?2:3);});
 function examStageNow(){
   if(P.examStage!==undefined)return P.examStage;
   return P.rank>=4?6:P.rank===3?5:P.rank===2?4:P.rank===1?3:0;
@@ -8831,6 +8952,7 @@ function startExam(levelId){
   for(var i=0;i<EXAM_LEVELS.length;i++)if(EXAM_LEVELS[i].id===levelId)ev=EXAM_LEVELS[i];
   if(!ev)return;
   if(P.mode==='iron'){toast('一命快意，不赴科场');return;}
+  if((P.age||0)<10){toast('年未满十岁，不得应童子试');return;}
   if(P.sect){toast('朝廷取士不纳山门中人；先退出师门，再赴科场');return;}
   var stage=examStageNow();
   if(stage<ev.needStage){toast('尚需先过'+EXAM_LEVELS[ev.needStage-1].name);return;}
@@ -8841,7 +8963,10 @@ function startExam(levelId){
   P.gold-=ev.fee;P.lastExamDay=state.day;
   P.examNext[ev.id]=win.next+ev.every;
   state.examTrack='civil';
-  var pool=QUESTION_BANK.map(mixQuestion);
+  var minD=ev.stage<=2?1:(ev.stage<=4?2:3);
+  var maxD=ev.stage<=2?2:3;var src=QUESTION_BANK.filter(function(q){return (q.d||1)>=minD&&(q.d||1)<=maxD;});
+  if(src.length<(ev.qs||5))src=QUESTION_BANK.slice();
+  var pool=src.map(mixQuestion);
   for(var j=pool.length-1;j>0;j--){var k=Math.floor(Math.random()*(j+1));var t=pool[j];pool[j]=pool[k];pool[k]=t;}
   var count=ev.qs||5;
   state.exam={track:'civil',level:ev,qs:pool.slice(0,count),idx:0,correct:0,score:0,answered:false,chosen:-1,done:false,passed:false,timedOut:false,deadline:Date.now()+ev.secs*1000};
@@ -8853,6 +8978,7 @@ function startMilExam(levelId){
   for(var i=0;i<MIL_EXAM_LEVELS.length;i++)if(MIL_EXAM_LEVELS[i].id===levelId)ev=MIL_EXAM_LEVELS[i];
   if(!ev)return;
   if(P.mode==='iron'){toast('一命快意，不赴科场；武举只在校场，不在黄泉路上');return;}
+  if((P.age||0)<10){toast('年未满十岁，不得应武试');return;}
   var stage=milStageNow();
   if(stage<ev.needStage){toast('尚需先过'+MIL_EXAM_LEVELS[ev.needStage-1].name);return;}
   if(stage>=ev.stage){toast('此科已过，可赴更高一场');return;}
@@ -8879,7 +9005,10 @@ function startMilExam(levelId){
   startBattle([foe],{canFlee:false,bg:'town',nonLethal:true,examLevel:ev,afterWin:function(){openMilQuiz(ev);}});
 }
 function openMilQuiz(ev){
-  var pool=MIL_QUESTION_BANK.map(mixQuestion);
+  var minD=ev.stage<=2?1:(ev.stage<=4?2:3);
+  var maxD=ev.stage<=2?2:3;var src=MIL_QUESTION_BANK.filter(function(q){return (q.d||1)>=minD&&(q.d||1)<=maxD;});
+  if(src.length<(ev.qs||3))src=MIL_QUESTION_BANK.slice();
+  var pool=src.map(mixQuestion);
   for(var j=pool.length-1;j>0;j--){var k=Math.floor(Math.random()*(j+1));var t=pool[j];pool[j]=pool[k];pool[k]=t;}
   state.examTrack='mil';
   state.exam={track:'mil',level:ev,qs:pool.slice(0,ev.qs||3),idx:0,correct:0,score:0,answered:false,chosen:-1,done:false,passed:false,timedOut:false,deadline:Date.now()+ev.secs*1000};
@@ -8947,6 +9076,22 @@ function checkWenwu(){
     toast('文武双全 · 文状元兼武状元，大昭士林与军中皆传其名');
   }
 }
+var CIVIL_EXAM_NAMES=['沈照','顾青崖','陆文昭','苏明远','裴知白','谢云舟','林晚照','韩子衿','温如玉','赵长庚','周慎行','许清和'];
+var MIL_EXAM_NAMES=['秦望川','霍长风','裴玄策','燕无归','岳临川','沈烈','陆横江','唐不语','程破军','萧定边','罗千骑','石开山'];
+function makeExamBoard(ex,mil,total){
+  var names=(mil?MIL_EXAM_NAMES:CIVIL_EXAM_NAMES).slice();
+  var rows=[],pass=ex.level.pass;
+  for(var i=0;i<7&&names.length;i++){
+    var idx=Math.floor(Math.random()*names.length),nm=names.splice(idx,1)[0];
+    var sc=Math.max(0,pass+rndInt(-22,42));
+    rows.push({name:nm,score:sc,me:false,passed:sc>=pass});
+  }
+  rows.push({name:'无名剑客',score:total,me:true,passed:total>=pass});
+  rows.sort(function(a,b){return b.score-a.score;});
+  for(var r=0;r<rows.length;r++)rows[r].rank=r+1;
+  var meRow=null;for(var m=0;m<rows.length;m++)if(rows[m].me)meRow=rows[m];
+  return {rows:rows,rank:meRow?meRow.rank:rows.length,total:total,pass:pass,first:ex.level.first,mil:mil};
+}
 function finishExam(){
   clearExamClock();
   var ex=state.exam;
@@ -8965,6 +9110,7 @@ function finishExam(){
       if(P.militaryFirsts>=6&&!P.militarySix){P.militarySix=true;P.lifeBonus=(P.lifeBonus||0)+20;P.spirit=(P.spirit||0)+5;P.fame+=30;}
       checkWenwu();checkBreakthrough();
     }
+    ex.board=makeExamBoard(ex,true,ex.total);
     render();return;
   }
   var total=ex.score+examBonus();
@@ -8980,6 +9126,7 @@ function finishExam(){
     if(P.examFirsts>=6&&!P.sixYuan){P.sixYuan=true;P.lifeBonus=(P.lifeBonus||0)+20;P.spirit=(P.spirit||0)+5;P.fame+=30;}
     checkWenwu();checkBreakthrough();
   }
+  ex.board=makeExamBoard(ex,false,total);
   render();
 }
 function leaveExam(){
@@ -9074,17 +9221,23 @@ function renderExam(){
     for(var i=0;i<levels.length;i++){
       var e=levels[i];
       var win=examWindow(e);
-      var status=stage>=e.stage?'已过':(stage<e.needStage?'需先过'+levels[e.needStage-1].name:(win.open?'开科中 · 余'+win.left+'日':'尚余'+win.days+'日开科'));
-      list+='<div class="exam-row"><span class="er-name">'+e.name+'<small>'+(e.rank?'取'+rankNames[e.rank]:'过场')+'</small></span>'+
-        '<span class="er-desc">'+e.desc+'</span>'+
+      var ageOk=(P.age||0)>=10;
+      var status=!ageOk?'年未满十岁':(stage>=e.stage?'已过':(stage<e.needStage?'需先过'+levels[e.needStage-1].name:(win.open?'开科中 · 余'+win.left+'日':'尚余'+win.days+'日开科')));
+      list+='<div class="exam-row"><span class="er-name">'+e.name+'<small>'+(e.rank?'取'+rankNames[e.rank]:'过场')+' · '+e.qs+'题 · '+e.secs+'秒</small></span>'+
+        '<span class="er-desc">'+e.desc+' · 取中 '+e.pass+' · 第一 '+e.first+'</span>'+
         '<span class="er-state">'+status+'</span>'+
-        '<button class="small-btn gold" data-exam="'+e.id+'" data-track="'+(mil?'mil':'civil')+'" '+(stage<e.needStage||stage>=e.stage||!win.open||P.gold<e.fee?'disabled':'')+'>'+(win.open?'应考（'+e.fee+'两）':'候考 '+win.days+'日')+'</button></div>';
+        '<button class="small-btn gold" data-exam="'+e.id+'" data-track="'+(mil?'mil':'civil')+'" '+(stage<e.needStage||stage>=e.stage||!win.open||P.gold<e.fee||!ageOk?'disabled':'')+'>'+(ageOk?(win.open?'应考（'+e.fee+'两）':'候考 '+win.days+'日'):'未满十岁')+'</button></div>';
     }
     var intro=mil
       ?'大昭武举，试以弓马刀石，兼问兵略。\n县武试十五日一科，府武试三十日，院武试四十五日，乡武试六十日，会武试九十日，殿武试一百二十日；每科开三至五日，逾期须候下科。\n未至开科，可回城歇息，逐日候之。武举不问出身，只问手中刀剑与胸中甲兵。'
       :'三更灯火五更鸡，正是男儿读书时。\n大昭以文取士，按日开科：县试十五日一科，府试三十日一科，院试四十五日，乡试六十日，会试九十日，殿试一百二十日；每科开三至五日，逾期须候下科；未至开科，可回城歇息，逐日候之。君若无意功名，亦可只来听一听檐下铃声。';
+    var ruleLine=levels.map(function(e){return e.name+' '+e.qs+'题/'+e.secs+'秒';}).join(' · ');
+    var rules='<div class="exam-rules"><b>科场规矩</b>'+
+      '<span>年满十岁方可应试；未满十岁，纵有才学也不得入场。</span>'+
+      '<span>题目由少到多、由浅入深：'+ruleLine+'。答对一题二十分，答错不扣分，时辰尽则此题作废。</span>'+
+      '<span>取中分数逐科提高；第一名另有案首、解元、会元、状元等称号。每科考毕先放榜，再授官。</span></div>';
     stageEl.innerHTML='<div class="exam-wrap">'+head+tabs+
-      '<div class="exam-paper"><div class="exam-intro">'+intro+'</div>'+list+'</div>'+
+      '<div class="exam-paper">'+rules+'<div class="exam-intro">'+intro+'</div>'+list+'</div>'+
       '<div class="exam-foot"><button class="fbtn" id="examLeave">离开'+(mil?'校场':'贡院')+'</button></div></div>';
     var tbs=stageEl.querySelectorAll('[data-exam-track]');
     for(var tb=0;tb<tbs.length;tb++){(function(el){el.onclick=function(){openExam(el.getAttribute('data-exam-track'));};})(tbs[tb]);}
@@ -9097,6 +9250,24 @@ function renderExam(){
     return;
   }
   if(ex.done){
+    if(!ex.boardSeen){
+      var bd=ex.board||makeExamBoard(ex,mil,ex.total||0);
+      var brows='';
+      for(var br=0;br<bd.rows.length;br++){
+        var row=bd.rows[br];
+        brows+='<div class="exam-board-row'+(row.me?' me':'')+'"><span class="eb-rank">'+(row.rank<=3?['①','②','③'][row.rank-1]:row.rank)+'</span><span class="eb-name">'+esc(row.name)+(row.me?' · 君':'')+'</span><span class="eb-score">'+row.score+'</span><span class="eb-cut">'+(row.passed?'取中':'落第')+'</span></div>';
+      }
+      stageEl.innerHTML='<div class="exam-wrap">'+head+
+        '<div class="exam-paper exam-board">'+
+          '<div class="er-title">放榜</div>'+
+          '<div class="er-line">'+(mil?'校场':'贡院')+'·'+ex.level.name+' · 今科取中 '+bd.rows.filter(function(x){return x.passed;}).length+' 人 · 取中须 '+bd.pass+' 分 · 第一须 '+bd.first+' 分</div>'+
+          '<div class="exam-board-list">'+brows+'</div>'+
+          '<div class="er-reward">'+(ex.passed?'君名列第 '+bd.rank+' · 总分 '+bd.total:'君名未入榜 · 总分 '+bd.total+'（取中须 '+bd.pass+'）')+'</div>'+
+        '</div>'+
+        '<div class="exam-foot"><button class="fbtn gold" id="examBoardNext">看榜</button></div></div>';
+      var bn=$('#examBoardNext');if(bn)bn.onclick=function(){ex.boardSeen=true;render();};
+      return;
+    }
     var pass=ex.passed;
     var first=pass&&ex.total>=ex.level.first;
     var title=pass?(first?(ex.level.firstTitle||'第一'):'中第'):(ex.battleLost?'比武落败':'落第');
@@ -9107,7 +9278,7 @@ function renderExam(){
     var officeName=mil?MIL_OFFICE_NAMES[curRank]:OFFICE_NAMES[curRank];
     var scoreLine=ex.battleLost?'校场比武未胜，未及兵略策问。':'答对 '+ex.correct+' / '+ex.qs.length+' 题 · 卷面 '+ex.score+' · '+(mil?'武略':'文才')+' +'+bonus+' · 总评 '+ex.total+'（取中须 '+ex.level.pass+'）';
     var reward=pass
-      ?'赐'+rankName+'出身，授'+(officeName||'职')+'。银两、残页与心得已入行囊。'+(mil&&P.militaryStage>=6?'校场夺魁，武名已传于天下。':(!mil&&P.examStage>=6?'殿试登第，文名已传于天下。':''))
+      ?'赐'+rankName+'出身，授'+(officeName||'职')+'。银两、残页与心得已入行囊。可至衙署投六扇门当差。'+(mil&&P.militaryStage>=6?'校场夺魁，武名已传于天下。':(!mil&&P.examStage>=6?'殿试登第，文名已传于天下。':''))
       :(ex.battleLost?'养好伤势，来日再下场。':'温书再试，来日方长。');
     var sixLine=mil?(P.militarySix?'<div class="er-reward">武科六元，校场传为佳话。寿元与仙缘俱增。</div>':''):(P.sixYuan?'<div class="er-reward">六元及第，士林传为佳话。寿元与仙缘俱增。</div>':'');
     stageEl.innerHTML='<div class="exam-wrap">'+head+
@@ -11506,7 +11677,7 @@ function renderResult(){
     var lifeScore=Math.round((P.fame||0)*0.8)+(P.rank||0)*18+(P.militaryRank||0)*18+(P.sectMaster?25:0)+((P.civilMerit||0)+(P.militaryMerit||0))*3+cleared*5+artCount()*4+companions*4+ambitionTales()*10+Object.keys(P.questClaimed||{}).length*5;
     var grade=lifeScore>=220?'S':lifeScore>=160?'A':lifeScore>=100?'B':'C';
     var lifeTitle=P.ambition==='xia'?((P.fame||0)>=30?'江湖名侠':'江湖游侠'):P.ambition==='miao'?(((P.rank||0)+(P.militaryRank||0))>0?'庙堂名臣':'庙堂志士'):P.ambition==='zong'?(P.sectMaster?'武林宗师':(P.sect?'门派耆宿':'江湖过客')):P.ambition==='xiao'?'逍遥客':'江湖过客';
-    lifeMeta='<div class="samsara-life">志向 '+amb+' · 志向篇章 '+ambitionTales()+'/3'+(P.ambitionMark?' · '+P.ambitionMark:'')+'<br>'+sectTxt+' · 江湖任务 '+Object.keys(P.questClaimed||{}).length+'/'+QUEST_DB.length+'<br>'+officeTxt+' · 政绩 '+(P.civilMerit||0)+' · 军功 '+(P.militaryMerit||0)+'</div>'+
+    lifeMeta='<div class="samsara-life">志向 '+amb+' · 志向篇章 '+ambitionTales()+'/3'+(P.ambitionMark?' · '+P.ambitionMark:'')+'<br>'+sectTxt+' · 江湖任务 '+Object.keys(P.questClaimed||{}).length+'/'+QUEST_DB.length+' · '+(P.married?'已成家':'未成家')+'<br>'+officeTxt+' · '+(P.sixDoors?'六扇门 '+sixDoorsRankName():'未入六扇门')+' · 政绩 '+(P.civilMerit||0)+' · 军功 '+(P.militaryMerit||0)+'</div>'+
       '<div class="samsara-marks">此生评 <b>'+grade+'</b> · '+lifeTitle+' · 人生分 '+lifeScore+'</div>';
   }
   stageEl.innerHTML=
@@ -11587,6 +11758,120 @@ function uiPager(kind,page,total,per){
   return h+'</div>';
 }
 
+var codexTab='overview',codexPage=0,codexFam='all',codexGear='all';
+function codexSkillOwner(id){
+  for(var k in SECT_ART)if(SECT_ART[k].indexOf(id)>=0)return k;
+  return null;
+}
+function openCodex(tab,page){
+  var codexAlready=!!modalRoot.querySelector('.codex-modal');
+  if(tab)codexTab=tab;
+  var tabs=[['overview','总览'],['skills','武学'],['arts','六艺'],['gear','兵刃'],['people','人物'],['dungeons','秘境'],['sects','门派'],['quests','任务']];
+  var valid=false;for(var t=0;t<tabs.length;t++)if(tabs[t][0]===codexTab)valid=true;
+  if(!valid)codexTab='overview';
+  var body='',pager='';
+  var per=12,pageNow=page==null?codexPage:(parseInt(page,10)||0);
+  if(codexTab==='overview'){
+    var skillN=Object.keys(P.skills).length,artN=artCount();
+    var gearN=P.bagEquip.length+(P.armory?P.armory.length:0)+(P.weapon?1:0)+(P.armor?1:0)+(P.accessory?1:0);
+    var metN=0;for(var nk in state.npcs)if(state.npcs[nk].met)metN++;
+    var clearN=Object.keys(state.clearedDungeons||{}).length;
+    var claimN=Object.keys(P.questClaimed||{}).length;
+    var immortalN=0;for(var ii=0;ii<SKILL_KEYS.length;ii++)if(skillGrade(SKILL_KEYS[ii])>=6&&P.skills[SKILL_KEYS[ii]])immortalN++;
+    var cards=[
+      ['skills','武','武学',skillN+'/'+SKILL_KEYS.length,'#e0805a','拳掌刀剑、内功身法，皆入此卷'],
+      ['arts','艺','六艺',artN+'/'+ART_KEYS.length,'#8fd0b0','琴棋书画茶诗，六艺化成武学底蕴'],
+      ['gear','兵','兵刃',gearN+'/'+EQUIP_DB.length,'#6f9bd8','凡兵、绝兵与神兵，各有图录'],
+      ['people','友','人物',metN+'/'+Object.keys(NPCS_DEF).length,'#e8a0b8','江湖故人，结识后方录入卷'],
+      ['dungeons','秘','秘境',clearN+'/'+Object.keys(DUNGEONS).length,'#c084fc','洞天、古墓、血坛与云海绝地'],
+      ['sects','门','门派',(P.sect?1:0)+'/8','#72c89a','八大门派与官府六扇门'],
+      ['quests','令','任务',claimN+'/'+QUEST_DB.length,'#f0d078','江湖任务与可领赏格'],
+      ['skills','仙','仙阶',immortalN+'/3','#b48ce0','仙法残卷，未得之前只显未知']
+    ];
+    body='<div class="codex-grid codex-overview">';
+    for(var c=0;c<cards.length;c++){
+      var cd=cards[c];
+      body+='<button class="codex-card" data-codex-tab="'+cd[0]+'">'+gameIcon('codex_'+cd[0]+'_'+c,cd[1],cd[4],'lg')+'<span class="codex-card-main"><b>'+cd[2]+'</b><strong>'+cd[3]+'</strong><small>'+cd[5]+'</small></span></button>';
+    }
+    body+='</div>';
+  }else if(codexTab==='skills'){
+    var fams=[['all','全部'],['fist','拳掌'],['blade','刀剑'],['staff','长兵'],['hidden','暗器'],['inner','内功'],['move','身法']];
+    body='<div class="sub-tabs">';
+    for(var f=0;f<fams.length;f++)body+='<button data-codexfam="'+fams[f][0]+'" class="'+(codexFam===fams[f][0]?'on':'')+'">'+fams[f][1]+'</button>';
+    body+='</div><div class="codex-grid">';
+    var sk=SKILL_KEYS.filter(function(id){return codexFam==='all'||skillFamily(id)===codexFam;});
+    var pages=Math.max(1,Math.ceil(sk.length/per));if(pageNow>=pages)pageNow=0;codexPage=pageNow;
+    for(var i=pageNow*per;i<Math.min(sk.length,pageNow*per+per);i++){
+      var id=sk[i],sdb=SKILL_DB[id],known=!!P.skills[id],ownr=codexSkillOwner(id);
+      var masked=(skillGrade(id)>=6&&!known)||(ownr&&P.sect!==ownr&&!known);
+      var nm=masked?(skillGrade(id)>=6?'未知仙法':sdb.name):sdb.name;
+      body+='<div class="codex-card codex-skill'+(known?' known':'')+'">'+gameIcon('skill_'+id,masked?'?':sdb.icon,skillColor(id),'sm')+'<span class="codex-card-main"><b>'+nm+'</b><small>'+(masked?'未解 · 待机缘':skillGradeName(id)+' · '+skillShortCat(sdb))+'</small><span class="codex-tag">'+(known?'第'+(P.skills[id]||1)+'重':'未习')+'</span></span></div>';
+    }
+    body+='</div>';
+    pager=uiPager('codex',pageNow,sk.length,per);
+  }else if(codexTab==='arts'){
+    body='<div class="codex-grid codex-arts">';
+    for(var a=0;a<ART_KEYS.length;a++){
+      var ak=ART_KEYS[a],ad=ART_DB[ak],alv=artLevel(ak);
+      body+='<div class="codex-card">'+gameIcon('art_'+ak,ad.icon,ART_COLORS[ak],'lg')+'<span class="codex-card-main"><b>'+ad.name+' · '+ad.title+'</b><small>'+ad.effect+'</small><span class="codex-tag">'+(alv?artStage(alv):'未习')+'</span></span></div>';
+    }
+    body+='</div>';
+  }else if(codexTab==='gear'){
+    var gcats=[['all','全部'],['weapon','兵刃'],['armor','护甲'],['accessory','佩饰'],['artifact','神器']];
+    body='<div class="sub-tabs">';
+    for(var g=0;g<gcats.length;g++)body+='<button data-codexgear="'+gcats[g][0]+'" class="'+(codexGear===gcats[g][0]?'on':'')+'">'+gcats[g][1]+'</button>';
+    body+='</div><div class="codex-grid">';
+    var gl=EQUIP_DB.filter(function(e){return codexGear==='all'?true:(codexGear==='artifact'?!!e.artifact:e.slot===codexGear&&!e.artifact);});
+    var gp=Math.max(1,Math.ceil(gl.length/per));if(pageNow>=gp)pageNow=0;codexPage=pageNow;
+    for(var gi=pageNow*per;gi<Math.min(gl.length,pageNow*per+per);gi++){
+      var it=gl[gi];
+      var owned=P.weapon===it.id||P.armor===it.id||P.accessory===it.id||P.bagEquip.indexOf(it.id)>=0||(P.armory||[]).some(function(x){return x.id===it.id;});
+      body+='<div class="codex-card'+(owned?' known':'')+'">'+gameIcon('equip_'+it.id,it.artifact?'神':(it.slot==='weapon'?'刃':it.slot==='armor'?'甲':'佩'),RANK_COLOR[it.rank],'sm')+'<span class="codex-card-main"><b>'+it.name+'</b><small>'+(it.artifact?'神器 · 永不磨损':it.rank+'品 · '+(it.slot==='weapon'?'耐久 '+weaponMaxDura(it.id):it.slot==='armor'?'护甲':'佩饰'))+'</small><span class="codex-tag">'+(owned?'已得':'未得')+'</span></span></div>';
+    }
+    body+='</div>';pager=uiPager('codex',pageNow,gl.length,per);
+  }else if(codexTab==='people'){
+    var pl=Object.keys(NPCS_DEF);var pp=Math.max(1,Math.ceil(pl.length/per));if(pageNow>=pp)pageNow=0;codexPage=pageNow;
+    body='<div class="codex-grid">';
+    for(var pi=pageNow*per;pi<Math.min(pl.length,pageNow*per+per);pi++){
+      var pk=pl[pi],pd=NPCS_DEF[pk],pn=state.npcs[pk],met=pn&&pn.met;
+      body+='<div class="codex-card'+(met?' known':'')+'">'+gameIcon('npc_'+pk,met?pd.name.charAt(0):'?',met?'#e8a0b8':'#8a9690','sm')+'<span class="codex-card-main"><b>'+(met?pd.name:'未识之人')+'</b><small>'+(met?pd.title+' · 情义 '+(pn.favor||0)+'/100':'尚未结识，名姓未录')+'</small><span class="codex-tag">'+(met?(pn.recruited?'同行':'已识'):'未识')+'</span></span></div>';
+    }
+    body+='</div>';pager=uiPager('codex',pageNow,pl.length,per);
+  }else if(codexTab==='dungeons'){
+    var dl=Object.keys(DUNGEONS);var dp=Math.max(1,Math.ceil(dl.length/per));if(pageNow>=dp)pageNow=0;codexPage=pageNow;
+    body='<div class="codex-grid">';
+    for(var di=pageNow*per;di<Math.min(dl.length,pageNow*per+per);di++){
+      var dk=dl[di],dd=DUNGEONS[dk],cl=state.clearedDungeons[dk];
+      body+='<div class="codex-card'+(cl?' known':'')+'">'+gameIcon('dungeon_'+dk,cl?'成':'秘',cl?'#8fd0b0':'#c084fc','sm')+'<span class="codex-card-main"><b>'+dd.name+'</b><small>'+dd.floors+' 层 · 推荐 '+REALMS[Math.min(REALMS.length-1,dd.minRealm||0)].name+'</small><span class="codex-tag">'+(cl?'已破':'未破')+'</span></span></div>';
+    }
+    body+='</div>';pager=uiPager('codex',pageNow,dl.length,per);
+  }else if(codexTab==='sects'){
+    body='<div class="codex-grid codex-sects">';
+    for(var skey in SECT_DB){
+      var sd=SECT_DB[skey],mine=P.sect===skey;
+      body+='<div class="codex-card'+(mine?' known':'')+'">'+gameIcon('sect_'+skey,sd.name.charAt(0),sd.color,'lg')+'<span class="codex-card-main"><b>'+sd.name+'</b><small>'+sd.master+' · '+sd.desc+'</small><span class="codex-tag">'+(mine?sectRankName():'未入')+'</span></span></div>';
+    }
+    body+='<div class="codex-card known">'+gameIcon('sect_gov','捕','#e2b45a','lg')+'<span class="codex-card-main"><b>六扇门</b><small>朝廷法司 · 不列江湖门派；文推官、武缉捕</small><span class="codex-tag">'+(P.sixDoors?sixDoorsRankName():'未入')+'</span></span></div></div>';
+  }else{
+    var ql=QUEST_DB;var qp=Math.max(1,Math.ceil(ql.length/per));if(pageNow>=qp)pageNow=0;codexPage=pageNow;
+    body='<div class="codex-grid">';
+    for(var qi=pageNow*per;qi<Math.min(ql.length,pageNow*per+per);qi++){
+      var qd=ql[qi],qc=questClaimed(qd.id),qr=qd.now()>=qd.need;
+      body+='<div class="codex-card'+(qc?' known':'')+'">'+gameIcon('quest_'+qd.id,qd.glyph,qc?'#8fd0b0':(qr?'#f0d078':'#8a9690'),'sm')+'<span class="codex-card-main"><b>'+qd.name+'</b><small>'+qd.rewardText+'</small><span class="codex-tag">'+(qc?'已领':(qr?'可领':'未成'))+'</span></span></div>';
+    }
+    body+='</div>';pager=uiPager('codex',pageNow,ql.length,per);
+  }
+  var tabHtml='<div class="sub-tabs codex-tabs">';
+  for(var tb=0;tb<tabs.length;tb++)tabHtml+='<button data-codex-tab="'+tabs[tb][0]+'" class="'+(codexTab===tabs[tb][0]?'on':'')+'">'+tabs[tb][1]+'</button>';
+  tabHtml+='</div>';
+  openModal('<div class="modal-head"><div class="panel-title"><span class="pt-glyph">鉴</span> 江湖图鉴</div><button class="close-btn" onclick="window.closeModal()">关闭</button></div>'+tabHtml+'<div class="codex-body">'+body+'</div>'+pager,'codex-modal');
+  if(!codexAlready)playSceneTransition('scroll');
+  var cts=modalRoot.querySelectorAll('[data-codex-tab]');for(var ct=0;ct<cts.length;ct++){(function(btn){btn.onclick=function(){openCodex(btn.getAttribute('data-codex-tab'),0);};})(cts[ct]);}
+  var cfs=modalRoot.querySelectorAll('[data-codexfam]');for(var cf=0;cf<cfs.length;cf++){(function(btn){btn.onclick=function(){codexFam=btn.getAttribute('data-codexfam');openCodex('skills',0);};})(cfs[cf]);}
+  var cgs=modalRoot.querySelectorAll('[data-codexgear]');for(var cg=0;cg<cgs.length;cg++){(function(btn){btn.onclick=function(){codexGear=btn.getAttribute('data-codexgear');openCodex('gear',0);};})(cgs[cg]);}
+  var cps=modalRoot.querySelectorAll('[data-cpage="codex"]');for(var cp2=0;cp2<cps.length;cp2++){(function(btn){btn.onclick=function(){openCodex(codexTab,parseInt(btn.getAttribute('data-page'),10)||0);};})(cps[cp2]);}
+}
+
 function openCharPanel(tab){
   var charAlready=!!modalRoot.querySelector('.char-modal');
   if(tab)charTab=tab;
@@ -11630,12 +11915,6 @@ function openCharPanel(tab){
     statSeal('侠',P.fame,'侠名 '+P.fame+' · '+fameRankName()+'；侠名越高，坊间物价与传闻皆会不同。','#e2b45a')+
     statSeal('心',P.insight,'心得 '+P.insight+'；破境需修为与心得俱足。','#7fc8e8')+
     statSeal('仙',(P.spirit||0),'仙缘 '+(P.spirit||0)+'；来自云海灵物、门派仙缘与奇遇。','#b48ce0')+
-    statSeal('武',skillCount+'/'+SKILL_KEYS.length,'已习得的武学，主动与内功合计。','#e0805a')+
-    statSeal('艺',artN+'/'+ART_KEYS.length,'琴棋书画茶诗，修习后化为武学底蕴。','#8fd0b0')+
-    statSeal('装',equipCount+'/'+EQUIP_DB.length,'已得兵刃、护甲与佩饰。','#6f9bd8')+
-    statSeal('友',bondCount+'/'+Object.keys(NPCS_DEF).length,'可同行的江湖故人。','#e8a0b8')+
-    statSeal('秘',clearCount+'/'+Object.keys(DUNGEONS).length,'已探破的秘境。','#c084fc')+
-    (P.sect?statSeal('门',sectRankName(),'门派 '+SECT_DB[P.sect].name+' · '+sectRankName()+'；门派声望随秘境首领而增。','#72c89a'):'')+
     statSeal('志',P.ambition?ambitionName(P.ambition):'未定','此生志向，影响所得与人生评。','#f0d078')+
     statSeal('阶',RANK_NAMES[P.rank||0]+'/'+MIL_RANK_NAMES[P.militaryRank||0],'大昭文、武两途，各记功名。','#e0705a')+
     statSeal('寿',P.age+'/'+getLifespan(),'年岁渐长，寿元尽则此卷终；天人境后与修仙皆可增寿。','#9fc878')+
@@ -11872,7 +12151,7 @@ function openCharPanel(tab){
     sect+='</div>';
   }
   sect+='<div class="sub-title" style="margin-top:10px">官府 · 六扇门</div><div class="panel-sub">六扇门直属朝廷，不列江湖门派；在职官员不可拜山，辞官后方可再择师门。</div>';
-  if((P.rank||0)>0||(P.militaryRank||0)>0)sect+='<button class="option-btn gold" id="sectGovBtn">六扇门武学<span class="sub">捕快刀法、天牢擒拿手与铁衣功</span></button>';
+  if((P.rank||0)>0||(P.militaryRank||0)>0)sect+='<button class="option-btn gold" id="sectGovBtn">六扇门差遣<span class="sub">朝廷法司，不列门派；文推官、武缉捕</span></button>';
   else sect+='<div class="panel-sub" style="color:#8a9690">尚未入仕，六扇门不纳白身。</div>';
   sect+='</div>';
   if(P.sectHistory&&P.sectHistory.length){
@@ -11924,7 +12203,7 @@ function openCharPanel(tab){
     '</div>';
   }
   office+='<div class="panel-sub office-note">文武功名各记，俸禄各领；一日只可点卯一次。</div>';
-  if((P.rank||0)>0||(P.militaryRank||0)>0)office+='<button class="option-btn" id="officeGovMartial">六扇门武学<span class="sub">官府不列江湖门派；在职官员可习，辞官方可拜山</span></button>';
+  if((P.rank||0)>0||(P.militaryRank||0)>0)office+='<button class="option-btn '+(P.sixDoors?'green':'gold')+'" id="officeSixDoors">'+(P.sixDoors?'六扇门 · '+sixDoorsRankName():'入六扇门当差')+'<span class="sub">'+(P.sixDoors?'接差事、习官府武学；朝廷法司，不列江湖门派':'文官入推官厅，武官入缉捕房；不与山门相容')+'</span></button>';
   office+='</div>';
   html+='<div class="char-panel'+(charTab==='office'?' active':'')+'" data-char-panel="office">'+office+'</div>';
 
@@ -11971,7 +12250,7 @@ function openCharPanel(tab){
   var smb=$('#sectMasterBtn');if(smb)smb.onclick=becomeSectMaster;
   var slb=$('#sectLeaveBtn');if(slb)slb.onclick=openLeaveSect;
   var amb=$('#charAmbition');if(amb)amb.onclick=openAmbitionChoice;
-  var sgb=$('#sectGovBtn');if(sgb)sgb.onclick=openGovMartial;
+  var sgb=$('#sectGovBtn');if(sgb)sgb.onclick=openSixDoors;
   var sectJoinBtns=modalRoot.querySelectorAll('[data-sect-join]');
   for(var sj=0;sj<sectJoinBtns.length;sj++){
     (function(btn){btn.onclick=function(){openSectJoin(btn.getAttribute('data-sect-join'));};})(sectJoinBtns[sj]);
@@ -12125,7 +12404,7 @@ function openCharPanel(tab){
   var cbb=$('#charBreakBtn');if(cbb)cbb.onclick=doBreakthrough;
   var oge=$('#officeGoExam');if(oge)oge.onclick=function(){closeModal();openExam('civil');};
   var ogm=$('#officeGoMilExam');if(ogm)ogm.onclick=function(){closeModal();openExam('mil');};
-  var ogv=$('#officeGovMartial');if(ogv)ogv.onclick=openGovMartial;
+  var ogv=$('#officeSixDoors');if(ogv)ogv.onclick=openSixDoors;
   var odc=$('#officeDutyCivil');if(odc)odc.onclick=function(){doOfficeDuty('civil');};
   var odm=$('#officeDutyMil');if(odm)odm.onclick=function(){doOfficeDuty('military');};
   var occ=$('#officeClaimCivil');if(occ)occ.onclick=function(){claimSalary();openCharPanel('office');};
