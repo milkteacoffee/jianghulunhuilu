@@ -1514,6 +1514,14 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #ffd28a;outline-
 .town-title span{font-size:clamp(11px,.85vw,14px);color:#9fb5a7}
 .town-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 .town-spot{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;z-index:5;background:none;border:0;color:#e8dcbb;cursor:pointer;font-family:var(--font-kai);padding:4px}
+.town-routes,.town-guides{pointer-events:none}
+.town-guide{opacity:0;transition:opacity .16s;filter:drop-shadow(0 0 5px #0008)}
+.town-guide.on{opacity:.95;animation:routeFlow .6s linear infinite}
+@keyframes routeFlow{to{stroke-dashoffset:-14}}
+.you-here{position:absolute;transform:translate(-50%,-50%);z-index:7;display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.you-here span{width:26px;height:26px;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid #ffe1a3;background:radial-gradient(circle at 36% 30%,#7a5a2a,#1b1710);color:#ffe6b3;font:13px var(--font-kai);box-shadow:0 0 0 4px #c8a96e22,0 0 16px #ffd58066;animation:youPulse 2.2s ease-in-out infinite}
+@keyframes youPulse{0%,100%{box-shadow:0 0 0 4px #c8a96e22,0 0 16px #ffd58055}50%{box-shadow:0 0 0 8px #c8a96e12,0 0 24px #ffd58099}}
+.town-spot.here .ts-icon{border-color:#ffe1a3;box-shadow:0 0 0 2px #06181a,0 0 18px #ffd58066}
 .ts-icon{width:clamp(40px,4.6vw,60px);aspect-ratio:1;border-radius:50%;border:1px solid #c8a96eaa;background:radial-gradient(circle at 34% 26%,#2d4644,#12292b 62%,#081a1b);display:flex;align-items:center;justify-content:center;font-size:clamp(17px,1.7vw,25px);color:#f0dfb5;box-shadow:0 0 0 2px #06181a,inset 0 0 16px #000c,0 6px 14px #02100f8a;transition:transform .18s,box-shadow .18s,border-color .18s}
 .ts-name{font-size:clamp(11px,.9vw,14px);line-height:1.25;background:#0b1f20e8;border:1px solid #c9ae7a7a;padding:1px 6px;white-space:nowrap;color:#e8dcbb;letter-spacing:.06em}
 .town-spot:hover .ts-icon,.town-spot:focus-visible .ts-icon{transform:translateY(-3px) scale(1.06);border-color:#ffd98e;box-shadow:0 0 0 2px #06181a,0 0 22px #e8c07366,0 9px 18px #02100f8a}
@@ -7152,7 +7160,7 @@ function openAtlasOverview(initialRegionKey,startId){
   var origin=getNode(state.currentId);
   var selected=getNode(startId)||(reg&&reg.ids.indexOf(origin.id)<0?getNode(reg.ids[0]):origin);
   var filter=reg?reg.key:'all',special=null,book=false,zoom=1;
-  var root='<div class="modal-head"><div class="panel-title"><span class="pt-glyph">舆</span> 世界地图</div><div class="at-switch"><button data-land="mortal">人间</button><button data-land="immortal">云海</button><button id="atBook">秘境图志</button></div><button class="close-btn" id="atExit">收图</button></div>'+
+  var root='<div class="modal-head"><div class="panel-title"><span class="pt-glyph">舆</span> 天下舆图</div><div class="at-switch"><button data-land="mortal">人间</button><button data-land="immortal">云海</button><button id="atBook">秘境图志</button></div><button class="close-btn" id="atExit">收图</button></div>'+
     '<div class="at-main"><div class="at-paper"><nav id="atRegions"></nav><div id="atScroll"><div id="atChart"></div></div><div class="at-foot"><span id="atCount"></span><button id="atHome">此身所在</button><button id="atOut" aria-label="缩小">−</button><button id="atFit">全览</button><button id="atIn" aria-label="放大">＋</button></div></div>'+
     '<aside><div id="atDetail"></div><div id="atItems"></div></aside></div>';
   var atlasAlready=!!modalRoot.querySelector('.modal.atlas');
@@ -8466,9 +8474,9 @@ function townEvent(kind,node){
 function townSpotAct(sp){
   if(!sp||!state.town)return;
   var node=getNode(state.town.id);
-  if(sp.scene){state.town.sub=sp.scene;render();return;}
+  if(sp.scene){state.town.from=sp.id;state.town.sub=sp.scene;render();return;}
   if(sp.hidden&&!state.flags['town_'+state.town.id+'_'+sp.id])return;
-  if(INTERIOR_DEFS[sp.type]){openPlace(state.town.id,sp);return;}
+  if(INTERIOR_DEFS[sp.type]){state.town.from=sp.id;openPlace(state.town.id,sp);return;}
   switch(sp.act||sp.type){
     case 'gate':townLeave();break;
     case 'back':townBackOne();break;
@@ -8604,7 +8612,7 @@ function renderTownMap(){
       rowN[laid[li0].y]=(rowN[laid[li0].y]||0)+1;
       colN[laid[li0].x]=(colN[laid[li0].x]||0)+1;
     }
-    lines+='<rect x="58" y="62" width="884" height="524" fill="none" stroke="#c8a96e" stroke-width="2" stroke-dasharray="16 7" opacity=".20"/>';
+    lines+='<rect x="58" y="62" width="884" height="524" fill="none" stroke="#c8a96e" stroke-width="2" stroke-dasharray="16 7" opacity=".14"/>';
     lines+='<rect x="70" y="74" width="860" height="500" fill="none" stroke="#c8a96e" stroke-width="1" opacity=".10"/>';
     [[58,62],[942,62],[58,586],[942,586]].forEach(function(p){
       lines+='<rect x="'+(p[0]-9)+'" y="'+(p[1]-9)+'" width="18" height="18" fill="none" stroke="#c8a96e" stroke-width="1.6" opacity=".3"/>';
@@ -8612,13 +8620,13 @@ function renderTownMap(){
     for(var yy in rowN){
       if(rowN[yy]<2)continue;
       var yline=spy({x:1,y:+yy});
-      lines+='<path d="M 72 '+yline+' H 928" fill="none" stroke="#c8a96e" stroke-width="1.8" stroke-dasharray="9 6" opacity=".28"/>';
+      lines+='<path d="M 72 '+yline+' H 928" fill="none" stroke="#c8a96e" stroke-width="1.6" stroke-dasharray="9 6" opacity=".13"/>';
       lines+='<path d="M 72 '+(yline+3)+' H 928" fill="none" stroke="#07191a" stroke-width="3" opacity=".22"/>';
     }
     for(var xx in colN){
       if(colN[xx]<2)continue;
       var xline=spx({x:+xx,y:1});
-      lines+='<path d="M '+xline+' 76 V 572" fill="none" stroke="#c8a96e" stroke-width="1.6" stroke-dasharray="8 6" opacity=".22"/>';
+      lines+='<path d="M '+xline+' 76 V 572" fill="none" stroke="#c8a96e" stroke-width="1.4" stroke-dasharray="8 6" opacity=".10"/>';
     }
     for(var li3=0;li3<laid.length;li3++){
       var sp0=laid[li3];
@@ -8639,25 +8647,55 @@ function renderTownMap(){
     }
   }
   var grid='';
-  for(var gx=80;gx<=920;gx+=120)grid+='<line x1="'+gx+'" y1="70" x2="'+gx+'" y2="560" stroke="rgba(220,200,150,.10)" stroke-dasharray="1 6"/>';
-  for(var gy=80;gy<=560;gy+=100)grid+='<line x1="70" y1="'+gy+'" x2="930" y2="'+gy+'" stroke="rgba(220,200,150,.10)" stroke-dasharray="1 6"/>';
+  for(var gx=80;gx<=920;gx+=120)grid+='<line x1="'+gx+'" y1="70" x2="'+gx+'" y2="560" stroke="rgba(220,200,150,.055)" stroke-dasharray="1 6"/>';
+  for(var gy=80;gy<=560;gy+=100)grid+='<line x1="70" y1="'+gy+'" x2="930" y2="'+gy+'" stroke="rgba(220,200,150,.055)" stroke-dasharray="1 6"/>';
+  var currentId=state.town.from||(sub?'':(laid.some(function(q){return q.sp.id==='gate';})?'gate':(laid[0]&&laid[0].sp.id)));
+  var current=null;
+  for(var cj=0;cj<laid.length;cj++)if(laid[cj].sp.id===currentId)current=laid[cj];
+  if(!current)current=laid[0];
+  var routeSvg='',guideSvg='';
+  var curIdx=0;for(var ci2=0;ci2<laid.length;ci2++)if(laid[ci2]===current)curIdx=ci2;
+  var linked={};linked[curIdx]=true;
+  for(var step=0;step<laid.length-1;step++){
+    var bestA=-1,bestB=-1,bestD=1e9;
+    for(var ai=0;ai<laid.length;ai++){
+      if(!linked[ai])continue;
+      for(var bi=0;bi<laid.length;bi++){
+        if(linked[bi])continue;
+        var dd=Math.abs(laid[ai].x-laid[bi].x)+Math.abs(laid[ai].y-laid[bi].y);
+        if(dd<bestD){bestD=dd;bestA=ai;bestB=bi;}
+      }
+    }
+    if(bestB<0)break;
+    var ad=mapRoutePath({x:spx(laid[bestA]),y:spy(laid[bestA])},{x:spx(laid[bestB]),y:spy(laid[bestB])},'town-'+t.name+'-'+bestA+'-'+bestB);
+    routeSvg+='<path class="town-route" d="'+ad+'" fill="none" stroke="'+ROUTE_COLORS[bestB%ROUTE_COLORS.length]+'" stroke-width="1.9" stroke-linecap="round" stroke-dasharray="5 6" opacity=".42"/>';
+    linked[bestB]=true;
+  }
+  for(var rj=0;rj<laid.length;rj++){
+    var target=laid[rj];
+    if(!target||target.sp.id===(current&&current.sp.id))continue;
+    var fromPt={x:spx(current),y:spy(current)},toPt={x:spx(target),y:spy(target)};
+    var d=mapRoutePath(fromPt,toPt,'guide-'+t.name+'-'+target.sp.id);
+    var col=ROUTE_COLORS[rj%ROUTE_COLORS.length];
+    guideSvg+='<path class="town-guide" data-guide="'+target.sp.id+'" d="'+d+'" fill="none" stroke="'+col+'" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="8 7"/>';
+  }
   var pins='';
   for(var j=0;j<laid.length;j++){
     var sp=laid[j].sp,px=spx(laid[j]),py=spy(laid[j]);
-    pins+='<button class="town-spot'+(sp.type==='dungeon'?' den':'')+'" data-t="'+sp.id+'" style="left:'+(px/W*100)+'%;top:'+(py/H*100)+'%" aria-label="'+esc(sp.name)+'"><span class="ts-icon">'+esc(sp.icon)+'</span><span class="ts-name">'+esc(sp.name)+'</span></button>';
+    pins+='<button class="town-spot'+(sp.type==='dungeon'?' den':'')+(current&&sp.id===current.sp.id?' here':'')+'" data-t="'+sp.id+'" style="left:'+(px/W*100)+'%;top:'+(py/H*100)+'%" aria-label="'+esc(sp.name)+'"><span class="ts-icon">'+esc(sp.icon)+'</span><span class="ts-name">'+esc(sp.name)+'</span></button>';
   }
+  if(current)pins+='<div class="you-here" style="left:'+(spx(current)/W*100)+'%;top:'+(spy(current)/H*100)+'%"><span>你</span></div>';
   var title=sub?sub.name:t.name,subtitle=sub?sub.sub:t.sub;
   stageEl.innerHTML=
     '<div class="town-wrap" id="townWrap">'+'<div class="scene-calligraphy">'+esc(t.name)+'</div>'+sceneFx('outdoor')+
       '<div class="town-title"><b>'+esc(title)+'</b><span>'+esc(subtitle)+'</span></div>'+
-      '<svg class="town-svg" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none">'+grid+lines+'</svg>'+
+      '<svg class="town-svg" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none">'+grid+lines+'<g class="town-routes">'+routeSvg+'</g><g class="town-guides">'+guideSvg+'</g></svg>'+
       pins+
       '<div class="town-legend">点选坊巷 · 深入其间</div>'+
       '<div class="town-foot">'+
         '<button class="fbtn '+(sub?'':'gold')+'" id="townBack">'+(sub?'返回街市':'出城')+'</button>'+
         '<button class="fbtn" id="townExplore">探访巷陌（1元气）</button>'+
         '<button class="fbtn" id="townRest">歇息至次日</button>'+
-        '<button class="fbtn green" id="townAtlas">世界地图</button>'+
       '</div>'+
     '</div>';
   var wrap=$('#townWrap');
@@ -8666,13 +8704,16 @@ function renderTownMap(){
     (function(el){
       var sp=null;
       for(var m=0;m<spots.length;m++)if(spots[m].id===el.getAttribute('data-t'))sp=spots[m];
+      var guide=wrap.querySelector('[data-guide="'+el.getAttribute('data-t')+'"]');
+      var showGuide=function(){if(guide)guide.classList.add('on');};
+      var hideGuide=function(){if(guide)guide.classList.remove('on');};
+      el.onmouseenter=showGuide;el.onfocus=showGuide;el.onmouseleave=hideGuide;el.onblur=hideGuide;
       el.onclick=function(e){e.stopPropagation();townSpotAct(sp);};
     })(els[k]);
   }
   $('#townBack').onclick=townBackOne;
   $('#townExplore').onclick=townExplore;
   $('#townRest').onclick=restUntilNextDay;
-  $('#townAtlas').onclick=function(){openAtlasOverview();};
 }
 
 /* ================= 大昭 · 科举与仕途 ================= */
@@ -9202,17 +9243,20 @@ function interiorBackdrop(theme){
     '<path d="M40 60 H960 V560 H40 Z" fill="none" stroke="#9fd8e8" stroke-width="1.2" stroke-dasharray="14 8" opacity=".16"/>'+
     '</svg>';
 }
-function interiorRoutes(spotDefs){
+function interiorRoutes(spotDefs,currentId){
   var pts=[],i;
   for(i=0;i<spotDefs.length;i++)pts.push({x:spotDefs[i].x*10,y:spotDefs[i].y*6.2});
+  var cur=0;
+  for(i=0;i<spotDefs.length;i++)if(spotDefs[i].id===currentId){cur=i;break;}
   var out='';
   for(i=1;i<pts.length;i++){
     var d=mapRoutePath(pts[i-1],pts[i],'inner'+i);
-    out+='<path d="'+d+'" fill="none" stroke="#7fd8e8" stroke-width="1.5" stroke-dasharray="7 5" opacity=".36"/>';
+    out+='<path d="'+d+'" fill="none" stroke="'+ROUTE_COLORS[i%ROUTE_COLORS.length]+'" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="5 6" opacity=".4"/>';
   }
-  if(pts.length>2){
-    var d2=mapRoutePath(pts[pts.length-1],pts[0],'innerLoop');
-    out+='<path d="'+d2+'" fill="none" stroke="#b8a9ff" stroke-width="1.1" stroke-dasharray="3 8" opacity=".22"/>';
+  for(i=0;i<pts.length;i++){
+    if(i===cur)continue;
+    var gd=mapRoutePath(pts[cur],pts[i],'guide'+i);
+    out+='<path class="town-guide inner-guide" data-guide="'+spotDefs[i].id+'" d="'+gd+'" fill="none" stroke="'+ROUTE_COLORS[i%ROUTE_COLORS.length]+'" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="7 7"/>';
   }
   return '<svg class="interior-routes" viewBox="0 0 1000 620" preserveAspectRatio="none" aria-hidden="true">'+out+'</svg>';
 }
@@ -9236,21 +9280,29 @@ function renderInterior(){
   if(!spot){state.screen='town';render();return;}
   var def=INTERIOR_DEFS[spot.type];
   var node=getNode(state.place.town);
+  var current=null;
+  for(var ci=0;ci<def.spots.length;ci++)if(def.spots[ci].act==='exit'){current=def.spots[ci];break;}
+  if(!current)current=def.spots[0];
   var pins='';
   for(var i=0;i<def.spots.length;i++){
     var sp=def.spots[i];
-    pins+='<button class="interior-spot" data-i="'+sp.id+'" style="left:'+sp.x+'%;top:'+sp.y+'%" aria-label="'+esc(sp.name)+'"><span class="is-icon">'+esc(sp.icon)+'</span><span class="is-name">'+esc(sp.name)+'</span></button>';
+    pins+='<button class="interior-spot'+(current&&sp.id===current.id?' here':'')+'" data-i="'+sp.id+'" style="left:'+sp.x+'%;top:'+sp.y+'%" aria-label="'+esc(sp.name)+'"><span class="is-icon">'+esc(sp.icon)+'</span><span class="is-name">'+esc(sp.name)+'</span></button>';
   }
+  if(current)pins+='<div class="you-here" style="left:'+current.x+'%;top:'+current.y+'%"><span>你</span></div>';
   stageEl.innerHTML='<div class="interior-wrap theme-'+def.theme+'" id="interiorWrap">'+'<div class="scene-calligraphy">'+esc(def.title)+'</div>'+
     '<div class="interior-head"><b>'+esc(def.title)+'</b><span>'+esc(def.sub)+'</span></div>'+
     interiorBackdrop(def.theme)+sceneFx(def.theme)+
-    interiorRoutes(def.spots)+
+    interiorRoutes(def.spots,current&&current.id)+
     pins+
     '<div class="interior-hint">'+esc(spot.desc||'')+'</div>'+
-    '<div class="interior-foot"><button class="fbtn" id="interiorBack">回到街市</button><button class="fbtn green" id="interiorAtlas">世界地图</button></div>'+
+    '<div class="interior-foot"><button class="fbtn" id="interiorBack">回到街市</button></div>'+
   '</div>';
   var els=stageEl.querySelectorAll('[data-i]');
   for(var j=0;j<els.length;j++){(function(el){
+    var gid=el.getAttribute('data-i'),guide=stageEl.querySelector('[data-guide="'+gid+'"]');
+    var showG=function(){if(guide)guide.classList.add('on');};
+    var hideG=function(){if(guide)guide.classList.remove('on');};
+    el.onmouseenter=showG;el.onfocus=showG;el.onmouseleave=hideG;el.onblur=hideG;
     el.onclick=function(){
       var id=el.getAttribute('data-i'),sp=null;
       for(var k=0;k<def.spots.length;k++)if(def.spots[k].id===id)sp=def.spots[k];
@@ -9272,7 +9324,6 @@ function renderInterior(){
     };
   })(els[j]);}
   $('#interiorBack').onclick=function(){state.screen='town';render();};
-  $('#interiorAtlas').onclick=function(){openAtlasOverview();};
 }
 
 function cloudTrial(){
@@ -9817,20 +9868,28 @@ function renderLocalMap(){
   var def=node?LOCAL_MAPS[node.id]:null;
   if(!def){state.screen='map';render();return;}
   var spots=def.spots;
+  var current=null;
+  for(var ci=0;ci<spots.length;ci++)if(spots[ci].act==='leave'){current=spots[ci];break;}
+  if(!current)current=spots[0];
   var pins='';
   for(var i=0;i<spots.length;i++){
     var sp=spots[i];
-    pins+='<button class="interior-spot" data-ls="'+sp.id+'" style="left:'+sp.x+'%;top:'+sp.y+'%" aria-label="'+esc(sp.name)+'"><span class="is-icon">'+esc(sp.icon)+'</span><span class="is-name">'+esc(sp.name)+'</span></button>';
+    pins+='<button class="interior-spot'+(current&&sp.id===current.id?' here':'')+'" data-ls="'+sp.id+'" style="left:'+sp.x+'%;top:'+sp.y+'%" aria-label="'+esc(sp.name)+'"><span class="is-icon">'+esc(sp.icon)+'</span><span class="is-name">'+esc(sp.name)+'</span></button>';
   }
+  if(current)pins+='<div class="you-here" style="left:'+current.x+'%;top:'+current.y+'%"><span>你</span></div>';
   stageEl.innerHTML='<div class="interior-wrap local-wrap">'+
     '<div class="scene-calligraphy">'+esc(def.name)+'</div>'+
     '<div class="interior-head"><b>'+esc(def.name)+'</b><span>'+esc(def.sub)+'</span></div>'+
-    interiorBackdrop('wild')+sceneFx('outdoor')+interiorRoutes(spots)+pins+
+    interiorBackdrop('wild')+sceneFx('outdoor')+interiorRoutes(spots,current&&current.id)+pins+
     '<div class="interior-hint">'+esc(def.spots[0]&&def.spots[0].desc||node.desc||'')+'</div>'+
-    '<div class="interior-foot"><button class="fbtn" id="localBack">返回州域</button><button class="fbtn" id="localRest">歇息至次日</button><button class="fbtn green" id="localAtlas">世界地图</button></div>'+
+    '<div class="interior-foot"><button class="fbtn" id="localBack">返回州域</button><button class="fbtn" id="localRest">歇息至次日</button></div>'+
   '</div>';
   var els=stageEl.querySelectorAll('[data-ls]');
   for(var j=0;j<els.length;j++){(function(el){
+    var gid=el.getAttribute('data-ls'),guide=stageEl.querySelector('[data-guide="'+gid+'"]');
+    var showG=function(){if(guide)guide.classList.add('on');};
+    var hideG=function(){if(guide)guide.classList.remove('on');};
+    el.onmouseenter=showG;el.onfocus=showG;el.onmouseleave=hideG;el.onblur=hideG;
     el.onclick=function(){
       var id=el.getAttribute('data-ls'),sp=null;
       for(var k=0;k<spots.length;k++)if(spots[k].id===id)sp=spots[k];
@@ -9839,7 +9898,6 @@ function renderLocalMap(){
   })(els[j]);}
   $('#localBack').onclick=function(){state.screen='map';render();playSceneTransition('scroll');};
   $('#localRest').onclick=restUntilNextDay;
-  $('#localAtlas').onclick=function(){openAtlasOverview();};
 }
 
 /* ================= 事件渲染 ================= */
@@ -10118,8 +10176,9 @@ function renderDungeon(){
       var vis=(r.seen||r.visited)&&(m.seen||m.visited);
       var rc=DROOM_ROUTE_COLORS[r.type]||'#9fb7c8';
       var rd=vis?routeDashFor(key):'4 6';
-      lines.push('<line x1="'+r.x+'" y1="'+r.y+'" x2="'+m.x+'" y2="'+m.y+'" stroke="'+rc+'" stroke-width="'+(vis?6:3)+'" stroke-linecap="round" opacity="'+(vis?'0.12':'0.05')+'"/>');
-      lines.push('<line x1="'+r.x+'" y1="'+r.y+'" x2="'+m.x+'" y2="'+m.y+'" stroke="'+rc+'" stroke-width="'+(vis?2:1.1)+'" stroke-linecap="round" stroke-dasharray="'+rd+'" opacity="'+(vis?'0.85':'0.32')+'"/>');
+      var rpath=mapRoutePath({x:r.x,y:r.y},{x:m.x,y:m.y},'d-'+key);
+      lines.push('<path d="'+rpath+'" fill="none" stroke="'+rc+'" stroke-width="'+(vis?6:3)+'" stroke-linecap="round" opacity="'+(vis?'0.10':'0.04')+'"/>');
+      lines.push('<path d="'+rpath+'" fill="none" stroke="'+rc+'" stroke-width="'+(vis?2.2:1.2)+'" stroke-linecap="round" stroke-dasharray="'+rd+'" opacity="'+(vis?'0.85':'0.32')+'"/>');
     }
   }
   var content='';
