@@ -1687,6 +1687,13 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #ffd28a;outline-
 .modal::before{top:-2px}.modal::after{bottom:-2px;transform:scaleX(-1)}
 .ink-close-fx{position:fixed;left:50%;top:48%;width:280px;height:280px;margin:-140px 0 0 -140px;border-radius:48% 52% 46% 54%;background:radial-gradient(circle,#c8a96e3d,#0a1b1a1f 38%,transparent 68%);filter:blur(2px);pointer-events:none;z-index:20000;animation:inkDissolve .32s ease-out forwards}
 @keyframes inkDissolve{from{opacity:.8;transform:scale(.35)}to{opacity:0;transform:scale(1.35)}}
+#modalRoot .modal.char-modal{max-width:min(1060px,96vw);max-height:calc(100vh - 36px);overflow:hidden;display:flex;flex-direction:column}
+#modalRoot .modal.bag-modal{max-width:min(960px,96vw);max-height:calc(100vh - 36px);overflow:hidden;display:flex;flex-direction:column}
+.char-modal .char-panel{overflow:hidden}
+.char-modal .npc-head{padding:2px 0 5px}
+.char-modal .hero-figure{width:58px;height:74px;overflow:hidden}
+.shop-modal .shop-shelf{max-height:none;overflow:visible}
+.bag-modal .bag-grid{max-height:none;overflow:visible}
 #hintBubble{position:fixed;z-index:30000;max-width:min(300px,78vw);padding:8px 11px;border:1px solid #c8a96e77;border-radius:3px 12px 3px 12px;background:linear-gradient(150deg,#17322ef7,#0a1b1af9);color:#eadfc6;font:13px/1.65 var(--font-kai);letter-spacing:.04em;box-shadow:0 8px 24px #0009,inset 0 0 0 2px #0b1717;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s;pointer-events:none;white-space:normal}
 #hintBubble.show{opacity:1;transform:none}
 [data-hint]{cursor:help}
@@ -1714,6 +1721,47 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #ffd28a;outline-
 .at-go,.at-entry,.atlas .at-switch button,.map-layer-switch button{border-radius:12px 3px 12px 3px;overflow:hidden}
 .at-go{position:relative;background-image:linear-gradient(120deg,#295a4e,#153a35)!important;border-color:#82b89b75!important}
 .at-entry{border-radius:10px 3px 10px 3px}
+@media(min-width:741px){.art-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}.sect-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.art-card{height:100%}}
+.game-icon{--ic:#c8a96e;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;min-width:34px;border-radius:50% 46% 52% 48%;border:1px solid var(--ic);background:radial-gradient(circle at 34% 28%,color-mix(in srgb,var(--ic) 36%,#101d1b),#091514 70%);box-shadow:inset 0 0 0 2px #07110f,0 0 10px color-mix(in srgb,var(--ic) 22%,transparent);color:var(--ic);position:relative;overflow:hidden}
+.game-icon i{font:600 15px var(--font-kai);font-style:normal;color:var(--ic);text-shadow:0 1px 2px #000}
+.game-icon.sm{width:26px;height:26px;min-width:26px}.game-icon.sm i{font-size:12px}
+.game-icon.lg{width:46px;height:46px;min-width:46px}.game-icon.lg i{font-size:20px}
+.game-icon.has-art{background-image:var(--art);background-size:cover;background-position:center}
+.game-icon.has-art i{display:none}
+.attr-head{display:flex;align-items:center;gap:6px}
+.attr-card .attr-name{flex:1;min-width:0}
+.art-card .game-icon{margin-right:2px}
+.sect-banner .game-icon,.sect-card .game-icon{flex:none}
+.sub-tabs{display:flex;gap:5px;margin:4px 0 9px;flex-wrap:wrap}
+.sub-tabs button{font:13px var(--font-kai);padding:5px 11px;border:1px solid #c8a96e44;background:#122826;color:#b9c9b8;border-radius:11px 3px 11px 3px;cursor:pointer;letter-spacing:.06em}
+.sub-tabs button.on{color:#ffe6ae;border-color:#c8a96e88;background:#c8a96e1f}
+.ui-pager{display:flex;justify-content:center;align-items:center;gap:5px;margin:8px 0 2px;flex-wrap:wrap}
+.ui-pager button{min-width:28px;height:28px;padding:0 7px;border:1px solid #c8a96e44;background:#102523;color:#b9c9b8;font:12px var(--font-kai);border-radius:50% 45% 52% 48%;cursor:pointer}
+.ui-pager button.on{color:#2c2819;background:linear-gradient(145deg,#efd398,#d3a955);border-color:#ffe1a3}
+.ui-pager span{color:#8fa39a;font:12px var(--font-kai)}
+.skill-collection{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.skill-collect{display:flex;align-items:center;gap:7px;min-height:58px;padding:7px 8px;border:1px solid #c8a96e33;border-radius:12px 3px 12px 3px;background:linear-gradient(130deg,#17302c,#0e211f);cursor:help;position:relative}
+.skill-collect:hover{border-color:#e0c07a;background:#1d3b35}
+.skill-collect .sc-main{min-width:0;flex:1}
+.skill-collect b{display:block;font:14px var(--font-kai);color:#eadfc4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.skill-collect small{display:block;font-size:10px;color:#8fa39a;line-height:1.4}
+.skill-collect .sc-frag{font-size:10px;color:#d8b46a;white-space:nowrap}
+.skill-collect.locked{opacity:.6}
+.skill-collect.locked b{color:#9eaa9e}
+.frag-row{display:grid;grid-template-columns:40px minmax(0,1fr) auto auto;gap:9px;align-items:center;padding:7px 8px;border-bottom:1px dashed #c8a96e2e}
+.frag-row:last-child{border-bottom:0}
+.frag-main b{font:14px var(--font-kai);color:#eadfc4}
+.frag-main small{display:block;font-size:11px;color:#8fa39a}
+.frag-num{font:15px var(--font-kai);color:#f0d078;white-space:nowrap}
+.frag-actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.bag-summary{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.bag-sum{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border:1px solid #c8a96e33;border-radius:10px 3px 10px 3px;background:#102523;font:12px var(--font-kai);color:#d9cfb5}
+.bag-sum b{font-weight:normal;color:#f0d078}
+.bag-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.bag-card{display:flex;align-items:center;gap:7px;padding:7px 8px;border:1px solid #c8a96e2e;border-radius:11px 3px 11px 3px;background:#102523}
+.bag-card .bc-body{min-width:0;flex:1}.bag-card b{display:block;font:13px var(--font-kai);color:#eadfc4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bag-card small{display:block;font-size:10px;color:#8fa39a}
+.bag-card .small-btn{flex:none}
+@media(max-width:740px){.skill-collection{grid-template-columns:repeat(2,minmax(0,1fr))}.bag-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.frag-row{grid-template-columns:32px minmax(0,1fr) auto}.frag-actions{grid-column:2/-1;justify-content:flex-start}}
 #charAmbition{width:auto!important;max-width:240px;display:inline-flex;align-items:center;justify-content:center;margin:7px 0 0;padding:8px 15px;font-size:14px}
 .shop-inspect{min-height:0;padding:6px 10px;border-radius:3px 12px 3px 12px;font-size:12px;line-height:1.6}
 .shop-inspect:empty::before{content:attr(data-ph);color:#8fa39a;font-family:var(--font-kai);letter-spacing:.06em}
@@ -1790,6 +1838,53 @@ function rndInt(a,b){return Math.floor(rand(a,b+1));}
 function pick(a){return a[Math.floor(Math.random()*a.length)];}
 function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var ICON_ART={}; /* 后期换图：ICON_ART['atk']='assets/icon-atk.png'，图标位自动换成图片 */
+var STAT_META={
+  atk:{g:'攻',c:'#e0705a'},def:{g:'防',c:'#6f9bd8'},maxHp:{g:'血',c:'#d95858'},
+  spd:{g:'速',c:'#72c89a'},crit:{g:'暴',c:'#e2b45a'},hit:{g:'中',c:'#76b8d8'},dodgeStat:{g:'身',c:'#b48ce0'}
+};
+var ART_COLORS={qin:'#7fc8e8',qi:'#e0b86a',shu:'#8fd0b0',hua:'#e8a0b8',cha:'#9fc878',shi:'#e07070'};
+var SKILL_COLORS={active:'#e0805a',passive:'#8b9fe8',rare:'#e2b45a'};
+function gameIcon(id,glyph,color,cls){
+  var art=ICON_ART[id]||'';
+  return '<span class="game-icon '+(cls||'')+(art?' has-art':'')+'" data-icon="'+id+'" style="--ic:'+(color||'#c8a96e')+';'+(art?'--art:url('+art+');':'')+'" aria-hidden="true"><i>'+glyph+'</i></span>';
+}
+function skillColor(id){
+  var sk=SKILL_DB[id];
+  if(!sk)return SKILL_COLORS.active;
+  return sk.rare?SKILL_COLORS.rare:(sk.cat==='passive'?SKILL_COLORS.passive:SKILL_COLORS.active);
+}
+function skillShortCat(sk){return sk.cat==='active'?'主动':'内功';}
+function fragmentCount(id){return (P&&P.fragments&&P.fragments[id])||0;}
+function skillFragCost(id){
+  if(!P.skills[id])return 3;
+  var lv=P.skills[id]||1;
+  return lv>=5?0:lv*2;
+}
+function learnFromFragments(id){
+  var sk=SKILL_DB[id];if(!sk)return false;
+  var cost=skillFragCost(id);
+  if(!cost){toast('此门武学已圆满');return false;}
+  if(fragmentCount(id)<cost){toast('残页不足，需 '+cost+' 页');return false;}
+  P.fragments[id]=fragmentCount(id)-cost;
+  if(P.skills[id])P.skills[id]=Math.min(5,P.skills[id]+1);
+  else learnSkill(id);
+  toast('以残页研习 · '+sk.name+(P.skills[id]?' 第'+P.skills[id]+'重':''));
+  return true;
+}
+var IMMORTAL_SKILLS=['taixuan','jiuyinzhen','jiuyangzhen'];
+function learnImmortalFragment(){
+  if((P.immortalPages||0)<10){toast('仙法残页不足，需 10 页');return false;}
+  var pool=IMMORTAL_SKILLS.filter(function(id){return !P.skills[id]||P.skills[id]<5;});
+  if(!pool.length){toast('仙法已尽得，残页无用');return false;}
+  var id=pick(pool);
+  P.immortalPages-=10;
+  if(P.skills[id])P.skills[id]=Math.min(5,P.skills[id]+1);
+  else learnSkill(id);
+  toast('仙法残页参悟 · '+SKILL_DB[id].name);
+  return true;
+}
+var charSkillView='learned',charSkillPage=0,charFragPage=0,charPeoplePage=0;
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 var toastTimer=null;
 function positionToast(){
@@ -4640,7 +4735,7 @@ function newPlayer(){
     atk:12,def:6,maxHp:130,hp:130,mp:35,maxMp:35,spd:8,crit:6,
     hit:0,dodgeStat:0,critDmg:0,
     gold:60,bag:{potion:2,manaPotion:1,ration:2,bigPotion:0,antidote:0},
-    pages:1,clues:[],weapon:null,armor:null,accessory:null,bagEquip:[],
+    pages:1,immortalPages:0,fragments:{},clues:[],weapon:null,armor:null,accessory:null,bagEquip:[],
     skills:{},activeSkills:[],arts:{qin:0,qi:0,shu:0,hua:0,cha:0,shi:0},talent:null,energyBonus:0,mode:'open',
     sect:null,sectFame:0,spirit:0,ambition:null,civilMerit:0,militaryMerit:0,dutyDay:0,sectMaster:false,
     totalKills:0,bossKills:0,fame:0,animAttack:0,
@@ -8595,7 +8690,7 @@ function openCultureMenu(node){
   $('#cul_shi').onclick=function(){train('shi',15,function(){P.insight+=1;P.fame+=1;});};
 }
 var shopTab='heal';
-function openShop(kind,node,tab){
+function openShop(kind,node,tab,page){
   var cats,title;
   if(kind==='potion'){
     title='药肆';
@@ -8619,49 +8714,59 @@ function openShop(kind,node,tab){
   if(!has)cur=cats[0].id;
   shopTab=cur;
   var tabs='';
-  for(var c=0;c<cats.length;c++){
-    tabs+='<button class="shop-tab'+(cats[c].id===cur?' active':'')+'" data-stab="'+cats[c].id+'">'+cats[c].name+'</button>';
-  }
-  var body='';
+  for(var c=0;c<cats.length;c++)tabs+='<button class="shop-tab'+(cats[c].id===cur?' active':'')+'" data-stab="'+cats[c].id+'">'+cats[c].name+'</button>';
+  var entries=[];
   if(kind==='potion'){
     var cat=null;for(var c1=0;c1<cats.length;c1++)if(cats[c1].id===cur)cat=cats[c1];
+    var pIcon={potion:{g:'药',c:'#72c89a'},manaPotion:{g:'丹',c:'#6f9bd8'},bigPotion:{g:'还',c:'#e0705a'},antidote:{g:'解',c:'#76b8d8'},ration:{g:'粮',c:'#c8a96e'}};
     for(var k=0;k<cat.keys.length;k++){
       var key=cat.keys[k],it=ITEM_DEF[key],pr=shopPrice(it.price),own=P.bag[key]||0;
-      var tip=it.name+'\n'+it.desc+'\n价钱：'+pr+' 两\n囊中：'+own;
-      body+='<div class="shop-card tip" data-tip="'+esc(tip)+'" tabindex="0"><span class="sc-icon">'+it.icon+'</span><span class="sc-body"><b>'+it.name+'</b><small>'+it.desc+'</small></span><span class="sc-own">存 '+own+'</span><button class="small-btn gold" data-buy-item="'+key+'" data-price="'+pr+'">'+pr+' 两</button></div>';
+      var tip=it.name+' · '+it.desc+' · 价钱 '+pr+' 两 · 囊中 '+own;
+      var pi=pIcon[key]||{g:it.icon,c:'#c8a96e'};
+      entries.push('<div class="shop-card tip" data-tip="'+esc(tip)+'" tabindex="0">'+gameIcon('item_'+key,pi.g,pi.c,'sm')+'<span class="sc-body"><b>'+it.name+'</b><small>'+it.desc+'</small></span><span class="sc-own">存 '+own+'</span><button class="small-btn gold" data-buy-item="'+key+'" data-price="'+pr+'">'+pr+' 两</button></div>');
     }
   }else{
     var cat2=null;for(var c2=0;c2<cats.length;c2++)if(cats[c2].id===cur)cat2=cats[c2];
-    if(!cat2.list.length)body='<div class="panel-sub">此柜暂无货。</div>';
     for(var i=0;i<cat2.list.length;i++){
       var it2=cat2.list[i],pr2=shopPrice(it2.price);
-      var stats=[];if(it2.atk)stats.push('攻击 +'+it2.atk);if(it2.def)stats.push('防御 +'+it2.def);if(it2.maxHp)stats.push('气血 +'+it2.maxHp);if(it2.spd)stats.push('攻速 +'+it2.spd);if(it2.crit)stats.push('暴击 +'+it2.crit);if(it2.hit)stats.push('命中 +'+it2.hit);if(it2.critDmg)stats.push('暴伤 +'+it2.critDmg+'%');
-      var tip2=it2.name+'['+it2.rank+']\n'+it2.desc+'\n价钱：'+pr2+' 两';
-      body+='<div class="shop-card tip" data-tip="'+esc(tip2)+'" tabindex="0"><span class="sc-icon">'+(it2.slot==='weapon'?'刃':it2.slot==='armor'?'甲':'佩')+'</span><span class="sc-body"><b style="color:'+RANK_COLOR[it2.rank]+'">'+it2.name+' <small>['+it2.rank+']</small></b><small>'+it2.desc+'</small></span><button class="small-btn gold" data-buy-equip="'+it2.id+'" data-price="'+pr2+'">'+pr2+' 两</button></div>';
+      var tip2=it2.name+' ['+it2.rank+'] · '+it2.desc+' · 价钱 '+pr2+' 两';
+      var eCol=it2.slot==='weapon'?'#e0705a':it2.slot==='armor'?'#6f9bd8':'#b48ce0';
+      var eGlyph=it2.slot==='weapon'?'刃':it2.slot==='armor'?'甲':'佩';
+      entries.push('<div class="shop-card tip" data-tip="'+esc(tip2)+'" tabindex="0">'+gameIcon('equip_'+it2.id,eGlyph,eCol,'sm')+'<span class="sc-body"><b style="color:'+RANK_COLOR[it2.rank]+'">'+it2.name+' <small>['+it2.rank+']</small></b><small>'+it2.desc+'</small></span><button class="small-btn gold" data-buy-equip="'+it2.id+'" data-price="'+pr2+'">'+pr2+' 两</button></div>');
     }
+    if(!entries.length)entries.push('<div class="item-row"><span class="r">此柜暂无货</span></div>');
+  }
+  var per=5,pages=Math.max(1,Math.ceil(entries.length/per));
+  var pg=page||0;if(pg>=pages)pg=0;
+  var body=entries.slice(pg*per,pg*per+per).join('');
+  var pager='';
+  if(pages>1){
+    pager='<div class="ui-pager"><span>'+(pg+1)+' / '+pages+'</span>';
+    for(var pp=0;pp<pages;pp++)pager+='<button data-shop-page="'+pp+'" class="'+(pp===pg?'on':'')+'">'+(pp+1)+'</button>';
+    pager+='</div>';
   }
   openModal(
     '<div class="modal-head"><div class="panel-title"><span class="pt-glyph">'+(kind==='potion'?'药':'铸')+'</span> '+title+'</div><button class="close-btn" onclick="window.closeModal()">关闭</button></div>'+
     '<div class="event-desc">银两 '+P.gold+(kind==='potion'?' · 疗伤药可在战斗中服用':'')+'</div>'+
     '<div class="shop-tabs">'+tabs+'</div>'+
     '<div class="shop-inspect" id="shopInspect" data-ph="悬停货品，可见其详"></div>'+
-    '<div class="shop-shelf">'+body+'</div>','scroll-sheet');
+    '<div class="shop-shelf">'+body+'</div>'+pager,'scroll-sheet shop-modal');
   var st=modalRoot.querySelectorAll('[data-stab]');
-  for(var b1=0;b1<st.length;b1++){(function(el){el.onclick=function(){openShop(kind,node,el.getAttribute('data-stab'));};})(st[b1]);}
+  for(var b1=0;b1<st.length;b1++){(function(el){el.onclick=function(){openShop(kind,node,el.getAttribute('data-stab'),0);};})(st[b1]);}
+  var sps=modalRoot.querySelectorAll('[data-shop-page]');
+  for(var sp=0;sp<sps.length;sp++){(function(el){el.onclick=function(){openShop(kind,node,cur,parseInt(el.getAttribute('data-shop-page'),10)||0);};})(sps[sp]);}
   var buys=modalRoot.querySelectorAll('[data-buy-item]');
   for(var b2=0;b2<buys.length;b2++){(function(btn){btn.onclick=function(){
     var key=btn.getAttribute('data-buy-item'),pr=parseInt(btn.getAttribute('data-price'),10);
     if(P.gold<pr){toast('银两不足');return;}
     P.gold-=pr;P.bag[key]=(P.bag[key]||0)+1;
-    renderTopbar();openShop(kind,node,cur);toast('获得 '+ITEM_DEF[key].name);
+    renderTopbar();openShop(kind,node,cur,pg);toast('获得 '+ITEM_DEF[key].name);
   };})(buys[b2]);}
   var inspect=document.getElementById('shopInspect');
   var cards=modalRoot.querySelectorAll('.shop-card');
   for(var ci=0;ci<cards.length;ci++){(function(el){
     var show=function(){if(inspect)inspect.textContent=el.getAttribute('data-tip')||'';};
-    el.onmouseenter=show;el.onfocus=show;
-    el.onmouseleave=function(){if(inspect)inspect.textContent='';};
-    el.onblur=el.onmouseleave;
+    el.onmouseenter=show;el.onfocus=show;el.onmouseleave=function(){if(inspect)inspect.textContent='';};el.onblur=el.onmouseleave;
   })(cards[ci]);}
   var eqs=modalRoot.querySelectorAll('[data-buy-equip]');
   for(var b3=0;b3<eqs.length;b3++){(function(btn){btn.onclick=function(){
@@ -8670,7 +8775,7 @@ function openShop(kind,node,tab){
     if(P.gold<pr){toast('银两不足');return;}
     if(P.bagEquip.indexOf(it.id)>=0){toast('背包中已有此物');return;}
     P.gold-=pr;P.bagEquip.push(it.id);
-    renderTopbar();openShop(kind,node,cur);toast('购得 '+it.name+'，已放入背包');
+    renderTopbar();openShop(kind,node,cur,pg);toast('购得 '+it.name+'，已放入背包');
   };})(eqs[b3]);}
 }
 var marketTab='weapon';
@@ -8689,13 +8794,13 @@ function openWineShop(tab){
   for(var k in WINE_DEF){
     var w=WINE_DEF[k];if(w.cat!==cur)continue;
     var tip=w.name+' · '+w.desc+' · 价钱 '+w.price+' 两';
-    body+='<div class="shop-card tip" data-tip="'+esc(tip)+'" tabindex="0"><span class="sc-icon">'+w.icon+'</span><span class="sc-body"><b>'+w.name+'</b><small>'+w.desc+'</small></span><button class="small-btn gold" data-drink="'+k+'">'+w.price+' 两</button></div>';
+    body+='<div class="shop-card tip" data-tip="'+esc(tip)+'" tabindex="0">'+gameIcon('wine_'+k,w.icon,'#e0a96e','sm')+'<span class="sc-body"><b>'+w.name+'</b><small>'+w.desc+'</small></span><button class="small-btn gold" data-drink="'+k+'">'+w.price+' 两</button></div>';
   }
   openModal('<div class="modal-head"><div class="panel-title"><span class="pt-glyph">酒</span> 酒肆</div><button class="close-btn" onclick="window.closeModal()">关闭</button></div>'+
     '<div class="event-desc">银两 '+P.gold+' · 酒保擦着碗，说书人刚拍过醒木。</div>'+
     '<div class="shop-tabs">'+tabs+'</div>'+
     '<div class="shop-inspect" id="shopInspect" data-ph="悬停酒名，可见酒性"></div>'+
-    '<div class="shop-shelf">'+body+'</div>','scroll-sheet');
+    '<div class="shop-shelf">'+body+'</div>','scroll-sheet shop-modal');
   var st=modalRoot.querySelectorAll('[data-wtab]');
   for(var t=0;t<st.length;t++){(function(el){el.onclick=function(){openWineShop(el.getAttribute('data-wtab'));};})(st[t]);}
   var cards=modalRoot.querySelectorAll('.shop-card'),inspect=document.getElementById('shopInspect');
@@ -8727,7 +8832,7 @@ function openMarket(tab){
   for(var t=0;t<cats.length;t++)tabs+='<button class="shop-tab'+(cats[t].id===cur?' active':'')+'" data-mtab="'+cats[t].id+'">'+cats[t].name+'</button>';
   var body='';
   if(cur==='misc'){
-    body='<button class="option-btn" id="buyPage"><span class="opt-glyph">卷</span>武学残页 ×1（50 两）<span class="sub">可用于参悟</span></button>'+
+    body='<button class="option-btn" id="buyPage"><span class="opt-glyph">卷</span>未知残页 ×1（50 两）<span class="sub">可用于参悟</span></button>'+
       '<button class="option-btn" id="buyBigP"><span class="opt-glyph">丹</span>大还丹 ×1（50 两）</button>'+
       '<button class="option-btn" id="buyMystery"><span class="opt-glyph">秘</span>神秘残卷（80 两）<span class="sub">可能是秘籍，也可能是废纸</span></button>';
   }else{
@@ -8738,14 +8843,14 @@ function openMarket(tab){
     for(var j=0;j<list.length;j++){
       var it=list[j],cost=it.price+35;
       var tip=it.name+'['+it.rank+'] · '+it.desc+' · 价钱 '+cost+' 两';
-      body+='<div class="shop-card tip" data-tip="'+esc(tip)+'" tabindex="0"><span class="sc-icon">'+(it.slot==='weapon'?'刃':it.slot==='armor'?'甲':'佩')+'</span><span class="sc-body"><b style="color:'+RANK_COLOR[it.rank]+'">'+it.name+' <small>['+it.rank+']</small></b><small>'+it.desc+'</small></span><button class="small-btn gold" data-buy="'+it.id+'">'+cost+' 两</button></div>';
+      body+='<div class="shop-card tip" data-tip="'+esc(tip)+'" tabindex="0">'+gameIcon('equip_'+it.id,it.slot==='weapon'?'刃':it.slot==='armor'?'甲':'佩',it.slot==='weapon'?'#e0705a':it.slot==='armor'?'#6f9bd8':'#b48ce0','sm')+'<span class="sc-body"><b style="color:'+RANK_COLOR[it.rank]+'">'+it.name+' <small>['+it.rank+']</small></b><small>'+it.desc+'</small></span><button class="small-btn gold" data-buy="'+it.id+'">'+cost+' 两</button></div>';
     }
   }
   openModal('<div class="modal-head"><div class="panel-title"><span class="pt-glyph">市</span> 鬼市</div><button class="close-btn" onclick="window.closeModal()">关闭</button></div>'+
-    '<div class="event-desc">银两：'+P.gold+' · 武学残页：'+P.pages+' · 此处真假难辨，价格不菲。</div>'+
+    '<div class="event-desc">银两：'+P.gold+' · 未知残页：'+P.pages+' · 此处真假难辨，价格不菲。</div>'+
     '<div class="shop-tabs">'+tabs+'</div>'+
     '<div class="shop-inspect" id="shopInspect" data-ph="悬停货品，可见其详"></div>'+
-    '<div class="shop-shelf">'+body+'</div>','scroll-sheet');
+    '<div class="shop-shelf">'+body+'</div>','scroll-sheet shop-modal');
   var st=modalRoot.querySelectorAll('[data-mtab]');
   for(var k=0;k<st.length;k++){(function(el){el.onclick=function(){openMarket(el.getAttribute('data-mtab'));};})(st[k]);}
   var cards=modalRoot.querySelectorAll('.shop-card'),inspect=document.getElementById('shopInspect');
@@ -8756,7 +8861,7 @@ function openMarket(tab){
     el.onblur=el.onmouseleave;
   })(cards[c]);}
   var bp=document.getElementById('buyPage');
-  if(bp)bp.onclick=function(){if(P.gold<50){toast('银两不足');return;}P.gold-=50;P.pages++;openMarket('misc');renderTopbar();toast('获得武学残页 ×1');};
+  if(bp)bp.onclick=function(){if(P.gold<50){toast('银两不足');return;}P.gold-=50;P.pages++;openMarket('misc');renderTopbar();toast('获得未知残页 ×1');};
   var bb=document.getElementById('buyBigP');
   if(bb)bb.onclick=function(){if(P.gold<50){toast('银两不足');return;}P.gold-=50;P.bag.bigPotion=(P.bag.bigPotion||0)+1;openMarket('misc');renderTopbar();toast('获得大还丹 ×1');};
   var bm=document.getElementById('buyMystery');
@@ -10444,6 +10549,22 @@ function winBattle(b){
     if(b.isBoss&&P.sect)gainSectFame(4);
     if(b.dropBonus){goldSum+=rndInt(60,120);pagesSum+=rndInt(1,2);insightSum+=1;}
     P.gold+=goldSum;P.pages+=pagesSum;P.insight+=insightSum;
+    var fragDrops=[];
+    if(b.isBoss||b.isElite){
+      var fpool=SKILL_KEYS.filter(function(id){return !P.skills[id]||(P.skills[id]||0)<5;});
+      if(fpool.length){
+        var fsid=pick(fpool),fn=b.isBoss?2:1;
+        P.fragments=P.fragments||{};
+        P.fragments[fsid]=(P.fragments[fsid]||0)+fn;
+        fragDrops.push(SKILL_DB[fsid].name+'残页 ×'+fn);
+      }
+    }
+    var immortalFoe=false;
+    for(var ifi=0;ifi<b.enemies.length;ifi++)if((b.enemies[ifi].realm||0)>=6)immortalFoe=true;
+    if(b.isBoss&&(state.layer==='immortal'||immortalFoe)){
+      P.immortalPages=(P.immortalPages||0)+1;
+      fragDrops.push('仙法残页 ×1');
+    }
     var realmText=gainExp(expSum);
     checkBreakthrough();
     // 榜文结算（只按目标 key 匹配；字段缺失也不抛错）
@@ -10467,7 +10588,7 @@ function winBattle(b){
     }
     var data={
       exp:expSum,gold:goldSum,pages:pagesSum,insight:insightSum,
-      items:items,equips:equips,skills:skillsLearned,realmText:realmText,bounties:bountyDone,
+      items:items,equips:equips,skills:skillsLearned,fragments:fragDrops,realmText:realmText,bounties:bountyDone,
       killNames:b.enemies.map(function(e){return e.name;})
     };
     state.rewardData=data;
@@ -10521,6 +10642,7 @@ function renderReward(){
         (d.insight?'\n心得 +'+d.insight:'')+
         (d.bounties&&d.bounties.length?'\n榜文达成：'+d.bounties.join('；'):'')+
         (d.skills&&d.skills.length?'\n习得武学：'+d.skills.join('、'):'')+
+        (d.fragments&&d.fragments.length?'<br>残页：'+d.fragments.join('、'):'')+
         (d.items&&d.items.length?'\n杂物：'+d.items.join('、'):'')+
         (d.equips&&d.equips.length?'\n行头：'+d.equips.map(function(e){return e.name+'['+e.rank+']';}).join('、'):'')+
       '</div>'+
@@ -10627,6 +10749,14 @@ function renderVictory(){
 }
 
 /* ================= 角色面板 + 武学参悟/融合 ================= */
+function uiPager(kind,page,total,per){
+  var pages=Math.max(1,Math.ceil(total/per));
+  if(pages<=1)return '';
+  var h='<div class="ui-pager"><span>'+(page+1)+' / '+pages+'</span>';
+  for(var i=0;i<pages;i++)h+='<button data-cpage="'+kind+'" data-page="'+i+'" class="'+(i===page?'on':'')+'">'+(i+1)+'</button>';
+  return h+'</div>';
+}
+
 function openCharPanel(tab){
   if(tab)charTab=tab;
   var validTabs=['overview','gear','skills','arts','sect','office','people'];
@@ -10702,13 +10832,13 @@ function openCharPanel(tab){
   html+='<div class="char-panel'+(charTab==='overview'?' active':'')+'" data-char-panel="overview">'+overview+'</div>';
 
   var gear='<div class="sub-section"><div class="sub-title">随身行头</div><div class="equip-grid">';
-  var slots=[['weapon','武器','剑'],['armor','护甲','甲'],['accessory','饰品','佩']];
+  var slots=[['weapon','武器','剑','#e0705a'],['armor','护甲','甲','#6f9bd8'],['accessory','饰品','佩','#b48ce0']];
   for(var i=0;i<slots.length;i++){
     var slot=slots[i][0],slotName=slots[i][1],slotGlyph=slots[i][2];
     var it=P[slot]?EQUIP_BY_ID[P[slot]]:null;
     var eTip=it?it.desc:'尚未装备。可在行囊中佩用兵刃。';
     gear+='<div class="equip-slot">'+
-      '<span class="equip-glyph">'+slotGlyph+'</span>'+
+      gameIcon('slot_'+slot,slotGlyph,slots[i][3],'sm')+
       '<span class="equip-body">'+
         '<span class="equip-label">'+slotName+'</span>'+
         '<span class="equip-name tip" data-tip="'+esc(eTip)+'" tabindex="0" '+(it?'style="color:'+RANK_COLOR[it.rank]+'"':'')+'>'+(it?esc(it.name):'空')+'</span>'+
@@ -10717,68 +10847,93 @@ function openCharPanel(tab){
     '</div>';
   }
   gear+='</div>';
-  gear+='<div class="sub-title" style="margin-top:10px">备用行头</div>';
-  if(P.bagEquip.length){
-    for(var b=0;b<P.bagEquip.length;b++){
-      var eid=P.bagEquip[b];
-      var eq=EQUIP_BY_ID[eid];
-      if(!eq)continue;
-      gear+='<div class="item-row"><span class="l"><span class="tip" style="color:'+RANK_COLOR[eq.rank]+'" data-tip="'+esc(eq.desc)+'" tabindex="0">'+eq.name+' ['+eq.rank+']</span></span>'+
-        '<span><button class="small-btn green" data-equip="'+eid+'">佩用</button><button class="small-btn red" data-sell="'+eid+'">卖('+Math.floor(eq.price/2)+')</button></span></div>';
-    }
-  }else{
-    gear+='<div class="item-row"><span class="r">备用行头空空</span></div>';
-  }
-  gear+='<div class="sub-title" style="margin-top:10px">行囊</div><div class="bag-grid">';
-  var bagItems=[
-    ['金创药',(P.bag.potion||0),'恢复 35% 气血。'],
-    ['静心丹',(P.bag.manaPotion||0),'恢复 30 内力。'],
-    ['大还丹',(P.bag.bigPotion||0),'恢复 60% 气血。'],
-    ['武学残页',P.pages,'参悟武学、精进招式之用。'],
-    ['仙缘',(P.spirit||0),'求仙问道之缘，于特殊时辰与灵物中所得。'],
-    ['银两',P.gold,'江湖通货。']
-  ];
-  for(var bi=0;bi<bagItems.length;bi++){
-    var bt=bagItems[bi];
-    gear+='<div class="bag-item"><span class="tip" data-tip="'+esc(bt[2])+'" tabindex="0">'+bt[0]+'</span><b>'+bt[1]+'</b></div>';
-  }
-  gear+='<div class="bag-item"><span class="tip" data-tip="非战斗使用，恢复 4 元气。" tabindex="0">干粮</span><span class="bag-right"><b>'+(P.bag.ration||0)+'</b><button class="small-btn green" id="useRation" '+((P.bag.ration||0)<=0||state.energy>=getMaxEnergy()?'disabled':'')+'>食</button></span></div>';
-  gear+='</div>';
-  if(P.clues.length){
-    gear+='<div class="sub-title" style="margin-top:8px">线索与奇物</div>';
-    for(var c=0;c<P.clues.length;c++){
-      gear+='<div class="item-row"><span class="l">'+esc(P.clues[c])+'</span><span class="r">来历不凡</span></div>';
-    }
-  }
+  gear+='<div class="bag-summary">'+
+    '<span class="bag-sum">'+gameIcon('bag_potion','药','#72c89a','sm')+' 金创药 <b>'+(P.bag.potion||0)+'</b></span>'+
+    '<span class="bag-sum">'+gameIcon('bag_mana','丹','#6f9bd8','sm')+' 静心丹 <b>'+(P.bag.manaPotion||0)+'</b></span>'+
+    '<span class="bag-sum">'+gameIcon('bag_page','页','#c8a96e','sm')+' 未知残页 <b>'+P.pages+'</b></span>'+
+    '<button class="small-btn gold" id="openBagBtn">整理行囊</button>'+
+  '</div>';
+  gear+='<div class="panel-sub">备用行头 '+P.bagEquip.length+' 件 · 线索 '+P.clues.length+' 条 · 药品、装备与残页分页存放</div>';
   gear+='</div>';
   html+='<div class="char-panel'+(charTab==='gear'?' active':'')+'" data-char-panel="gear">'+gear+'</div>';
 
-  var skills='<div class="sub-section"><div class="sub-title">武学（残页：'+P.pages+'）</div>';
-  if(!Object.keys(P.skills).length){
-    skills+='<div class="item-row"><span class="r">尚未习得武学。可于奇遇、战阵、请益、参悟中得之。</span></div>';
-  }else{
-    skills+='<div class="skill-list">';
-    var keys=Object.keys(P.skills);
-    for(var ki=0;ki<keys.length;ki++){
-      var id=keys[ki];
-      var sk=SKILL_DB[id];if(!sk)continue;
-      var lv=P.skills[id]||1;
-      var isActive=sk.cat==='active';
-      var equipped=isActive&&activeSkills.indexOf(id)>=0;
-      var upCost=lv<5?lv+1:0;
-      var skTip=sk.desc+'\n'+(isActive?'主动武学，可携带至多四门。':'被动内功，习得即生效。');
-      skills+='<div class="item-row skill-card">'+
-        '<span class="l"><span class="tip" data-tip="'+esc(skTip)+'" tabindex="0">'+sk.icon+' '+sk.name+'</span> '+(isActive?'<small style="color:#8ef0d0">主动</small>':'<small style="color:#c8a8ff">内功</small>')+' <small style="color:#95a0b5">'+skillStage(lv)+'</small></span>'+
-        '<span>'+
-          (isActive?'<button class="small-btn '+(equipped?'red':'green')+'" data-toggle-skill="'+id+'">'+(equipped?'卸下':'装备')+'</button>':'')+
-          (lv<5?'<button class="small-btn gold" data-up-skill="'+id+'" '+(P.pages<upCost?'disabled':'')+'>精进('+upCost+'页)</button>':'<span style="color:#f0a84a;font-size:11px">已圆满</span>')+
-        '</span>'+
+  var skills='<div class="sub-section"><div class="sub-title">武学 · 残页与图鉴</div>';
+  var sv=charSkillView||'learned';
+  skills+='<div class="sub-tabs">'+
+    '<button data-skillview="learned" class="'+(sv==='learned'?'on':'')+'">已习</button>'+
+    '<button data-skillview="collection" class="'+(sv==='collection'?'on':'')+'">武学图鉴</button>'+
+    '<button data-skillview="fragments" class="'+(sv==='fragments'?'on':'')+'">残页</button>'+
+  '</div>';
+  if(sv==='learned'){
+    var keys=Object.keys(P.skills).filter(function(id){return SKILL_DB[id];});
+    var per=4,page=clamp(charSkillPage||0,0,Math.max(0,Math.ceil(keys.length/per)-1));
+    charSkillPage=page;
+    if(!keys.length){
+      skills+='<div class="item-row"><span class="r">尚未习得武学。可于奇遇、战阵、请益、图鉴残页中得之。</span></div>';
+    }else{
+      skills+='<div class="skill-list">';
+      for(var ki=page*per;ki<Math.min(keys.length,page*per+per);ki++){
+        var id=keys[ki],sk=SKILL_DB[id],lv=P.skills[id]||1;
+        var isActive=sk.cat==='active',equipped=isActive&&activeSkills.indexOf(id)>=0;
+        var upCost=lv<5?lv+1:0;
+        var skTip=sk.desc+' · '+(isActive?'主动武学，可携带至多四门。':'被动内功，习得即生效。');
+        skills+='<div class="item-row skill-card">'+
+          '<span class="l">'+gameIcon('skill_'+id,sk.icon,skillColor(id),'sm')+'<span class="tip" data-tip="'+esc(skTip)+'" tabindex="0">'+sk.name+'</span> <small style="color:'+(isActive?'#8ef0d0':'#c8a8ff')+'">'+(isActive?'主动':'内功')+'</small> <small style="color:#95a0b5">'+skillStage(lv)+'</small></span>'+
+          '<span>'+
+            (isActive?'<button class="small-btn '+(equipped?'red':'green')+'" data-toggle-skill="'+id+'">'+(equipped?'卸下':'装备')+'</button>':'')+
+            (lv<5?'<button class="small-btn gold" data-up-skill="'+id+'" '+(P.pages<upCost?'disabled':'')+'>精进('+upCost+'页)</button>':'<span style="color:#f0a84a;font-size:11px">已圆满</span>')+
+          '</span>'+
+        '</div>';
+      }
+      skills+='</div>';
+      skills+=uiPager('skills',page,keys.length,per);
+    }
+    skills+='<div class="panel-sub" style="margin-top:6px">已携带主动武学：'+(activeSkills.length?activeSkills.map(function(id){return SKILL_DB[id].name;}).join('、'):'无')+'（上限 4）</div>';
+  }else if(sv==='collection'){
+    var all=SKILL_KEYS.slice().sort(function(a,b){var ar=SKILL_DB[a].rare?0:1,br=SKILL_DB[b].rare?0:1;return ar-br;});
+    var per2=12,page2=clamp(charSkillPage||0,0,Math.max(0,Math.ceil(all.length/per2)-1));
+    charSkillPage=page2;
+    skills+='<div class="skill-collection">';
+    for(var ci=page2*per2;ci<Math.min(all.length,page2*per2+per2);ci++){
+      var sid=all[ci],skc=SKILL_DB[sid],known=!!P.skills[sid],lv2=P.skills[sid]||0;
+      var fc=fragmentCount(sid),cost=skillFragCost(sid);
+      var tipc=skc.name+' · '+skillShortCat(skc)+(skc.rare?' · 绝学':'')+'\n'+skc.desc+'\n残页：'+fc+' 页'+(known?' · 第'+lv2+'重':' · 未习')+(cost?' · 研习需 '+cost+' 页':'');
+      skills+='<div class="skill-collect'+(known?'':' locked')+'" data-hint="'+esc(tipc)+'">'+
+        gameIcon('skill_'+sid,skc.icon,skillColor(sid),'sm')+
+        '<span class="sc-main"><b>'+skc.name+'</b><small>'+skillShortCat(skc)+(skc.rare?' · 绝学':'')+'</small><span class="sc-frag">残页 '+fc+(cost?'/'+cost:'')+'</span></span>'+
+        (known?'<small style="color:#8ef0d0">'+skillStage(lv2)+'</small>':'<small style="color:#8a9690">未得</small>')+
+        (cost&&fc>=cost?'<button class="small-btn gold" data-frag-learn="'+sid+'">研</button>':'')+
       '</div>';
     }
     skills+='</div>';
+    skills+=uiPager('skills',page2,all.length,per2);
+    skills+='<div class="panel-sub" style="margin-top:6px">图鉴共 '+SKILL_KEYS.length+' 门 · 已集 '+Object.keys(P.skills).length+' 门</div>';
+  }else{
+    var fragIds=Object.keys(P.fragments||{}).filter(function(id){return SKILL_DB[id]&&(P.fragments[id]||0)>0;});
+    var per3=5,page3=clamp(charFragPage||0,0,Math.max(0,Math.ceil(fragIds.length/per3)-1));
+    charFragPage=page3;
+    skills+='<div class="bag-summary">'+
+      '<span class="bag-sum">'+gameIcon('frag_unknown','残','#c8a96e','sm')+' 未知残页 <b>'+P.pages+'</b></span>'+
+      '<span class="bag-sum">'+gameIcon('frag_immortal','仙','#b48ce0','sm')+' 仙法残页 <b>'+(P.immortalPages||0)+'</b></span>'+
+    '</div>';
+    if(fragIds.length){
+      skills+='<div class="frag-list">';
+      for(var fi=page3*per3;fi<Math.min(fragIds.length,page3*per3+per3);fi++){
+        var fid=fragIds[fi],fsk=SKILL_DB[fid],fcost=skillFragCost(fid),fnum=P.fragments[fid];
+        skills+='<div class="frag-row">'+gameIcon('skill_'+fid,fsk.icon,skillColor(fid),'sm')+
+          '<span class="frag-main"><b>'+fsk.name+'</b><small>'+(P.skills[fid]?'已习 · '+skillStage(P.skills[fid]):'未习')+' · 研习需 '+(fcost||'—')+' 页</small></span>'+
+          '<span class="frag-num">'+fnum+' 页</span>'+
+          '<span class="frag-actions">'+(fcost&&fnum>=fcost?'<button class="small-btn gold" data-frag-learn="'+fid+'">研习</button>':'')+'</span></div>';
+      }
+      skills+='</div>';
+      skills+=uiPager('fragments',page3,fragIds.length,per3);
+    }else{
+      skills+='<div class="item-row"><span class="r">尚无具体武学残页。击败精英与首领，有机会得其残页。</span></div>';
+    }
+    if(P.pages>0)skills+='<button class="option-btn green" id="btnComprehend">参悟未知残页<span class="sub">消耗未知残页与元气，可能习得新招、强化或走火入魔</span></button>';
+    if((P.immortalPages||0)>=10)skills+='<button class="option-btn gold" id="btnImmortalFrag">参悟仙法残页（10页）<span class="sub">自玄石经、太阴真解、纯阳神功中悟一门</span></button>';
+    skills+='<div class="panel-sub">未知残页可参悟；具体残页可研习对应武学；仙法残页只在云海深处与绝强敌手中得见。</div>';
   }
-  skills+='<div class="panel-sub" style="margin-top:6px">已携带主动武学：'+(activeSkills.length?activeSkills.map(function(id){return SKILL_DB[id].name;}).join('、'):'无')+'（上限 4）</div>';
-  skills+='<button class="option-btn green" id="btnComprehend">参悟残页 / 融合武学<span class="sub">消耗残页与元气，可能习得新招、强化或走火入魔</span></button>';
   skills+='</div>';
   html+='<div class="char-panel'+(charTab==='skills'?' active':'')+'" data-char-panel="skills">'+skills+'</div>';
 
@@ -10787,7 +10942,7 @@ function openCharPanel(tab){
     var ak=ART_KEYS[ai],ad=ART_DB[ak],alv=artLevel(ak);
     var artTip=ad.desc+'\n'+ad.effect+'\n'+ad.quote;
     arts+='<div class="art-card tip" data-tip="'+esc(artTip)+'" tabindex="0">'+
-      '<span class="art-glyph">'+ad.icon+'</span>'+
+      gameIcon('art_'+ak,ad.icon,ART_COLORS[ak]||'#c8a96e','lg')+
       '<span class="art-body">'+
         '<span class="art-name">'+ad.name+' · '+ad.title+' <small style="color:'+(alv?'#8ef0d0':'#77808f')+'">'+(alv?artStage(alv):'未习')+'</small><span class="tip-mark">?</span></span>'+
         '<span class="art-desc">'+ad.desc+'</span>'+
@@ -10800,7 +10955,7 @@ function openCharPanel(tab){
   var sect='<div class="sub-section"><div class="sub-title">门派</div>';
   if(P.sect){
     var sd=SECT_DB[P.sect],sn=sectFameNext(),fame=P.sectFame||0;
-    sect+='<div class="sect-banner" style="--sect:'+sd.color+'"><span class="sect-seal">'+sd.name.charAt(0)+'</span><div><b>'+sd.name+'</b><span>'+sectRankName()+' · 贡献 '+fame+'</span></div></div>';
+    sect+='<div class="sect-banner" style="--sect:'+sd.color+'">'+gameIcon('sect_'+P.sect,sd.name.charAt(0),sd.color,'lg')+'<div><b>'+sd.name+'</b><span>'+sectRankName()+' · 贡献 '+fame+'</span></div></div>';
     sect+='<div class="event-desc">'+sd.master+'：「'+sd.creed+'」\n'+sd.quote+'</div>';
     sect+='<div class="panel-sub">本门心法：'+SKILL_DB[sd.skill].name+' · '+sd.desc+'</div>';
     sect+='<div class="panel-sub">'+(sn!==null?'距下一阶尚需 '+(sn-fame)+' 点贡献。':'已列长老之位，门派声望已极。')+'</div>';
@@ -10812,7 +10967,7 @@ function openCharPanel(tab){
     var skList=Object.keys(SECT_DB);
     for(var si=0;si<skList.length;si++){
       var skk=skList[si],sd=SECT_DB[skk],can=state.currentId===sd.node;
-      sect+='<div class="sect-card" style="--sect:'+sd.color+'"><span class="sect-seal">'+sd.name.charAt(0)+'</span><span class="sect-body"><span class="sect-name">'+sd.name+' · '+sd.master+'</span><span class="sect-creed">'+sd.creed+'</span><span class="sect-passive">'+sd.desc+'</span></span>'+(can?'<button class="small-btn gold" data-sect-join="'+skk+'">拜山</button>':'<span class="sect-lock">需亲至山门</span>')+'</div>';
+      sect+='<div class="sect-card" style="--sect:'+sd.color+'">'+gameIcon('sect_'+skk,sd.name.charAt(0),sd.color,'lg')+'<span class="sect-body"><span class="sect-name">'+sd.name+' · '+sd.master+'</span><span class="sect-creed">'+sd.creed+'</span><span class="sect-passive">'+sd.desc+'</span></span>'+(can?'<button class="small-btn gold" data-sect-join="'+skk+'">拜山</button>':'<span class="sect-lock">需亲至山门</span>')+'</div>';
     }
     sect+='</div>';
   }
@@ -10848,11 +11003,13 @@ function openCharPanel(tab){
   html+='<div class="char-panel'+(charTab==='office'?' active':'')+'" data-char-panel="office">'+office+'</div>';
 
   var people='<div class="sub-section"><div class="sub-title">江湖人物</div>';
+  var pper=4,ppage=clamp(charPeoplePage||0,0,Math.max(0,Math.ceil(metNpcs.length/pper)-1));
+  charPeoplePage=ppage;
   if(metNpcs.length){
     people+='<div class="npc-list">';
-    for(var ni=0;ni<metNpcs.length;ni++){
+    for(var ni=ppage*pper;ni<Math.min(metNpcs.length,ppage*pper+pper);ni++){
       var n=metNpcs[ni];
-      var npcTip=n.desc+'\n助战技：'+n.skillName+' · '+n.skillDesc;
+      var npcTip=n.desc+' · 助战技：'+n.skillName+' · '+n.skillDesc;
       people+='<div class="item-row npc-row"><span class="party-face">'+svgAvatar(n.avatar)+'</span>'+
         '<span class="l"><span class="tip" data-tip="'+esc(npcTip)+'" tabindex="0">'+n.name+'</span> · '+n.title+' <small style="color:#95a0b5">'+(n.recruited?'（已同行）':'情义 '+n.favor+'/100')+'</small></span>'+
         '<span><button class="small-btn" data-talk-npc="'+n.id+'">叙话</button>'+
@@ -10861,13 +11018,13 @@ function openCharPanel(tab){
       '</div>';
     }
     people+='</div>';
+    people+=uiPager('people',ppage,metNpcs.length,pper);
   }else{
     people+='<div class="item-row"><span class="r">尚未结识人物</span></div>';
   }
   people+='</div>';
   html+='<div class="char-panel'+(charTab==='people'?' active':'')+'" data-char-panel="people">'+people+'</div>';
-
-  openModal(html,'modal-wide');
+  openModal(html,'modal-wide char-modal');
   var m=modalRoot.querySelector('.modal');
   if(m)m.scrollTop=prevScroll;
 
@@ -10988,8 +11145,30 @@ function openCharPanel(tab){
     P.bag.ration--;state.energy=Math.min(getMaxEnergy(),state.energy+4);
     openCharPanel();renderTopbar();toast('食用干粮，元气恢复');
   };
+  var svbs=modalRoot.querySelectorAll('[data-skillview]');
+  for(var svb=0;svb<svbs.length;svb++){
+    (function(btn){btn.onclick=function(){charSkillView=btn.getAttribute('data-skillview');charSkillPage=0;charFragPage=0;openCharPanel('skills');};})(svbs[svb]);
+  }
+  var cps=modalRoot.querySelectorAll('[data-cpage]');
+  for(var cp=0;cp<cps.length;cp++){
+    (function(btn){
+      btn.onclick=function(){
+        var kind=btn.getAttribute('data-cpage'),pg=parseInt(btn.getAttribute('data-page'),10)||0;
+        if(kind==='skills')charSkillPage=pg;
+        else if(kind==='fragments')charFragPage=pg;
+        else if(kind==='people')charPeoplePage=pg;
+        openCharPanel(kind==='people'?'people':'skills');
+      };
+    })(cps[cp]);
+  }
+  var fls=modalRoot.querySelectorAll('[data-frag-learn]');
+  for(var fl=0;fl<fls.length;fl++){
+    (function(btn){btn.onclick=function(){if(learnFromFragments(btn.getAttribute('data-frag-learn')))openCharPanel('skills');};})(fls[fl]);
+  }
+  var ifb=$('#btnImmortalFrag');if(ifb)ifb.onclick=function(){if(learnImmortalFragment())openCharPanel('skills');};
   var comp=$('#btnComprehend');
   if(comp)comp.onclick=openComprehend;
+  var obb=$('#openBagBtn');if(obb)obb.onclick=function(){openBagPanel('med');};
   var cbb=$('#charBreakBtn');if(cbb)cbb.onclick=doBreakthrough;
   var oge=$('#officeGoExam');if(oge)oge.onclick=function(){closeModal();openExam('civil');};
   var ogm=$('#officeGoMilExam');if(ogm)ogm.onclick=function(){closeModal();openExam('mil');};
@@ -11001,6 +11180,77 @@ function openCharPanel(tab){
   if(csb)csb.onclick=function(){openSavePanel('game');};
 }
 
+var bagTab='med',bagPage=0;
+function openBagPanel(tab){
+  if(tab)bagTab=tab;
+  var cats=[['med','药囊'],['equip','行头'],['frag','残页'],['clue','线索']];
+  var cur=bagTab;var hasCat=false;for(var cc=0;cc<cats.length;cc++)if(cats[cc][0]===cur)hasCat=true;
+  if(!hasCat)cur='med';
+  bagTab=cur;
+  var per=6,all=[];
+  if(cur==='med'){
+    var meds=[['potion','金创药','#72c89a','恢复 35% 气血'],['manaPotion','静心丹','#6f9bd8','回复 30 内力'],['bigPotion','大还丹','#e0705a','恢复 60% 气血'],['antidote','解毒散','#76b8d8','解除毒伤'],['ration','干粮','#c8a96e','恢复 4 元气']];
+    for(var i=0;i<meds.length;i++){
+      var m=meds[i],n=P.bag[m[0]]||0;
+      all.push('<div class="bag-card">'+gameIcon('bag_'+m[0],m[1].charAt(0),m[2],'sm')+'<span class="bc-body"><b>'+m[1]+'</b><small>'+m[3]+' · 存 '+n+'</small></span>'+(m[0]==='ration'?'<button class="small-btn green" data-bag-use="ration" '+(n<=0||state.energy>=getMaxEnergy()?'disabled':'')+'>食</button>':'')+'</div>');
+    }
+  }else if(cur==='equip'){
+    if(!P.bagEquip.length)all.push('<div class="item-row"><span class="r">备用行头空空</span></div>');
+    for(var e=0;e<P.bagEquip.length;e++){
+      var eq=EQUIP_BY_ID[P.bagEquip[e]];if(!eq)continue;
+      var ec=eq.slot==='weapon'?'#e0705a':eq.slot==='armor'?'#6f9bd8':'#b48ce0';
+      all.push('<div class="bag-card">'+gameIcon('equip_'+eq.id,eq.slot==='weapon'?'刃':eq.slot==='armor'?'甲':'佩',ec,'sm')+
+        '<span class="bc-body"><b style="color:'+RANK_COLOR[eq.rank]+'">'+eq.name+' ['+eq.rank+']</b><small>'+eq.desc+'</small></span>'+
+        '<button class="small-btn green" data-bag-equip="'+eq.id+'">佩</button><button class="small-btn red" data-bag-sell="'+eq.id+'">售</button></div>');
+    }
+  }else if(cur==='frag'){
+    all.push('<div class="bag-card">'+gameIcon('frag_unknown','残','#c8a96e','sm')+'<span class="bc-body"><b>未知残页</b><small>可在武学页参悟，或用于精进武学</small></span><span class="frag-num">'+P.pages+' 页</span></div>');
+    all.push('<div class="bag-card">'+gameIcon('frag_immortal','仙','#b48ce0','sm')+'<span class="bc-body"><b>仙法残页</b><small>云海绝强敌与仙缘之地所得</small></span><span class="frag-num">'+(P.immortalPages||0)+' 页</span></div>');
+    var fids=Object.keys(P.fragments||{}).filter(function(id){return SKILL_DB[id]&&(P.fragments[id]||0)>0;});
+    for(var fi=0;fi<fids.length;fi++){
+      var id=fids[fi];
+      all.push('<div class="bag-card">'+gameIcon('skill_'+id,SKILL_DB[id].icon,skillColor(id),'sm')+'<span class="bc-body"><b>'+SKILL_DB[id].name+'残页</b><small>研习需 '+skillFragCost(id)+' 页</small></span><span class="frag-num">'+(P.fragments[id]||0)+' 页</span></div>');
+    }
+  }else{
+    if(!P.clues.length)all.push('<div class="item-row"><span class="r">尚无线索</span></div>');
+    for(var c=0;c<P.clues.length;c++)all.push('<div class="bag-card">'+gameIcon('clue','线','#c8a96e','sm')+'<span class="bc-body"><b>'+esc(P.clues[c])+'</b><small>来历不凡</small></span></div>');
+  }
+  var pages=Math.max(1,Math.ceil(all.length/per));
+  if(bagPage>=pages)bagPage=0;
+  var body=all.slice(bagPage*per,bagPage*per+per).join('');
+  var tabs='<div class="sub-tabs">';
+  for(var t=0;t<cats.length;t++)tabs+='<button data-bag-tab="'+cats[t][0]+'" class="'+(cats[t][0]===cur?'on':'')+'">'+cats[t][1]+'</button>';
+  tabs+='</div>';
+  var pager='';
+  if(pages>1){
+    pager='<div class="ui-pager"><span>'+(bagPage+1)+' / '+pages+'</span>';
+    for(var p=0;p<pages;p++)pager+='<button data-bpage="'+p+'" class="'+(p===bagPage?'on':'')+'">'+(p+1)+'</button>';
+    pager+='</div>';
+  }
+  openModal(
+    '<div class="modal-head"><div class="panel-title"><span class="pt-glyph">囊</span> 行囊</div><button class="close-btn" onclick="window.closeModal()">关闭</button></div>'+
+    '<div class="event-desc">银两 <b>'+P.gold+'</b> · 分页存放，不使卷宗生尘。</div>'+tabs+
+    '<div class="bag-grid">'+body+'</div>'+pager,'bag-modal');
+  var bts=modalRoot.querySelectorAll('[data-bag-tab]');
+  for(var bt=0;bt<bts.length;bt++){(function(el){el.onclick=function(){bagPage=0;openBagPanel(el.getAttribute('data-bag-tab'));};})(bts[bt]);}
+  var bps=modalRoot.querySelectorAll('[data-bpage]');
+  for(var bp=0;bp<bps.length;bp++){(function(el){el.onclick=function(){bagPage=parseInt(el.getAttribute('data-bpage'),10)||0;openBagPanel();};})(bps[bp]);}
+  var bus=modalRoot.querySelectorAll('[data-bag-use]');
+  for(var bu=0;bu<bus.length;bu++){(function(el){el.onclick=function(){
+    if((P.bag.ration||0)<=0)return;
+    if(state.energy>=getMaxEnergy()){toast('元气已满');return;}
+    P.bag.ration--;state.energy=Math.min(getMaxEnergy(),state.energy+4);
+    renderTopbar();openBagPanel('med');toast('食用干粮，元气恢复');
+  };})(bus[bu]);}
+  var bes=modalRoot.querySelectorAll('[data-bag-equip]');
+  for(var be=0;be<bes.length;be++){(function(el){el.onclick=function(){equipItem(el.getAttribute('data-bag-equip'));openBagPanel('equip');};})(bes[be]);}
+  var bss=modalRoot.querySelectorAll('[data-bag-sell]');
+  for(var bs=0;bs<bss.length;bs++){(function(el){el.onclick=function(){
+    var id=el.getAttribute('data-bag-sell'),idx=P.bagEquip.indexOf(id);if(idx<0)return;
+    var it=EQUIP_BY_ID[id];P.gold+=Math.floor(it.price/2);P.bagEquip.splice(idx,1);
+    renderTopbar();openBagPanel('equip');toast('卖出 '+it.name);
+  };})(bss[bs]);}
+}
 function getTalentName(id){
   for(var i=0;i<TALENTS.length;i++)if(TALENTS[i].id===id)return TALENTS[i].name;
   return '无';
@@ -11013,8 +11263,9 @@ function attrCard(label,key,val,effect){
       '<button class="plus-btn" data-stat="'+key+'" data-num="3" '+(P.points<3?'disabled':'')+'>+3</button>'+
     '</div>';
   }
+  var meta=STAT_META[key]||{g:'属',c:'#c8a96e'};
   return '<div class="attr-card">'+
-    '<div class="attr-name tip" data-tip="'+esc(effect)+'" tabindex="0">'+label+' <span class="tip-mark">?</span></div>'+
+    '<div class="attr-head">'+gameIcon('stat_'+key,meta.g,meta.c,'sm')+'<div class="attr-name tip" data-tip="'+esc(effect)+'" tabindex="0">'+label+' <span class="tip-mark">?</span></div></div>'+
     '<div class="attr-val">'+val+'</div>'+
     plus+
   '</div>';
