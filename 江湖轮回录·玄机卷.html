@@ -6151,7 +6151,7 @@ function renderStart(){
     var avail=Math.max(0,pts-spent);
     var trialName={you:'游侠',jian:'惊变',jue:'绝命'}[newGameTrial]||'惊变';
     html+='<div class="start-step-label">'+slotLabel(newGameSlot)+' · 一命通关 · '+trialName+' · 入劫准备</div>';
-    html+='<div class="start-note">轮回点 '+pts+' · 可用 '+avail+'。劫前可备装；入劫之后，生死各安天命。'+(pm.samsara.ironBestGrade?'　最高劫评 '+pm.samsara.ironBestGrade+(pm.samsara.ironBestScore?' · 劫分 '+pm.samsara.ironBestScore:''):'')+'</div>';
+    html+='<div class="start-note">'+(avail>0?'轮回点 '+pts+' · 可用 '+avail+'。劫前可备装；入劫之后，生死各安天命。':'尚无可用轮回点。可先入劫，劫尽或身死之后，自有轮回点带回。')+' '+(pm.samsara.ironBestGrade?'最高劫评 '+pm.samsara.ironBestGrade+(pm.samsara.ironBestScore?' · 劫分 '+pm.samsara.ironBestScore:''):'')+'</div>';
     html+='<div class="prep-grid">';
     for(var pj=0;pj<IRON_PREP.length;pj++){
       var pr=IRON_PREP[pj],pc=0;
