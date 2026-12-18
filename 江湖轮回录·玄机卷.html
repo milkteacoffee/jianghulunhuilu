@@ -1689,7 +1689,9 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #ffd28a;outline-
 @keyframes inkDissolve{from{opacity:.8;transform:scale(.35)}to{opacity:0;transform:scale(1.35)}}
 #modalRoot .modal.char-modal{max-width:min(1060px,96vw);max-height:calc(100vh - 36px);overflow:hidden;display:flex;flex-direction:column}
 #modalRoot .modal.bag-modal{max-width:min(960px,96vw);max-height:calc(100vh - 36px);overflow:hidden;display:flex;flex-direction:column}
-.char-modal .char-panel{overflow:hidden}
+.char-modal .char-panel{overflow-y:auto;overflow-x:hidden;scrollbar-width:none;overscroll-behavior:contain}
+.char-modal .char-panel::-webkit-scrollbar{width:0;height:0;display:none}
+.char-modal .char-panel.active{flex:1 1 auto;min-height:0}
 .char-modal .npc-head{padding:2px 0 5px}
 .char-modal .hero-figure{width:58px;height:74px;overflow:hidden}
 .shop-modal .shop-shelf{max-height:none;overflow:visible}
@@ -1735,6 +1737,12 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #ffd28a;outline-
 .sub-tabs{display:flex;gap:5px;margin:4px 0 9px;flex-wrap:wrap}
 .sub-tabs button{font:13px var(--font-kai);padding:5px 11px;border:1px solid #c8a96e44;background:#122826;color:#b9c9b8;border-radius:11px 3px 11px 3px;cursor:pointer;letter-spacing:.06em}
 .sub-tabs button.on{color:#ffe6ae;border-color:#c8a96e88;background:#c8a96e1f}
+.office-tabs{margin:2px 0 9px}
+.office-sheet{min-height:0}
+.office-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.office-actions .option-btn{margin:0;min-width:0}
+.office-note{margin-top:5px!important;color:#8fa39a}
+@media(max-width:740px){.office-actions{grid-template-columns:1fr}}
 .ui-pager{display:flex;justify-content:center;align-items:center;gap:5px;margin:8px 0 2px;flex-wrap:wrap}
 .ui-pager button{min-width:28px;height:28px;padding:0 7px;border:1px solid #c8a96e44;background:#102523;color:#b9c9b8;font:12px var(--font-kai);border-radius:50% 45% 52% 48%;cursor:pointer}
 .ui-pager button.on{color:#2c2819;background:linear-gradient(145deg,#efd398,#d3a955);border-color:#ffe1a3}
@@ -1891,7 +1899,7 @@ function learnImmortalFragment(){
   toast('仙法残页参悟 · '+SKILL_DB[id].name);
   return true;
 }
-var charSkillView='learned',charSkillPage=0,charFragPage=0,charPeoplePage=0;
+var charSkillView='learned',charSkillPage=0,charFragPage=0,charPeoplePage=0,charOfficeView='civil';
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 var toastTimer=null;
 function positionToast(){
@@ -11206,25 +11214,46 @@ function openCharPanel(tab){
   }
   html+='<div class="char-panel'+(charTab==='sect'?' active':'')+'" data-char-panel="sect">'+sect+'</div>';
 
-  var office='<div class="sub-section"><div class="sub-title">仕途 · '+DYNASTY.name+' '+DYNASTY.era+'</div>'+
-    '<div class="fame-strip">'+
-      '<span class="tip" data-tip="文举功名：县、府、院、乡、会、殿六场。" tabindex="0">文阶 '+RANK_NAMES[P.rank]+'</span>'+
-      '<span class="tip" data-tip="文举连中六元：六场皆取第一。" tabindex="0">文场 '+examStageNow()+'/6 · 连中 '+examFirstCount()+' 元</span>'+
-      '<span class="tip" data-tip="武举功名：县、府、院、乡、会、殿六场，先比武，再问兵略。" tabindex="0">武阶 '+MIL_RANK_NAMES[P.militaryRank||0]+'</span>'+
-      '<span class="tip" data-tip="武举连中六元：六场皆取第一。" tabindex="0">武场 '+milStageNow()+'/6 · 连中 '+milFirstCount()+' 元</span>'+
-      '<span class="tip" data-tip="中第后授官，可在衙署支领俸禄。" tabindex="0">文职 '+(OFFICE_NAMES[P.rank]||'布衣')+' · 武职 '+(MIL_OFFICE_NAMES[P.militaryRank||0]||'布衣')+'</span>'+
-    '</div>'+
-    '<div class="event-desc">大昭分文、武两途：文举以经义策论取士，武举以弓马刀石与兵略取士。\n文官治民，武官守土；一人可兼修文武，然功名各记、俸禄各领。\n「文武之道，一张一弛。」此语出自《礼记》，今日观之，仍是治世之理。</div>'+
-    '<div class="panel-sub">文才 +'+examBonus()+'（学识与书、诗二艺） · 武略 +'+milBonus()+'（攻防、棋艺与学识）'+(P.wenwu?' · <b style="color:#f0d078">文武双全</b>':'')+'</div>'+
-    '<div class="panel-sub">政绩 '+(P.civilMerit||0)+'（'+((officeMeritTitle('civil'))||'未入流')+'） · 军功 '+(P.militaryMerit||0)+'（'+((officeMeritTitle('military'))||'未入流')+'） · 一日一点卯</div>'+
-    '<div class="panel-sub">'+(P.salaryDay?'文俸上次支领：第 '+P.salaryDay+' 天':'文俸尚未支领')+' · '+(P.militarySalaryDay?'武俸上次支领：第 '+P.militarySalaryDay+' 天':'武俸尚未支领')+'</div>'+
-    '<button class="option-btn gold" id="officeGoExam">赴贡院应文举<span class="sub">长安、洛阳皆有贡院</span></button>'+
-    '<button class="option-btn green" id="officeGoMilExam">赴校场应武举<span class="sub">先胜校尉，再答兵略</span></button>'+
-    (P.rank>0?'<button class="option-btn" id="officeDutyCivil">赴衙署点卯（文）<span class="sub">断案、劝农；积政绩，长官声</span></button>':'')+
-    (P.rank>0?'<button class="option-btn" id="officeClaimCivil">领文俸 '+SALARY[P.rank]+' 两<span class="sub">每七日一次</span></button>':'')+
-    (P.militaryRank>0?'<button class="option-btn" id="officeDutyMil">赴校场点卯（武）<span class="sub">练兵、巡防；积军功，长武望</span></button>':'')+
-    (P.militaryRank>0?'<button class="option-btn" id="officeClaimMil">领武俸 '+MIL_SALARY[P.militaryRank]+' 两<span class="sub">每七日一次</span></button>':'')+
+  var officeView=charOfficeView==='military'?'military':'civil';
+  var office='<div class="sub-section"><div class="sub-title" data-hint="大昭分文、武两途：文举取经义策论，武举取弓马兵略；文官治民，武官守土。一人可兼修文武，功名各记、俸禄各领。">仕途 · '+DYNASTY.name+' '+DYNASTY.era+'</div>'+
+    '<div class="sub-tabs office-tabs">'+
+      '<button data-office-view="civil" class="'+(officeView==='civil'?'on':'')+'">文士 · 科举文官</button>'+
+      '<button data-office-view="military" class="'+(officeView==='military'?'on':'')+'">武将 · 武举武职</button>'+
     '</div>';
+  if(officeView==='civil'){
+    office+='<div class="office-sheet">'+
+      '<div class="fame-strip">'+
+        '<span class="tip" data-tip="文举功名：县、府、院、乡、会、殿六场。" tabindex="0">文阶 '+RANK_NAMES[P.rank]+'</span>'+
+        '<span class="tip" data-tip="文举连中六元：六场皆取第一。" tabindex="0">文场 '+examStageNow()+'/6 · 连中 '+examFirstCount()+' 元</span>'+
+        '<span class="tip" data-tip="中第后授文职，可在衙署支领文俸。" tabindex="0">文职 '+(OFFICE_NAMES[P.rank]||'布衣')+'</span>'+
+        '<span class="tip" data-tip="文官点卯断案、劝农，积政绩。" tabindex="0">政绩 '+(P.civilMerit||0)+(officeMeritTitle('civil')?' · '+officeMeritTitle('civil'):'')+'</span>'+
+      '</div>'+
+      '<div class="panel-sub">文才 +'+examBonus()+'（学识与书、诗二艺助文考） · '+(P.wenwu?'<b style="color:#f0d078">文武双全</b>':'文途功名')+'</div>'+
+      '<div class="panel-sub">'+(P.rank?('文俸 '+SALARY[P.rank]+' 两 / 七日 · 上次支领 '+(P.salaryDay?'第 '+P.salaryDay+' 天':'尚未')):'尚未入仕，中第后可按品支领文俸')+'</div>'+
+      '<button class="option-btn gold" id="officeGoExam">赴贡院应文举<span class="sub">长安、洛阳皆有贡院</span></button>'+
+      (P.rank?'<div class="office-actions">'+
+        '<button class="option-btn" id="officeDutyCivil">赴衙署点卯<span class="sub">断案、劝农；积政绩</span></button>'+
+        '<button class="option-btn green" id="officeClaimCivil">领文俸 '+SALARY[P.rank]+' 两<span class="sub">每七日一次</span></button>'+
+      '</div>':'')+
+    '</div>';
+  }else{
+    office+='<div class="office-sheet">'+
+      '<div class="fame-strip">'+
+        '<span class="tip" data-tip="武举功名：县、府、院、乡、会、殿六场，先比武，再问兵略。" tabindex="0">武阶 '+MIL_RANK_NAMES[P.militaryRank||0]+'</span>'+
+        '<span class="tip" data-tip="武举连中六元：六场皆取第一。" tabindex="0">武场 '+milStageNow()+'/6 · 连中 '+milFirstCount()+' 元</span>'+
+        '<span class="tip" data-tip="中第后授武职，可在校场支领武俸。" tabindex="0">武职 '+(MIL_OFFICE_NAMES[P.militaryRank||0]||'布衣')+'</span>'+
+        '<span class="tip" data-tip="武官点卯练兵、巡防，积军功。" tabindex="0">军功 '+(P.militaryMerit||0)+(officeMeritTitle('military')?' · '+officeMeritTitle('military'):'')+'</span>'+
+      '</div>'+
+      '<div class="panel-sub">武略 +'+milBonus()+'（攻防、棋艺与学识助武考） · '+(P.wenwu?'<b style="color:#f0d078">文武双全</b>':'武途功名')+'</div>'+
+      '<div class="panel-sub">'+(P.militaryRank?('武俸 '+MIL_SALARY[P.militaryRank]+' 两 / 七日 · 上次支领 '+(P.militarySalaryDay?'第 '+P.militarySalaryDay+' 天':'尚未')):'尚未入仕，中第后可按品支领武俸')+'</div>'+
+      '<button class="option-btn green" id="officeGoMilExam">赴校场应武举<span class="sub">先胜校尉，再答兵略</span></button>'+
+      (P.militaryRank?'<div class="office-actions">'+
+        '<button class="option-btn" id="officeDutyMil">赴校场点卯<span class="sub">练兵、巡防；积军功</span></button>'+
+        '<button class="option-btn gold" id="officeClaimMil">领武俸 '+MIL_SALARY[P.militaryRank]+' 两<span class="sub">每七日一次</span></button>'+
+      '</div>':'')+
+    '</div>';
+  }
+  office+='<div class="panel-sub office-note">文武功名各记，俸禄各领；一日只可点卯一次。</div></div>';
   html+='<div class="char-panel'+(charTab==='office'?' active':'')+'" data-char-panel="office">'+office+'</div>';
 
   var people='<div class="sub-section"><div class="sub-title">江湖人物</div>';
@@ -11374,6 +11403,10 @@ function openCharPanel(tab){
   var svbs=modalRoot.querySelectorAll('[data-skillview]');
   for(var svb=0;svb<svbs.length;svb++){
     (function(btn){btn.onclick=function(){charSkillView=btn.getAttribute('data-skillview');charSkillPage=0;charFragPage=0;openCharPanel('skills');};})(svbs[svb]);
+  }
+  var ovbs=modalRoot.querySelectorAll('[data-office-view]');
+  for(var ovb=0;ovb<ovbs.length;ovb++){
+    (function(btn){btn.onclick=function(){charOfficeView=btn.getAttribute('data-office-view');openCharPanel('office');};})(ovbs[ovb]);
   }
   var cps=modalRoot.querySelectorAll('[data-cpage]');
   for(var cp=0;cp<cps.length;cp++){
