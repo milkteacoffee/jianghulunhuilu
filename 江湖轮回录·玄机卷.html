@@ -12363,6 +12363,7 @@ function showHintFor(el){
   var left=clamp(r.left+r.width/2-bw/2,8,(window.innerWidth||document.documentElement.clientWidth||1200)-bw-8);
   var top=r.top-bh-10;
   if(top<8)top=r.bottom+10;
+  top=clamp(top,8,(window.innerHeight||document.documentElement.clientHeight||800)-bh-8);
   b.style.left=left+'px';b.style.top=top+'px';
 }
 function hideHint(){if(hintBubble)hintBubble.classList.remove('show');}
