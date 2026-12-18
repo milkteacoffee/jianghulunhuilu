@@ -6665,7 +6665,7 @@ var TOWN_MAPS={
       {id:'sit',name:'品茶',icon:'品',type:'art',arg:'cha',desc:'一盏新茶，苦后回甘。'},
       {id:'back',name:'出门',icon:'返',type:'back',desc:'回到长安街市。'}
     ]},desc:'茶肆不大，却坐满了人。'},
-    {id:'wine',name:'酒肆',icon:'酒',type:'rumor',x:5,y:4,act:'rumor',desc:'酒气冲天，消息也最多。'},
+    {id:'wine',name:'酒肆',icon:'酒',type:'wine',x:5,y:4,act:'wine',desc:'酒气冲天，消息也最多。'},
     {id:'well',name:'古井',icon:'井',type:'dungeon',x:6,y:3,act:'dungeon',arg:'changan_well',hidden:true,desc:'井栏上刻着旧朝年号。'},
     {id:'office',name:'衙署',icon:'榜',type:'bounty',x:6,y:1,act:'bounty',desc:'门前贴着海捕文书。'},
     {id:'gongyuan',name:'贡院',icon:'贡',type:'exam',x:3,y:3,act:'exam',desc:'朱门铜环，号舍深处传来翻卷声。'}
@@ -7187,6 +7187,12 @@ var INTERIOR_DEFS={
     {id:'plaque',name:'明镜匾',icon:'匾',x:56,y:28,act:'talk',line:'匾上「明镜高悬」四字，漆色已旧。'},
     {id:'exit',name:'出门',icon:'门',x:50,y:92,act:'exit',line:'门外就是街市。'}
   ]},
+  wine:{title:'酒肆',sub:'酒气冲天，消息最多',theme:'tea',spots:[
+    {id:'keeper',name:'酒保',icon:'酒',x:30,y:54,act:'wineShop',line:'酒保擦着碗，眼皮也不抬。'},
+    {id:'jars',name:'酒坛',icon:'坛',x:52,y:68,act:'wineShop',line:'泥封上写着年份，有的是真的。'},
+    {id:'story',name:'说书',icon:'书',x:78,y:42,act:'rumor',line:'醒木一拍，满堂俱静。'},
+    {id:'exit',name:'出门',icon:'门',x:50,y:92,act:'exit',line:'门外就是街市。'}
+  ]},
   immortalOffice:{title:'仙籍司',sub:'玉册注名，仙凡有别',theme:'immortal',spots:[
     {id:'clerk',name:'仙籍官',icon:'籍',x:34,y:52,act:'registry',line:'「大昭殿试的仙籍引，可在本司注名。」'},
     {id:'salary',name:'仙俸',icon:'俸',x:60,y:66,act:'immortalSalary',line:'玉盘里盛着星砂与清露。'},
@@ -7298,6 +7304,7 @@ function renderInterior(){
       if(sp.act==='immortalSalary'){immortalSalary();return;}
       if(sp.act==='trial'){immortalTrial();return;}
       if(sp.act==='lifePill'){lifePill();return;}
+      if(sp.act==='wineShop'){openWineShop();return;}
     };
   })(els[j]);}
   $('#interiorBack').onclick=function(){state.screen='town';render();};
@@ -7458,6 +7465,44 @@ function openShop(kind,node,tab){
   };})(eqs[b3]);}
 }
 var marketTab='weapon';
+var WINE_DEF={
+  shao:{name:'烧刀子',icon:'酒',cat:'烈酒',desc:'烈如火，饮下内力 +25',price:18,apply:function(){P.mp=Math.min(getStats().maxMp,P.mp+25);}},
+  hua:{name:'花雕',icon:'樽',cat:'黄酒',desc:'温厚，饮下元气 +3',price:22,apply:function(){state.energy=Math.min(getMaxEnergy(),state.energy+3);}},
+  yao:{name:'药酒',icon:'药',cat:'药酒',desc:'药材浸成，饮下气血 +25%',price:30,apply:function(){var s=getStats();P.hp=Math.min(s.maxHp,P.hp+Math.floor(s.maxHp*0.25));}}
+};
+var wineTab='烈酒';
+function openWineShop(tab){
+  var cats=['烈酒','黄酒','药酒'];
+  var cur=tab||wineTab;if(cats.indexOf(cur)<0)cur='烈酒';wineTab=cur;
+  var tabs='';
+  for(var i=0;i<cats.length;i++)tabs+='<button class="shop-tab'+(cats[i]===cur?' active':'')+'" data-wtab="'+cats[i]+'">'+cats[i]+'</button>';
+  var body='';
+  for(var k in WINE_DEF){
+    var w=WINE_DEF[k];if(w.cat!==cur)continue;
+    var tip=w.name+' · '+w.desc+' · 价钱 '+w.price+' 两';
+    body+='<div class="shop-card tip" data-tip="'+esc(tip)+'" tabindex="0"><span class="sc-icon">'+w.icon+'</span><span class="sc-body"><b>'+w.name+'</b><small>'+w.desc+'</small></span><button class="small-btn gold" data-drink="'+k+'">'+w.price+' 两</button></div>';
+  }
+  openModal('<div class="modal-head"><div class="panel-title"><span class="pt-glyph">酒</span> 酒肆</div><button class="close-btn" onclick="window.closeModal()">关闭</button></div>'+
+    '<div class="event-desc">银两 '+P.gold+' · 酒保擦着碗，说书人刚拍过醒木。悬停酒名可见酒性。</div>'+
+    '<div class="shop-tabs">'+tabs+'</div>'+
+    '<div class="shop-inspect" id="shopInspect">悬停酒名，可见酒性。</div>'+
+    '<div class="shop-shelf">'+body+'</div>','scroll-sheet');
+  var st=modalRoot.querySelectorAll('[data-wtab]');
+  for(var t=0;t<st.length;t++){(function(el){el.onclick=function(){openWineShop(el.getAttribute('data-wtab'));};})(st[t]);}
+  var cards=modalRoot.querySelectorAll('.shop-card'),inspect=document.getElementById('shopInspect');
+  for(var c=0;c<cards.length;c++){(function(el){
+    var show=function(){if(inspect)inspect.textContent=el.getAttribute('data-tip')||'';};
+    el.onmouseenter=show;el.onfocus=show;
+    el.onmouseleave=function(){if(inspect)inspect.textContent='悬停酒名，可见酒性。';};
+    el.onblur=el.onmouseleave;
+  })(cards[c]);}
+  var bs=modalRoot.querySelectorAll('[data-drink]');
+  for(var b=0;b<bs.length;b++){(function(btn){btn.onclick=function(){
+    var w=WINE_DEF[btn.getAttribute('data-drink')];if(!w)return;
+    if(P.gold<w.price){toast('银两不足');return;}
+    P.gold-=w.price;w.apply();renderTopbar();openWineShop(cur);toast('饮下'+w.name);
+  };})(bs[b]);}
+}
 function openMarket(tab){
   var cats=[
     {id:'weapon',name:'兵刃',slot:'weapon'},
