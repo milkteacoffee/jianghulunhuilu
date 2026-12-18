@@ -1763,9 +1763,14 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #ffd28a;outline-
 .bag-card .small-btn{flex:none}
 @media(max-width:740px){.skill-collection{grid-template-columns:repeat(2,minmax(0,1fr))}.bag-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.frag-row{grid-template-columns:32px minmax(0,1fr) auto}.frag-actions{grid-column:2/-1;justify-content:flex-start}}
 #charAmbition{width:auto!important;max-width:240px;display:inline-flex;align-items:center;justify-content:center;margin:7px 0 0;padding:8px 15px;font-size:14px}
-.shop-inspect{min-height:0;padding:6px 10px;border-radius:3px 12px 3px 12px;font-size:12px;line-height:1.6}
+.sk-grade{display:inline;font-size:10px;font-family:var(--font-kai);font-weight:normal;letter-spacing:.04em;margin-left:2px;white-space:nowrap}
+.skill-collect .sk-grade{display:inline}
+.skill-collect.gated{opacity:.52}
+.skill-collect.gated b{color:#b8a88f}
+.shop-inspect{height:52px;max-height:52px;min-height:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;padding:6px 10px;border-radius:3px 12px 3px 12px;font-size:12px;line-height:1.6;pointer-events:none;user-select:none}
 .shop-inspect:empty::before{content:attr(data-ph);color:#8fa39a;font-family:var(--font-kai);letter-spacing:.06em}
 .shop-inspect:not(:empty){border-color:#c8a96e55;background:linear-gradient(100deg,#17322c,#0e211f)}
+@media(max-width:740px){.shop-inspect{height:46px;max-height:46px;padding:5px 8px;font-size:11px;line-height:1.7}}
 #app .fbtn,.modal .fbtn{clip-path:polygon(9px 0,calc(100% - 9px) 0,100% 50%,calc(100% - 9px) 100%,9px 100%,0 50%);border-radius:0;padding-left:15px;padding-right:15px}
 @media(max-width:740px){#app .fbtn,.modal .fbtn{clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 50%,calc(100% - 6px) 100%,6px 100%,0 50%);padding-left:11px;padding-right:11px}}
 .mode-card,.talent-card,.sect-card,.art-card,.equip-slot,.bag-item,.shop-card{border-radius:14px 4px 14px 4px}
@@ -1850,19 +1855,19 @@ function gameIcon(id,glyph,color,cls){
   return '<span class="game-icon '+(cls||'')+(art?' has-art':'')+'" data-icon="'+id+'" style="--ic:'+(color||'#c8a96e')+';'+(art?'--art:url('+art+');':'')+'" aria-hidden="true"><i>'+glyph+'</i></span>';
 }
 function skillColor(id){
-  var sk=SKILL_DB[id];
-  if(!sk)return SKILL_COLORS.active;
-  return sk.rare?SKILL_COLORS.rare:(sk.cat==='passive'?SKILL_COLORS.passive:SKILL_COLORS.active);
+  return skillGradeColor(id);
 }
 function skillShortCat(sk){return sk.cat==='active'?'主动':'内功';}
 function fragmentCount(id){return (P&&P.fragments&&P.fragments[id])||0;}
 function skillFragCost(id){
-  if(!P.skills[id])return 3;
+  var g=skillGrade(id);
+  if(!P.skills[id])return 2+g;
   var lv=P.skills[id]||1;
-  return lv>=5?0:lv*2;
+  return lv>=5?0:lv*2+Math.max(0,g-2);
 }
 function learnFromFragments(id){
   var sk=SKILL_DB[id];if(!sk)return false;
+  if(!P.skills[id]&&!skillReqMet(id)){toast('此功需 '+skillReqName(id)+' 方能参悟');return false;}
   var cost=skillFragCost(id);
   if(!cost){toast('此门武学已圆满');return false;}
   if(fragmentCount(id)<cost){toast('残页不足，需 '+cost+' 页');return false;}
@@ -1873,12 +1878,14 @@ function learnFromFragments(id){
   return true;
 }
 var IMMORTAL_SKILLS=['taixuan','jiuyinzhen','jiuyangzhen'];
+var IMMORTAL_FRAG_COST=12;
 function learnImmortalFragment(){
-  if((P.immortalPages||0)<10){toast('仙法残页不足，需 10 页');return false;}
+  if((P.realmId||0)<7){toast('仙法需归元境以上，方可承受');return false;}
+  if((P.immortalPages||0)<IMMORTAL_FRAG_COST){toast('仙法残页不足，需 '+IMMORTAL_FRAG_COST+' 页');return false;}
   var pool=IMMORTAL_SKILLS.filter(function(id){return !P.skills[id]||P.skills[id]<5;});
   if(!pool.length){toast('仙法已尽得，残页无用');return false;}
   var id=pick(pool);
-  P.immortalPages-=10;
+  P.immortalPages-=IMMORTAL_FRAG_COST;
   if(P.skills[id])P.skills[id]=Math.min(5,P.skills[id]+1);
   else learnSkill(id);
   toast('仙法残页参悟 · '+SKILL_DB[id].name);
@@ -2148,6 +2155,40 @@ var SKILL_DB={
   shijiu:{id:'shijiu',name:'诗酒剑',cat:'active',icon:'诗',mp:18,target:'single',mult:1.8,bonusCrit:16,poiseDmg:45,fx:'swords',desc:'诗成酒尽，一剑惊风；意气所至，天地皆宽。',rare:true}
 };
 var SKILL_KEYS=Object.keys(SKILL_DB);
+var SKILL_GRADES=[
+  {id:1,name:'黄阶',req:0,color:'#a8b8a8',desc:'江湖常见，筑基之艺。'},
+  {id:2,name:'玄阶',req:1,color:'#72c8b8',desc:'已窥门径，可登大雅。'},
+  {id:3,name:'地阶',req:2,color:'#76b8e0',desc:'一域绝艺，寻常门派难见。'},
+  {id:4,name:'天阶',req:4,color:'#c084fc',desc:'宗师之技，须以境界相承。'},
+  {id:5,name:'神阶',req:5,color:'#e2b45a',desc:'大宗师所遗，得之者寥寥。'},
+  {id:6,name:'仙阶',req:7,color:'#e8a0c8',desc:'云海遗篇，非人间凡武。'}
+];
+var SKILL_GRADE={
+  poshan:1,yanhui:1,hanyu:1,liehuo:1,huifeng:1,hengsao:1,tiebu:1,tuna:1,taxue:1,guixi:1,
+  dianxue:2,feidao:2,taiji:2,zhuifeng:2,bingzhen:2,zixia:2,jiuyang:2,
+  dagou:3,liuyang:3,zhemei:3,taijiquan:3,tanzhi:3,luoying:3,kongming:3,huoyan:3,jinshe:3,lingbo:3,douzhuan:3,tingyu:3,lanke:3,bizhen:3,pomo:3,zhuxue:3,
+  wanjian:4,xianglong:4,liumai:4,yiyang:4,bixie:4,xixing:4,hama:4,huagong:4,beiming:4,yunv:4,qiankun:4,shijiu:4,
+  rulai:5,dugu:5,anran:5,yijin:5,kuihua:5,longxiang:5,shenzhao:5,
+  taixuan:6,jiuyinzhen:6,jiuyangzhen:6
+};
+function skillGrade(id){return SKILL_GRADE[id]||1;}
+function skillGradeDef(id){return SKILL_GRADES[skillGrade(id)-1]||SKILL_GRADES[0];}
+function skillGradeName(id){return skillGradeDef(id).name;}
+function skillGradeColor(id){return skillGradeDef(id).color;}
+function skillReqRealm(id){return skillGradeDef(id).req;}
+function skillReqMet(id){return !P||(P.realmId||0)>=skillReqRealm(id);}
+function skillReqName(id){return REALMS[Math.min(REALMS.length-1,skillReqRealm(id))].name;}
+/* 境界驾驭：同境或更高境施展，武学威力渐增；强修高出数境之艺，只能发挥部分真意。 */
+function skillRealmPower(id){
+  if(!P)return 1;
+  var gap=(P.realmId||0)-skillReqRealm(id);
+  if(gap>=0)return 1+Math.min(gap,3)*0.04;
+  return Math.max(0.55,1+gap*0.12);
+}
+function skillGradeTag(id){
+  var g=skillGradeDef(id);
+  return '<small class="sk-grade" style="color:'+g.color+'">'+g.name+'</small>';
+}
 function skillLvMul(lv){return 1 + (lv-1)*0.12;}
 
 /* 六艺：琴棋书画茶诗，皆可化入武学 */
@@ -4686,6 +4727,7 @@ function openTravelConfirm(n,dist,slots){
 }
 function startTravel(n,dist,slots){
   closeModal();
+  playSceneTransition('door');
   state.town=null;
   state.mapView='region';
   state.currentId=n.id;state.visited[n.id]=true;revealAround(n.id);
@@ -4706,6 +4748,7 @@ function arriveAtNode(n){
     toast('今日风闻应验 · '+n.name+'：心得 +2，银两 +'+roGold+(roPage?'，残页 +1':''));
   }
   if(state.screen!=='map'||maybeLegendEvent(n))return;
+  if(maybeFateEncounter(n))return;
   if(brookEncounter(n,false))return;
   var npc=getNpcsAtNode(n.id).filter(function(x){return !x.met&&!x.hidden;})[0];
   if(npc){npc.met=true;triggerNpcMeet(npc);return;}
@@ -5128,7 +5171,7 @@ function returnToTitle(fromIron){
   if(saveTimer){clearTimeout(saveTimer);saveTimer=null;}
   if(fromIron)clearSave(currentSlot);
   P=null;state=newState();newGameSlot=0;startStep='save';charTab='overview';
-  closeModal();render();
+  closeModal();render();playSceneTransition('scroll');
   if(fromIron)toast('此世已舍，卷首另择江湖');
 }
 function saveGame(slot,force){
@@ -5381,7 +5424,7 @@ function getStats(){
   for(var id in P.skills){
     var sk=SKILL_DB[id];
     if(!sk||sk.cat!=='passive')continue;
-    var lv=P.skills[id]||1;var m=skillLvMul(lv);
+    var lv=P.skills[id]||1;var m=skillLvMul(lv)*skillRealmPower(id);
     if(sk.stats){
       atk+=Math.round((sk.stats.atk||0)*m);
       def+=Math.round((sk.stats.def||0)*m);
@@ -5429,8 +5472,9 @@ function getStats(){
     dodge:clamp(dodge,0,40),dmgReduce:clamp(dmgReduce,0,60),skillBoost:skillBoost,
     regenHpPct:regenHpPct,regenMp:regenMp,lowHpReduce:lowHpReduce,skillMpReduce:skillMpReduce};
 }
-function unlearnedSkills(mode){
+function unlearnedSkills(mode,capGrade){
   var arr=[];
+  var cap=capGrade||2;
   for(var i=0;i<SKILL_KEYS.length;i++){
     var id=SKILL_KEYS[i];
     if(P.skills[id])continue;
@@ -5438,6 +5482,8 @@ function unlearnedSkills(mode){
     if(!sk)continue;
     if(mode==='common'&&sk.rare)continue;
     if(mode==='rare'&&!sk.rare)continue;
+    if(skillGrade(id)>cap)continue;
+    if(!skillReqMet(id))continue;
     arr.push(id);
   }
   return arr;
@@ -5924,6 +5970,130 @@ function storyObjective(){
   if(n>=1)return '邪祟不止一处；再探余下据点，或可拼出血魔图谋。';
   return '先在落霞镇四周历练：荒野、古刹、剑冢，皆可一探。';
 }
+function ambitionTales(){return P?(P.ambitionTales||0):0;}
+function markAmbitionTale(mark){
+  if(!P)return;
+  P.ambitionTales=Math.min(3,ambitionTales()+1);
+  if(mark)P.ambitionMark=mark;
+  P.insight=(P.insight||0)+1;
+  checkBreakthrough();
+}
+function ambitionObjective(){
+  if(!P||P.mode==='iron')return '';
+  if(!P.ambition)return '尚未择志。江湖路远，先问此心何往。';
+  var t=ambitionTales();
+  if(t>=3)return '志向已酬 · '+ambitionName(P.ambition)+(P.ambitionMark?' · '+P.ambitionMark:'');
+  var tail=t===0?'第一章尚在雾中，且行且看。':t===1?'第一章已落笔，余下两章待机缘。':'前两章已过，最后一章只差一个抉择。';
+  return ambitionName(P.ambition)+' · 已历 '+t+'/3 篇 · '+tail;
+}
+function ambitionNextTale(){
+  if(!P||!P.ambition||P.mode==='iron')return 0;
+  if(state.day<2)return 0;
+  var t=P.ambitionTales||0;
+  if(t>=3)return 0;
+  var visitedN=Object.keys(state.visited||{}).length;
+  var gate=false;
+  if(P.ambition==='xia'){
+    gate=t===0?((P.fame||0)>=4||state.day>=4):t===1?((P.fame||0)>=14||state.day>=10):((P.fame||0)>=26||state.day>=16);
+  }else if(P.ambition==='miao'){
+    gate=t===0?((P.learning||0)>=5||state.day>=4):t===1?(((P.rank||0)+(P.militaryRank||0))>=1||state.day>=10):(((P.civilMerit||0)+(P.militaryMerit||0))>=3||state.day>=16);
+  }else if(P.ambition==='zong'){
+    gate=t===0?!!P.sect:(t===1?(!!P.sect&&((P.sectFame||0)>=18||state.day>=11)):(!!P.sect&&((P.sectFame||0)>=45||!!P.sectMaster||state.day>=18)));
+  }else if(P.ambition==='xiao'){
+    gate=t===0?(visitedN>=3||state.day>=4):t===1?(visitedN>=7||state.day>=10):(visitedN>=12||state.day>=16);
+  }
+  return gate?t+1:0;
+}
+var AMBITION_STORIES={
+  xia:[
+    {title:'志 · 青衫叩门',
+      text:'夜雨敲窗，一名青衫女子立在檐下，襟上带血。<br>她不报姓名，只递来半枚断镖：「镖在十里外，人已死了三个。官府不敢管，你敢么？」',
+      options:[
+        {label:'提剑出门',fn:function(){markAmbitionTale('断镖之诺');P.fame+=4;P.insight+=2;gainExp(40);return{text:'你随她没入雨幕。天亮时，断镖归匣，匪首伏地。侠名 +4，修为 +40。'};}},
+        {label:'先问来路',fn:function(){markAmbitionTale('断镖之诺');P.insight+=3;P.gold+=30;return{text:'你问清镖局旧怨，才缓缓拔剑。她临走留下三十两：「算我欠你的。」心得 +3，银两 +30。'};}}
+      ]},
+    {title:'志 · 群侠帖',
+      text:'两座镖局为一批货在渡口对峙，青衫故人站在中间，剑未出鞘。<br>她把一张群侠帖按在桌上：「今日缺一个说公道话的人。你若来，便不只是看客。」',
+      options:[
+        {label:'赴约调停',fn:function(){markAmbitionTale('止戈之约');P.fame+=6;P.insight+=2;P.maxHp+=10;P.hp+=10;return{text:'你按剑入席，三家最终各退一步。青衫故人举杯：「江湖不只靠杀。」侠名 +6，气血上限 +10。'};}},
+        {label:'袖手旁观',fn:function(){markAmbitionTale('冷眼之悟');P.gold+=80;P.insight+=1;return{text:'你在楼上看完这一局。刀没有出鞘，银票却入了袖。银两 +80，心得 +1。'};}}
+      ]},
+    {title:'志 · 一剑当关',
+      text:'漕帮在窄江设卡，商旅跪了一地。青衫故人的断镖插在船头，像一封没有字的战书。<br>她回头看你：「这一剑若出，往后江湖都会记得你的名字。」',
+      options:[
+        {label:'拔剑开路',fn:function(){markAmbitionTale('一剑当关');P.fame+=8;P.atk+=2;gainExp(60);return{text:'剑光掠过江面，木栅尽断。商旅的谢声比潮声更响。侠名 +8，攻击 +2。'};}},
+        {label:'以理服人',fn:function(){markAmbitionTale('舌上锋芒');P.learning+=3;P.civilMerit=(P.civilMerit||0)+1;P.insight+=2;return{text:'你搬出漕运旧例，一条条压得帮主无言。剑未出鞘，路已通了。学识 +3，政绩 +1。'};}}
+      ]}
+  ],
+  miao:[
+    {title:'志 · 河仓旧账',
+      text:'县仓的账册被虫蛀了一半，另一半却太干净。<br>老书吏把油灯推近：「公子若只想混个出身，便当没看见；若想做官，这上面每一笔都是人命。」',
+      options:[
+        {label:'连夜彻查',fn:function(){markAmbitionTale('河仓旧案');P.insight+=3;P.learning+=2;return{text:'你顺着河工银的流向查到三家乡绅。灯尽时，窗外已有人影。心得 +3，学识 +2。'};}},
+        {label:'先呈上官',fn:function(){markAmbitionTale('河仓旧案');P.civilMerit=(P.civilMerit||0)+1;P.gold+=40;return{text:'你把账册封好呈上。上官夸你稳重，赏了四十两。政绩 +1，银两 +40。'};}}
+      ]},
+    {title:'志 · 御史行舟',
+      text:'御史巡河，官船一路笙歌。只有一名老河工跪在码头，说新修的堤里掺了沙。<br>同僚低声劝你：「今日只谈风月，不谈河工。」',
+      options:[
+        {label:'直言河工之弊',fn:function(){markAmbitionTale('河堤一疏');P.civilMerit=(P.civilMerit||0)+2;P.fame+=3;return{text:'你把老河工扶上船。御史脸色几变，最终记下三处险工。政绩 +2，侠名 +3。'};}},
+        {label:'为之周旋',fn:function(){markAmbitionTale('河堤一疏');P.gold+=80;P.insight+=2;return{text:'你替同僚圆了场面，也把险工写进私札。银两 +80，心得 +2。'};}}
+      ]},
+    {title:'志 · 一纸安民',
+      text:'大旱之后，饥民堵在城门外。开仓须有中书省文书，可文书还在路上。<br>师爷把笔递给你：「这一纸下去，是救民，也是担责。」',
+      options:[
+        {label:'开仓放粮',fn:function(){markAmbitionTale('一纸安民');P.civilMerit=(P.civilMerit||0)+3;P.fame+=5;return{text:'你按下官印。城门开时，饥民没有拥进来，而是齐齐跪下。政绩 +3，侠名 +5。'};}},
+        {label:'募粮代赈',fn:function(){markAmbitionTale('一纸安民');P.learning+=4;P.gold+=60;P.insight+=2;return{text:'你请城中富户认捐，又设粥棚按日发粮。账目清楚，人心也稳。学识 +4，银两 +60。'};}}
+      ]}
+  ],
+  zong:[
+    {title:'志 · 山门夜议',
+      text:'山门夜议，两位长老为一部旧经争得面红耳赤。经书只有一部，弟子却分作两脉。<br>掌门望着你：「你也是山里的人了，说句话。」',
+      options:[
+        {label:'护经归藏',fn:function(){markAmbitionTale('山门护经');P.sectFame=(P.sectFame||0)+8;P.def+=1;return{text:'你把经书封回藏经阁，许两脉各抄半部。剑拔弩张的一夜，终于听见晨钟。门派声望 +8，防御 +1。'};}},
+        {label:'居中调停',fn:function(){markAmbitionTale('山门护经');P.insight+=3;P.sectFame=(P.sectFame||0)+4;return{text:'你只问一句：「这部经，当年是谁写的？」满堂忽然安静。心得 +3，门派声望 +4。'};}}
+      ]},
+    {title:'志 · 剑冢试锋',
+      text:'剑冢里埋着历代祖师的断剑。守冢老人把一柄无锋木剑抛给你：「山门要选一个能接衣钵的人，先看你能不能输。」',
+      options:[
+        {label:'执剑应战',fn:function(){markAmbitionTale('剑冢试锋');gainExp(80);P.sectFame=(P.sectFame||0)+6;P.atk+=1;return{text:'你连败三场，第四场仍未弃剑。老人点头：「能输，才配赢。」修为 +80，门派声望 +6。'};}},
+        {label:'观剑不战',fn:function(){markAmbitionTale('剑冢试锋');P.insight+=4;P.pages+=2;return{text:'你在断剑间坐了一夜，从缺口里读出七种剑意。心得 +4，残页 +2。'};}}
+      ]},
+    {title:'志 · 衣钵之重',
+      text:'掌门把一枚旧铜印放在案上，印纽已磨得发亮。<br>「山门交给你，不是让你站在最高处，是让你替所有人挡风。」',
+      options:[
+        {label:'接印担山',fn:function(){markAmbitionTale('衣钵之重');P.sectFame=(P.sectFame||0)+12;P.maxHp+=20;P.hp+=20;return{text:'你双手接印。堂下弟子齐声唤了一声，山门的风忽然有了重量。门派声望 +12，气血上限 +20。'};}},
+        {label:'举贤让印',fn:function(){markAmbitionTale('衣钵之重');P.insight+=5;P.fame+=3;return{text:'你把铜印推给更合适的人，自己退到阶下。掌门看了你很久，终是一笑。心得 +5，侠名 +3。'};}}
+      ]}
+  ],
+  xiao:[
+    {title:'志 · 野渡无人',
+      text:'野渡无人，只有一叶小舟和一位打盹的艄公。你问去处，他指了指雾里：「去哪儿都行，只看你舍不舍得上船。」',
+      options:[
+        {label:'随舟一程',fn:function(){markAmbitionTale('野渡之约');P.insight+=3;P.maxMp+=6;return{text:'舟行半日，雾散时两岸都是没见过的青山。心得 +3，内力上限 +6。'};}},
+        {label:'问其去处',fn:function(){markAmbitionTale('野渡之约');P.gold+=30;P.pages+=1;return{text:'艄公从舱底摸出一张旧舆图，抵了船钱。银两 +30，残页 +1。'};}}
+      ]},
+    {title:'志 · 山雨欲来',
+      text:'山雨来得急。你躲进一座荒祠，檐角的风铃响个不停。<br>供桌上没有神像，只有一行刻字：「行到水穷处，坐看云起时。」',
+      options:[
+        {label:'檐下听雨',fn:function(){markAmbitionTale('听雨荒祠');P.insight+=4;P.maxMp+=8;return{text:'你听了半夜的雨。天明时，胸中滞涩尽去。心得 +4，内力上限 +8。'};}},
+        {label:'冒雨赶路',fn:function(){markAmbitionTale('听雨荒祠');gainExp(60);P.spd+=1;return{text:'你踏着泥泞翻过山脊。云在脚下裂开一线，像有人为你让路。修为 +60，身法 +1。'};}}
+      ]},
+    {title:'志 · 云外一峰',
+      text:'云外有一峰，峰顶只有一块无字碑。一个背竹篓的老人坐在碑前，说他已在这里看了四十年云。<br>「年轻人，你上山来，是想留下什么？」',
+      options:[
+        {label:'同登绝顶',fn:function(){markAmbitionTale('云外一峰');P.dodgeStat=(P.dodgeStat||0)+2;P.insight+=5;return{text:'你陪老人坐到云海翻金。下山时，脚步比来时轻了。闪避 +2，心得 +5。'};}},
+        {label:'碑前留字',fn:function(){markAmbitionTale('云外一峰');P.pages+=2;P.fame+=2;return{text:'你以剑尖在碑侧刻下自己的名字。老人笑：「山会记得，人不必。」残页 +2，侠名 +2。'};}}
+      ]}
+  ]
+};
+function maybeAmbitionStory(){
+  var stage=ambitionNextTale();
+  if(!stage)return false;
+  var list=AMBITION_STORIES[P.ambition];
+  if(!list||!list[stage-1])return false;
+  openEvent(list[stage-1],'map');
+  return true;
+}
 function maybeStoryEvent(){
   if(!P||state.screen!=='map')return;
   if(P.mode==='iron')return;
@@ -5953,6 +6123,7 @@ function maybeStoryEvent(){
     },'map');
     return;
   }
+  if(maybeAmbitionStory())return;
 }
 function pickIronUpgrades(){
   var pool=IRON_UPGRADES.slice();
@@ -6583,8 +6754,10 @@ function openingEvent(){
 function setMapView(view){
   if(!state)return;
   if(state.layer==='immortal')view='region';
-  state.mapView=view==='world'?'world':'region';
-  if(state.screen==='map')render();
+  var next=view==='world'?'world':'region';
+  var changed=state.mapView!==next;
+  state.mapView=next;
+  if(state.screen==='map'){render();if(changed)playSceneTransition('scroll');}
 }
 /* 山河图志。查图只读，行路仍由原来的启程确认处理。 */
 var SKY_REGION={key:'sky',name:'云海仙域',accent:'#b7b4ee',ids:NODE_DEFS.filter(function(n){return n.layer==='immortal';}).map(function(n){return n.id;}),desc:'白云生处，别有山河。',poem:'「长风几万里，吹度玉门关。」'};
@@ -6633,7 +6806,9 @@ function openAtlasOverview(initialRegionKey,startId){
   var root='<div class="modal-head"><div class="panel-title"><span class="pt-glyph">舆</span> 世界地图</div><div class="at-switch"><button data-land="mortal">人间</button><button data-land="immortal">云海</button><button id="atBook">秘境图志</button></div><button class="close-btn" id="atExit">收图</button></div>'+
     '<div class="at-main"><div class="at-paper"><nav id="atRegions"></nav><div id="atScroll"><div id="atChart"></div></div><div class="at-foot"><span id="atCount"></span><button id="atHome">此身所在</button><button id="atOut" aria-label="缩小">−</button><button id="atFit">全览</button><button id="atIn" aria-label="放大">＋</button></div></div>'+
     '<aside><div id="atDetail"></div><div id="atItems"></div></aside></div>';
+  var atlasAlready=!!modalRoot.querySelector('.modal.atlas');
   openModal(root,'atlas');
+  if(!atlasAlready)playSceneTransition('scroll');
   var chart=$('#atChart'),scroll=$('#atScroll'),items=$('#atItems'),detail=$('#atDetail');
   var base,points,route,diagramWidth,diagramHeight;
   function currentLayer(){return sky?'immortal':'mortal';}
@@ -7165,6 +7340,31 @@ function maybeLegendEvent(n){
   openEvent(ev,'map');
   return true;
 }
+function maybeFateEncounter(n){
+  if(!P||P.mode==='iron')return false;
+  if(state.flags.fateDay===state.day)return false;
+  var isHigh=state.layer==='immortal'||(n.reqRealm||0)>=3||!!n.dungeon;
+  if(!isHigh)return false;
+  if(Math.random()>=0.07)return false;
+  var maxGrade=(P.realmId||0)>=7?5:((P.realmId||0)>=4?4:3);
+  var pool=SKILL_KEYS.filter(function(id){
+    var g=skillGrade(id);
+    return g>=3&&g<=maxGrade&&(!P.skills[id]||(P.skills[id]||0)<5);
+  });
+  if(!pool.length)return false;
+  var sid=pick(pool),sk=SKILL_DB[sid],gname=skillGradeName(sid);
+  state.flags.fateDay=state.day;
+  openEvent({
+    title:'机缘 · 石壁留影',
+    text:'山壁苔痕被雨水冲开，露出一段前人刻下的要诀。<br>字迹只余七分，却有一股不肯散去的意。你认出其中三式，正是【'+sk.name+'】的路数。',
+    options:[
+      {label:'静坐观纹',fn:function(){P.fragments=P.fragments||{};P.fragments[sid]=(P.fragments[sid]||0)+1;P.insight+=3;checkBreakthrough();return{text:'你看到日暮，只记下一页。'+gname+'武学残页 +1，心得 +3。'};}},
+      {label:'以剑试之',fn:function(){P.fragments=P.fragments||{};P.fragments[sid]=(P.fragments[sid]||0)+1;gainExp(50);var dmg=Math.floor(getStats().maxHp*0.08);P.hp=Math.max(1,P.hp-dmg);return{text:'剑意反震，你退出三步，却把那一式刻进了骨头里。残页 +1，修为 +50，气血 -'+dmg+'。'};}},
+      {label:'拓印带走',fn:function(){P.fragments=P.fragments||{};P.fragments[sid]=(P.fragments[sid]||0)+2;return{text:'你以衣襟拓下石纹，墨色里还带着山雨的凉。残页 +2。'};}}
+    ]
+  },'map');
+  return true;
+}
 function pickEventForNode(node){
   var pool=[];
   for(var i=0;i<EVENTS.length;i++){
@@ -7520,6 +7720,7 @@ function openTownMenu(node){
   for(var j=0;j<npcsHere.length;j++){
     npcBtns+='<button class="option-btn" data-npc="'+npcsHere[j].id+'"><span class="opt-glyph">访</span>拜访 '+npcsHere[j].name+'</button>';
   }
+  var townMenuAlready=!!modalRoot.querySelector('.modal');
   openModal(
     '<div class="modal-head"><div class="panel-title"><span class="pt-glyph">'+nodeGlyph(node)+'</span> '+townName+'</div><button class="close-btn" onclick="window.closeModal()">关闭</button></div>'+
     '<div class="event-desc">气血 '+P.hp+'/'+getStats().maxHp+' · 内力 '+P.mp+'/'+getStats().maxMp+' · 元气 '+state.energy+'/'+getMaxEnergy()+' · 银两 '+P.gold+' · 侠名 '+P.fame+'</div>'+
@@ -7531,6 +7732,7 @@ function openTownMenu(node){
     (bHtml?'<div class="sub-title">今日榜文</div>'+bHtml:'')+
     npcBtns
   );
+  if(!townMenuAlready)playSceneTransition('scroll');
   $('#townInn').onclick=function(){closeModal();restUntilNextDay();};
   $('#townPotion').onclick=function(){openShop('potion',node);};
   $('#townEquip').onclick=function(){openShop('equip',node);};
@@ -7703,10 +7905,10 @@ function openTownMap(node){
   render();playSceneTransition('scroll');
 }
 function townLeave(){
-  state.town=null;state.screen='map';render();
+  state.town=null;state.screen='map';render();playSceneTransition('scroll');
 }
 function townBackOne(){
-  if(state.town&&state.town.sub){state.town.sub=null;render();}
+  if(state.town&&state.town.sub){state.town.sub=null;render();playSceneTransition('scroll');}
   else townLeave();
 }
 function townCurrentSpots(){
@@ -8745,12 +8947,14 @@ function openShop(kind,node,tab,page){
     for(var pp=0;pp<pages;pp++)pager+='<button data-shop-page="'+pp+'" class="'+(pp===pg?'on':'')+'">'+(pp+1)+'</button>';
     pager+='</div>';
   }
+  var shopAlready=!!modalRoot.querySelector('.shop-modal');
   openModal(
     '<div class="modal-head"><div class="panel-title"><span class="pt-glyph">'+(kind==='potion'?'药':'铸')+'</span> '+title+'</div><button class="close-btn" onclick="window.closeModal()">关闭</button></div>'+
     '<div class="event-desc">银两 '+P.gold+(kind==='potion'?' · 疗伤药可在战斗中服用':'')+'</div>'+
     '<div class="shop-tabs">'+tabs+'</div>'+
     '<div class="shop-inspect" id="shopInspect" data-ph="悬停货品，可见其详"></div>'+
     '<div class="shop-shelf">'+body+'</div>'+pager,'scroll-sheet shop-modal');
+  if(!shopAlready)playSceneTransition('scroll');
   var st=modalRoot.querySelectorAll('[data-stab]');
   for(var b1=0;b1<st.length;b1++){(function(el){el.onclick=function(){openShop(kind,node,el.getAttribute('data-stab'),0);};})(st[b1]);}
   var sps=modalRoot.querySelectorAll('[data-shop-page]');
@@ -8766,7 +8970,7 @@ function openShop(kind,node,tab,page){
   var cards=modalRoot.querySelectorAll('.shop-card');
   for(var ci=0;ci<cards.length;ci++){(function(el){
     var show=function(){if(inspect)inspect.textContent=el.getAttribute('data-tip')||'';};
-    el.onmouseenter=show;el.onfocus=show;el.onmouseleave=function(){if(inspect)inspect.textContent='';};el.onblur=el.onmouseleave;
+    el.onmouseenter=show;el.onfocus=show;el.onmouseleave=function(){};el.onblur=el.onmouseleave;
   })(cards[ci]);}
   var eqs=modalRoot.querySelectorAll('[data-buy-equip]');
   for(var b3=0;b3<eqs.length;b3++){(function(btn){btn.onclick=function(){
@@ -8796,18 +9000,20 @@ function openWineShop(tab){
     var tip=w.name+' · '+w.desc+' · 价钱 '+w.price+' 两';
     body+='<div class="shop-card tip" data-tip="'+esc(tip)+'" tabindex="0">'+gameIcon('wine_'+k,w.icon,'#e0a96e','sm')+'<span class="sc-body"><b>'+w.name+'</b><small>'+w.desc+'</small></span><button class="small-btn gold" data-drink="'+k+'">'+w.price+' 两</button></div>';
   }
+  var wineAlready=!!modalRoot.querySelector('.shop-modal');
   openModal('<div class="modal-head"><div class="panel-title"><span class="pt-glyph">酒</span> 酒肆</div><button class="close-btn" onclick="window.closeModal()">关闭</button></div>'+
     '<div class="event-desc">银两 '+P.gold+' · 酒保擦着碗，说书人刚拍过醒木。</div>'+
     '<div class="shop-tabs">'+tabs+'</div>'+
     '<div class="shop-inspect" id="shopInspect" data-ph="悬停酒名，可见酒性"></div>'+
     '<div class="shop-shelf">'+body+'</div>','scroll-sheet shop-modal');
+  if(!wineAlready)playSceneTransition('scroll');
   var st=modalRoot.querySelectorAll('[data-wtab]');
   for(var t=0;t<st.length;t++){(function(el){el.onclick=function(){openWineShop(el.getAttribute('data-wtab'));};})(st[t]);}
   var cards=modalRoot.querySelectorAll('.shop-card'),inspect=document.getElementById('shopInspect');
   for(var c=0;c<cards.length;c++){(function(el){
     var show=function(){if(inspect)inspect.textContent=el.getAttribute('data-tip')||'';};
     el.onmouseenter=show;el.onfocus=show;
-    el.onmouseleave=function(){if(inspect)inspect.textContent='';};
+    el.onmouseleave=function(){};
     el.onblur=el.onmouseleave;
   })(cards[c]);}
   var bs=modalRoot.querySelectorAll('[data-drink]');
@@ -8846,18 +9052,20 @@ function openMarket(tab){
       body+='<div class="shop-card tip" data-tip="'+esc(tip)+'" tabindex="0">'+gameIcon('equip_'+it.id,it.slot==='weapon'?'刃':it.slot==='armor'?'甲':'佩',it.slot==='weapon'?'#e0705a':it.slot==='armor'?'#6f9bd8':'#b48ce0','sm')+'<span class="sc-body"><b style="color:'+RANK_COLOR[it.rank]+'">'+it.name+' <small>['+it.rank+']</small></b><small>'+it.desc+'</small></span><button class="small-btn gold" data-buy="'+it.id+'">'+cost+' 两</button></div>';
     }
   }
+  var marketAlready=!!modalRoot.querySelector('.shop-modal');
   openModal('<div class="modal-head"><div class="panel-title"><span class="pt-glyph">市</span> 鬼市</div><button class="close-btn" onclick="window.closeModal()">关闭</button></div>'+
     '<div class="event-desc">银两：'+P.gold+' · 未知残页：'+P.pages+' · 此处真假难辨，价格不菲。</div>'+
     '<div class="shop-tabs">'+tabs+'</div>'+
     '<div class="shop-inspect" id="shopInspect" data-ph="悬停货品，可见其详"></div>'+
     '<div class="shop-shelf">'+body+'</div>','scroll-sheet shop-modal');
+  if(!marketAlready)playSceneTransition('scroll');
   var st=modalRoot.querySelectorAll('[data-mtab]');
   for(var k=0;k<st.length;k++){(function(el){el.onclick=function(){openMarket(el.getAttribute('data-mtab'));};})(st[k]);}
   var cards=modalRoot.querySelectorAll('.shop-card'),inspect=document.getElementById('shopInspect');
   for(var c=0;c<cards.length;c++){(function(el){
     var show=function(){if(inspect)inspect.textContent=el.getAttribute('data-tip')||'';};
     el.onmouseenter=show;el.onfocus=show;
-    el.onmouseleave=function(){if(inspect)inspect.textContent='';};
+    el.onmouseleave=function(){};
     el.onblur=el.onmouseleave;
   })(cards[c]);}
   var bp=document.getElementById('buyPage');
@@ -9569,8 +9777,8 @@ function dungeonRest(){
 }
 function leaveDungeon(){
   state.dungeon=null;
-  if(state.town){state.screen='town';render();toast('你从秘境退回城中');return;}
-  state.screen='map';render();toast('你撤离了秘境');
+  if(state.town){state.screen='town';render();playSceneTransition('door');toast('你从秘境退回城中');return;}
+  state.screen='map';render();playSceneTransition('scroll');toast('你撤离了秘境');
 }
 
 /* ================= 遭遇 ================= */
@@ -9916,7 +10124,7 @@ function updateBattleUI(){
       var sk=SKILL_DB[sid];
       var lv=P.skills[sid]||1;
       var realCost=Math.max(1,Math.round(sk.mp*(1-(getStats().skillMpReduce||0))));
-      var mul=sk.mult?+(sk.mult*skillLvMul(lv)).toFixed(2):1;
+      var mul=sk.mult?+(sk.mult*skillLvMul(lv)*skillRealmPower(sid)).toFixed(2):1;
       var canUse=P.mp>=realCost&&!dis;
       html+='<button class="act-btn skill" data-skill="'+sid+'" '+(canUse?'':'disabled')+'>'+
         sk.icon+' '+sk.name+' <small>'+skillStage(lv)+'</small><span class="sub">'+(sk.target==='all'?'全体':'单体')+' · 内力 '+realCost+(sk.hits?' · '+sk.hits+'段':'')+' · 倍率 '+mul+'</span>'+
@@ -10267,7 +10475,7 @@ function executeSkill(sid){
   P.mp-=cost;
   try{
     var lv=P.skills[sid]||1;
-    var mul=(sk.mult||1)*skillLvMul(lv);
+    var mul=(sk.mult||1)*skillLvMul(lv)*skillRealmPower(sid);
     var targets=[];
     if(sk.target==='all'){
       for(var i=0;i<b.enemies.length;i++)if(b.enemies[i].alive)targets.push(b.enemies[i]);
@@ -10497,9 +10705,9 @@ function winBattle(b){
         var eq=pick(pool);
         if(P.bagEquip.indexOf(eq.id)<0){P.bagEquip.push(eq.id);equips.push(eq);}
         else goldSum+=60;
-        // Boss 掉秘籍
+        // Boss 掉秘籍：高阶武学不再轻易整本流出
         var un=unlearnedSkills();
-        if(un.length&&Math.random()<0.75){
+        if(un.length&&Math.random()<0.15){
           var skId=pick(un);
           if(learnSkill(skId))skillsLearned.push(SKILL_DB[skId].name);
         }
@@ -10511,7 +10719,7 @@ function winBattle(b){
           if(P.bagEquip.indexOf(eq2.id)<0){P.bagEquip.push(eq2.id);equips.push(eq2);}
         }
         var un2=unlearnedSkills('common');
-        if(un2.length&&Math.random()<0.35){
+        if(un2.length&&Math.random()<0.1){
           var skId2=pick(un2);
           if(learnSkill(skId2))skillsLearned.push(SKILL_DB[skId2].name);
         }
@@ -10523,7 +10731,7 @@ function winBattle(b){
           if(P.bagEquip.indexOf(eq3.id)<0){P.bagEquip.push(eq3.id);equips.push(eq3);}
         }
         var un3=unlearnedSkills('common');
-        if(un3.length&&Math.random()<0.08){
+        if(un3.length&&Math.random()<0.04){
           var skId3=pick(un3);
           if(learnSkill(skId3))skillsLearned.push(SKILL_DB[skId3].name);
         }
@@ -10551,9 +10759,21 @@ function winBattle(b){
     P.gold+=goldSum;P.pages+=pagesSum;P.insight+=insightSum;
     var fragDrops=[];
     if(b.isBoss||b.isElite){
-      var fpool=SKILL_KEYS.filter(function(id){return !P.skills[id]||(P.skills[id]||0)<5;});
+      var foeRealm=0;
+      for(var fri=0;fri<b.enemies.length;fri++)foeRealm=Math.max(foeRealm,b.enemies[fri].realm||0);
+      var maxGrade=b.isBoss?Math.min(5,1+Math.floor(foeRealm/2)):Math.min(3,1+Math.floor(foeRealm/2));
+      var fpool=SKILL_KEYS.filter(function(id){
+        if(skillGrade(id)>maxGrade)return false;
+        return !P.skills[id]||(P.skills[id]||0)<5;
+      });
       if(fpool.length){
-        var fsid=pick(fpool),fn=b.isBoss?2:1;
+        var fsid=null;
+        if(b.isBoss&&maxGrade>=3&&Math.random()<0.18){
+          var hiPool=fpool.filter(function(id){return skillGrade(id)>=maxGrade-1;});
+          if(hiPool.length)fsid=pick(hiPool);
+        }
+        if(!fsid)fsid=pick(fpool);
+        var fn=b.isBoss?(Math.random()<0.35?2:1):1;
         P.fragments=P.fragments||{};
         P.fragments[fsid]=(P.fragments[fsid]||0)+fn;
         fragDrops.push(SKILL_DB[fsid].name+'残页 ×'+fn);
@@ -10561,7 +10781,7 @@ function winBattle(b){
     }
     var immortalFoe=false;
     for(var ifi=0;ifi<b.enemies.length;ifi++)if((b.enemies[ifi].realm||0)>=6)immortalFoe=true;
-    if(b.isBoss&&(state.layer==='immortal'||immortalFoe)){
+    if(b.isBoss&&(state.layer==='immortal'||immortalFoe)&&Math.random()<0.5){
       P.immortalPages=(P.immortalPages||0)+1;
       fragDrops.push('仙法残页 ×1');
     }
@@ -10673,10 +10893,10 @@ function renderResult(){
   var officeTxt='文 '+RANK_NAMES[P.rank||0]+' · 武 '+MIL_RANK_NAMES[P.militaryRank||0];
   var lifeMeta='';
   if(!iron){
-    var lifeScore=Math.round((P.fame||0)*0.8)+(P.rank||0)*18+(P.militaryRank||0)*18+(P.sectMaster?25:0)+((P.civilMerit||0)+(P.militaryMerit||0))*3+cleared*5+artCount()*4+companions*4;
+    var lifeScore=Math.round((P.fame||0)*0.8)+(P.rank||0)*18+(P.militaryRank||0)*18+(P.sectMaster?25:0)+((P.civilMerit||0)+(P.militaryMerit||0))*3+cleared*5+artCount()*4+companions*4+ambitionTales()*10;
     var grade=lifeScore>=220?'S':lifeScore>=160?'A':lifeScore>=100?'B':'C';
     var lifeTitle=P.ambition==='xia'?((P.fame||0)>=30?'江湖名侠':'江湖游侠'):P.ambition==='miao'?(((P.rank||0)+(P.militaryRank||0))>0?'庙堂名臣':'庙堂志士'):P.ambition==='zong'?(P.sectMaster?'武林宗师':(P.sect?'门派耆宿':'江湖过客')):P.ambition==='xiao'?'逍遥客':'江湖过客';
-    lifeMeta='<div class="samsara-life">志向 '+amb+' · '+sectTxt+'<br>'+officeTxt+' · 政绩 '+(P.civilMerit||0)+' · 军功 '+(P.militaryMerit||0)+'</div>'+
+    lifeMeta='<div class="samsara-life">志向 '+amb+' · 志向篇章 '+ambitionTales()+'/3'+(P.ambitionMark?' · '+P.ambitionMark:'')+'<br>'+sectTxt+'<br>'+officeTxt+' · 政绩 '+(P.civilMerit||0)+' · 军功 '+(P.militaryMerit||0)+'</div>'+
       '<div class="samsara-marks">此生评 <b>'+grade+'</b> · '+lifeTitle+' · 人生分 '+lifeScore+'</div>';
   }
   stageEl.innerHTML=
@@ -10758,6 +10978,7 @@ function uiPager(kind,page,total,per){
 }
 
 function openCharPanel(tab){
+  var charAlready=!!modalRoot.querySelector('.char-modal');
   if(tab)charTab=tab;
   var validTabs=['overview','gear','skills','arts','sect','office','people'];
   if(validTabs.indexOf(charTab)<0)charTab='overview';
@@ -10810,7 +11031,8 @@ function openCharPanel(tab){
     statSeal('寿',P.age+'/'+getLifespan(),'年岁渐长，寿元尽则此卷终；天人境后与修仙皆可增寿。')+
   '</div>';
   var chronicle='<div class="event-desc char-chronicle" data-hint="'+esc(storyObjective())+'" style="margin:2px 0 8px;color:#cfd5e4;font-size:12px">【江湖纪事】'+esc(storyObjective())+'</div>';
-  var overview=realmProgress()+chronicle+counters;
+  var ambitionLine='<div class="event-desc char-chronicle" data-hint="'+esc(ambitionObjective())+'" style="margin:2px 0 8px;color:#e2c99a;font-size:12px">【平生之志】'+esc(ambitionObjective())+'</div>';
+  var overview=realmProgress()+chronicle+ambitionLine+counters;
   if(nextMs.length){
     overview+='<div class="next-goal" data-hint="'+esc(nextMs.map(function(m2){return m2.title+'（'+m2.progress()+'）';}).join(' · '))+'">名望 · '+nextMs[0].title+'</div>';
   }else{
@@ -10876,9 +11098,9 @@ function openCharPanel(tab){
         var id=keys[ki],sk=SKILL_DB[id],lv=P.skills[id]||1;
         var isActive=sk.cat==='active',equipped=isActive&&activeSkills.indexOf(id)>=0;
         var upCost=lv<5?lv+1:0;
-        var skTip=sk.desc+' · '+(isActive?'主动武学，可携带至多四门。':'被动内功，习得即生效。');
+        var skTip=skillGradeName(id)+' · '+sk.desc+' · '+(isActive?'主动武学，可携带至多四门。':'被动内功，习得即生效。')+(skillReqMet(id)?'':' 需 '+skillReqName(id)+' 方展全功。');
         skills+='<div class="item-row skill-card">'+
-          '<span class="l">'+gameIcon('skill_'+id,sk.icon,skillColor(id),'sm')+'<span class="tip" data-tip="'+esc(skTip)+'" tabindex="0">'+sk.name+'</span> <small style="color:'+(isActive?'#8ef0d0':'#c8a8ff')+'">'+(isActive?'主动':'内功')+'</small> <small style="color:#95a0b5">'+skillStage(lv)+'</small></span>'+
+          '<span class="l">'+gameIcon('skill_'+id,sk.icon,skillColor(id),'sm')+'<span class="tip" data-tip="'+esc(skTip)+'" tabindex="0">'+sk.name+'</span> '+skillGradeTag(id)+' <small style="color:'+(isActive?'#8ef0d0':'#c8a8ff')+'">'+(isActive?'主动':'内功')+'</small> <small style="color:#95a0b5">'+skillStage(lv)+'</small></span>'+
           '<span>'+
             (isActive?'<button class="small-btn '+(equipped?'red':'green')+'" data-toggle-skill="'+id+'">'+(equipped?'卸下':'装备')+'</button>':'')+
             (lv<5?'<button class="small-btn gold" data-up-skill="'+id+'" '+(P.pages<upCost?'disabled':'')+'>精进('+upCost+'页)</button>':'<span style="color:#f0a84a;font-size:11px">已圆满</span>')+
@@ -10890,24 +11112,25 @@ function openCharPanel(tab){
     }
     skills+='<div class="panel-sub" style="margin-top:6px">已携带主动武学：'+(activeSkills.length?activeSkills.map(function(id){return SKILL_DB[id].name;}).join('、'):'无')+'（上限 4）</div>';
   }else if(sv==='collection'){
-    var all=SKILL_KEYS.slice().sort(function(a,b){var ar=SKILL_DB[a].rare?0:1,br=SKILL_DB[b].rare?0:1;return ar-br;});
+    var all=SKILL_KEYS.slice().sort(function(a,b){var ga=skillGrade(a),gb=skillGrade(b);return ga===gb?SKILL_DB[a].name.localeCompare(SKILL_DB[b].name):ga-gb;});
     var per2=12,page2=clamp(charSkillPage||0,0,Math.max(0,Math.ceil(all.length/per2)-1));
     charSkillPage=page2;
     skills+='<div class="skill-collection">';
     for(var ci=page2*per2;ci<Math.min(all.length,page2*per2+per2);ci++){
       var sid=all[ci],skc=SKILL_DB[sid],known=!!P.skills[sid],lv2=P.skills[sid]||0;
       var fc=fragmentCount(sid),cost=skillFragCost(sid);
-      var tipc=skc.name+' · '+skillShortCat(skc)+(skc.rare?' · 绝学':'')+'\n'+skc.desc+'\n残页：'+fc+' 页'+(known?' · 第'+lv2+'重':' · 未习')+(cost?' · 研习需 '+cost+' 页':'');
-      skills+='<div class="skill-collect'+(known?'':' locked')+'" data-hint="'+esc(tipc)+'">'+
+      var reqOk=skillReqMet(sid);
+      var tipc=skc.name+' · '+skillGradeName(sid)+' · '+skillShortCat(skc)+'\n'+skc.desc+'\n残页：'+fc+' 页'+(known?' · 第'+lv2+'重':' · 未习')+(cost?' · 研习需 '+cost+' 页':'')+(reqOk?'':'\n需 '+skillReqName(sid)+' 方能参悟');
+      skills+='<div class="skill-collect'+(known?'':' locked')+(reqOk?'':' gated')+'" data-hint="'+esc(tipc)+'">'+
         gameIcon('skill_'+sid,skc.icon,skillColor(sid),'sm')+
-        '<span class="sc-main"><b>'+skc.name+'</b><small>'+skillShortCat(skc)+(skc.rare?' · 绝学':'')+'</small><span class="sc-frag">残页 '+fc+(cost?'/'+cost:'')+'</span></span>'+
-        (known?'<small style="color:#8ef0d0">'+skillStage(lv2)+'</small>':'<small style="color:#8a9690">未得</small>')+
-        (cost&&fc>=cost?'<button class="small-btn gold" data-frag-learn="'+sid+'">研</button>':'')+
+        '<span class="sc-main"><b>'+skc.name+'</b><small>'+skillGradeTag(sid)+' '+skillShortCat(skc)+'</small><span class="sc-frag">残页 '+fc+(cost?'/'+cost:'')+'</span></span>'+
+        (known?'<small style="color:#8ef0d0">'+skillStage(lv2)+'</small>':(reqOk?'<small style="color:#8a9690">未得</small>':'<small style="color:#d89a72">需'+skillReqName(sid)+'</small>'))+
+        (cost&&fc>=cost&&reqOk?'<button class="small-btn gold" data-frag-learn="'+sid+'">研</button>':'')+
       '</div>';
     }
     skills+='</div>';
     skills+=uiPager('skills',page2,all.length,per2);
-    skills+='<div class="panel-sub" style="margin-top:6px">图鉴共 '+SKILL_KEYS.length+' 门 · 已集 '+Object.keys(P.skills).length+' 门</div>';
+    skills+='<div class="panel-sub" style="margin-top:6px">图鉴共 '+SKILL_KEYS.length+' 门 · 已集 '+Object.keys(P.skills).length+' 门 · 高品武学多藏于绝地机缘</div>';
   }else{
     var fragIds=Object.keys(P.fragments||{}).filter(function(id){return SKILL_DB[id]&&(P.fragments[id]||0)>0;});
     var per3=5,page3=clamp(charFragPage||0,0,Math.max(0,Math.ceil(fragIds.length/per3)-1));
@@ -10920,10 +11143,11 @@ function openCharPanel(tab){
       skills+='<div class="frag-list">';
       for(var fi=page3*per3;fi<Math.min(fragIds.length,page3*per3+per3);fi++){
         var fid=fragIds[fi],fsk=SKILL_DB[fid],fcost=skillFragCost(fid),fnum=P.fragments[fid];
+        var freqOk=skillReqMet(fid);
         skills+='<div class="frag-row">'+gameIcon('skill_'+fid,fsk.icon,skillColor(fid),'sm')+
-          '<span class="frag-main"><b>'+fsk.name+'</b><small>'+(P.skills[fid]?'已习 · '+skillStage(P.skills[fid]):'未习')+' · 研习需 '+(fcost||'—')+' 页</small></span>'+
+          '<span class="frag-main"><b>'+fsk.name+'</b> '+skillGradeTag(fid)+'<small>'+(P.skills[fid]?'已习 · '+skillStage(P.skills[fid]):(freqOk?'未习':'需 '+skillReqName(fid)))+' · 研习需 '+(fcost||'—')+' 页</small></span>'+
           '<span class="frag-num">'+fnum+' 页</span>'+
-          '<span class="frag-actions">'+(fcost&&fnum>=fcost?'<button class="small-btn gold" data-frag-learn="'+fid+'">研习</button>':'')+'</span></div>';
+          '<span class="frag-actions">'+(fcost&&fnum>=fcost&&(P.skills[fid]||freqOk)?'<button class="small-btn gold" data-frag-learn="'+fid+'">研习</button>':'')+'</span></div>';
       }
       skills+='</div>';
       skills+=uiPager('fragments',page3,fragIds.length,per3);
@@ -10931,7 +11155,8 @@ function openCharPanel(tab){
       skills+='<div class="item-row"><span class="r">尚无具体武学残页。击败精英与首领，有机会得其残页。</span></div>';
     }
     if(P.pages>0)skills+='<button class="option-btn green" id="btnComprehend">参悟未知残页<span class="sub">消耗未知残页与元气，可能习得新招、强化或走火入魔</span></button>';
-    if((P.immortalPages||0)>=10)skills+='<button class="option-btn gold" id="btnImmortalFrag">参悟仙法残页（10页）<span class="sub">自玄石经、太阴真解、纯阳神功中悟一门</span></button>';
+    if((P.immortalPages||0)>=IMMORTAL_FRAG_COST&&(P.realmId||0)>=7)skills+='<button class="option-btn gold" id="btnImmortalFrag">参悟仙法残页（'+IMMORTAL_FRAG_COST+'页）<span class="sub">自玄石经、太阴真解、纯阳神功中悟一门</span></button>';
+    else if((P.immortalPages||0)>=IMMORTAL_FRAG_COST)skills+='<div class="panel-sub" style="color:#d89a72">仙法残页已足 '+IMMORTAL_FRAG_COST+' 页，然须归元境以上方能承受仙法真意。</div>';
     skills+='<div class="panel-sub">未知残页可参悟；具体残页可研习对应武学；仙法残页只在云海深处与绝强敌手中得见。</div>';
   }
   skills+='</div>';
@@ -11025,6 +11250,7 @@ function openCharPanel(tab){
   people+='</div>';
   html+='<div class="char-panel'+(charTab==='people'?' active':'')+'" data-char-panel="people">'+people+'</div>';
   openModal(html,'modal-wide char-modal');
+  if(!charAlready)playSceneTransition('scroll');
   var m=modalRoot.querySelector('.modal');
   if(m)m.scrollTop=prevScroll;
 
@@ -11182,6 +11408,7 @@ function openCharPanel(tab){
 
 var bagTab='med',bagPage=0;
 function openBagPanel(tab){
+  var bagAlready=!!modalRoot.querySelector('.bag-modal');
   if(tab)bagTab=tab;
   var cats=[['med','药囊'],['equip','行头'],['frag','残页'],['clue','线索']];
   var cur=bagTab;var hasCat=false;for(var cc=0;cc<cats.length;cc++)if(cats[cc][0]===cur)hasCat=true;
@@ -11231,6 +11458,7 @@ function openBagPanel(tab){
     '<div class="modal-head"><div class="panel-title"><span class="pt-glyph">囊</span> 行囊</div><button class="close-btn" onclick="window.closeModal()">关闭</button></div>'+
     '<div class="event-desc">银两 <b>'+P.gold+'</b> · 分页存放，不使卷宗生尘。</div>'+tabs+
     '<div class="bag-grid">'+body+'</div>'+pager,'bag-modal');
+  if(!bagAlready)playSceneTransition('scroll');
   var bts=modalRoot.querySelectorAll('[data-bag-tab]');
   for(var bt=0;bt<bts.length;bt++){(function(el){el.onclick=function(){bagPage=0;openBagPanel(el.getAttribute('data-bag-tab'));};})(bts[bt]);}
   var bps=modalRoot.querySelectorAll('[data-bpage]');
