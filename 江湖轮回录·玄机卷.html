@@ -1743,6 +1743,20 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #ffd28a;outline-
 .office-actions .option-btn{margin:0;min-width:0}
 .office-note{margin-top:5px!important;color:#8fa39a}
 @media(max-width:740px){.office-actions{grid-template-columns:1fr}}
+.quest-list{display:grid;gap:6px}
+.quest-row{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(130px,auto) auto;gap:10px;align-items:center;padding:8px 10px;border:1px solid #c8a96e2e;border-radius:12px 3px 12px 3px;background:linear-gradient(110deg,#17302c,#0e211f)}
+.quest-row.ready{border-color:#d9b56d77;background:linear-gradient(110deg,#203d33,#122725)}
+.quest-row.claimed{opacity:.52}
+.quest-mark{width:30px;height:30px;display:flex;align-items:center;justify-content:center;border:1px solid #c8a96e66;border-radius:50% 45% 52% 48%;font:16px var(--font-kai);color:#f0d59a;background:#0d211f}
+.quest-main{min-width:0}
+.quest-main b{font:15px var(--font-kai);color:#f0e2bd;letter-spacing:.04em}
+.quest-main small{font-size:10px;color:#8fa39a;margin-left:4px}
+.quest-desc{display:block;font-size:11px;line-height:1.5;color:#aabbb0;margin-top:1px}
+.quest-prog{display:inline-block;margin-top:2px;font-size:11px;color:#d8b46a}
+.quest-reward{font-size:11px;line-height:1.5;color:#8fd0b0;text-align:right}
+.quest-lock,.quest-done{font-size:11px;color:#8a9690;white-space:nowrap}
+.quest-done{color:#8fd0b0}
+@media(max-width:740px){.quest-row{grid-template-columns:30px minmax(0,1fr) auto;gap:7px}.quest-reward{grid-column:2/-1;text-align:left}.quest-row .small-btn,.quest-lock,.quest-done{grid-row:1;grid-column:3}}
 .ui-pager{display:flex;justify-content:center;align-items:center;gap:5px;margin:8px 0 2px;flex-wrap:wrap}
 .ui-pager button{min-width:28px;height:28px;padding:0 7px;border:1px solid #c8a96e44;background:#102523;color:#b9c9b8;font:12px var(--font-kai);border-radius:50% 45% 52% 48%;cursor:pointer}
 .ui-pager button.on{color:#2c2819;background:linear-gradient(145deg,#efd398,#d3a955);border-color:#ffe1a3}
@@ -2160,7 +2174,28 @@ var SKILL_DB={
   bizhen:{id:'bizhen',name:'笔阵图',cat:'active',icon:'笔',mp:14,target:'single',mult:1.55,ignoreDef:0.35,poiseDmg:30,fx:'swords',desc:'笔走龙蛇，剑意成阵，透甲破防。',rare:true},
   pomo:{id:'pomo',name:'泼墨诀',cat:'passive',icon:'墨',stats:{spd:3},dodge:6,skillBoost:0.06,desc:'大墨泼山，身随笔走，虚实无定。',rare:true},
   zhuxue:{id:'zhuxue',name:'煮雪功',cat:'passive',icon:'雪',stats:{maxHp:35,maxMp:15},regenHpPct:0.025,regenMp:2,desc:'扫雪烹茶，水火相济，气血自和。',rare:true},
-  shijiu:{id:'shijiu',name:'诗酒剑',cat:'active',icon:'诗',mp:18,target:'single',mult:1.8,bonusCrit:16,poiseDmg:45,fx:'swords',desc:'诗成酒尽，一剑惊风；意气所至，天地皆宽。',rare:true}
+  shijiu:{id:'shijiu',name:'诗酒剑',cat:'active',icon:'诗',mp:18,target:'single',mult:1.8,bonusCrit:16,poiseDmg:45,fx:'swords',desc:'诗成酒尽，一剑惊风；意气所至，天地皆宽。',rare:true},
+  kaibei:{id:'kaibei',name:'开碑手',cat:'active',icon:'碑',mp:12,target:'single',mult:1.7,poiseDmg:52,fx:'palm',desc:'掌落如碑裂，专破硬功与重甲。',rare:true},
+  yunshou:{id:'yunshou',name:'云手',cat:'active',icon:'云',mp:9,target:'single',mult:1.15,restoreMp:9,poiseDmg:25,fx:'wind',desc:'掌走圆弧，化力归元，借势回气。',rare:true},
+  hanshui:{id:'hanshui',name:'寒水掌',cat:'active',icon:'水',mp:13,target:'single',mult:1.45,debuff:'defDown',debuffVal:0.25,debuffTurns:2,poiseDmg:30,fx:'ice',desc:'掌力阴寒，透骨侵肌，削敌护体。',rare:true},
+  piaoxue:{id:'piaoxue',name:'飘雪剑',cat:'active',icon:'雪',mp:16,target:'single',hits:3,mult:0.7,bonusCrit:15,poiseDmg:18,fx:'multi',desc:'剑光碎如飘雪，三剑连落，虚实相间。',rare:true},
+  liuyun:{id:'liuyun',name:'流云剑',cat:'active',icon:'流',mp:12,target:'single',hits:2,mult:0.82,poiseDmg:22,fx:'multi',desc:'剑随云走，去留无迹，两剑相续。',rare:true},
+  duanyue:{id:'duanyue',name:'断岳剑',cat:'active',icon:'岳',mp:20,target:'single',mult:2.2,poiseDmg:65,fx:'swords',desc:'一剑横断山岳，重势压顶，破尽架势。',rare:true},
+  zhaodan:{id:'zhaodan',name:'照胆剑法',cat:'active',icon:'胆',mp:18,target:'single',mult:1.85,ignoreDef:0.35,bonusCrit:12,poiseDmg:40,fx:'swords',desc:'剑光照胆，邪祟自退；破甲透体，正气凛然。',rare:true},
+  wuxiang:{id:'wuxiang',name:'无相剑',cat:'active',icon:'相',mp:24,target:'single',hits:2,mult:1.15,ignoreDef:0.4,bonusCrit:18,poiseDmg:35,fx:'multi',desc:'无招无相，剑意先行；两剑落下，敌已失先机。',rare:true},
+  duanlang:{id:'duanlang',name:'断浪刀',cat:'active',icon:'浪',mp:17,target:'single',mult:1.95,poiseDmg:55,fx:'sweep',desc:'刀势如潮，一斩断浪；力沉而不滞。',rare:true},
+  yanling:{id:'yanling',name:'雁翎刀',cat:'active',icon:'翎',mp:9,target:'single',hits:2,mult:0.66,poiseDmg:16,fx:'multi',desc:'刀轻如翎，双雁回翔，快而难防。',rare:true},
+  xueye:{id:'xueye',name:'雪夜刀',cat:'active',icon:'夜',mp:18,target:'single',mult:1.8,stunChance:0.35,poiseDmg:50,fx:'ice',desc:'雪夜刀寒，出手无声；中者半晌回不过神。',rare:true},
+  panlong:{id:'panlong',name:'盘龙棍',cat:'active',icon:'盘',mp:13,target:'single',mult:1.3,stunChance:0.5,poiseDmg:60,fx:'multi',desc:'棍走盘龙，缠、扫、挑、压，专破下盘。',rare:true},
+  fengmo:{id:'fengmo',name:'疯魔杖',cat:'active',icon:'魔',mp:19,target:'all',mult:0.92,poiseDmg:30,fx:'sweep',desc:'杖影疯魔，横扫四方；招招不讲章法。',rare:true},
+  tougu:{id:'tougu',name:'透骨钉',cat:'active',icon:'钉',mp:11,target:'single',mult:1.25,ignoreDef:0.3,poiseDmg:20,fx:'dagger',desc:'一枚透骨钉，专寻护体真气最薄处。',rare:true},
+  zhaixing:{id:'zhaixing',name:'摘星手',cat:'active',icon:'星',mp:20,target:'single',mult:1.7,bonusCrit:22,poiseDmg:45,fx:'punch',desc:'探手摘星，快在敌先；一击既中，气势尽夺。',rare:true},
+  xuangui:{id:'xuangui',name:'玄龟功',cat:'passive',icon:'龟',stats:{def:10,maxHp:50},dmgReduce:0.05,desc:'玄龟伏息，甲厚如山；以静制动，百击不摇。',rare:true},
+  bingxin:{id:'bingxin',name:'冰心诀',cat:'passive',icon:'冰',stats:{maxMp:30,spd:3},dodge:5,skillBoost:0.1,desc:'心如冰壶，万念不侵；真气清冽，招式更利。',rare:true},
+  jiuzhuan:{id:'jiuzhuan',name:'九转还元功',cat:'passive',icon:'转',stats:{atk:8,def:8,maxHp:80,maxMp:30},regenHpPct:0.02,regenMp:3,desc:'九转周天，还元固本；攻守兼备，生生不息。',rare:true},
+  wangqing:{id:'wangqing',name:'太上忘情篇',cat:'passive',icon:'忘',stats:{atk:12,crit:10,spd:4},dodge:8,skillBoost:0.15,desc:'太上忘情，非无情也；心无所滞，出手自快。',rare:true},
+  jinghong:{id:'jinghong',name:'惊鸿步',cat:'passive',icon:'鸿',stats:{spd:4},dodge:8,desc:'惊鸿一瞥，身已远去；进退之间，不落痕迹。',rare:true},
+  yanzi:{id:'yanzi',name:'燕子三抄水',cat:'passive',icon:'燕',stats:{spd:3},dodge:5,desc:'燕子掠水，三点即过；身法轻灵，避实就虚。',rare:true}
 };
 var SKILL_KEYS=Object.keys(SKILL_DB);
 var SKILL_GRADES=[
@@ -2177,6 +2212,8 @@ var SKILL_GRADE={
   dagou:3,liuyang:3,zhemei:3,taijiquan:3,tanzhi:3,luoying:3,kongming:3,huoyan:3,jinshe:3,lingbo:3,douzhuan:3,tingyu:3,lanke:3,bizhen:3,pomo:3,zhuxue:3,
   wanjian:4,xianglong:4,liumai:4,yiyang:4,bixie:4,xixing:4,hama:4,huagong:4,beiming:4,yunv:4,qiankun:4,shijiu:4,
   rulai:5,dugu:5,anran:5,yijin:5,kuihua:5,longxiang:5,shenzhao:5,
+  kaibei:3,yunshou:3,hanshui:3,piaoxue:4,liuyun:3,duanyue:4,zhaodan:4,wuxiang:5,duanlang:4,yanling:2,xueye:4,panlong:3,fengmo:4,tougu:3,zhaixing:4,
+  xuangui:3,bingxin:3,jiuzhuan:4,wangqing:5,jinghong:3,yanzi:2,
   taixuan:6,jiuyinzhen:6,jiuyangzhen:6
 };
 function skillGrade(id){return SKILL_GRADE[id]||1;}
@@ -2386,11 +2423,64 @@ var EQUIP_DB=[
   {id:'c_shenghuo',slot:'accessory',name:'赤霞令',rank:'绝',atk:5,crit:6,maxMp:20,dmgReduce:0.04,price:480,desc:'攻击 +5，暴击 +6，内力 +20，减伤 4%。赤霞令出，圣火为证。'},
   {id:'c_yuxiao',slot:'accessory',name:'玉箫',rank:'精',maxMp:30,crit:4,hit:3,price:260,desc:'内力 +30，暴击 +4，命中 +3'},
   {id:'c_jinlun',slot:'accessory',name:'金环',rank:'绝',atk:6,maxHp:40,def:4,price:500,desc:'攻击 +6，气血 +40，防御 +4。金环入手，重逾千钧。'},
-  {id:'c_lingpai',slot:'accessory',name:'玄铁令',rank:'精',def:4,maxHp:30,dmgReduce:0.03,price:240,desc:'防御 +4，气血 +30，减伤 3%'}
+  {id:'c_lingpai',slot:'accessory',name:'玄铁令',rank:'精',def:4,maxHp:30,dmgReduce:0.03,price:240,desc:'防御 +4，气血 +30，减伤 3%'},
+  {id:'w_chengying',slot:'weapon',name:'承影剑',rank:'神',artifact:true,noDura:true,atk:30,spd:6,crit:10,hit:6,critDmg:25,price:0,desc:'攻击 +30，攻速 +6，暴击 +10，命中 +6，暴伤 +25%。剑过无影，唯见承影。'},
+  {id:'w_chunjun',slot:'weapon',name:'纯钧剑',rank:'神',artifact:true,noDura:true,atk:28,def:8,maxHp:40,crit:8,dmgReduce:0.04,price:0,desc:'攻击 +28，防御 +8，气血 +40，暴击 +8，减伤 4%。至精至纯，天下无匹。'},
+  {id:'w_zhanlu',slot:'weapon',name:'湛卢剑',rank:'神',artifact:true,noDura:true,atk:26,def:6,maxHp:60,crit:6,price:0,desc:'攻击 +26，防御 +6，气血 +60，暴击 +6。仁道之剑，锋芒不露。'},
+  {id:'w_taiya',slot:'weapon',name:'太阿剑',rank:'神',artifact:true,noDura:true,atk:34,crit:12,hit:8,spd:2,price:0,desc:'攻击 +34，暴击 +12，命中 +8，攻速 +2。威道之剑，堂堂正正。'},
+  {id:'w_yuchang',slot:'weapon',name:'鱼肠剑',rank:'神',artifact:true,noDura:true,atk:24,crit:15,critDmg:30,spd:4,price:0,desc:'攻击 +24，暴击 +15，暴伤 +30%，攻速 +4。勇绝之剑，藏于鱼腹。'},
+  {id:'w_juque',slot:'weapon',name:'巨阙剑',rank:'神',artifact:true,noDura:true,atk:38,def:10,maxHp:80,spd:-4,price:0,desc:'攻击 +38，防御 +10，气血 +80，攻速 -4。重剑无锋，大巧不工。'}
 ];
 var EQUIP_BY_ID={};
 for(var ei=0;ei<EQUIP_DB.length;ei++)EQUIP_BY_ID[EQUIP_DB[ei].id]=EQUIP_DB[ei];
-var RANK_COLOR={凡:'#9aa3b8',良:'#6ee7a0',精:'#6eb4f0',绝:'#f0a84a'};
+var RANK_COLOR={凡:'#9aa3b8',良:'#6ee7a0',精:'#6eb4f0',绝:'#f0a84a',神:'#ff9ad5'};
+var WEAPON_DURA={凡:70,良:100,精:140,绝:180};
+function isArtifact(id){var it=EQUIP_BY_ID[id];return !!(it&&it.artifact);}
+function weaponMaxDura(id){var it=EQUIP_BY_ID[id];if(!it||it.slot!=='weapon'||it.artifact||it.noDura)return 0;return it.dura||WEAPON_DURA[it.rank]||70;}
+function weaponDuraNow(id){if(!P)return 0;if(id&&P.weapon===id)return P.weaponDura||0;return 0;}
+function gearId(entry){return entry&&typeof entry==='object'?entry.id:entry;}
+function gearDura(entry){if(entry&&typeof entry==='object')return entry.dura||0;return weaponMaxDura(entry);}
+function addWeaponInstance(id,dura){
+  var it=EQUIP_BY_ID[id];if(!it||it.slot!=='weapon')return null;
+  P.armory=P.armory||[];P.gearUid=(P.gearUid||0)+1;
+  var inst={uid:P.gearUid,id:id,dura:it.noDura?0:(dura==null?weaponMaxDura(id):dura)};
+  P.armory.push(inst);return inst;
+}
+function awardGear(id){
+  var it=EQUIP_BY_ID[id];if(!it)return false;
+  if(it.slot==='weapon'){addWeaponInstance(id);return true;}
+  if(P.bagEquip.indexOf(id)>=0)return false;
+  P.bagEquip.push(id);return true;
+}
+function grantArtifact(id){
+  var it=EQUIP_BY_ID[id];if(!it||!it.artifact)return false;
+  P.artifacts=P.artifacts||[];
+  if(P.artifacts.indexOf(id)>=0)return false;
+  if(P.weapon===id)return false;
+  P.armory=P.armory||[];
+  for(var i=0;i<P.armory.length;i++)if(gearId(P.armory[i])===id)return false;
+  P.artifacts.push(id);
+  addWeaponInstance(id,0);
+  return true;
+}
+function normalizeEquipment(p){
+  if(!p)return;
+  p.armory=p.armory||[];p.artifacts=p.artifacts||[];p.gearUid=p.gearUid||0;
+  p.bagEquip=p.bagEquip||[];
+  var keep=[];
+  for(var i=0;i<p.bagEquip.length;i++){
+    var e=p.bagEquip[i],id=gearId(e),it=EQUIP_BY_ID[id];
+    if(it&&it.slot==='weapon'){
+      p.gearUid++;
+      p.armory.push(typeof e==='object'?{uid:p.gearUid,id:id,dura:e.dura||weaponMaxDura(id)}:{uid:p.gearUid,id:id,dura:weaponMaxDura(id)});
+    }else keep.push(e);
+  }
+  p.bagEquip=keep;
+  if(p.weapon&&EQUIP_BY_ID[p.weapon]&&EQUIP_BY_ID[p.weapon].slot==='weapon'){
+    if(p.weaponDura===undefined||p.weaponDura===null)p.weaponDura=weaponMaxDura(p.weapon);
+  }else{p.weapon=null;p.weaponDura=0;}
+  if(p.weapon&&isArtifact(p.weapon))p.weaponDura=0;
+}
 
 var NPCS_DEF={
   lu:{id:'lu',name:'陆未央',title:'营造师',avatar:'lu',home:'ferry',nodes:['n12'],hidden:false,
@@ -3902,7 +3992,7 @@ var EVENTS=[
       if(P.gold<50)return{text:'老汉见你犹豫，也不多劝。'};
       P.gold-=50;
       if(Math.random()<0.35){
-        if(P.bagEquip.indexOf('w_qingfeng')<0){P.bagEquip.push('w_qingfeng');return{text:'你擦去锈迹，剑身竟泛出青芒——是一柄青锋剑！已放入背包。'};}
+        if(awardGear('w_qingfeng'))return{text:'你擦去锈迹，剑身竟泛出青芒——是一柄青锋剑！已放入行囊。'};
         P.pages+=2;return{text:'又是一柄青锋剑，你收下它，顺手拆出 2 张残页。'};
       }
       if(Math.random()<0.5){var pg=rndInt(1,2);P.pages+=pg;return{text:'剑是假的，剑柄里却塞着 '+pg+' 张武学残页。'};}
@@ -4286,7 +4376,7 @@ var EVENTS=[
    options:[
     {label:"拔剑",fn:function(){
       if(getRealmObjNow().id>=2){
-        if(P.bagEquip.indexOf('w_jinshe')<0)P.bagEquip.push('w_jinshe');
+        awardGear('w_jinshe');
         if(!P.skills.jinshe)learnSkill('jinshe');
         P.insight+=2;checkBreakthrough();
         return{text:'剑一出石，蛇纹恍若活转。你得【游蛇剑】与【游蛇剑法】。'};
@@ -4315,7 +4405,7 @@ var EVENTS=[
    options:[
     {label:"与之比试，赢取斩蛟刀",fn:function(){
       return{text:'金鬃客长啸一声，斩蛟刀已出鞘。',battle:['xie_xun'],battleOpts:{canFlee:true,bg:'bandit',isBoss:true,afterWin:function(){
-        if(P.bagEquip.indexOf('w_tulong')<0&&P.weapon!=='w_tulong')P.bagEquip.push('w_tulong');
+        awardGear('w_tulong');
         P.insight+=3;P.fame+=5;checkBreakthrough();state.screen='map';render();toast('拓跋野大笑：「斩蛟刀，归君。」');
       }}};
     }},
@@ -4328,7 +4418,7 @@ var EVENTS=[
     {label:"随之",fn:function(){
       if(P.fame>=10||getRealmObjNow().id>=3){
         P.fame+=4;
-        if(P.bagEquip.indexOf('w_junzi')<0)P.bagEquip.push('w_junzi');
+        awardGear('w_junzi');
         P.insight+=2;checkBreakthrough();
         return{text:'赤缨会总舵主与你论天下大势一夜，临别赠青珩剑一柄。侠名 +4，心得 +2。'};
       }
@@ -4526,7 +4616,7 @@ var EVENTS=[
     {label:"举火入洞",fn:function(){
       var r=Math.random();
       if(r<0.4){var g=rndInt(100,200);P.gold+=g;P.pages+=3;return{text:'洞底有一只朽坏的木箱，你翻出 '+g+' 两银子和三张残页。'};}
-      if(r<0.65){var eq=pick(EQUIP_DB.filter(function(e){return e.rank!=='凡';}));if(P.bagEquip.indexOf(eq.id)<0)P.bagEquip.push(eq.id);return{text:'洞壁的暗格里放着一件旧兵器——【'+eq.name+'】。'};}
+      if(r<0.65){var eq=pick(EQUIP_DB.filter(function(e){return e.rank!=='凡'&&!e.artifact;}));if(awardGear(eq.id))return{text:'洞壁的暗格里放着一件旧兵器——【'+eq.name+'】。'};}
       return{text:'你刚走到洞底，一尊石像忽然睁开了眼睛。',battle:['stone_golem'],battleOpts:{canFlee:true,bg:'grave'}};
     }},
     {label:"洞口打坐",fn:function(){var st=getStats();var h=Math.floor(st.maxHp*0.25);P.hp=Math.min(st.maxHp,P.hp+h);P.insight+=1;checkBreakthrough();return{text:'你没有进去，只在洞口调息了一阵。气血 +'+h+'，心得 +1。'};}},
@@ -4761,20 +4851,20 @@ function arriveAtNode(n){
   var npc=getNpcsAtNode(n.id).filter(function(x){return !x.met&&!x.hidden;})[0];
   if(npc){npc.met=true;triggerNpcMeet(npc);return;}
   if(n.type==='wild'){
-    if(rollRareEvent(0.07)){render();openEvent(pickRareEvent(),'map');return;}
+    if(rollRareEvent(0.04)){render();openEvent(pickRareEvent(),'map');return;}
     var roll=Math.random();
     var w=getWeather();
     var eventBonus=w.eventBonus?w.eventBonus:0;
-    if(roll<0.28){
+    if(roll<0.12){
       render();
       var tier=n.tier?n.tier:0;
       openEncounter(encounterForNode(n),{canFlee:true});
       return;
     }
-    if(roll<0.5+eventBonus){
+    if(roll<0.2+eventBonus){
       render();openEvent(pickEventForNode(n),'map');return;
     }
-    if(roll<0.68){
+    if(roll<0.3){
       var g=rndInt(8,22);P.gold+=g;render();toast('路边拾得 '+g+' 两银子');return;
     }
   }
@@ -4786,13 +4876,14 @@ function newPlayer(){
     atk:12,def:6,maxHp:130,hp:130,mp:35,maxMp:35,spd:8,crit:6,
     hit:0,dodgeStat:0,critDmg:0,
     gold:60,bag:{potion:2,manaPotion:1,ration:2,bigPotion:0,antidote:0},
-    pages:1,immortalPages:0,fragments:{},clues:[],weapon:null,armor:null,accessory:null,bagEquip:[],
+    pages:1,immortalPages:0,fragments:{},clues:[],weapon:null,weaponDura:0,armor:null,accessory:null,bagEquip:[],armory:[],gearUid:0,artifacts:[],
     skills:{},activeSkills:[],arts:{qin:0,qi:0,shu:0,hua:0,cha:0,shi:0},talent:null,energyBonus:0,mode:'open',
     sect:null,sectFame:0,spirit:0,ambition:null,civilMerit:0,militaryMerit:0,dutyDay:0,sectMaster:false,
     totalKills:0,bossKills:0,fame:0,animAttack:0,
     learning:0,rank:0,salaryDay:0,lastExamDay:0,examStage:0,examFirsts:0,sixYuan:false,wenZhuangyuan:false,
     militaryStage:0,militaryRank:0,militaryFirsts:0,militarySalaryDay:0,militarySix:false,wuZhuangyuan:false,wenwu:false,
     sectHistory:[],
+    questClaimed:{},herbCount:0,studyCount:0,shopStock:{},
     age:18,ageDays:0,lifeBonus:0,cloudTrial:0,
     ironTrial:'jian',reincarnation:1,samsaraBoons:[],arenaDay:0,arenaWins:0,arenaTitle:'',wanderCount:0,examNext:{}
   };
@@ -5221,6 +5312,7 @@ function loadGame(slot){
     for(var k in baseP)if(raw.P[k]===undefined)raw.P[k]=baseP[k];
     if(!hadCloud&&oldCloudRank)raw.P.cloudTrial=oldCloudRank;
     P=raw.P;
+    normalizeEquipment(P);
     state=newState();
     var s=raw.st;
     state.day=s.day||1;state.energy=s.energy==null?12:s.energy;state.currentId=s.currentId||'n1';state.weather=s.weather||'sunny';
@@ -6101,6 +6193,82 @@ function maybeAmbitionStory(){
   if(!list||!list[stage-1])return false;
   openEvent(list[stage-1],'map');
   return true;
+}
+/* ================= 江湖任务 ================= */
+var QUEST_DB=[
+  {id:'q_wild',glyph:'侠',name:'初入江湖',giver:'阿翎',where:'落霞镇',desc:'空有剑意还不够，先去荒野见见真章。',need:3,unit:'击败敌人',now:function(){return P.totalKills||0;},rewardText:'银两 +60，残页 +2，修为 +30',claim:function(){P.gold+=60;P.pages+=2;gainExp(30);}},
+  {id:'q_herb',glyph:'药',name:'药圃旧约',giver:'药王谷旧人',where:'药王谷',desc:'谷中药圃荒了半片，替旧人采三回药，也算续一段香火。',need:3,unit:'采药',now:function(){return P.herbCount||0;},rewardText:'金创药 +2，心得 +2，银两 +40',claim:function(){P.bag.potion=(P.bag.potion||0)+2;P.insight+=2;P.gold+=40;}},
+  {id:'q_study',glyph:'书',name:'书院听讲',giver:'长安书院先生',where:'长安书院',desc:'不必急着拔剑。先在讲堂坐满三日，听听圣贤怎么说。',need:3,unit:'听讲',now:function(){return P.studyCount||0;},rewardText:'学识 +3，残页 +2，心得 +2',claim:function(){P.learning+=3;P.pages+=2;P.insight+=2;}},
+  {id:'q_clear1',glyph:'秘',name:'破雾探秘',giver:'镇衙榜文',where:'人间秘境',desc:'雾里总有些东西不该留着。探破一处秘境，回来领赏。',need:1,unit:'探破秘境',now:function(){return Object.keys(state.clearedDungeons||{}).length;},rewardText:'银两 +100，残页 +2，侠名 +3',claim:function(){P.gold+=100;P.pages+=2;P.fame+=3;}},
+  {id:'q_sect',glyph:'宗',name:'山门有信',giver:'五大门派',where:'各派山门',desc:'江湖路远，总得有个落脚的山门。拜入任一门派，便算有了师承。',need:1,unit:'拜入山门',now:function(){return P.sect?1:0;},rewardText:'残页 +3，心得 +2，侠名 +2',claim:function(){P.pages+=3;P.insight+=2;P.fame+=2;}},
+  {id:'q_fame',glyph:'名',name:'侠名初扬',giver:'茶楼说书人',where:'洛阳茶楼',desc:'说书人正缺一段新故事。侠名到十，自会有人替你传。',need:10,unit:'侠名',now:function(){return P.fame||0;},rewardText:'银两 +120，残页 +3',claim:function(){P.gold+=120;P.pages+=3;}},
+  {id:'q_office',glyph:'朝',name:'金榜题名',giver:'贡院',where:'长安 · 洛阳',desc:'文举或武举，中一科便算入了仕途；不中也不妨，来年再考。',need:1,unit:'中第',now:function(){return (P.rank||0)+(P.militaryRank||0);},rewardText:'银两 +150，学识 +2',claim:function(){P.gold+=150;P.learning+=2;}},
+  {id:'q_clear3',glyph:'邪',name:'三处邪祟',giver:'镇衙榜文',where:'人间秘境',desc:'血雾不止一处。探破三处据点，才摸得到背后的手。',need:3,unit:'探破秘境',now:function(){return Object.keys(state.clearedDungeons||{}).length;},rewardText:'银两 +200，残页 +4，心得 +3',claim:function(){P.gold+=200;P.pages+=4;P.insight+=3;}},
+  {id:'q_travel',glyph:'游',name:'行万里路',giver:'驿路老卒',where:'天下',desc:'不急着做大事。先走十二处地方，看看这座江湖到底有多大。',need:12,unit:'到访地点',now:function(){return Object.keys(state.visited||{}).length;},rewardText:'银两 +150，残页 +2，心得 +2',claim:function(){P.gold+=150;P.pages+=2;P.insight+=2;}},
+  {id:'q_arena',glyph:'擂',name:'擂台扬名',giver:'演武场',where:'长安 · 洛阳',desc:'三十日一开的武林大会，胜一场便足以让江湖记住你的名字。',need:1,unit:'擂台胜场',now:function(){return P.arenaWins||0;},rewardText:'银两 +180，残页 +2，侠名 +4',claim:function(){P.gold+=180;P.pages+=2;P.fame+=4;}},
+  {id:'q_realm4',glyph:'境',name:'宗师之路',giver:'江湖',where:'天下',desc:'境界到了宗师，才有资格谈“开宗立派”四个字。',need:4,unit:'境界',now:function(){return P.realmId||0;},rewardText:'银两 +220，残页 +4',claim:function(){P.gold+=220;P.pages+=4;}},
+  {id:'q_artifact',glyph:'神',name:'神兵有灵',giver:'无名铸剑人',where:'鬼市 · 旧匣',desc:'旧匣里封着一柄未认主的神兵。宗师之境、四处秘境、二十侠名，缺一不可。',need:3,unit:'机缘',now:function(){var n=0;if((P.realmId||0)>=5)n++;if(Object.keys(state.clearedDungeons||{}).length>=4)n++;if((P.fame||0)>=20)n++;return n;},detail:function(){return '境界 '+(P.realmId||0)+'/5 · 秘境 '+Object.keys(state.clearedDungeons||{}).length+'/4 · 侠名 '+(P.fame||0)+'/20';},rewardText:'神兵【承影剑】· 永不磨损',claim:function(){if(!grantArtifact('w_chengying'))P.gold+=300;}},
+  {id:'q_cloud',glyph:'仙',name:'云海问心',giver:'问心台',where:'云海仙墟',desc:'人间武学到了尽头，才看得见云海。通过一次问心，方知此身能走多远。',need:1,unit:'问心',now:function(){return P.cloudTrial||0;},rewardText:'仙法残页 +2，银两 +300',claim:function(){P.immortalPages=(P.immortalPages||0)+2;P.gold+=300;}},
+  {id:'q_book',glyph:'文',name:'书生之路',giver:'长安书院',where:'长安书院',desc:'不闯秘境、不拜山门，也能在书里走出另一条江湖路。学识到二十，自有答案。',need:20,unit:'学识',now:function(){return P.learning||0;},rewardText:'残页 +5，心得 +5，侠名 +3',claim:function(){P.pages+=5;P.insight+=5;P.fame+=3;}},
+  {id:'q_boss',glyph:'斩',name:'斩首除魔',giver:'江湖同道',where:'秘境 · 绝地',desc:'三名首领伏诛，江湖才会认真听你说话。',need:3,unit:'击败首领',now:function(){return P.bossKills||0;},rewardText:'银两 +250，残页 +4',claim:function(){P.gold+=250;P.pages+=4;}}
+];
+var questPage=0;
+function questClaimed(id){return !!(P&&P.questClaimed&&P.questClaimed[id]);}
+function questReadyCount(){
+  if(!P)return 0;
+  var n=0;
+  for(var i=0;i<QUEST_DB.length;i++){var q=QUEST_DB[i];if(!questClaimed(q.id)&&q.now()>=q.need)n++;}
+  return n;
+}
+function claimQuest(id){
+  var q=null;for(var i=0;i<QUEST_DB.length;i++)if(QUEST_DB[i].id===id)q=QUEST_DB[i];
+  if(!q||!P||questClaimed(id))return;
+  var now=q.now();
+  if(now<q.need){toast('此事尚未办成');return;}
+  P.questClaimed=P.questClaimed||{};P.questClaimed[id]=true;
+  q.claim();
+  checkBreakthrough();renderTopbar();
+  toast('任务达成 · '+q.name);
+  openQuestLog(questPage);
+}
+function openQuestLog(page){
+  var questAlready=!!modalRoot.querySelector('.quest-modal');
+  questPage=page||0;
+  var list=QUEST_DB.slice().sort(function(a,b){
+    var ar=questClaimed(a.id)?2:(a.now()>=a.need?0:1);
+    var br=questClaimed(b.id)?2:(b.now()>=b.need?0:1);
+    return ar-br;
+  });
+  var per=5,pages=Math.max(1,Math.ceil(list.length/per));
+  if(questPage>=pages)questPage=0;
+  var readyN=0,claimedN=0;
+  for(var c=0;c<list.length;c++){if(questClaimed(list[c].id))claimedN++;else if(list[c].now()>=list[c].need)readyN++;}
+  var rows='';
+  for(var i=questPage*per;i<Math.min(list.length,questPage*per+per);i++){
+    var q=list[i],now=q.now(),claimed=questClaimed(q.id),ready=now>=q.need;
+    var prog=q.detail?q.detail():(now+' / '+q.need+' '+q.unit);
+    rows+='<div class="quest-row'+(claimed?' claimed':(ready?' ready':''))+'">'+
+      '<span class="quest-mark">'+q.glyph+'</span>'+
+      '<span class="quest-main"><b>'+q.name+'</b> <small>'+q.giver+' · '+q.where+'</small>'+
+        '<span class="quest-desc">'+q.desc+'</span><span class="quest-prog">'+prog+'</span></span>'+
+      '<span class="quest-reward">'+q.rewardText+'</span>'+
+      (claimed?'<span class="quest-done">已领</span>':(ready?'<button class="small-btn gold" data-quest-claim="'+q.id+'">领赏</button>':'<span class="quest-lock">未成</span>'))+
+    '</div>';
+  }
+  var pager='';
+  if(pages>1){
+    pager='<div class="ui-pager"><span>'+(questPage+1)+' / '+pages+'</span>';
+    for(var p=0;p<pages;p++)pager+='<button data-qpage="'+p+'" class="'+(p===questPage?'on':'')+'">'+(p+1)+'</button>';
+    pager+='</div>';
+  }
+  openModal('<div class="modal-head"><div class="panel-title"><span class="pt-glyph">令</span> 江湖任务</div><button class="close-btn" onclick="window.closeModal()">关闭</button></div>'+
+    '<div class="event-desc">任务皆可自选，不做也不阻游历；可领赏 '+readyN+' 项 · 已领 '+claimedN+' / '+list.length+'</div>'+
+    '<div class="quest-list">'+rows+'</div>'+pager,'scroll-sheet quest-modal');
+  if(!questAlready)playSceneTransition('scroll');
+  var qbs=modalRoot.querySelectorAll('[data-quest-claim]');
+  for(var qb=0;qb<qbs.length;qb++){(function(btn){btn.onclick=function(){claimQuest(btn.getAttribute('data-quest-claim'));};})(qbs[qb]);}
+  var qps=modalRoot.querySelectorAll('[data-qpage]');
+  for(var qp=0;qp<qps.length;qp++){(function(btn){btn.onclick=function(){openQuestLog(parseInt(btn.getAttribute('data-qpage'),10)||0);};})(qps[qp]);}
 }
 function maybeStoryEvent(){
   if(!P||state.screen!=='map')return;
@@ -7082,7 +7250,7 @@ function renderMap(){
   stageEl.innerHTML=
     '<div class="map-wrap" id="mapWrap">'+
       '<div class="map-title">'+titleName+' <span class="sep">·</span> 第 '+state.day+' 天 '+shichenName()+' <span class="sep">·</span> <span class="w-mark">'+weatherGlyph(w.id)+'</span></div>'+
-      '<div class="map-goal" data-hint="'+esc(goal)+'"><span class="mg-glyph">志</span></div>'+
+      '<div class="map-goal" id="mapGoalBtn" data-hint="'+esc(goal)+'"><span class="mg-glyph">志</span></div>'+
       layerSwitch+
       crumb+
       '<canvas class="map-canvas" id="mapCanvas"></canvas>'+
@@ -7270,6 +7438,7 @@ function renderFooter(){
     for(var i=0;i<npcsHere.length;i++){
       btns+='<button class="fbtn" data-npc="'+npcsHere[i].id+'" data-hint="拜访'+esc(npcsHere[i].name)+'，或可结伴同行">访'+esc(npcsHere[i].name)+'</button>';
     }
+    if(P.mode==='open')btns+='<button class="fbtn gold" id="btnQuest" data-hint="查看江湖任务与可领赏格；任务皆可自选">任务'+(questReadyCount()?'·'+questReadyCount():'')+'</button>';
     if(P.mode==='open')btns+='<button class="fbtn" id="btnWander" data-hint="不系一舟，信步而去，随遇而安">信步</button>';
     if(P.mode==='iron'&&state.ironRun&&!state.ironRun.done&&!state.ironRun.busy&&((state.ironRun.act||1)>=2||state.day>=6))btns+='<button class="fbtn gold" id="btnIronTower" data-hint="提前入劫塔，三层决生死；亦可等到劫满">劫塔</button>';
     btns+='<button class="fbtn green" id="btnRest" data-hint="歇息至次日，恢复元气">歇息</button>';
@@ -7281,6 +7450,8 @@ function renderFooter(){
       '<div class="footer-info" data-hint="'+esc(cur.desc+' · 相邻 '+neigh+(roamTxt?' · '+roamTxt:'')+(ironTxt?' · '+ironTxt:''))+'"><span class="loc-mark">'+nodeGlyph(cur)+'</span><b>'+cur.name+'</b>'+(ironTxt?'<span class="iron-omen">'+ironTxt+'</span>':'')+'</div>'+
       '<div class="footer-actions">'+btns+'</div>';
     var bind=function(id,fn){var e=document.getElementById(id);if(e)e.onclick=fn;};
+    var mgBtn=document.getElementById('mapGoalBtn');
+    if(mgBtn){mgBtn.onclick=function(){openQuestLog(0);};mgBtn.style.cursor='pointer';}
     bind('btnExplore',exploreCurrent);
     bind('btnLocal',function(){openLocalMap(cur);});
     bind('btnEnter',function(){enterDungeon(cur.dungeon);});
@@ -7292,6 +7463,7 @@ function renderFooter(){
     bind('btnSect',function(){openCharPanel('sect');});
     bind('btnSectImmortal',function(){openSectImmortal(SECT_NODE[cur.id]);});
     bind('btnWander',wanderOpenWorld);
+    bind('btnQuest',function(){openQuestLog(0);});
     bind('btnIronTower',function(){
       var ir=state.ironRun;if(!ir||ir.done||ir.busy)return;
       ir.busy=true;startIronTower(1);
@@ -7353,7 +7525,7 @@ function maybeFateEncounter(n){
   if(state.flags.fateDay===state.day)return false;
   var isHigh=state.layer==='immortal'||(n.reqRealm||0)>=3||!!n.dungeon;
   if(!isHigh)return false;
-  if(Math.random()>=0.07)return false;
+  if(Math.random()>=0.03)return false;
   var maxGrade=(P.realmId||0)>=7?5:((P.realmId||0)>=4?4:3);
   var pool=SKILL_KEYS.filter(function(id){
     var g=skillGrade(id);
@@ -7438,13 +7610,13 @@ function exploreCurrent(){
     state.flags.wineMet=true;var npc3=state.npcs.wine;npc3.met=true;npc3.hidden=false;
     render();triggerNpcMeet(npc3);return;
   }
-  if(rollRareEvent(0.09)){render();openEvent(pickRareEvent(),'map');return;}
+  if(rollRareEvent(0.05)){render();openEvent(pickRareEvent(),'map');return;}
   if(cur.type==='town'||cur.type==='inn'){
     var tRoll=Math.random();
-    if(tRoll<0.3){var tg=rndInt(6,16);P.gold+=tg;render();toast('在街巷间转了一圈，拾得 '+tg+' 两银子');return;}
-    if(tRoll<0.55){var te=rndInt(8,16);gainExp(te);render();toast('市井见闻让你有所收获，修为 +'+te);return;}
-    if(tRoll<0.7){P.insight+=1;checkBreakthrough();render();toast('听说书人讲古，若有所悟。心得 +1');return;}
-    if(tRoll<0.82){render();openEncounter(wildEncounterForTier(0),{canFlee:true});return;}
+    if(tRoll<0.18){var tg=rndInt(6,16);P.gold+=tg;render();toast('在街巷间转了一圈，拾得 '+tg+' 两银子');return;}
+    if(tRoll<0.3){var te=rndInt(8,16);gainExp(te);render();toast('市井见闻让你有所收获，修为 +'+te);return;}
+    if(tRoll<0.36){P.insight+=1;checkBreakthrough();render();toast('听说书人讲古，若有所悟。心得 +1');return;}
+    if(tRoll<0.41){render();openEncounter(wildEncounterForTier(0),{canFlee:true});return;}
     render();toast('镇上今日平静无事');return;
   }
   var w=getWeather();
@@ -7464,20 +7636,20 @@ function exploreCurrent(){
   }
   var roll=Math.random();
   var eventBonus=w.eventBonus?w.eventBonus:0;
-  if(roll<0.42){
+  if(roll<0.2){
     render();
     var tier=cur.tier?cur.tier:0;
     openEncounter(encounterForNode(cur),{canFlee:true});
     return;
   }
-  if(roll<0.72+eventBonus){
+  if(roll<0.32+eventBonus){
     render();openEvent(pickEventForNode(cur),'map');return;
   }
-  if(roll<0.88){
+  if(roll<0.44){
     var g=rndInt(10,24);P.gold+=g;render();toast('探索发现 '+g+' 两银子');return;
   }
   // 小概率顿悟心得
-  if(Math.random()<0.12){
+  if(Math.random()<0.05){
     P.insight+=1;checkBreakthrough();render();toast('静坐观景，若有所悟。心得 +1');return;
   }
   render();toast('四下无事，只有风声');
@@ -7506,6 +7678,7 @@ function checkHiddenByExplore(n){
 function collectHerb(){
   if(state.collectedHerbDay===state.day){toast('今日已采过药了');return;}
   state.collectedHerbDay=state.day;
+  P.herbCount=(P.herbCount||0)+1;
   P.bag.potion=(P.bag.potion||0)+1;
   if(Math.random()<0.4)P.bag.manaPotion=(P.bag.manaPotion||0)+1;
   render();toast('采得金创药 ×1');
@@ -8018,7 +8191,7 @@ function townEvent(kind,node){
   if(kind==='maple'){
     if(f.town_maple_done){openEvent({title:'枫林 · 旧坟',text:'林深处有一座无碑旧坟，坟前供着新摘的野果。',options:[{label:'鞠一躬，转身离去',fn:function(){return{text:'风过枫林，落叶覆住来路。'};}}]},'town');return;}
     openEvent({title:'枫林 · 剑匣',text:'落叶下露出半截剑匣，匣上刻着「枫」字。匣旁有血迹，早已发黑。你握剑四顾，林中似有呼吸声。',options:[
-      {label:'开匣取剑',fn:function(){f.town_maple_done=true;return{battle:[cloneEnemy('lost_swordsman',1)],battleOpts:{canFlee:true,bg:'wild',afterWin:function(){if(P.bagEquip.indexOf('w_steel')<0)P.bagEquip.push('w_steel');else P.gold+=40;P.pages+=2;state.screen='town';state.town={id:'n3',sub:null};render();toast('匣中无剑，只有几页残谱。');}}};}},
+      {label:'开匣取剑',fn:function(){f.town_maple_done=true;return{battle:[cloneEnemy('lost_swordsman',1)],battleOpts:{canFlee:true,bg:'wild',afterWin:function(){if(!awardGear('w_steel'))P.gold+=40;P.pages+=2;state.screen='town';state.town={id:'n3',sub:null};render();toast('匣中无剑，只有几页残谱。');}}};}},
       {label:'合上落叶，悄然退开',fn:function(){P.insight+=1;checkBreakthrough();return{text:'你退开数步，林中呼吸声也缓了。心得 +1。'};}}
     ]},'town');return;
   }
@@ -8077,7 +8250,7 @@ function townSpotAct(sp){
     case 'event':townEvent(sp.arg,node);break;
     case 'exam':openExam();break;
     case 'arena':openArena(node);break;
-    case 'study':if(P.gold<8){toast('银两不足');break;}P.gold-=8;P.learning+=2;P.insight+=1;checkBreakthrough();toast('听讲半日，学识 +2，心得 +1');render();break;
+    case 'study':if(P.gold<8){toast('银两不足');break;}P.gold-=8;P.learning+=2;P.studyCount=(P.studyCount||0)+1;P.insight+=1;checkBreakthrough();toast('听讲半日，学识 +2，心得 +1');render();break;
     case 'explore':townExplore();break;
     default:toast('此处尚无可为');
   }
@@ -8154,7 +8327,7 @@ function arenaAfterWin(round){
   var insight=4+(P.realmId||0);
   P.gold+=gold;P.pages+=pages;P.insight+=insight;P.fame+=10;
   var equip='';
-  if(P.bagEquip.indexOf('w_steel')<0){P.bagEquip.push('w_steel');equip='\n彩头：精钢剑一柄。';}
+  if(awardGear('w_steel')){equip='\n彩头：精钢剑一柄。';}
   else{P.gold+=60;equip='\n彩头折银：六十两。';}
   openEvent({
     title:'武林大会 · 夺魁',
@@ -8693,38 +8866,38 @@ var INTERIOR_DEFS={
   inn:{title:'客栈',sub:'一盏灯，半壶酒，江湖人歇脚处',theme:'inn',spots:[
     {id:'host',name:'掌柜',icon:'掌',x:34,y:52,act:'talk',line:'「客官打尖还是住店？灶上还温着姜汤。」'},
     {id:'counter',name:'柜台',icon:'柜',x:18,y:66,act:'inn',line:'柜台后挂着房牌，价钱写在木牌上。'},
-    {id:'stairs',name:'客房',icon:'梯',x:76,y:30,act:'inn',line:'楼梯通向楼上客房，窗纸透出灯火。'},
+    {id:'stairs',name:'客房',icon:'梯',x:76,y:30,act:'talk',line:'楼上客房还空着，窗纸透出灯火。若要歇息，去柜台登记。'},
     {id:'table',name:'堂中',icon:'桌',x:55,y:70,act:'talk',line:'堂中坐满行商镖客，说的都是远路消息。'},
     {id:'exit',name:'出门',icon:'门',x:50,y:90,act:'exit',line:'门外就是街市。'}
   ]},
   potion:{title:'药肆',sub:'草木有性，丸散有方',theme:'potion',spots:[
-    {id:'clerk',name:'药童',icon:'童',x:30,y:54,act:'shopPotion',line:'药童正用戥子称药，头也不抬。'},
+    {id:'clerk',name:'药童',icon:'童',x:30,y:54,act:'talk',line:'药童正用戥子称药，说柜上的成药都可自取。'},
     {id:'shelf',name:'药柜',icon:'柜',x:70,y:40,act:'shopPotion',line:'药柜高到梁上，每一格都写着一味药。'},
     {id:'herbs',name:'晾药',icon:'草',x:84,y:62,act:'talk',line:'檐下晾着新采的草药，风一吹满室清苦。'},
     {id:'exit',name:'出门',icon:'门',x:50,y:90,act:'exit',line:'门外就是街市。'}
   ]},
   equip:{title:'铁铺',sub:'炉火不熄，砧声不绝',theme:'forge',spots:[
     {id:'smith',name:'铁匠',icon:'匠',x:32,y:52,act:'shopEquip',line:'铁匠赤着上身，锤子落处火星四溅。'},
-    {id:'rack',name:'兵器架',icon:'兵',x:74,y:38,act:'shopEquip',line:'架上刀剑成排，刃口映着炉火。'},
+    {id:'rack',name:'兵器架',icon:'兵',x:74,y:38,act:'talk',line:'架上刀剑成排，刃口映着炉火；看中了便去问铁匠。'},
     {id:'forge',name:'炉火',icon:'炉',x:18,y:64,act:'talk',line:'炉膛里炭火正红，热浪扑面。'},
     {id:'exit',name:'出门',icon:'门',x:50,y:90,act:'exit',line:'门外就是街市。'}
   ]},
   culture:{title:'茶楼',sub:'一壶茶里，可听半部江湖',theme:'tea',spots:[
     {id:'teaman',name:'茶博士',icon:'茶',x:28,y:54,act:'culture',line:'茶博士长嘴壶一倾，茶水不溅分毫。'},
-    {id:'seat',name:'雅座',icon:'座',x:62,y:64,act:'culture',line:'临窗雅座空着，桌上摆着棋枰与旧书。'},
+    {id:'seat',name:'雅座',icon:'座',x:62,y:64,act:'talk',line:'临窗雅座空着，桌上摆着棋枰与旧书；点茶仍找茶博士。'},
     {id:'story',name:'说书',icon:'书',x:80,y:40,act:'rumor',line:'说书人醒木一拍，满堂俱静。'},
     {id:'exit',name:'出门',icon:'门',x:50,y:90,act:'exit',line:'门外就是街市。'}
   ]},
   bounty:{title:'衙署',sub:'明镜高悬，榜文森然',theme:'office',spots:[
     {id:'board',name:'榜文',icon:'榜',x:24,y:42,act:'bounty',line:'影壁前贴着今日榜文与海捕文书。'},
     {id:'clerk',name:'吏员',icon:'吏',x:48,y:56,act:'salary',line:'吏员翻着俸禄册，笔尖在纸上顿了顿。'},
-    {id:'exam',name:'贡院门',icon:'贡',x:74,y:40,act:'exam',line:'侧门通向贡院，隐约传来号舍开门的声响。'},
+    {id:'exam',name:'贡院门',icon:'贡',x:74,y:40,act:'talk',line:'侧门通向贡院，号舍开门的声响隐约传来。赴考须自城中贡院正门入。'},
     {id:'plaque',name:'明镜匾',icon:'匾',x:56,y:28,act:'talk',line:'匾上「明镜高悬」四字，漆色已旧。'},
     {id:'exit',name:'出门',icon:'门',x:50,y:92,act:'exit',line:'门外就是街市。'}
   ]},
   wine:{title:'酒肆',sub:'酒气冲天，消息最多',theme:'tea',spots:[
     {id:'keeper',name:'酒保',icon:'酒',x:30,y:54,act:'wineShop',line:'酒保擦着碗，眼皮也不抬。'},
-    {id:'jars',name:'酒坛',icon:'坛',x:52,y:68,act:'wineShop',line:'泥封上写着年份，有的是真的。'},
+    {id:'jars',name:'酒坛',icon:'坛',x:52,y:68,act:'talk',line:'泥封上写着年份，有的是真的；要买酒，去问酒保。'},
     {id:'story',name:'说书',icon:'书',x:78,y:42,act:'rumor',line:'醒木一拍，满堂俱静。'},
     {id:'exit',name:'出门',icon:'门',x:50,y:92,act:'exit',line:'门外就是街市。'}
   ]},
@@ -8735,12 +8908,12 @@ var INTERIOR_DEFS={
   ]},
   immortalPill:{title:'丹房',sub:'云海丹火，偶得一炉',theme:'immortal',spots:[
     {id:'furnace',name:'丹炉',icon:'炉',x:34,y:56,act:'lifePill',line:'炉中一粒丹丸缓缓转动。'},
-    {id:'shelf',name:'药架',icon:'架',x:72,y:46,act:'lifePill',line:'架上玉瓶成列，签上写着「延年」。'},
+    {id:'shelf',name:'药架',icon:'架',x:72,y:46,act:'talk',line:'架上玉瓶成列，签上写着「延年」；取丹须经丹炉。'},
     {id:'exit',name:'出门',icon:'门',x:50,y:92,act:'exit',line:'回到云海仙墟。'}
   ]},
   heal:{title:'清修之所',sub:'一炷香，半日闲',theme:'temple',spots:[
     {id:'incense',name:'香炉',icon:'香',x:36,y:58,act:'heal',line:'香炉里青烟一线，直直上升。'},
-    {id:'altar',name:'神龛',icon:'龛',x:64,y:44,act:'heal',line:'龛中神像低眉，似看非看。'},
+    {id:'altar',name:'神龛',icon:'龛',x:64,y:44,act:'talk',line:'龛中神像低眉，似看非看；上香静修仍在香炉前。'},
     {id:'mat',name:'蒲团',icon:'垫',x:50,y:72,act:'talk',line:'蒲团上余温尚在。'},
     {id:'exit',name:'出门',icon:'门',x:50,y:92,act:'exit',line:'门外就是街市。'}
   ]}
@@ -8900,6 +9073,52 @@ function openCultureMenu(node){
   $('#cul_shi').onclick=function(){train('shi',15,function(){P.insight+=1;P.fame+=1;});};
 }
 var shopTab='heal';
+var EQUIP_SHOP_REFRESH=3;
+function gearShopStock(node){
+  P.shopStock=P.shopStock||{};
+  var key=(node&&node.id||'x')+'_gear';
+  var st=P.shopStock[key];
+  if(st&&state.day-(st.day||0)<EQUIP_SHOP_REFRESH)return st;
+  var t=node&&node.town;
+  var high=(t||0)>=2;
+  var pool=EQUIP_DB.filter(function(e){
+    if(e.artifact||e.rank==='神')return false;
+    return high?(e.rank==='精'||e.rank==='绝'):(e.rank==='凡'||e.rank==='良');
+  });
+  var ids=[],used={};
+  var slots=['weapon','armor','accessory'];
+  for(var s=0;s<slots.length;s++){
+    var cand=pool.filter(function(e){return e.slot===slots[s];});
+    if(cand.length){shuffle(cand);ids.push(cand[0].id);used[cand[0].id]=true;}
+  }
+  var rest=pool.filter(function(e){return !used[e.id];});
+  shuffle(rest);
+  for(var r=0;r<rest.length&&ids.length<9;r++){ids.push(rest[r].id);used[rest[r].id]=true;}
+  st={day:state.day,ids:ids};
+  P.shopStock[key]=st;
+  return st;
+}
+function artifactFateStock(){
+  P.shopStock=P.shopStock||{};
+  var st=P.shopStock.artifact;
+  if(st&&state.day-(st.day||0)<7)return st;
+  P.artifacts=P.artifacts||[];
+  var pool=EQUIP_DB.filter(function(e){return e.artifact&&P.artifacts.indexOf(e.id)<0&&P.weapon!==e.id;});
+  var id=(pool.length&&Math.random()<0.35)?pick(pool).id:'';
+  st={day:state.day,id:id};
+  P.shopStock.artifact=st;
+  return st;
+}
+function marketGearStock(slot){
+  P.shopStock=P.shopStock||{};
+  var key='market_'+slot,st=P.shopStock[key];
+  if(st&&state.day-(st.day||0)<5)return st.ids.map(function(id){return EQUIP_BY_ID[id];}).filter(Boolean);
+  var pool=EQUIP_DB.filter(function(e){return e.slot===slot&&(e.rank==='精'||e.rank==='绝')&&!e.artifact;});
+  shuffle(pool);
+  var ids=pool.slice(0,5).map(function(e){return e.id;});
+  P.shopStock[key]={day:state.day,ids:ids};
+  return ids.map(function(id){return EQUIP_BY_ID[id];}).filter(Boolean);
+}
 function openShop(kind,node,tab,page){
   var cats,title;
   if(kind==='potion'){
@@ -8910,9 +9129,11 @@ function openShop(kind,node,tab,page){
       {id:'food',name:'干粮',keys:['ration']}
     ];
   }else{
-    var t=node.town;
-    title=t===2?'珍玩阁':'铸剑铺';
-    var pool=t===2?EQUIP_DB.filter(function(e){return e.rank==='精'||e.rank==='绝';}):EQUIP_DB.filter(function(e){return e.rank==='凡'||e.rank==='良';});
+  var t=node.town;
+  var high=(t||0)>=2;
+  title=(t===3?'云海剑阁':(high?'珍玩阁':'铸剑铺'));
+  var stock=gearShopStock(node);
+    var pool=stock.ids.map(function(id){return EQUIP_BY_ID[id];}).filter(Boolean);
     cats=[
       {id:'weapon',name:'兵刃',list:pool.filter(function(e){return e.slot==='weapon';})},
       {id:'armor',name:'护甲',list:pool.filter(function(e){return e.slot==='armor';})},
@@ -8939,10 +9160,12 @@ function openShop(kind,node,tab,page){
     var cat2=null;for(var c2=0;c2<cats.length;c2++)if(cats[c2].id===cur)cat2=cats[c2];
     for(var i=0;i<cat2.list.length;i++){
       var it2=cat2.list[i],pr2=shopPrice(it2.price);
-      var tip2=it2.name+' ['+it2.rank+'] · '+it2.desc+' · 价钱 '+pr2+' 两';
+      var wtxt=it2.slot==='weapon'?(' · 耐久 '+weaponMaxDura(it2.id)):'';
+      var tip2=it2.name+' ['+it2.rank+'] · '+it2.desc+wtxt+' · 价钱 '+pr2+' 两';
       var eCol=it2.slot==='weapon'?'#e0705a':it2.slot==='armor'?'#6f9bd8':'#b48ce0';
       var eGlyph=it2.slot==='weapon'?'刃':it2.slot==='armor'?'甲':'佩';
-      entries.push('<div class="shop-card tip" data-tip="'+esc(tip2)+'" tabindex="0">'+gameIcon('equip_'+it2.id,eGlyph,eCol,'sm')+'<span class="sc-body"><b style="color:'+RANK_COLOR[it2.rank]+'">'+it2.name+' <small>['+it2.rank+']</small></b><small>'+it2.desc+'</small></span><button class="small-btn gold" data-buy-equip="'+it2.id+'" data-price="'+pr2+'">'+pr2+' 两</button></div>');
+      var ownTxt=it2.slot==='weapon'?'耐 '+weaponMaxDura(it2.id):'';
+      entries.push('<div class="shop-card tip" data-tip="'+esc(tip2)+'" tabindex="0">'+gameIcon('equip_'+it2.id,eGlyph,eCol,'sm')+'<span class="sc-body"><b style="color:'+RANK_COLOR[it2.rank]+'">'+it2.name+' <small>['+it2.rank+']</small></b><small>'+it2.desc+(wtxt?' · 耐久 '+weaponMaxDura(it2.id):'')+'</small></span>'+(ownTxt?'<span class="sc-own">'+ownTxt+'</span>':'')+'<button class="small-btn gold" data-buy-equip="'+it2.id+'" data-price="'+pr2+'">'+pr2+' 两</button></div>');
     }
     if(!entries.length)entries.push('<div class="item-row"><span class="r">此柜暂无货</span></div>');
   }
@@ -8958,7 +9181,7 @@ function openShop(kind,node,tab,page){
   var shopAlready=!!modalRoot.querySelector('.shop-modal');
   openModal(
     '<div class="modal-head"><div class="panel-title"><span class="pt-glyph">'+(kind==='potion'?'药':'铸')+'</span> '+title+'</div><button class="close-btn" onclick="window.closeModal()">关闭</button></div>'+
-    '<div class="event-desc">银两 '+P.gold+(kind==='potion'?' · 疗伤药可在战斗中服用':'')+'</div>'+
+    '<div class="event-desc">银两 '+P.gold+(kind==='potion'?' · 疗伤药可在战斗中服用':(' · 下次换货：第 '+((P.shopStock&&P.shopStock[node.id+'_gear']?P.shopStock[node.id+'_gear'].day+EQUIP_SHOP_REFRESH:state.day+EQUIP_SHOP_REFRESH))+' 天 · 兵刃有耐久，可重复购买'))+'</div>'+
     '<div class="shop-tabs">'+tabs+'</div>'+
     '<div class="shop-inspect" id="shopInspect" data-ph="悬停货品，可见其详"></div>'+
     '<div class="shop-shelf">'+body+'</div>'+pager,'scroll-sheet shop-modal');
@@ -8985,6 +9208,11 @@ function openShop(kind,node,tab,page){
     var it=EQUIP_BY_ID[btn.getAttribute('data-buy-equip')];if(!it)return;
     var pr=parseInt(btn.getAttribute('data-price'),10);
     if(P.gold<pr){toast('银两不足');return;}
+    if(it.slot==='weapon'){
+      P.gold-=pr;addWeaponInstance(it.id);
+      renderTopbar();openShop(kind,node,cur,pg);toast('购得 '+it.name+'，耐久 '+weaponMaxDura(it.id));
+      return;
+    }
     if(P.bagEquip.indexOf(it.id)>=0){toast('背包中已有此物');return;}
     P.gold-=pr;P.bagEquip.push(it.id);
     renderTopbar();openShop(kind,node,cur,pg);toast('购得 '+it.name+'，已放入背包');
@@ -9046,23 +9274,31 @@ function openMarket(tab){
   for(var t=0;t<cats.length;t++)tabs+='<button class="shop-tab'+(cats[t].id===cur?' active':'')+'" data-mtab="'+cats[t].id+'">'+cats[t].name+'</button>';
   var body='';
   if(cur==='misc'){
+    var afs=artifactFateStock();
     body='<button class="option-btn" id="buyPage"><span class="opt-glyph">卷</span>未知残页 ×1（50 两）<span class="sub">可用于参悟</span></button>'+
       '<button class="option-btn" id="buyBigP"><span class="opt-glyph">丹</span>大还丹 ×1（50 两）</button>'+
       '<button class="option-btn" id="buyMystery"><span class="opt-glyph">秘</span>神秘残卷（80 两）<span class="sub">可能是秘籍，也可能是废纸</span></button>';
+    if(afs.id){
+      var aft=EQUIP_BY_ID[afs.id];
+      body+='<button class="option-btn gold" id="buyArtifact" data-artifact="'+afs.id+'"><span class="opt-glyph">神</span>无名旧匣 · '+aft.name+'<span class="sub">有缘者以 1280 两请走；一匣仅此一件，七日后再看机缘</span></button>';
+    }
   }else{
     var slot='weapon';
     for(var c0=0;c0<cats.length;c0++)if(cats[c0].id===cur)slot=cats[c0].slot;
-    var list=EQUIP_DB.filter(function(e){return (e.rank==='绝'||e.rank==='精')&&e.slot===slot;});
+    var list=marketGearStock(slot);
     if(!list.length)body='<div class="panel-sub">此柜暂无货。</div>';
     for(var j=0;j<list.length;j++){
       var it=list[j],cost=it.price+35;
-      var tip=it.name+'['+it.rank+'] · '+it.desc+' · 价钱 '+cost+' 两';
-      body+='<div class="shop-card tip" data-tip="'+esc(tip)+'" tabindex="0">'+gameIcon('equip_'+it.id,it.slot==='weapon'?'刃':it.slot==='armor'?'甲':'佩',it.slot==='weapon'?'#e0705a':it.slot==='armor'?'#6f9bd8':'#b48ce0','sm')+'<span class="sc-body"><b style="color:'+RANK_COLOR[it.rank]+'">'+it.name+' <small>['+it.rank+']</small></b><small>'+it.desc+'</small></span><button class="small-btn gold" data-buy="'+it.id+'">'+cost+' 两</button></div>';
+      var tip=it.name+'['+it.rank+'] · '+it.desc+(it.slot==='weapon'?' · 耐久 '+weaponMaxDura(it.id):'')+' · 价钱 '+cost+' 两';
+      var mOwn=it.slot==='weapon'?'耐 '+weaponMaxDura(it.id):'';
+      body+='<div class="shop-card tip" data-tip="'+esc(tip)+'" tabindex="0">'+gameIcon('equip_'+it.id,it.slot==='weapon'?'刃':it.slot==='armor'?'甲':'佩',it.slot==='weapon'?'#e0705a':it.slot==='armor'?'#6f9bd8':'#b48ce0','sm')+'<span class="sc-body"><b style="color:'+RANK_COLOR[it.rank]+'">'+it.name+' <small>['+it.rank+']</small></b><small>'+it.desc+(it.slot==='weapon'?' · 耐久 '+weaponMaxDura(it.id):'')+'</small></span>'+(mOwn?'<span class="sc-own">'+mOwn+'</span>':'')+'<button class="small-btn gold" data-buy="'+it.id+'">'+cost+' 两</button></div>';
     }
   }
   var marketAlready=!!modalRoot.querySelector('.shop-modal');
+  var mStock=P.shopStock&&P.shopStock['market_'+cur];
+  var mRefresh=mStock?(mStock.day+5):(state.day+5);
   openModal('<div class="modal-head"><div class="panel-title"><span class="pt-glyph">市</span> 鬼市</div><button class="close-btn" onclick="window.closeModal()">关闭</button></div>'+
-    '<div class="event-desc">银两：'+P.gold+' · 未知残页：'+P.pages+' · 此处真假难辨，价格不菲。</div>'+
+    '<div class="event-desc">银两：'+P.gold+' · 未知残页：'+P.pages+' · 下次换货：第 '+mRefresh+' 天 · 此处真假难辨，价格不菲。</div>'+
     '<div class="shop-tabs">'+tabs+'</div>'+
     '<div class="shop-inspect" id="shopInspect" data-ph="悬停货品，可见其详"></div>'+
     '<div class="shop-shelf">'+body+'</div>','scroll-sheet shop-modal');
@@ -9090,11 +9326,24 @@ function openMarket(tab){
     else{P.hp=Math.max(1,P.hp-12);toast('残卷浸毒，翻开后头晕目眩，气血 -12。');}
     openMarket('misc');renderTopbar();
   };
+  var ba=document.getElementById('buyArtifact');
+  if(ba)ba.onclick=function(){
+    var id=ba.getAttribute('data-artifact');
+    if(P.gold<1280){toast('银两不足，需 1280 两');return;}
+    if(!grantArtifact(id)){toast('此物已有主，或已在你行囊中');return;}
+    P.gold-=1280;
+    P.shopStock.artifact={day:state.day,id:''};
+    openMarket('misc');renderTopbar();toast('旧匣开启，神兵认主：'+EQUIP_BY_ID[id].name);
+  };
   var btns=modalRoot.querySelectorAll('[data-buy]');
   for(var m=0;m<btns.length;m++){(function(btn){btn.onclick=function(){
     var it=EQUIP_BY_ID[btn.getAttribute('data-buy')];if(!it)return;
     var cost=it.price+35;
     if(P.gold<cost){toast('银两不足');return;}
+    if(it.slot==='weapon'){
+      P.gold-=cost;addWeaponInstance(it.id);openMarket(cur);renderTopbar();toast('购得 '+it.name+'，耐久 '+weaponMaxDura(it.id));
+      return;
+    }
     if(P.bagEquip.indexOf(it.id)>=0){toast('已有此物');return;}
     P.gold-=cost;P.bagEquip.push(it.id);openMarket(cur);renderTopbar();toast('购得 '+it.name);
   };})(btns[m]);}
@@ -9263,10 +9512,10 @@ function localExplore(){
   state.energy--;state.nodeExploreCounts[node.id]=(state.nodeExploreCounts[node.id]||0)+1;
   checkHiddenByExplore(node);
   var roll=Math.random();
-  if(roll<0.3){render();openEncounter(encounterForNode(node),{canFlee:true,returnTo:'local'});return;}
-  if(roll<0.62){render();openEvent(pickEventForNode(node),'local');return;}
-  if(roll<0.8){var g=rndInt(6,18);P.gold+=g;render();toast('拾得 '+g+' 两碎银');return;}
-  if(Math.random()<0.4){P.insight++;checkBreakthrough();render();toast('静观片刻，心得 +1');return;}
+  if(roll<0.15){render();openEncounter(encounterForNode(node),{canFlee:true,returnTo:'local'});return;}
+  if(roll<0.27){render();openEvent(pickEventForNode(node),'local');return;}
+  if(roll<0.37){var g=rndInt(6,18);P.gold+=g;render();toast('拾得 '+g+' 两碎银');return;}
+  if(Math.random()<0.06){P.insight++;checkBreakthrough();render();toast('静观片刻，心得 +1');return;}
   render();toast('四野无声，只有风声');
 }
 function localInsight(){
@@ -9671,7 +9920,7 @@ function renderDungeon(){
     else if(r<0.74){P.bag.manaPotion=(P.bag.manaPotion||0)+1;msg='获得静心丹 ×1';}
     else if(r<0.86){var pg=rndInt(1,2);P.pages+=pg;msg='获得武学残页 ×'+pg;}
     else if(r<0.94){P.insight+=1;checkBreakthrough();msg='发现前人感悟，心得 +1';}
-    else{var eq=pick(EQUIP_DB.filter(function(e){return e.rank!=='凡';}));if(P.bagEquip.indexOf(eq.id)<0){P.bagEquip.push(eq.id);msg='发现装备【'+eq.name+'】';}else{P.gold+=30;msg='发现重复装备，折算 30 两';}}
+    else{var eq=pick(EQUIP_DB.filter(function(e){return e.rank!=='凡'&&!e.artifact;}));if(awardGear(eq.id)){msg='发现装备【'+eq.name+'】';}else{P.gold+=30;msg='发现重复装备，折算 30 两';}}
     cur.cleared=true;render();toast(msg);
   });
   bind('dRestRoom',function(){
@@ -10369,6 +10618,7 @@ function safeUnlock(b){
 }
 function nonLethalDefeat(b){
   state.battle=null;P.hp=Math.max(1,P.hp||1);
+  wearWeapon(1);
   if(b&&b.examLevel){
     state.exam={track:'mil',level:b.examLevel,qs:[],idx:0,correct:0,score:0,total:0,done:true,passed:false,answered:false,chosen:-1,battleLost:true};
     state.screen='exam';render();toast('校场落败，此科不取');
@@ -10455,6 +10705,7 @@ function executeAction(act){
         setTimeout(function(){
           if(state.battle!==b)return;
           state.battle=null;
+          wearWeapon(1);
           state.screen=(b.source==='dungeon')?'dungeon':'map';
           render();toast('成功撤离');
         },260);
@@ -10709,9 +10960,9 @@ function winBattle(b){
       if(e.isBoss){
         pagesSum+=rndInt(2,3);
         insightSum+=3;
-        var pool=EQUIP_DB.filter(function(it){return it.rank==='精'||it.rank==='绝';});
+        var pool=EQUIP_DB.filter(function(it){return (it.rank==='精'||it.rank==='绝')&&!it.artifact;});
         var eq=pick(pool);
-        if(P.bagEquip.indexOf(eq.id)<0){P.bagEquip.push(eq.id);equips.push(eq);}
+        if(awardGear(eq.id))equips.push(eq);
         else goldSum+=60;
         // Boss 掉秘籍：高阶武学不再轻易整本流出
         var un=unlearnedSkills();
@@ -10723,8 +10974,8 @@ function winBattle(b){
         if(Math.random()<0.55)pagesSum+=1;
         if(Math.random()<0.5)insightSum+=1;
         if(Math.random()<0.35){
-          var eq2=pick(EQUIP_DB.filter(function(it){return it.rank!=='凡';}));
-          if(P.bagEquip.indexOf(eq2.id)<0){P.bagEquip.push(eq2.id);equips.push(eq2);}
+          var eq2=pick(EQUIP_DB.filter(function(it){return it.rank!=='凡'&&!it.artifact;}));
+          if(awardGear(eq2.id))equips.push(eq2);
         }
         var un2=unlearnedSkills('common');
         if(un2.length&&Math.random()<0.1){
@@ -10736,7 +10987,7 @@ function winBattle(b){
         if(Math.random()<0.22)insightSum+=1;
         if(Math.random()<0.055){
           var eq3=pick(EQUIP_DB.filter(function(it){return it.rank==='凡'||it.rank==='良';}));
-          if(P.bagEquip.indexOf(eq3.id)<0){P.bagEquip.push(eq3.id);equips.push(eq3);}
+          if(awardGear(eq3.id))equips.push(eq3);
         }
         var un3=unlearnedSkills('common');
         if(un3.length&&Math.random()<0.04){
@@ -10795,6 +11046,7 @@ function winBattle(b){
     }
     var realmText=gainExp(expSum);
     checkBreakthrough();
+    var weaponMsg=wearWeapon(b.isBoss?2:1);
     // 榜文结算（只按目标 key 匹配；字段缺失也不抛错）
     var bountyDone=[];
     for(var bi=0;bi<state.bounties.length;bi++){
@@ -10816,7 +11068,7 @@ function winBattle(b){
     }
     var data={
       exp:expSum,gold:goldSum,pages:pagesSum,insight:insightSum,
-      items:items,equips:equips,skills:skillsLearned,fragments:fragDrops,realmText:realmText,bounties:bountyDone,
+      items:items,equips:equips,skills:skillsLearned,fragments:fragDrops,realmText:realmText,bounties:bountyDone,weaponMsg:weaponMsg,
       killNames:b.enemies.map(function(e){return e.name;})
     };
     state.rewardData=data;
@@ -10839,6 +11091,7 @@ function winBattle(b){
 }
 function defeat(){
   clearBattleClock();
+  wearWeapon(2);
   recordMeta(P&&P.mode==='iron'?'ironDeath':'openDeath');
   setTimeout(function(){
     state.battle=null;
@@ -10871,6 +11124,8 @@ function renderReward(){
         (d.bounties&&d.bounties.length?'\n榜文达成：'+d.bounties.join('；'):'')+
         (d.skills&&d.skills.length?'\n习得武学：'+d.skills.join('、'):'')+
         (d.fragments&&d.fragments.length?'<br>残页：'+d.fragments.join('、'):'')+
+        (P.weapon?'\n兵刃耐久 '+P.weaponDura+' / '+weaponMaxDura(P.weapon):'')+
+        (d.weaponMsg?'\n'+d.weaponMsg:'')+
         (d.items&&d.items.length?'\n杂物：'+d.items.join('、'):'')+
         (d.equips&&d.equips.length?'\n行头：'+d.equips.map(function(e){return e.name+'['+e.rank+']';}).join('、'):'')+
       '</div>'+
@@ -10901,10 +11156,10 @@ function renderResult(){
   var officeTxt='文 '+RANK_NAMES[P.rank||0]+' · 武 '+MIL_RANK_NAMES[P.militaryRank||0];
   var lifeMeta='';
   if(!iron){
-    var lifeScore=Math.round((P.fame||0)*0.8)+(P.rank||0)*18+(P.militaryRank||0)*18+(P.sectMaster?25:0)+((P.civilMerit||0)+(P.militaryMerit||0))*3+cleared*5+artCount()*4+companions*4+ambitionTales()*10;
+    var lifeScore=Math.round((P.fame||0)*0.8)+(P.rank||0)*18+(P.militaryRank||0)*18+(P.sectMaster?25:0)+((P.civilMerit||0)+(P.militaryMerit||0))*3+cleared*5+artCount()*4+companions*4+ambitionTales()*10+Object.keys(P.questClaimed||{}).length*5;
     var grade=lifeScore>=220?'S':lifeScore>=160?'A':lifeScore>=100?'B':'C';
     var lifeTitle=P.ambition==='xia'?((P.fame||0)>=30?'江湖名侠':'江湖游侠'):P.ambition==='miao'?(((P.rank||0)+(P.militaryRank||0))>0?'庙堂名臣':'庙堂志士'):P.ambition==='zong'?(P.sectMaster?'武林宗师':(P.sect?'门派耆宿':'江湖过客')):P.ambition==='xiao'?'逍遥客':'江湖过客';
-    lifeMeta='<div class="samsara-life">志向 '+amb+' · 志向篇章 '+ambitionTales()+'/3'+(P.ambitionMark?' · '+P.ambitionMark:'')+'<br>'+sectTxt+'<br>'+officeTxt+' · 政绩 '+(P.civilMerit||0)+' · 军功 '+(P.militaryMerit||0)+'</div>'+
+    lifeMeta='<div class="samsara-life">志向 '+amb+' · 志向篇章 '+ambitionTales()+'/3'+(P.ambitionMark?' · '+P.ambitionMark:'')+'<br>'+sectTxt+' · 江湖任务 '+Object.keys(P.questClaimed||{}).length+'/'+QUEST_DB.length+'<br>'+officeTxt+' · 政绩 '+(P.civilMerit||0)+' · 军功 '+(P.militaryMerit||0)+'</div>'+
       '<div class="samsara-marks">此生评 <b>'+grade+'</b> · '+lifeTitle+' · 人生分 '+lifeScore+'</div>';
   }
   stageEl.innerHTML=
@@ -10950,7 +11205,7 @@ function renderVictory(){
   var recruited=[];
   for(var k in state.npcs)if(state.npcs[k].recruited)recruited.push(state.npcs[k].name);
   var vSkill=Object.keys(P.skills).length;
-  var vEquip=P.bagEquip.length+(P.weapon?1:0)+(P.armor?1:0)+(P.accessory?1:0);
+  var vEquip=P.bagEquip.length+(P.armory?P.armory.length:0)+(P.weapon?1:0)+(P.armor?1:0)+(P.accessory?1:0);
   var vBond=recruited.length;
   var vClear=Object.keys(state.clearedDungeons).length;
   stageEl.innerHTML=
@@ -11011,7 +11266,7 @@ function openCharPanel(tab){
   html+='</div>';
 
   var bondCount=0;for(var nk in state.npcs)if(state.npcs[nk].recruited)bondCount++;
-  var equipCount=P.bagEquip.length+(P.weapon?1:0)+(P.armor?1:0)+(P.accessory?1:0);
+  var equipCount=P.bagEquip.length+(P.armory?P.armory.length:0)+(P.weapon?1:0)+(P.armor?1:0)+(P.accessory?1:0);
   var skillCount=Object.keys(P.skills).length;
   var artN=artCount();
   var clearCount=Object.keys(state.clearedDungeons).length;
@@ -11067,12 +11322,19 @@ function openCharPanel(tab){
     var slot=slots[i][0],slotName=slots[i][1],slotGlyph=slots[i][2];
     var it=P[slot]?EQUIP_BY_ID[P[slot]]:null;
     var eTip=it?it.desc:'尚未装备。可在行囊中佩用兵刃。';
+    var duraTxt='';
+    if(slot==='weapon'&&it){
+      if(it.noDura||it.artifact)duraTxt='神器 · 永不磨损';
+      else duraTxt='耐久 '+P.weaponDura+' / '+weaponMaxDura(it.id);
+      eTip+=' · '+duraTxt;
+    }
     gear+='<div class="equip-slot">'+
       gameIcon('slot_'+slot,slotGlyph,slots[i][3],'sm')+
       '<span class="equip-body">'+
-        '<span class="equip-label">'+slotName+'</span>'+
+        '<span class="equip-label">'+slotName+(duraTxt?' · '+duraTxt:'')+'</span>'+
         '<span class="equip-name tip" data-tip="'+esc(eTip)+'" tabindex="0" '+(it?'style="color:'+RANK_COLOR[it.rank]+'"':'')+'>'+(it?esc(it.name):'空')+'</span>'+
       '</span>'+
+      (slot==='weapon'&&it&&!it.noDura&&repairWeaponCost()>0?'<button class="small-btn gold" id="repairWeaponBtn">修 '+repairWeaponCost()+'两</button>':'')+
       (it?'<button class="small-btn red" data-unequip="'+slot+'">卸下</button>':'')+
     '</div>';
   }
@@ -11083,7 +11345,7 @@ function openCharPanel(tab){
     '<span class="bag-sum">'+gameIcon('bag_page','页','#c8a96e','sm')+' 未知残页 <b>'+P.pages+'</b></span>'+
     '<button class="small-btn gold" id="openBagBtn">整理行囊</button>'+
   '</div>';
-  gear+='<div class="panel-sub">备用行头 '+P.bagEquip.length+' 件 · 线索 '+P.clues.length+' 条 · 药品、装备与残页分页存放</div>';
+  gear+='<div class="panel-sub">备用行头 '+(P.bagEquip.length+(P.armory?P.armory.length:0))+' 件 · 线索 '+P.clues.length+' 条 · 药品、装备与残页分页存放</div>';
   gear+='</div>';
   html+='<div class="char-panel'+(charTab==='gear'?' active':'')+'" data-char-panel="gear">'+gear+'</div>';
 
@@ -11331,7 +11593,12 @@ function openCharPanel(tab){
       btn.onclick=function(){
         var slot=btn.getAttribute('data-unequip');
         var id=P[slot];if(!id)return;
-        P[slot]=null;P.bagEquip.push(id);
+        if(slot==='weapon'){
+          P.armory=P.armory||[];P.gearUid=(P.gearUid||0)+1;
+          P.armory.push({uid:P.gearUid,id:id,dura:P.weaponDura||0});
+          P.weaponDura=0;
+        }else P.bagEquip.push(id);
+        P[slot]=null;
         P.hp=Math.min(P.hp,getStats().maxHp);P.mp=Math.min(P.mp,getStats().maxMp);
         openCharPanel();renderTopbar();
       };
@@ -11428,6 +11695,7 @@ function openCharPanel(tab){
   var comp=$('#btnComprehend');
   if(comp)comp.onclick=openComprehend;
   var obb=$('#openBagBtn');if(obb)obb.onclick=function(){openBagPanel('med');};
+  var rwb=$('#repairWeaponBtn');if(rwb)rwb.onclick=repairWeapon;
   var cbb=$('#charBreakBtn');if(cbb)cbb.onclick=doBreakthrough;
   var oge=$('#officeGoExam');if(oge)oge.onclick=function(){closeModal();openExam('civil');};
   var ogm=$('#officeGoMilExam');if(ogm)ogm.onclick=function(){closeModal();openExam('mil');};
@@ -11455,14 +11723,26 @@ function openBagPanel(tab){
       all.push('<div class="bag-card">'+gameIcon('bag_'+m[0],m[1].charAt(0),m[2],'sm')+'<span class="bc-body"><b>'+m[1]+'</b><small>'+m[3]+' · 存 '+n+'</small></span>'+(m[0]==='ration'?'<button class="small-btn green" data-bag-use="ration" '+(n<=0||state.energy>=getMaxEnergy()?'disabled':'')+'>食</button>':'')+'</div>');
     }
   }else if(cur==='equip'){
-    if(!P.bagEquip.length)all.push('<div class="item-row"><span class="r">备用行头空空</span></div>');
+    normalizeEquipment(P);
+    var gearN=0;
+    for(var wa=0;wa<(P.armory||[]).length;wa++){
+      var wi=P.armory[wa],weq=EQUIP_BY_ID[gearId(wi)];if(!weq)continue;
+      gearN++;
+      var wd=weq.noDura||weq.artifact?'神器 · 永不磨损':'耐久 '+gearDura(wi)+' / '+weaponMaxDura(weq.id);
+      all.push('<div class="bag-card">'+gameIcon('equip_'+weq.id,weq.rank==='神'?'神':'刃',RANK_COLOR[weq.rank],'sm')+
+        '<span class="bc-body"><b style="color:'+RANK_COLOR[weq.rank]+'">'+weq.name+' ['+weq.rank+']</b><small>'+weq.desc+' · '+wd+'</small></span>'+
+        '<button class="small-btn green" data-bag-equip="'+weq.id+'">佩</button>'+
+        (weq.artifact?'':'<button class="small-btn red" data-armory-sell="'+wi.uid+'">售</button>')+'</div>');
+    }
     for(var e=0;e<P.bagEquip.length;e++){
-      var eq=EQUIP_BY_ID[P.bagEquip[e]];if(!eq)continue;
-      var ec=eq.slot==='weapon'?'#e0705a':eq.slot==='armor'?'#6f9bd8':'#b48ce0';
-      all.push('<div class="bag-card">'+gameIcon('equip_'+eq.id,eq.slot==='weapon'?'刃':eq.slot==='armor'?'甲':'佩',ec,'sm')+
+      var eq=EQUIP_BY_ID[P.bagEquip[e]];if(!eq||eq.slot==='weapon')continue;
+      gearN++;
+      var ec=eq.slot==='armor'?'#6f9bd8':'#b48ce0';
+      all.push('<div class="bag-card">'+gameIcon('equip_'+eq.id,eq.slot==='armor'?'甲':'佩',ec,'sm')+
         '<span class="bc-body"><b style="color:'+RANK_COLOR[eq.rank]+'">'+eq.name+' ['+eq.rank+']</b><small>'+eq.desc+'</small></span>'+
         '<button class="small-btn green" data-bag-equip="'+eq.id+'">佩</button><button class="small-btn red" data-bag-sell="'+eq.id+'">售</button></div>');
     }
+    if(!gearN)all.push('<div class="item-row"><span class="r">备用行头空空</span></div>');
   }else if(cur==='frag'){
     all.push('<div class="bag-card">'+gameIcon('frag_unknown','残','#c8a96e','sm')+'<span class="bc-body"><b>未知残页</b><small>可在武学页参悟，或用于精进武学</small></span><span class="frag-num">'+P.pages+' 页</span></div>');
     all.push('<div class="bag-card">'+gameIcon('frag_immortal','仙','#b48ce0','sm')+'<span class="bc-body"><b>仙法残页</b><small>云海绝强敌与仙缘之地所得</small></span><span class="frag-num">'+(P.immortalPages||0)+' 页</span></div>');
@@ -11511,6 +11791,17 @@ function openBagPanel(tab){
     var it=EQUIP_BY_ID[id];P.gold+=Math.floor(it.price/2);P.bagEquip.splice(idx,1);
     renderTopbar();openBagPanel('equip');toast('卖出 '+it.name);
   };})(bss[bs]);}
+  var ass=modalRoot.querySelectorAll('[data-armory-sell]');
+  for(var as=0;as<ass.length;as++){(function(el){el.onclick=function(){
+    var uid=parseInt(el.getAttribute('data-armory-sell'),10);
+    P.armory=P.armory||[];
+    for(var ax=0;ax<P.armory.length;ax++){
+      if(P.armory[ax].uid!==uid)continue;
+      var it=EQUIP_BY_ID[P.armory[ax].id];if(!it||it.artifact)return;
+      P.gold+=Math.floor(it.price/2);P.armory.splice(ax,1);
+      renderTopbar();openBagPanel('equip');toast('卖出 '+it.name);return;
+    }
+  };})(ass[as]);}
 }
 function getTalentName(id){
   for(var i=0;i<TALENTS.length;i++)if(TALENTS[i].id===id)return TALENTS[i].name;
@@ -11533,6 +11824,17 @@ function attrCard(label,key,val,effect){
 }
 function equipItem(id){
   var it=EQUIP_BY_ID[id];if(!it)return;
+  if(it.slot==='weapon'){
+    P.armory=P.armory||[];
+    var pickIdx=-1,best=-1;
+    for(var ai=0;ai<P.armory.length;ai++){if(gearId(P.armory[ai])!==id)continue;var d=gearDura(P.armory[ai]);if(d>best){best=d;pickIdx=ai;}}
+    if(pickIdx<0)return;
+    var inst=P.armory.splice(pickIdx,1)[0];
+    if(P.weapon){P.armory.push({uid:++P.gearUid,id:P.weapon,dura:P.weaponDura||0});}
+    P.weapon=id;P.weaponDura=gearDura(inst);
+    var s=getStats();P.hp=Math.min(P.hp,s.maxHp);P.mp=Math.min(P.mp,s.maxMp);
+    openCharPanel();renderTopbar();toast('装备 '+it.name);return;
+  }
   var idx=P.bagEquip.indexOf(id);if(idx<0)return;
   P.bagEquip.splice(idx,1);
   var old=P[it.slot];
@@ -11541,6 +11843,34 @@ function equipItem(id){
   var s=getStats();
   P.hp=Math.min(P.hp,s.maxHp);P.mp=Math.min(P.mp,s.maxMp);
   openCharPanel();renderTopbar();toast('装备 '+it.name);
+}
+function wearWeapon(n){
+  if(!P||!P.weapon)return '';
+  var it=EQUIP_BY_ID[P.weapon];
+  if(!it||it.noDura||it.artifact)return '';
+  var max=weaponMaxDura(P.weapon);if(!max)return '';
+  if(P.weaponDura==null||P.weaponDura<=0)P.weaponDura=max;
+  P.weaponDura=Math.max(0,P.weaponDura-(n||1));
+  if(P.weaponDura<=0){
+    var nm=it.name;P.weapon=null;P.weaponDura=0;
+    return nm+' 耐久耗尽，断于阵前。';
+  }
+  return '';
+}
+function repairWeaponCost(){
+  if(!P||!P.weapon)return 0;
+  var max=weaponMaxDura(P.weapon);if(!max)return 0;
+  var lost=max-(P.weaponDura==null?max:P.weaponDura);
+  return lost<=0?0:Math.max(8,Math.ceil(lost*0.55));
+}
+function repairWeapon(){
+  var cost=repairWeaponCost();
+  if(!P||!P.weapon){toast('没有可修的兵刃');return false;}
+  if(cost<=0){toast('兵刃完好，无需修补');return false;}
+  if(P.gold<cost){toast('银两不足，修兵需 '+cost+' 两');return false;}
+  P.gold-=cost;P.weaponDura=weaponMaxDura(P.weapon);
+  renderTopbar();openCharPanel('gear');toast('兵刃已修，耐久复满');
+  return true;
 }
 
 /* 武学参悟与融合 */
