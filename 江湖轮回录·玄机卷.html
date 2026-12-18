@@ -6097,7 +6097,7 @@ function maybeAmbitionStory(){
 function maybeStoryEvent(){
   if(!P||state.screen!=='map')return;
   if(P.mode==='iron')return;
-  if(state.isTrueEnd)return;
+  if(state.isTrueEnd){maybeAmbitionStory();return;}
   var n=Object.keys(state.clearedDungeons).length;
   if(n>=1&&!state.flags.story1Done){
     state.flags.story1Done=true;
