@@ -1602,19 +1602,34 @@ function rr(ctx,x,y,w,h,r){
 
 /* ================= 基础数据 ================= */
 var REALMS=[
-  {id:0,name:'凡骨境',needQi:0,roots:0,needInsight:0,energy:0,atk:0,def:0,hp:0,mp:0,color:'#9aa3b8'},
-  {id:1,name:'炼体境',needQi:420,roots:12,needInsight:3,energy:4,atk:2,def:2,hp:20,mp:10,color:'#6ee7d8'},
-  {id:2,name:'通脉境',needQi:1100,roots:15,needInsight:8,energy:6,atk:4,def:4,hp:45,mp:25,color:'#7dd3fc'},
-  {id:3,name:'凝罡境',needQi:2300,roots:18,needInsight:16,energy:8,atk:7,def:6,hp:80,mp:45,color:'#c084fc'},
-  {id:4,name:'宗师境',needQi:4100,roots:21,needInsight:28,energy:10,atk:11,def:9,hp:130,mp:70,color:'#f0d078'},
-  {id:5,name:'大宗师境',needQi:6600,roots:24,needInsight:44,energy:12,atk:16,def:13,hp:200,mp:100,color:'#fb923c'},
-  {id:6,name:'天人境',needQi:9800,roots:27,needInsight:70,energy:16,atk:24,def:18,hp:300,mp:150,color:'#f472b6'},
-  {id:7,name:'归元境',needQi:14200,roots:15,needInsight:90,energy:18,atk:30,def:22,hp:420,mp:190,color:'#c084fc'},
-  {id:8,name:'化神境',needQi:20500,roots:15,needInsight:130,energy:20,atk:38,def:28,hp:560,mp:240,color:'#a78bfa'},
-  {id:9,name:'渡劫境',needQi:29000,roots:18,needInsight:180,energy:24,atk:48,def:36,hp:760,mp:310,color:'#f0d078'}
+  {id:0,name:'凡骨境',life:0,needQi:0,roots:0,needInsight:0,energy:0,atk:0,def:0,hp:0,mp:0,color:'#9aa3b8'},
+  {id:1,name:'炼体境',life:0,needQi:420,roots:12,needInsight:3,energy:4,atk:2,def:2,hp:20,mp:10,color:'#6ee7d8'},
+  {id:2,name:'通脉境',life:0,needQi:1100,roots:15,needInsight:8,energy:6,atk:4,def:4,hp:45,mp:25,color:'#7dd3fc'},
+  {id:3,name:'凝罡境',life:0,needQi:2300,roots:18,needInsight:16,energy:8,atk:7,def:6,hp:80,mp:45,color:'#c084fc'},
+  {id:4,name:'宗师境',life:0,needQi:4100,roots:21,needInsight:28,energy:10,atk:11,def:9,hp:130,mp:70,color:'#f0d078'},
+  {id:5,name:'大宗师境',life:0,needQi:6600,roots:24,needInsight:44,energy:12,atk:16,def:13,hp:200,mp:100,color:'#fb923c'},
+  {id:6,name:'天人境',life:80,needQi:9800,roots:27,needInsight:70,energy:16,atk:24,def:18,hp:300,mp:150,color:'#f472b6'},
+  {id:7,name:'归元境',life:160,needQi:14200,roots:15,needInsight:90,energy:18,atk:30,def:22,hp:420,mp:190,color:'#c084fc'},
+  {id:8,name:'化神境',life:280,needQi:20500,roots:15,needInsight:130,energy:20,atk:38,def:28,hp:560,mp:240,color:'#a78bfa'},
+  {id:9,name:'渡劫境',life:450,needQi:29000,roots:18,needInsight:180,energy:24,atk:48,def:36,hp:760,mp:310,color:'#f0d078'}
 ];
 function getRealmObjNow(){return REALMS[P.realmId];}
 function nextRealmObj(){return REALMS[P.realmId+1]||null;}
+function getLifespan(){var r=REALMS[P.realmId]||REALMS[0];return 60+(r.life||0)+(P.lifeBonus||0)+(P.spirit||0);}
+function tickAge(){
+  if(!P||!state)return;
+  if(P.ageDay===undefined)P.ageDay=state.day;
+  if(state.day<=P.ageDay)return;
+  P.ageDays=(P.ageDays||0)+(state.day-P.ageDay);
+  P.ageDay=state.day;
+  P.age=18+Math.floor(P.ageDays/45);
+}
+function checkLifespan(){
+  if(!P||!state)return false;
+  if(P.age<getLifespan())return false;
+  state.deathStats={day:state.day,realmId:P.realmId,kills:P.totalKills,cleared:Object.keys(state.clearedDungeons||{}).length,npcs:0,mode:P.mode,reason:'寿尽'};
+  state.battle=null;state.event=null;state.screen='result';closeModal();render();return true;
+}
 function artStage(n){return ['未习','初窥','小成','化境'][n]||'未习';}
 function skillStage(n){return ['未习','一重','二重','三重','四重','五重'][n]||'圆满';}
 
@@ -1638,6 +1653,8 @@ function restoreCultivation(p,flags){
       if(old>marks[id])p.claimedRoots=3*(old-marks[id]);
     }
   }
+  if(p.examStage==null)p.examStage=p.rank>=4?6:p.rank===3?5:p.rank===2?4:p.rank===1?3:0;
+  if(p.rank>=4)p.immortalInvite=true;
   p.realmId=clamp(Math.floor(+p.realmId||0),0,REALMS.length-1);
   p.cultivation=Math.max(0,Math.floor(+p.cultivation||0));
   delete p.level;delete p.exp;delete p.expNext;
@@ -1976,13 +1993,14 @@ var NODE_DEFS=[
   {id:'n35',name:'墨崖',icon:'崖',gx:11,gy:5,reqAnySkill:['lingbo','beiming','anran'],reqHint:'需绝顶身法',type:'wild',tier:4,hidden:true,desc:'墨崖千仞，崖上棋阁，主人行踪莫测。',links:['n11','n23']},
   {id:'n36',name:'苍山',icon:'山',gx:6,gy:8,type:'valley',tier:3,hidden:true,desc:'苍山剑潭，月下剑影流动，有缘者得见。',links:['n12','n21','n28']},
   {id:'n37',name:'云海仙门',icon:'仙',gx:12,gy:1,type:'dungeon',dungeon:'immortal',hidden:true,desc:'云海之上，天门半掩；武破虚空者，可于此寻仙。',links:['n13','n23','n34']},
-  {id:'n38',name:'蓬莱坊',icon:'坊',gx:1,gy:3,type:'town',town:2,layer:'immortal',hidden:true,desc:'云海浮岛上的仙家坊市，丹炉与剑铺并立。',links:['n39','n40','n41']},
+  {id:'n38',name:'蓬莱坊',icon:'坊',gx:1,gy:3,type:'town',town:2,layer:'immortal',hidden:true,desc:'云海浮岛上的仙家坊市，丹炉与剑铺并立。',links:['n39','n40','n41','n45']},
   {id:'n39',name:'丹霞谷',icon:'霞',gx:2,gy:1,type:'valley',tier:4,layer:'immortal',hidden:true,desc:'丹霞映谷，灵草生于赤石之间，云气如炉烟。',links:['n38','n42','n43']},
   {id:'n40',name:'剑仙冢',icon:'冢',gx:1,gy:5,reqAnySkill:['dugu','taixuan'],reqHint:'需剑道绝学',type:'dungeon',dungeon:'immortal_sword',layer:'immortal',hidden:true,desc:'万剑插云，剑仙残意不散，冢中时有剑鸣。',links:['n38','n42']},
   {id:'n41',name:'雷泽',icon:'雷',gx:4,gy:3,type:'wild',tier:5,layer:'immortal',hidden:true,desc:'雷泽水黑如墨，云中电光游走，灵物出没无常。',links:['n38','n42','n43']},
   {id:'n42',name:'星陨台',icon:'星',gx:6,gy:2,reqAnySkill:['taixuan','jiuyinzhen'],reqHint:'需玄门心法',type:'dungeon',dungeon:'star_altar',layer:'immortal',hidden:true,desc:'陨星为台，台上刻着星图，夜半可闻天外之音。',links:['n39','n40','n41','n43']},
-  {id:'n43',name:'太虚渡',icon:'渡',gx:6,gy:5,reqRealm:8,reqHint:'需化神境',type:'wild',tier:5,layer:'immortal',hidden:true,desc:'无舟无桥，唯有一线云路横过太虚，渡口有去无回。',links:['n39','n41','n42','n44']},
-  {id:'n44',name:'太虚天门',icon:'门',gx:8,gy:1,reqAnySkill:['jiuyinzhen','taixuan'],reqHint:'需太阴或玄石真解',type:'dungeon',dungeon:'tianmen',layer:'immortal',hidden:true,desc:'天门高悬，门后是仙是劫，无人知晓。',links:['n43']}
+  {id:'n43',name:'太虚渡',icon:'渡',gx:6,gy:5,reqRealm:8,reqHint:'需化神境',type:'wild',tier:5,layer:'immortal',hidden:true,desc:'无舟无桥，唯有一线云路横过太虚，渡口有去无回。',links:['n39','n41','n42','n44','n45']},
+  {id:'n44',name:'太虚天门',icon:'门',gx:8,gy:1,reqAnySkill:['jiuyinzhen','taixuan'],reqHint:'需太阴或玄石真解',type:'dungeon',dungeon:'tianmen',layer:'immortal',hidden:true,desc:'天门高悬，门后是仙是劫，无人知晓。',links:['n43','n45']},
+  {id:'n45',name:'玄都仙京',icon:'都',gx:10,gy:3,type:'town',town:3,layer:'immortal',hidden:true,desc:'云海之上的仙朝都城，玉阶千级，仙官往来。',links:['n38','n43','n44']}
 ];
 
 /* 地图共用棋盘：列、行皆从 1 起；地点与州域均落在交叉点。 */
@@ -4244,6 +4262,7 @@ function startTravel(n,dist,slots){
   state.mapView='region';
   state.currentId=n.id;state.visited[n.id]=true;revealAround(n.id);
   passTime(slots);
+  if(checkLifespan())return;
   toast('行 '+dist+' 里，历 '+slots+' 个时辰，抵达 '+n.name);
   if(maybeTimeEvent(n))return;
   arriveAtNode(n);
@@ -4284,7 +4303,8 @@ function newPlayer(){
     skills:{},activeSkills:[],arts:{qin:0,qi:0,shu:0,hua:0,cha:0,shi:0},talent:null,energyBonus:0,mode:'open',
     sect:null,sectFame:0,spirit:0,
     totalKills:0,bossKills:0,fame:0,animAttack:0,
-    learning:0,rank:0,salaryDay:0,lastExamDay:0
+    learning:0,rank:0,salaryDay:0,lastExamDay:0,examStage:0,examFirsts:0,sixYuan:false,immortalInvite:false,
+    age:18,ageDays:0,lifeBonus:0,immortalRank:0,immortalSalaryDay:0
   };
 }
 function newNpcs(){
@@ -4459,6 +4479,7 @@ function loadGame(slot){
     state.collectedHerbDay=s.collectedHerbDay||0;
     state.shichen=s.shichen==null?3:s.shichen;
     state.layer=s.layer||'mortal';state.mapView=(state.layer==='immortal'?'region':(s.mapView||'region'));state.mortalId=s.mortalId||'n1';state.immortalId=s.immortalId||'n38';state.immortalUnlocked=!!s.immortalUnlocked;
+    if(state.immortalUnlocked){for(var mi=0;mi<state.nodes.length;mi++){if((state.nodes[mi].layer||'mortal')==='immortal')state.nodes[mi].hidden=false;}}
     state.currentId=layerNodeOrFallback(state.layer,state.currentId);
     state.visited[state.currentId]=true;
     revealAround(state.currentId);
@@ -4489,6 +4510,7 @@ function rollWeather(){
 function getWeather(){return WEATHER_DB[state.weather]||WEATHER_DB.sunny;}
 
 function refreshDaily(isInit){
+  tickAge();
   // NPC 每日位置轮换（隐藏NPC仅满足条件后固定）
   var keys=['jiu','yan','su','shen'];
   for(var i=0;i<keys.length;i++){
@@ -5745,6 +5767,7 @@ function openAtlasOverview(initialRegionKey,startId){
 function openRegionInfo(key){openAtlasOverview(key);}
 var mapResize=null;
 function renderMap(){
+  if(P.age>=getLifespan()){checkLifespan();return;}
   if(P.realmId>=6&&!state.flags.immortalGateRevealed){
     state.flags.immortalGateRevealed=true;
     var gate=getNode('n37');
@@ -6060,6 +6083,7 @@ function renderFooter(){
     if(sectKey){
       if(!P.sect)btns+='<button class="fbtn gold" id="btnSectJoin">拜入'+SECT_DB[sectKey].name+'</button>';
       else if(P.sect===sectKey)btns+='<button class="fbtn gold" id="btnSect">门派 · '+sectRankName()+'</button>';
+      if(P.realmId>=6)btns+='<button class="fbtn gold" id="btnSectImmortal">门派仙缘</button>';
     }
     for(var i=0;i<npcsHere.length;i++){
       btns+='<button class="fbtn" data-npc="'+npcsHere[i].id+'">拜访 '+esc(npcsHere[i].name)+'</button>';
@@ -6077,6 +6101,7 @@ function renderFooter(){
     bind('btnHerb',collectHerb);
     bind('btnSectJoin',function(){openSectJoin(SECT_NODE[cur.id]);});
     bind('btnSect',function(){openCharPanel('sect');});
+    bind('btnSectImmortal',function(){openSectImmortal(SECT_NODE[cur.id]);});
     bind('btnRest',restUntilNextDay);
     var npcBtns=footerEl.querySelectorAll('[data-npc]');
     for(var j=0;j<npcBtns.length;j++){
@@ -6304,6 +6329,7 @@ function doNextDay(healPct,safe){
   P.hp=Math.min(s.maxHp,P.hp+Math.floor(s.maxHp*healPct));
   P.mp=Math.min(s.maxMp,P.mp+Math.floor(s.maxMp*0.3));
   refreshDaily();
+  if(checkLifespan())return;
   checkBreakthrough();
   // 恶名高招捕快
   render();
@@ -6610,6 +6636,15 @@ var TOWN_MAPS={
     {id:'office',name:'衙署',icon:'榜',type:'bounty',x:6,y:1,act:'bounty',desc:'门前贴着海捕文书。'},
     {id:'gongyuan',name:'贡院',icon:'贡',type:'exam',x:3,y:3,act:'exam',desc:'朱门铜环，号舍深处传来翻卷声。'}
   ]},
+  n45:{name:'玄都仙京',sub:'云海仙朝，玉阶千级',spots:[
+    {id:'gate',name:'宫门',icon:'门',type:'gate',x:1,y:3,act:'gate',desc:'出京，回到云海。'},
+    {id:'office',name:'仙籍司',icon:'籍',type:'immortalOffice',x:2,y:2,act:'immortalOffice',desc:'玉册高悬，仙官录名。'},
+    {id:'trial',name:'云台',icon:'台',type:'immortalTrial',x:3,y:4,act:'immortalTrial',desc:'云台百丈，试仙之所。'},
+    {id:'pill',name:'丹房',icon:'丹',type:'immortalPill',x:4,y:2,act:'immortalPill',desc:'丹炉不熄，药香如雾。'},
+    {id:'sword',name:'剑阁',icon:'剑',type:'equip',x:5,y:4,act:'equip',desc:'仙家剑器，寒光如水。'},
+    {id:'market',name:'星市',icon:'市',type:'potion',x:6,y:2,act:'potion',desc:'星砂、灵药与旧法器并列。'},
+    {id:'bridge',name:'云桥',icon:'桥',type:'event',x:6,y:4,act:'event',arg:'immortalBridge',desc:'桥下无渊，远处有仙乐。'}
+  ]},
   n38:{name:'蓬莱坊',sub:'云海浮岛上的仙家坊市',spots:[
     {id:'gate',name:'坊门',icon:'门',type:'gate',x:1,y:3,act:'gate',desc:'出坊，回到云海。'},
     {id:'dan',name:'丹铺',icon:'丹',type:'potion',x:2,y:2,act:'potion',desc:'丹炉与玉瓶并立。'},
@@ -6713,6 +6748,14 @@ function townGossip(){
 }
 function townEvent(kind,node){
   var f=state.flags,t=TOWN_MAPS[state.town.id];
+  if(kind==='immortalBridge'){
+    if(f.immortalBridgeDay===state.day){toast('云桥之上，云海如常');return;}
+    f.immortalBridgeDay=state.day;
+    openEvent({title:'云桥 · 无柱',text:'桥下无渊，远处有仙乐。桥心立着一块无字碑，碑前落着几枚铜钱与一截断剑。',options:[
+      {label:'桥上观星',fn:function(){P.spirit=(P.spirit||0)+2;P.lifeBonus=(P.lifeBonus||0)+3;checkBreakthrough();return{text:'星子落在桥面上，像一层薄霜。仙缘 +2，寿元 +3。'};}},
+      {label:'拾断剑，埋于桥头',fn:function(){P.fame+=2;P.insight+=1;checkBreakthrough();return{text:'你以剑掘土，把断剑埋好，又压上一块青石。侠名 +2，心得 +1。'};}}
+    ]},'town');return;
+  }
   if(kind==='huai'){
     if(f.town_huai_done){toast('老槐树下，只剩一地槐花');return;}
     openEvent({title:'老槐树 · 树洞',text:'树身中空，内里垫着干草。你摸到一只油布包，包中是一册手抄剑谱，扉页写着：「与人方便，自己方便。」',options:[
@@ -6766,7 +6809,7 @@ function townSpotAct(sp){
   var node=getNode(state.town.id);
   if(sp.scene){state.town.sub=sp.scene;render();return;}
   if(sp.hidden&&!state.flags['town_'+state.town.id+'_'+sp.id])return;
-  if(['inn','potion','equip','culture','bounty','heal'].indexOf(sp.type)>=0){openPlace(state.town.id,sp);return;}
+  if(INTERIOR_DEFS[sp.type]){openPlace(state.town.id,sp);return;}
   switch(sp.act||sp.type){
     case 'gate':townLeave();break;
     case 'back':townBackOne();break;
@@ -6897,11 +6940,14 @@ var RANK_NAMES=['白身','秀才','举人','贡士','进士'];
 var OFFICE_NAMES=['布衣','廪生','候补县丞','候补知县','翰林编修'];
 var SALARY=[0,10,25,45,80];
 var EXAM_LEVELS=[
-  {id:'tong',name:'童试',rank:1,needRank:0,fee:20,pass:70,desc:'县府院三试，取中者为秀才。'},
-  {id:'xiang',name:'乡试',rank:2,needRank:1,fee:50,pass:90,desc:'秋闱三日，取中者为举人。'},
-  {id:'hui',name:'会试',rank:3,needRank:2,fee:100,pass:110,desc:'春闱会天下举子，取中者为贡士。'},
-  {id:'dian',name:'殿试',rank:4,needRank:3,fee:150,pass:130,desc:'天子临轩策问，一甲三名，赐进士及第。'}
+  {id:'xian',name:'县试',stage:1,rank:0,needStage:0,fee:10,pass:60,first:90,qs:4,firstTitle:'县案首',desc:'县衙试帖，取中者入府试。'},
+  {id:'fu',name:'府试',stage:2,rank:0,needStage:1,fee:20,pass:70,first:100,qs:4,firstTitle:'府案首',desc:'府城复试，第一名称府案首。'},
+  {id:'yuan',name:'院试',stage:3,rank:1,needStage:2,fee:30,pass:80,first:110,qs:5,firstTitle:'案首',desc:'学政临院，取中者入泮为秀才。'},
+  {id:'xiang',name:'乡试',stage:4,rank:2,needStage:3,fee:60,pass:95,first:130,qs:5,firstTitle:'解元',desc:'秋闱三场，取中者为举人，第一名称解元。'},
+  {id:'hui',name:'会试',stage:5,rank:3,needStage:4,fee:120,pass:110,first:145,qs:6,firstTitle:'会元',desc:'春闱会试，取中者为贡士，第一名称会元。'},
+  {id:'dian',name:'殿试',stage:6,rank:4,needStage:5,fee:180,pass:125,first:160,qs:6,firstTitle:'状元',desc:'天子临轩，一甲第一名状元。'}
 ];
+function stageToRank(stage){return stage>=6?4:stage>=5?3:stage>=4?2:stage>=3?1:0;}
 var QUESTION_BANK=[
   {q:'「学而时习之，不亦说乎」出自何书？',o:['《论语》','《孟子》','《大学》','《中庸》'],a:0,n:'《论语·学而》开篇。'},
   {q:'「关关雎鸠，在河之洲」出自何书？',o:['《楚辞》','《诗经》','《乐府》','《文选》'],a:1,n:'《诗经·周南·关雎》。'},
@@ -6920,11 +6966,17 @@ var QUESTION_BANK=[
   {q:'「穷则独善其身」下一句是？',o:['达则兼济天下','富则广施于人','贵则不忘旧交','隐则不问世事'],a:0,n:'《孟子·尽心上》。'},
   {q:'「桃之夭夭」下一句是？',o:['灼灼其华','其叶蓁蓁','有蕡其实','宜其室家'],a:0,n:'《诗经·周南·桃夭》。'}
 ];
+function examStageNow(){
+  if(P.examStage!==undefined)return P.examStage;
+  return P.rank>=4?6:P.rank===3?5:P.rank===2?4:P.rank===1?3:0;
+}
 function examBonus(){
   return Math.min(60,P.learning*2+artLevel('shu')*3+artLevel('shi')*2);
 }
 function examDue(){
   return !P.lastExamDay||state.day-P.lastExamDay>=1;
+}
+function examFirstCount(){return P.examFirsts||0;
 }
 function openExam(){
   state.exam=null;
@@ -6936,14 +6988,15 @@ function startExam(levelId){
   var ev=null;
   for(var i=0;i<EXAM_LEVELS.length;i++)if(EXAM_LEVELS[i].id===levelId)ev=EXAM_LEVELS[i];
   if(!ev)return;
-  if(P.rank<ev.needRank){toast('尚需先中'+RANK_NAMES[ev.needRank]);return;}
-  if(P.rank>=ev.rank){toast('此科已中，可赴更高一场');return;}
+  var stage=examStageNow();
+  if(stage<ev.needStage){toast('尚需先过'+EXAM_LEVELS[ev.needStage-1].name);return;}
+  if(stage>=ev.stage){toast('此科已过，可赴更高一场');return;}
   if(!examDue()){toast('本科已考过，明日再来');return;}
   if(P.gold<ev.fee){toast('盘缠不足，需 '+ev.fee+' 两');return;}
   P.gold-=ev.fee;P.lastExamDay=state.day;
   var pool=QUESTION_BANK.slice();
   for(var j=pool.length-1;j>0;j--){var k=Math.floor(Math.random()*(j+1));var t=pool[j];pool[j]=pool[k];pool[k]=t;}
-  var count=ev.rank>=3?6:5;
+  var count=ev.qs||5;
   state.exam={level:ev,qs:pool.slice(0,count),idx:0,correct:0,score:0,answered:false,chosen:-1,done:false,passed:false};
   render();
 }
@@ -6968,9 +7021,14 @@ function finishExam(){
   var total=ex.score+examBonus();
   ex.total=total;ex.done=true;ex.passed=total>=ex.level.pass;
   if(ex.passed){
-    P.rank=ex.level.rank;
-    var g=[0,40,90,160,260][P.rank];
-    P.gold+=g;P.pages+=P.rank;P.insight+=2+P.rank;P.fame+=4+P.rank*2;
+    P.examStage=ex.level.stage;
+    P.rank=stageToRank(ex.level.stage);
+    if(!P.examFirsts)P.examFirsts=0;
+    if(ex.total>=ex.level.first){P.examFirsts++;P.examFirst=ex.level.firstTitle||P.examFirst;state.flags['examFirst_'+ex.level.id]=true;}
+    if(P.examStage>=6){P.immortalInvite=true;}
+    var g=[0,40,90,160,260][P.rank]+ex.level.stage*10;
+    P.gold+=g;P.pages+=Math.max(1,P.rank);P.insight+=2+P.rank;P.fame+=4+P.rank*2;
+    if(P.examFirsts>=6&&!P.sixYuan){P.sixYuan=true;P.lifeBonus=(P.lifeBonus||0)+20;P.spirit=(P.spirit||0)+5;P.fame+=30;}
     checkBreakthrough();
   }
   render();
@@ -6992,16 +7050,17 @@ function claimSalary(){
 function renderExam(){
   var ex=state.exam;
   var head='<div class="exam-head"><div class="exam-title"><b>贡院</b><span>'+DYNASTY.name+' · '+DYNASTY.era+DYNASTY.year+'年</span></div>'+
-    '<div class="exam-status">功名 <b>'+RANK_NAMES[P.rank]+'</b> · 学识 '+P.learning+' · 文才加成 +'+examBonus()+'</div></div>';
+    '<div class="exam-status">功名 <b>'+RANK_NAMES[P.rank]+'</b> · 科场 '+examStageNow()+'/6 · 连中 '+examFirstCount()+' 元 · 文才 +'+examBonus()+'</div></div>';
   if(!ex){
     var list='';
     for(var i=0;i<EXAM_LEVELS.length;i++){
       var e=EXAM_LEVELS[i];
-      var status=P.rank>=e.rank?'已中':(P.rank<e.needRank?'需先中'+RANK_NAMES[e.needRank]:(examDue()?'可应考':'明日再考'));
-      list+='<div class="exam-row"><span class="er-name">'+e.name+'<small>'+(e.rank===1?'取秀才':'取第'+e.rank+'名')+'</small></span>'+
+      var stage=examStageNow();
+      var status=stage>=e.stage?'已过':(stage<e.needStage?'需先过'+EXAM_LEVELS[e.needStage-1].name:(examDue()?'可应考':'明日再考'));
+      list+='<div class="exam-row"><span class="er-name">'+e.name+'<small>'+(e.rank?'取'+RANK_NAMES[e.rank]:'过场')+'</small></span>'+
         '<span class="er-desc">'+e.desc+'</span>'+
         '<span class="er-state">'+status+'</span>'+
-        '<button class="small-btn gold" data-exam="'+e.id+'" '+(P.rank<e.needRank||P.rank>=e.rank||!examDue()||P.gold<e.fee?'disabled':'')+'>应考（'+e.fee+'两）</button></div>';
+        '<button class="small-btn gold" data-exam="'+e.id+'" '+(stage<e.needStage||stage>=e.stage||!examDue()||P.gold<e.fee?'disabled':'')+'>应考（'+e.fee+'两）</button></div>';
     }
     stageEl.innerHTML='<div class="exam-wrap">'+head+
       '<div class="exam-paper"><div class="exam-intro">三更灯火五更鸡，正是男儿读书时。\n大昭以文取士，贡院每岁开科。君若无意功名，亦可只来听一听檐下铃声。</div>'+list+'</div>'+
@@ -7013,16 +7072,18 @@ function renderExam(){
   }
   if(ex.done){
     var pass=ex.passed;
-    var title=pass?'中第':'落第';
+    var first=pass&&ex.total>=ex.level.first;
+    var title=pass?(first?(ex.level.firstTitle||'第一'):'中第'):'落第';
     var line=pass
-      ?(ex.level.rank===4?'殿上传胪，君名在二甲之前。':'榜下人头攒动，你的名字在墨痕里发亮。')
+      ?(first?'唱名之声自丹墀上传下，满城皆闻。':(ex.level.stage>=6?'殿上传胪，君名在二甲之前。':'榜下人头攒动，你的名字在墨痕里发亮。'))
       :'贡院门外的槐树又落了一层叶。';
     stageEl.innerHTML='<div class="exam-wrap">'+head+
       '<div class="exam-paper exam-result '+(pass?'pass':'fail')+'">'+
         '<div class="er-title">'+title+'</div>'+
         '<div class="er-line">'+line+'</div>'+
         '<div class="er-score">答对 '+ex.correct+' / '+ex.qs.length+' 题 · 卷面 '+ex.score+' · 文才 +'+examBonus()+' · 总评 '+ex.total+'（取中须 '+ex.level.pass+'）</div>'+
-        (pass?'<div class="er-reward">赐'+RANK_NAMES[P.rank]+'出身，授'+(OFFICE_NAMES[P.rank]||'职')+'。银两、残页与心得已入行囊。</div>':'<div class="er-reward">温书再试，来日方长。</div>')+
+        (pass?'<div class="er-reward">赐'+RANK_NAMES[P.rank]+'出身，授'+(OFFICE_NAMES[P.rank]||'职')+'。银两、残页与心得已入行囊。'+(P.examStage>=6?'朝廷另赐仙籍引，可往云海玄都一行。':'')+'</div>':'<div class="er-reward">温书再试，来日方长。</div>')+
+        (P.sixYuan?'<div class="er-reward">六元及第，士林传为佳话。寿元与仙缘俱增。</div>':'')+
       '</div>'+
       '<div class="exam-foot"><button class="fbtn gold" id="examLeave">退出贡院</button>'+(pass&&P.rank<4?'<button class="fbtn green" id="examMore">再赴一科</button>':'')+'</div></div>';
     $('#examLeave').onclick=leaveExam;
@@ -7084,6 +7145,22 @@ var INTERIOR_DEFS={
     {id:'plaque',name:'明镜匾',icon:'匾',x:56,y:28,act:'talk',line:'匾上「明镜高悬」四字，漆色已旧。'},
     {id:'exit',name:'出门',icon:'门',x:50,y:92,act:'exit',line:'门外就是街市。'}
   ]},
+  immortalOffice:{title:'仙籍司',sub:'玉册注名，仙凡有别',theme:'immortal',spots:[
+    {id:'clerk',name:'仙籍官',icon:'籍',x:34,y:52,act:'registry',line:'「大昭殿试的仙籍引，可在本司注名。」'},
+    {id:'salary',name:'仙俸',icon:'俸',x:60,y:66,act:'immortalSalary',line:'玉盘里盛着星砂与清露。'},
+    {id:'book',name:'玉册',icon:'册',x:80,y:40,act:'talk',line:'玉册上列着历代飞升者的名讳，末尾留着一页空白。'},
+    {id:'exit',name:'出门',icon:'门',x:50,y:92,act:'exit',line:'门外就是仙京长街。'}
+  ]},
+  immortalTrial:{title:'云台',sub:'云海之上，试仙台',theme:'immortal',spots:[
+    {id:'stage',name:'试仙台',icon:'试',x:50,y:54,act:'trial',line:'台上刻着一行字：「心不摇，则云不散。」'},
+    {id:'cloud',name:'观云',icon:'云',x:78,y:70,act:'talk',line:'云海翻涌，远处有鹤影掠过。'},
+    {id:'exit',name:'出门',icon:'门',x:24,y:80,act:'exit',line:'回到仙京长街。'}
+  ]},
+  immortalPill:{title:'丹房',sub:'九转丹炉，药香如雾',theme:'immortal',spots:[
+    {id:'furnace',name:'丹炉',icon:'炉',x:34,y:56,act:'lifePill',line:'炉中一粒丹丸缓缓转动。'},
+    {id:'shelf',name:'药架',icon:'架',x:72,y:46,act:'lifePill',line:'架上玉瓶成列，签上写着「延年」。'},
+    {id:'exit',name:'出门',icon:'门',x:50,y:92,act:'exit',line:'回到仙京长街。'}
+  ]},
   heal:{title:'清修之所',sub:'一炷香，半日闲',theme:'temple',spots:[
     {id:'incense',name:'香炉',icon:'香',x:36,y:58,act:'heal',line:'香炉里青烟一线，直直上升。'},
     {id:'altar',name:'神龛',icon:'龛',x:64,y:44,act:'heal',line:'龛中神像低眉，似看非看。'},
@@ -7128,6 +7205,8 @@ function interiorBackdrop(theme){
       '<rect x="300" y="340" width="400" height="90" fill="#3b2a1c"/><rect x="300" y="332" width="400" height="12" fill="#6b4d2e"/>'+
       '<rect x="60" y="220" width="180" height="240" fill="#241a12"/><path d="M80 250 H220 M80 300 H220 M80 350 H220 M80 400 H220" stroke="#6b4d2e" stroke-width="6"/>'+
       '<rect x="760" y="220" width="180" height="240" fill="#241a12"/><path d="M780 250 H920 M780 300 H920 M780 350 H920 M780 400 H920" stroke="#6b4d2e" stroke-width="6"/>';
+  }else if(theme==='immortal'){
+    extra='<rect x="330" y="90" width="340" height="80" fill="#102a2e" stroke="#9fd8c0" stroke-width="3"/><text x="500" y="142" text-anchor="middle" font-size="42" fill="#bff0d8" font-family="KaiTi,serif">玄都仙京</text>'+'<path d="M120 470 V150 M880 470 V150" stroke="#4f8a7a" stroke-width="12" opacity=".65"/>'+'<path d="M120 210 H880 M120 300 H880" stroke="#3d6f66" stroke-width="4" opacity=".5"/>'+'<rect x="380" y="330" width="240" height="120" fill="#173b3c" stroke="#8fd0b8" stroke-width="2"/><circle cx="500" cy="390" r="36" fill="none" stroke="#c8e8d0" stroke-width="2" opacity=".55"/>'+'<path d="M420 470 H580 L560 500 H440 Z" fill="#2b5a52" opacity=".7"/>'+'<circle cx="250" cy="160" r="3" fill="#d8f0e0" opacity=".8"/><circle cx="740" cy="190" r="2.4" fill="#d8f0e0" opacity=".7"/>';
   }else if(theme==='temple'){
     extra='<rect x="380" y="140" width="240" height="250" fill="#1c1712" stroke="#a98a52" stroke-width="4"/>'+
       '<circle cx="500" cy="230" r="52" fill="#3a2f22" stroke="#c8a96e" stroke-width="3"/><circle cx="500" cy="230" r="24" fill="#c8a96e" opacity=".25"/>'+
@@ -7185,12 +7264,56 @@ function renderInterior(){
       if(sp.act==='salary'){claimSalary();return;}
       if(sp.act==='exam'){openExam();return;}
       if(sp.act==='heal'){townHeal();return;}
+      if(sp.act==='registry'){registerImmortal();return;}
+      if(sp.act==='immortalSalary'){immortalSalary();return;}
+      if(sp.act==='trial'){immortalTrial();return;}
+      if(sp.act==='lifePill'){lifePill();return;}
     };
   })(els[j]);}
   $('#interiorBack').onclick=function(){state.screen='town';render();};
   $('#interiorAtlas').onclick=function(){openAtlasOverview();};
 }
 
+function registerImmortal(){
+  if(P.immortalRank){toast('仙籍已注，玉册有名');return;}
+  if(!P.immortalInvite){toast('尚无仙籍引，需先于大昭殿试登第');return;}
+  if(P.realmId<6){toast('未至天人境，仙籍难注');return;}
+  P.immortalRank=1;P.lifeBonus=(P.lifeBonus||0)+30;P.spirit=(P.spirit||0)+5;P.fame+=10;P.immortalSalaryDay=0;
+  toast('仙籍已注，寿元 +30，仙缘 +5');render();
+}
+function immortalSalary(){
+  if(!P.immortalRank){toast('未注仙籍，领不得仙俸');return;}
+  var due=30-(state.day-(P.immortalSalaryDay||0));
+  if(due>0&&P.immortalSalaryDay){toast('仙俸尚欠 '+due+' 日');return;}
+  P.gold+=120;P.spirit=(P.spirit||0)+2;P.immortalSalaryDay=state.day;
+  toast('支领仙俸：银两 +120，仙缘 +2');render();
+}
+function immortalTrial(){
+  if(!P.immortalRank){toast('先注仙籍，方可试仙');return;}
+  if(P.immortalRank>=3){toast('仙阶已极，云台无试');return;}
+  startBattle([cloneEnemy('immortal_guard',1.15+0.1*P.immortalRank)],{canFlee:false,bg:'cliff',afterWin:function(){
+    P.immortalRank++;P.lifeBonus=(P.lifeBonus||0)+20;P.spirit=(P.spirit||0)+3;
+    state.screen='interior';render();toast('云台试过，仙阶 '+P.immortalRank+'，寿元 +20');
+  }});
+}
+function lifePill(){
+  if(P.gold<200){toast('银两不足，需 200 两');return;}
+  P.gold-=200;P.lifeBonus=(P.lifeBonus||0)+5;P.spirit=(P.spirit||0)+1;
+  toast('服下延寿丹，寿元 +5');render();
+}
+var SECT_IMMORTAL={shaolin:'达摩洞',wudang:'紫霄崖',emei:'金顶云海',huashan:'思过崖',gaibang:'君山旧渡'};
+function openSectImmortal(key){
+  var d=SECT_DB[key];if(!d)return;
+  var flag='sectImmortal_'+key+'_'+P.realmId;
+  if(state.flags[flag]){toast('此境仙缘已过，待更高境界再来');return;}
+  var place=SECT_IMMORTAL[key]||'后山秘境';
+  openEvent({title:d.name+' · '+place,rare:true,
+    text:'山门之后，另有一径。'+place+'的云雾散开一线，隐约可见前人留下的剑痕与丹炉。\n门中长老道：「此境只开一次，君自择之。」',
+    options:[
+      {label:'静修一夜，听山中风',fn:function(){state.flags[flag]=true;P.lifeBonus=(P.lifeBonus||0)+8;P.spirit=(P.spirit||0)+2;checkBreakthrough();return{text:'一夜风过松涛，晨起只觉筋骨轻了几分。寿元 +8，仙缘 +2。'};}},
+      {label:'入秘境一探',fn:function(){state.flags[flag]=true;return{battle:[cloneEnemy('immortal_guard',1.1)],battleOpts:{canFlee:false,bg:'cliff',afterWin:function(){P.lifeBonus=(P.lifeBonus||0)+5;P.pages+=2;P.spirit=(P.spirit||0)+1;state.screen='map';render();toast('秘境已探：寿元 +5，残页 +2，仙缘 +1');}}};}}
+    ]},'map');
+}
 function openCultureMenu(node){
   var done=state.cultureDay===state.day;
   var dis=done?' disabled':'';
@@ -8807,17 +8930,18 @@ function renderResult(){
     if(latest){deathSlot=latest.slot;deathSave=latest.data;}
   }
   var hasSave=!!deathSave;
+  var aged=st.reason==='寿尽';
   stageEl.innerHTML=
     '<div class="panel">'+
-      '<div class="result-seal seal-death">殁</div>'+
-      '<div class="result-title death">身死道消</div>'+
+      '<div class="result-seal seal-death">'+(aged?'寿':'殁')+'</div>'+
+      '<div class="result-title death">'+(aged?'寿终正寝':'身死道消')+'</div>'+
       '<div class="result-text">'+
-        '无名剑客倒在了江湖路上。\n'+
+        (aged?'灯尽油枯，你于榻上合眼。窗外江湖，仍在刀光剑影里。\n':'无名剑客倒在了江湖路上。\n')+
         '存活 '+(st.day||state.day)+' 天 · 境界 '+getRealmObjNow().name+'\n'+
         '攻击 '+s.atk+' · 防御 '+s.def+' · 连击 '+s.combo.toFixed(0)+'% · 暴击 '+s.critRate.toFixed(0)+'%\n'+
         '击败敌人 '+(st.kills!==undefined?st.kills:P.totalKills)+' · 探破秘境 '+(st.cleared!==undefined?st.cleared:Object.keys(state.clearedDungeons).length)+' 个 · 同行 '+(st.npcs!==undefined?st.npcs:0)+' 人\n\n'+
         (iron?'一命已尽，江湖再无你的传说。':'此身虽死，江湖仍有退路。')+'\n\n'+
-        (iron?'「风萧萧兮易水寒，壮士一去兮不复还。」':'「人固有一死，或重于泰山，或轻于鸿毛。」')+
+        (aged?'「人生天地间，忽如远行客。」':(iron?'「风萧萧兮易水寒，壮士一去兮不复还。」':'「人固有一死，或重于泰山，或轻于鸿毛。」'))+
       '</div>'+
       (hasSave?'<button class="big-btn" id="loadDeathSave">回到最近留卷</button>':'')+
       '<button class="big-btn'+(hasSave?' blue':'')+'" id="restartBtn">重入江湖</button>'+
@@ -8912,6 +9036,7 @@ function openCharPanel(tab){
     '<span class="tip" data-tip="已探破的秘境。" tabindex="0">秘境 '+clearCount+'/'+Object.keys(DUNGEONS).length+'</span>'+
     (P.sect?'<span class="tip" data-tip="门派声望随秘境首领而增。" tabindex="0">门派 '+sectRankName()+'</span>':'')+
     '<span class="tip" data-tip="大昭功名，可在贡院应考。" tabindex="0">功名 '+RANK_NAMES[P.rank]+'</span>'+
+    '<span class="tip" data-tip="年岁渐长，寿元尽则此卷终；天人境后与修仙皆可增寿。" tabindex="0">寿元 '+P.age+'/'+getLifespan()+'</span>'+
   '</div>';
   var overview=realmProgress()+'<div class="event-desc" style="margin:2px 0 8px;color:#cfd5e4;font-size:12px">【江湖纪事】'+storyObjective()+'</div>'+counters;
   if(nextMs.length){
@@ -9048,7 +9173,8 @@ function openCharPanel(tab){
 
   var office='<div class="sub-section"><div class="sub-title">仕途 · '+DYNASTY.name+' '+DYNASTY.era+'</div>'+
     '<div class="fame-strip">'+
-      '<span class="tip" data-tip="科举功名：童试、乡试、会试、殿试。" tabindex="0">功名 '+RANK_NAMES[P.rank]+'</span>'+
+      '<span class="tip" data-tip="科举功名：县、府、院、乡、会、殿六场。" tabindex="0">功名 '+RANK_NAMES[P.rank]+'</span>'+
+      '<span class="tip" data-tip="连中六元：六场皆取第一。" tabindex="0">科场 '+examStageNow()+'/6 · 连中 '+examFirstCount()+' 元</span>'+
       '<span class="tip" data-tip="中第后授官，可在衙署支领俸禄。" tabindex="0">官职 '+(OFFICE_NAMES[P.rank]||'布衣')+'</span>'+
       '<span class="tip" data-tip="学识与书、诗二艺，可在考场助你发挥。" tabindex="0">学识 '+P.learning+'</span>'+
       '<span class="tip" data-tip="每七日可领一次俸禄。" tabindex="0">俸禄 '+SALARY[P.rank]+' 两 / 七日</span>'+
