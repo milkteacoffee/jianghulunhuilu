@@ -2144,6 +2144,18 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #ffd28a;outline-
 @media(max-width:740px) and (orientation:portrait){.nd-wrap{grid-template-columns:1fr;grid-template-rows:minmax(110px,27%) minmax(0,1fr) auto}.nd-board{grid-row:1}.nd-wrap>.ui-turn{grid-column:1}.nd-caption{bottom:25%}.nd-copy{font-size:16px;gap:9px;padding:14px;line-height:1.45}.nd-copy h2{font-size:23px}.nd-bar{font-size:13px;gap:2px;flex-wrap:wrap}.nd-bar b{font-size:18px}.nd-bar small{display:none}.nd-bar button{padding:6px;font-size:14px}.nd-paths button{padding:7px 9px;gap:8px}.nd-lamps i{width:11px;height:14px}.nd-lamps i.lit{width:22px;height:24px}}
 @media(max-height:540px) and (orientation:landscape){#app[data-screen="night"]{padding:4px;gap:4px}.nd-wrap{grid-template-columns:36% minmax(0,1fr)}.nd-copy{font-size:14px;line-height:1.35;gap:5px;padding:7px 13px}.nd-copy h2{font-size:20px}.nd-copy header small{float:right}.nd-paths{gap:4px}.nd-paths button{padding:5px 9px;font-size:15px}.nd-paths .game-icon.lg{width:29px;height:29px;min-width:29px}.nd-bar button{padding:3px 10px}.nd-caption{bottom:20%}.nd-lamps i{width:10px;height:14px}.nd-lamps i.lit{width:22px;height:25px}}
 @media(max-width:740px),(max-height:540px){#app .title-panel .nd-quick{padding:7px 10px;margin:4px auto;font-size:17px;gap:6px}#app .nd-quick small{font-size:12px;letter-spacing:0}.wb-tabs{gap:4px}.wb-tabs button{font-size:14px;padding:5px 7px}}
+
+/* 渡灯 · 水路图。标点与驿路使用同一组坐标。 */
+.rv-trip .nd-board{overflow:hidden;background:#102a30}.rv-trip .nd-view{opacity:.56}.rv-trip .nd-board:after{background:linear-gradient(#0a1726c9,#16262836 50%,#101827c9)}
+.rv-trip .nd-sign{top:4%;font-size:clamp(17px,2vw,30px);z-index:2}.rv-count{position:absolute;bottom:4%;left:6%;color:#ffe0a5;font:16px var(--font-kai);z-index:2}
+.rv-board{position:absolute;z-index:2;inset:13% 2%;background:radial-gradient(ellipse,#12272d90,#0b171f2b);isolation:isolate}
+.rv-board:before{position:absolute;content:"";inset:0;background:linear-gradient(90deg,#dac48b21 1px,transparent 1px) 9.459% 0/20.27% 100%,linear-gradient(#dac48b21 1px,transparent 1px) 0 0/100% 25%;mask-image:radial-gradient(ellipse,black 30%,transparent 74%);pointer-events:none}
+.rv-board svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.rv-board path{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-width:2.5;stroke:#e4ae70}.rv-board path.mist{stroke:#efdeba65;stroke-dasharray:3 6}.rv-board path.passed{stroke:#85d6c3}.rv-board path.open{stroke:#f1c682;stroke-dasharray:9 5}.rv-board path.guide{stroke:#fff0b2;stroke-width:4;filter:drop-shadow(0 0 4px #f49b51)}
+@keyframes rvFlow{to{stroke-dashoffset:-28}}@media(prefers-reduced-motion:no-preference){.rv-board path.open{animation:rvFlow 1.2s linear infinite}}
+.rv-board .rv-pin{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;padding:0;background:none;border:0;font:16px/1.25 var(--font-kai);color:#d6dbd2;min-width:44px;min-height:44px}.rv-pin b{display:grid;place-items:center;width:clamp(34px,3.6vw,54px);aspect-ratio:1;border:2px solid #998b73;border-radius:50%;font-size:1.25em;background:#16272c;box-shadow:0 4px 9px #080d17aa,inset 0 0 0 3px #a49a702b}.rv-pin small{position:absolute;top:calc(100% + 2px);white-space:nowrap;font-size:.88em;color:#e9debf;padding:2px 5px;background:#121c23e0;border-radius:3px}.rv-pin.here b{background:#8d3826;border-color:#ffe5a8;color:#fff1bf;box-shadow:0 0 0 4px #bb8e534a,0 0 20px #dc854750}.rv-pin.passed b{color:#88ddc9}.rv-pin.open{cursor:pointer}.rv-pin.open b{background:#29514b;color:#ffefbb;border-color:#e4bb73}.rv-pin.open:hover b,.rv-pin.open:focus-visible b{background:#78513a;box-shadow:0 0 14px #ffd584}
+#modalRoot .rv-book{width:min(660px,100%);color:#f5e7c8}.rv-row{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #bcaa6654}.rv-row>span:nth-child(2){min-width:0;flex:1}.rv-row b{color:#ffe5aa;font-size:16px}.rv-row small{display:block;line-height:1.5;margin-top:4px;color:#c4ded3;font-size:14px}.rv-row button{padding:7px 10px;background:#254238;color:#ffe4b1;border:1px solid #b79862;cursor:pointer;font:16px var(--font-kai);border-radius:10px 3px}
+@media(max-width:740px) and (orientation:portrait){.nd-wrap.rv-trip{grid-template-rows:minmax(164px,31%) minmax(0,1fr) auto}.rv-trip .nd-sign{font-size:15px;top:4%;left:4%}.rv-count{top:4%;bottom:auto;right:4%;left:auto;font-size:13px}.rv-board{inset:13% 2% 8%}.rv-board .rv-pin{font-size:14px}.rv-pin b{width:32px}.rv-pin small{font-size:12px;top:86%}.nd-bar button{margin-left:3px;padding:5px}.nd-bar>span{order:3;text-align:center;flex-basis:100%}.rv-trip .nd-copy{gap:6px;padding:10px}.rv-trip .nd-copy h2{font-size:20px}.rv-trip .nd-paths button{padding:7px}.rv-trip .nd-paths .game-icon{min-width:32px;width:32px;height:32px}}
+@media(max-height:540px) and (orientation:landscape){.rv-trip .nd-sign,.rv-count{font-size:14px}.rv-board .rv-pin{font-size:14px}.rv-pin b{width:31px}.rv-pin small{top:88%;font-size:12px}.rv-row{padding:5px 0}}
 </style>
 </head>
 <body>
@@ -2445,6 +2457,12 @@ var WEATHER_GLYPH={sunny:'晴',rain:'雨',fog:'雾',snow:'雪',moon:'月',bloodm
 function weatherGlyph(id){return WEATHER_GLYPH[id]||'天';}
 
 var SKILL_DB={
+  chaoquan:{id:'chaoquan',name:'叩潮三响',cat:'active',icon:'叩',mp:12,target:'single',mult:.56,hits:3,poiseDmg:17,fx:'punch',desc:'三次叩腕，连击破势。'},
+  songjian:{id:'songjian',name:'松间碎月剑',cat:'active',icon:'松',mp:16,target:'all',mult:1.12,ignoreDef:.22,poiseDmg:20,fx:'swords',desc:'剑光穿叶，破甲伤及众敌。'},
+  hengdao:{id:'hengdao',name:'截江刀',cat:'active',icon:'截',mp:15,target:'single',mult:1.74,bonusCrit:18,poiseDmg:36,fx:'sweep',desc:'截断江流，重斩易暴击。'},
+  zhugan:{id:'zhugan',name:'挑灯长棍',cat:'active',icon:'挑',mp:15,target:'all',mult:1.03,stunChance:.27,poiseDmg:34,fx:'sweep',desc:'横挑灯架，扫击众敌，偶能震晕。'},
+  yanlingzhen:{id:'yanlingzhen',name:'归雁连针',cat:'active',icon:'雁',mp:11,target:'single',mult:.68,hits:2,debuff:'defDown',debuffVal:.26,debuffTurns:2,poiseDmg:14,fx:'dagger',desc:'双针破甲，为下一击开路。'},
+  heyan:{id:'heyan',name:'合烟掌',cat:'active',icon:'烟',mp:13,target:'single',mult:1.21,restoreMp:6,stunChance:.26,poiseDmg:32,fx:'palm',desc:'合掌吐纳，命中回气。'},
   poshan:{id:'poshan',name:'崩山拳',cat:'active',icon:'拳',mp:8,target:'single',mult:1.65,bonusCrit:15,poiseDmg:38,fx:'punch',desc:'拳出如崩山，势沉力猛，破敌架势。'},
   yanhui:{id:'yanhui',name:'燕回剑',cat:'active',icon:'燕',mp:10,target:'single',hits:2,mult:0.72,poiseDmg:22,fx:'multi',desc:'剑走轻灵，一去一回，双击连至。'},
   hanyu:{id:'hanyu',name:'寒雨指',cat:'active',icon:'寒',mp:11,target:'single',mult:1.2,debuff:'defDown',debuffVal:0.28,debuffTurns:2,poiseDmg:20,fx:'ice',desc:'指凝寒雨，透体侵骨，削敌防御。'},
@@ -2535,6 +2553,7 @@ var SKILL_DB={
 };
 var SKILL_KEYS=Object.keys(SKILL_DB);
 var SKILL_FAM={
+  chaoquan:'fist',songjian:'blade',hengdao:'blade',zhugan:'staff',yanlingzhen:'hidden',heyan:'fist',
   rainweave:'blade',furnacestar:'fist',
   poshan:'fist',kaibei:'fist',yunshou:'fist',hanshui:'fist',dianxue:'fist',zhuifeng:'fist',zhaixing:'fist',kongming:'fist',anran:'fist',hama:'fist',luoying:'fist',liuyang:'fist',huoyan:'fist',shijiu:'blade',hanyu:'fist',huifeng:'fist',taijiquan:'fist',xianglong:'fist',rulai:'fist',qinna:'fist',zhemei:'fist',
   yanhui:'blade',liehuo:'blade',wanjian:'blade',dugu:'blade',taiji:'blade',liuyun:'blade',piaoxue:'blade',zhaodan:'blade',wuxiang:'blade',duanyue:'blade',bixie:'blade',jinshe:'blade',duanlang:'blade',yanling:'blade',xueye:'blade',gongdao:'blade',bizhen:'blade',
@@ -2554,6 +2573,7 @@ var SKILL_GRADES=[
   {id:6,name:'仙阶',req:7,color:'#e8a0c8',desc:'云海遗篇，非人间凡武。'}
 ];
 var SKILL_GRADE={
+  chaoquan:2,songjian:3,hengdao:3,zhugan:2,yanlingzhen:2,heyan:1,
   poshan:1,yanhui:1,hanyu:1,liehuo:1,huifeng:1,hengsao:1,tiebu:1,tuna:1,taxue:1,guixi:1,
   dianxue:2,feidao:2,taiji:2,zhuifeng:2,bingzhen:2,zixia:2,jiuyang:2,
   dagou:3,liuyang:3,zhemei:3,taijiquan:3,tanzhi:3,luoying:3,kongming:3,huoyan:3,jinshe:3,lingbo:3,douzhuan:3,tingyu:3,lanke:3,bizhen:3,pomo:3,zhuxue:3,
@@ -3012,6 +3032,18 @@ var EQUIP_DB=[
   {id:'w_yuchang',slot:'weapon',name:'鱼肠剑',rank:'神',artifact:true,noDura:true,atk:24,crit:15,critDmg:30,spd:4,price:0,desc:'攻击 +24，暴击 +15，暴伤 +30%，攻速 +4。勇绝之剑，藏于鱼腹。'},
   {id:'w_juque',slot:'weapon',name:'巨阙剑',rank:'神',artifact:true,noDura:true,atk:38,def:10,maxHp:80,spd:-4,price:0,desc:'攻击 +38，防御 +10，气血 +80，攻速 -4。重剑无锋，大巧不工。'}
 ];
+EQUIP_DB.push(
+  {id:'w_lan',slot:'weapon',family:'fist',name:'青岚缠腕',rank:'良',atk:7,hit:3,price:94,desc:'攻击 +7，命中 +3'},
+  {id:'w_yue',slot:'weapon',family:'saber',name:'却月刀',rank:'精',atk:13,crit:3,price:235,desc:'攻击 +13，暴击 +3'},
+  {id:'w_lu',slot:'weapon',family:'staff',name:'寒芦枪',rank:'精',atk:12,hit:4,price:226,desc:'攻击 +12，命中 +4'},
+  {id:'w_lian',slot:'weapon',family:'hidden',name:'铜莲匣',rank:'良',atk:7,spd:2,price:98,desc:'攻击 +7，攻速 +2'},
+  {id:'a_river',slot:'armor',name:'渡雨蓑',rank:'良',def:5,maxHp:20,price:119,desc:'防御 +5，气血 +20'},
+  {id:'c_river',slot:'accessory',name:'渡雨佩',rank:'精',maxMp:16,hit:4,price:202,desc:'内力 +16，命中 +4。与渡雨蓑同佩，武学耗气降低一成'},
+  {id:'w_ming',slot:'weapon',family:'fist',name:'鸣岳拳甲',rank:'神',artifact:true,noDura:true,atk:22,def:5,price:0,desc:'攻击 +22，防御 +5。拳掌每击额外破势 12'},
+  {id:'w_yan',slot:'weapon',family:'saber',name:'赤堤刀',rank:'神',artifact:true,noDura:true,atk:25,crit:5,price:0,desc:'攻击 +25，暴击 +5。对灼烧者增伤两成'},
+  {id:'w_zhen',slot:'weapon',family:'staff',name:'定川杖',rank:'神',artifact:true,noDura:true,atk:21,maxHp:40,price:0,desc:'攻击 +21，气血 +40。群攻额外增伤两成'},
+  {id:'w_xing',slot:'weapon',family:'hidden',name:'星落匣',rank:'神',artifact:true,noDura:true,atk:19,spd:4,price:0,desc:'攻击 +19，攻速 +4。连发暗器额外穿甲三成'}
+);
 var EQUIP_BY_ID={};
 for(var ei=0;ei<EQUIP_DB.length;ei++)EQUIP_BY_ID[EQUIP_DB[ei].id]=EQUIP_DB[ei];
 var RANK_COLOR={凡:'#9aa3b8',良:'#6ee7a0',精:'#6eb4f0',绝:'#f0a84a',神:'#ff9ad5'};
@@ -3042,7 +3074,10 @@ function addWeaponInstance(id,dura){
   P.armory=P.armory||[];P.artifacts=P.artifacts||[];
   if(it.artifact){
     if(P.artifacts.indexOf(id)>=0||P.weapon===id||P.armory.some(function(g){return gearId(g)===id;}))return null;
+    var active=echoList(P);
     P.artifacts.push(id);
+    if(active.length<3&&RIVER_ECHO[id])active.push(id);
+    P.riverChords=active;
   }
   P.gearUid=(P.gearUid||0)+1;
   var inst={uid:P.gearUid,id:id,dura:gearDura({id:id,dura:dura})};
@@ -3081,6 +3116,7 @@ function normalizeEquipment(p){
   ['armor','accessory'].forEach(function(slot){var it=EQUIP_BY_ID[p[slot]];if(!it||it.slot!==slot)p[slot]=null;});
   p.artifacts=(Array.isArray(p.artifacts)?p.artifacts:[]).filter(isArtifact);
   p.artifacts=Array.from(new Set(p.artifacts.concat(Array.from(relics))));
+  p.riverChords=echoList(p);
   p.gearHistory=gearCollectionIds(p);
 }
 
@@ -3093,7 +3129,8 @@ var WEAPON_STYLES={
   hidden:{name:'暗器',act:'飞掷',fam:'hidden',poise:14,desc:'暗器契合，命中 +8%，无视 18% 防御'}
 };
 function weaponType(id){
-  if(!id)return 'bare';
+  if(!id||!EQUIP_BY_ID[id])return 'bare';
+  if(EQUIP_BY_ID[id].family)return EQUIP_BY_ID[id].family;
   if(['w_hand','w_bracer','w_tiger'].indexOf(id)>=0)return 'fist';
   if(['w_spear','w_oak','w_dagou'].indexOf(id)>=0)return 'staff';
   if(['w_sleeve','w_dart','w_rain'].indexOf(id)>=0)return 'hidden';
@@ -3101,10 +3138,65 @@ function weaponType(id){
 }
 function skillMatchesWeapon(id,weapon){
   var type=weaponType(weapon),fam=skillFamily(id);
-  if(fam==='blade')return type===(['liehuo','gongdao','duanlang','yanling','xueye'].indexOf(id)>=0?'saber':'sword');
+  if(fam==='blade')return type===(['liehuo','gongdao','duanlang','yanling','xueye','hengdao'].indexOf(id)>=0?'saber':'sword');
   return WEAPON_STYLES[type].fam===fam;
 }
-function weaponNote(id){var type=weaponType(id),w=WEAPON_STYLES[type];return w.name+' · '+w.desc+'；契合招式威力 +12%、破势 +6';}
+// 握持与佩戴分开。空手不改行囊，兼容招式可重新拔兵。
+// 同源灵物凝为一件，重数独立于兵器栏；一命随局消散，人生随卷保存。
+var RIVER_SIGILS={
+  tide:['听潮贝','潮','每重内力上限 +6，武学耗气降低 4%'],
+  flint:['焰心石','焰','每重对灼烧者增伤 10%'],
+  jade:['青砚','砚','每重破势 +4'],
+  bell:['沉钟','钟','每重气血上限 +12、减伤 +2%'],
+  kite:['纸鸢','鸢','每重连招每击威力 +6%'],
+  lamp:['长明盏','灯','每重击倒敌手回复 3% 气血、3 内力']
+};
+function riverRank(id){return P&&P.riverSeals?clamp(Math.floor(+P.riverSeals[id]||0),0,3):0;}
+// 只共鸣灵性；兵器的面板属性和独门招效仍只由当前握持的实物提供。
+var RIVER_ECHO={w_chengying:'kite',w_chunjun:'bell',w_zhanlu:'lamp',w_taiya:'flint',w_yuchang:'tide',w_juque:'jade',w_ming:'jade',w_yan:'flint',w_zhen:'bell',w_xing:'kite'};
+function echoList(p){
+  var owned=p.artifacts||[],list=Array.isArray(p.riverChords)?p.riverChords:owned;
+  return list.filter(function(id,i){return RIVER_ECHO[id]&&owned.indexOf(id)>=0&&list.indexOf(id)===i;}).slice(0,3);
+}
+function riverPower(id){
+  var n=riverRank(id);
+  if(P&&P.artifacts&&P.artifacts.length)echoList(P).forEach(function(arm){if(RIVER_ECHO[arm]===id)n++;});
+  return n;
+}
+function changeEcho(id){
+  if(!P||!state||state.battle||!RIVER_ECHO[id]||P.artifacts.indexOf(id)<0)return false;
+  var list=echoList(P),i=list.indexOf(id);
+  if(i>=0)list.splice(i,1);
+  else if(list.length<3)list.push(id);
+  else return false;
+  P.riverChords=list;clampVitals();return true;
+}
+function riverGain(id){
+  if(!RIVER_SIGILS[id]||riverRank(id)>=3)return '';
+  var bag=P.riverSeals||(P.riverSeals={});bag[id]=riverRank(id)+1;
+  var name=RIVER_SIGILS[id][0]+' · '+skillStage(bag[id]);
+  if(P.mode==='open')recordLife('秘境灵物',name);
+  return name;
+}
+function handWeapon(){return P&&!(state&&state.battle&&state.battle.sheathed)?P.weapon:null;}
+function playerHandArt(){return weaponType(handWeapon());}
+function handForSkill(id){
+  if(!id)return handWeapon();
+  return P.weapon&&skillMatchesWeapon(id,P.weapon)?P.weapon:null;
+}
+function stanceText(id){
+  if(!id)return WEAPON_STYLES[playerHandArt()].name;
+  var weapon=handForSkill(id);
+  return weapon?WEAPON_STYLES[weaponType(weapon)].name+' · 契合':skillFamily(id)==='fist'?(P.weapon?'收兵出拳':'徒手契合'):'徒手演式 · 八成';
+}
+function readyHand(b,id){
+  var hand=handForSkill(id),putAway=!!P.weapon&&!hand;
+  if(putAway!==!!b.sheathed)addBattleLog(putAway?'【收兵】空手运招。':'【拔兵】'+EQUIP_BY_ID[hand].name+'出手。','log-info');
+  b.sheathed=putAway;
+  if(hand)b.weaponUsed=true;
+}
+function battleWear(b,n){return b&&b.weaponUsed?wearWeapon(n):'';}
+function weaponNote(id){var type=weaponType(id),w=WEAPON_STYLES[type];return w.name+' · '+w.desc+'；契合威力 +12%、破势 +6。拳脚自动收兵，缺兵器时演式八成；战术可切换握持';}
 
 var NPCS_DEF={
   lu:{id:'lu',name:'陆未央',title:'营造师',avatar:'lu',home:'ferry',nodes:['n12'],hidden:false,
@@ -6385,6 +6477,9 @@ function getStats(previewGear){
   if(state.npcs.sweeper.recruited)def+=2;
   if(state.npcs.wine.recruited)crit+=4;
   if(state.npcs.fairy.recruited)dodge+=4;
+  maxHp+=12*riverPower('bell');dmgReduce+=.02*riverPower('bell');
+  maxMp+=6*riverPower('tide');skillMpReduce+=.04*riverPower('tide');
+  if((previewGear&&previewGear.slot==='armor'?previewGear.id:P.armor)==='a_river'&&(previewGear&&previewGear.slot==='accessory'?previewGear.id:P.accessory)==='c_river')skillMpReduce+=.10;
   var combo=clamp(spd*2,0,70);
   var critRate=clamp(crit*2,0,85);
   var hitRate=clamp(90+hit*1.5,0,100);
@@ -7803,16 +7898,185 @@ var NIGHT_STOPS=[
   ['孤山棋局','卖炭翁摆出残局。黑子只剩三枚，竟把白棋困在岸边。','从杀局中悟招','帮忙卸下炭筐'],
   ['风吹药幡','医者在灯下缝合一道旧伤，针法轻巧得像一柄穿花的剑。','偷师一针','上山采一篓药']
 ];
+// 渡灯副本：布置时定下岔路和宝物，重绘、打开行囊都不重掷。
+var RIVER_DENS=[
+  ['沉舟水寨','半截桅杆斜在水里，船舱的隔板后藏着没来得及运走的兵装。','漏船舱','浮桥','舵楼','断篙寨主','bandit_chief','river'],
+  ['照骨灯市','市门已经上锁。穿过晾灯的竹架，前面一条路有琴声，一条路有药香。','灯架','药巷','灯楼','掌灯判官','shadow_puppet','rogue_monk'],
+  ['雾锁铜关','潮声穿过城砖的气孔，正好应和城内的更鼓。一架旧弩还指着来路。','弩台','地窖','关楼','铁关镇将','guardian_kingkong','sword_guard']
+];
+var RIVER_SITES=[[70,200],[220,100],[220,300],[370,200],[520,100],[520,300],[670,200]];
+var RIVER_LINKS=[[1,2],[3],[3],[4,5],[6],[6],[]];
+var RIVER_BOOKS=['chaoquan','songjian','hengdao','zhugan','yanlingzhen','heyan'];
+function riverLoot(rank,divine){
+  var pool=EQUIP_DB.filter(function(e){return divine?e.artifact&&P.artifacts.indexOf(e.id)<0:!e.artifact&&e.rank===rank&&!ownsGear(e);});
+  var arms=shuffle(pool.filter(function(e){return e.slot==='weapon';}));
+  var main=arms.find(function(e){return weaponType(e.id)===weaponType(P.weapon)||(weaponType(P.weapon)==='bare'&&weaponType(e.id)==='fist');})||arms[0];
+  if(divine)return [main].concat(arms.filter(function(e){return e!==main;})).filter(Boolean).slice(0,3);
+  return [main,pick(pool.filter(function(e){return e.slot==='armor';})),pick(pool.filter(function(e){return e.slot==='accessory';}))].filter(Boolean);
+}
+function riverRelics(){
+  var ids=shuffle(Object.keys(RIVER_SIGILS).filter(function(id){return riverRank(id)<3;}));
+  var stack=ids.find(function(id){return riverRank(id)>0;});
+  return (stack?[stack].concat(ids.filter(function(id){return id!==stack;})):ids).slice(0,3);
+}
+function startRiver(r){
+  var a=r.act-1,def=RIVER_DENS[a],books=shuffle(RIVER_BOOKS.slice());
+  var fit=books.find(function(k){return skillMatchesWeapon(k,P.weapon);});
+  if(fit)books=[fit].concat(books.filter(function(k){return k!==fit;}));
+  var pair=shuffle(['manual','well']),side=shuffle(['shrine','guard']);
+  r.vault={act:a,at:0,path:[0],phase:'chest',names:['入境',def[2],def[3],'古龛',side[0]==='guard'?'险库':'歇脚处',side[1]==='guard'?'险库':'歇脚处',def[4]],types:['chest',pair[0],pair[1],'altar',side[0],side[1],'boss'],books:books.slice(0,3),loot:riverLoot(['良','精','绝'][a],false),seals:riverRelics()};
+}
+function riverReach(v){return v.phase==='walk'?RIVER_LINKS[v.at]:[];}
+function riverMove(r,to,serial){
+  var v=r.vault;
+  if(state.screen!=='night'||r!==state.ironRun||r.busy||r.serial!==serial||!v||riverReach(v).indexOf(to)<0)return;
+  r.serial++;v.at=to;v.path.push(to);v.phase=v.types[to];r.note='';render();
+}
+var RIVER_ROOMS={manual:['谱','残谱阁','挑一门武学，习得或精进'],well:['药','药泉','调息或捞取水底的旧匣'],altar:['灵','古龛','选取可叠加的灵物'],shrine:['茶','歇脚处','恢复或整备'],guard:['险','险库','可选精英战 · 胜后取神兵'],boss:['关','守关人','击败首领，带走灵物与装备']};
+function riverScene(r){
+  var v=r.vault,d=RIVER_DENS[v.act],kind=v.phase,title=d[0],text=d[1],opts=[];
+  if(kind==='walk'){
+    title=v.names[v.at]+' · 选路';text='挑一条路继续。潮水会淹没走过的路。';
+    opts=riverReach(v).map(function(n){var row=RIVER_ROOMS[v.types[n]];return [row[0],v.names[n]+' · '+row[1],row[2],'walk',n];});
+  }else if(kind==='chest'||kind==='prize'){
+    if(kind==='prize'){title='险库 · 神兵择主';text='选一件带走。神兵不损，一局仅得一件同名神兵。';}
+    opts=v.loot.map(function(it){return [it.artifact?'神':it.slot==='weapon'?'兵':it.slot==='armor'?'甲':'佩',it.name+' · '+it.rank,it.desc+(it.artifact?' · 共鸣 '+RIVER_SIGILS[RIVER_ECHO[it.id]][0]:'')+' · '+(P[it.slot]?'收入行囊':'直接佩用'),'gear',it.id];});
+  }else if(kind==='manual'){
+    title='石壁遗招';text='石壁上的痕迹只有一盏茶的工夫可辨。';
+    opts=v.books.map(function(id){var sk=SKILL_DB[id];return [sk.icon,sk.name+' · '+(P.skills[id]?'精进':'研习'),stanceText(id)+' · '+sk.desc,'skill',id];});
+  }else if(kind==='altar'||kind==='clear'){
+    title=kind==='clear'?'破境 · '+d[0]:'古龛 · 取灵';text=kind==='clear'?v.report:'灵物随身生效。同名相合，最高三重，异名可共鸣。';
+    opts=v.seals.map(function(id){var item=RIVER_SIGILS[id];return [item[1],item[0]+' · '+skillStage(riverRank(id)+1),item[2],'seal',id];});
+  }else if(kind==='well'||kind==='shrine'){
+    title=kind==='well'?'药泉回暖':'烛火未熄';text='水路迢迢，趁此刻整备。';
+    opts=[['息','温酒调息','气血、内力各回四成','recover'],kind==='well'?['匣','潜水取匣','损失当前气血一成，开一只兵匣','dive']:['修','修兵补药','修复佩兵 · 金创药 +1','repair']];
+  }else if(kind==='guard'){
+    title='险库 · 铜锁';text='守库人背后是沉重的铁柜。也可以悄悄绕过去。';
+    opts=[['战','挑战守库人','不可撤退 · 胜后选神兵','challenge'],['绕','绕开哨卫','直接前往关口','skip']];
+  }else if(kind==='boss'){
+    title=d[5];text=NIGHT_WAYS[v.act][1];opts=[['锋','正面迎战','胜后取得灵物与顿悟','fight'],['险','引出伏兵','多一敌 · 胜后额外掉落与险印','risk']];
+  }
+  if(!opts.length)opts.push(['银','折作盘缠','银两 +45','coin']);
+  return {title:title,text:text,opts:opts};
+}
+function riverPick(r,o){
+  var v=r.vault,key=o[3],id=o[4],d=RIVER_DENS[v.act],msg='';
+  if(key==='walk'){riverMove(r,id,r.serial);return;}
+  if(key==='fight'||key==='risk'){nightFight(r,key);return;}
+  if(key==='challenge'){
+    r.busy=true;startBattle([ironFoe(d[6],.55+.055*v.act,.52+.04*v.act,{name:d[0]+' · 守库人',elite:true})],{source:'riverGuard',canFlee:false,bg:'temple'});return;
+  }
+  if(key==='gear'){
+    var it=EQUIP_BY_ID[id],empty=!P[it.slot];
+    if(awardGear(id)){var uid=it.slot==='weapon'?P.armory[P.armory.length-1].uid:null;msg=(empty&&equipItem(id,uid)?'已佩用':'已收入行囊 · ')+it.name;}
+    else{P.gold+=45;msg='重复行头折银 45 两';}
+  }else if(key==='skill'){
+    if(advanceSkill(id))msg=SKILL_DB[id].name+' · '+skillStage(P.skills[id])+(P.activeSkills.indexOf(id)<0?'，可在招册携带':'');
+    else{P.pages+=2;msg='武学已圆满，残页 +2';}
+  }else if(key==='seal')msg=riverGain(id);
+  else if(key==='dive'){
+    P.hp-=Math.floor(P.hp*.1);v.loot=riverLoot(v.act?'绝':'精',false);v.phase='chest';r.note='从水底拖出一只旧匣。';render();return;
+  }else if(key==='recover'){nightHeal(.4,.4);msg='气血、内力各复四成';}
+  else if(key==='repair'){if(weaponMaxDura(P.weapon))P.weaponDura=weaponMaxDura(P.weapon);P.bag.potion++;msg='整备妥当，金创药 +1';}
+  else if(key==='coin'){P.gold+=45;msg='银两 +45';}
+  else if(key==='skip')msg='守库人未曾察觉。';else return;
+  nightNote(r,msg);
+  if(v.phase==='clear'){
+    r.vault=null;r.denWins=(r.denWins||0)+1;
+    nightDraw(r,d[0]+' · 择悟',msg+'。此地已破，前路灯火渐明。');return;
+  }
+  v.phase='walk';render();
+}
+
+function riverBoard(v){
+  var sites=RIVER_SITES.map(function(pt){return {x:pt[0],y:pt[1]};}),edges='',pins='';
+  var accessible=riverReach(v),lit=v.path.concat(RIVER_LINKS[v.at]);
+  RIVER_LINKS.forEach(function(adj,i){adj.forEach(function(j){
+    var active=i===v.at&&accessible.indexOf(j)>=0,passed=v.path.indexOf(i)>=0&&v.path.indexOf(j)>=0;
+    var cls=active?'open':passed?'passed':'mist';
+    edges+='<path class="'+cls+'" data-way="'+j+'" d="'+mapRoutePath(sites[i],sites[j],'ferry'+i+j,sites)+'"/>';
+  });});
+  sites.forEach(function(pt,i){
+    var here=i===v.at,allowed=accessible.indexOf(i)>=0,known=lit.indexOf(i)>=0,done=v.path.indexOf(i)>=0&&!here;
+    var title=here?'你在此':done?'已过':known?v.names[i]:'雾中';
+    var icon=here?'你':done?'印':known?(RIVER_ROOMS[v.types[i]]||['舟'])[0]:'？';
+    var tag=allowed?'button':'span';
+    pins+='<'+tag+' class="rv-pin '+(here?'here':allowed?'open':done?'passed':'')+'" style="left:'+(pt.x/7.4)+'%;top:'+(pt.y/4)+'%" '+(allowed?'type="button" data-room="'+i+'" aria-label="前往'+esc(v.names[i])+'"':here?'aria-current="location"':'')+'><b>'+icon+'</b><small>'+esc(title)+'</small></'+tag+'>';
+  });
+  return '<div class="rv-board"><svg aria-hidden="true" viewBox="0 0 740 400" preserveAspectRatio="none">'+edges+'</svg>'+pins+'</div>';
+}
+function riverBind(r,serial){
+  var v=r.vault;
+  function guide(id){stageEl.querySelectorAll('.rv-board path.open').forEach(function(line){line.classList.toggle('guide',+line.getAttribute('data-way')===id);});}
+  stageEl.querySelectorAll('[data-room],[data-nd]').forEach(function(el){
+    var pin=el.hasAttribute('data-room'),id=pin?+el.dataset.room:riverReach(v)[+el.dataset.nd];
+    if(id==null)return;
+    el.onpointerenter=el.onfocus=function(){guide(id);};el.onpointerleave=el.onblur=function(){guide(-1);};
+    if(pin)el.onclick=function(e){if(e.detail<2)riverMove(r,id,serial);};
+  });
+}
+function riverTotal(){return Object.keys(RIVER_SIGILS).reduce(function(n,id){return n+riverRank(id);},0);}
+function openRiverBag(tab,page){
+  if(!P||!state||state.battle||P.mode==='iron'&&state.screen!=='night')return;
+  var quick=P.mode==='iron',spirit=tab==='spirit',list=[];
+  function gearRow(id,uid,worn){
+    var it=EQUIP_BY_ID[id];if(!it)return;
+    var tag=it.slot==='weapon'?(isArtifact(id)?'神':WEAPON_STYLES[weaponType(id)].name[0]):it.slot==='armor'?'甲':'佩';
+    var title=it.name+' · '+it.rank+(worn?' · 已佩':'');
+    var info=worn?it.desc:gearCompare(it);
+    var op=worn?'<button data-rv-off="'+it.slot+'">卸下</button>':'<button data-rv-on="'+id+'" data-uid="'+(uid||0)+'">佩用</button>';
+    list.push('<div class="rv-row" data-hint="'+esc(it.desc)+'">'+gameIcon('equip_'+id,tag,RANK_COLOR[it.rank],'sm')+'<span><b>'+esc(title)+'</b><small>'+esc(info)+'</small></span>'+op+'</div>');
+  }
+  var echo=tab==='echo',active=echoList(P);
+  if(echo){
+    P.artifacts.forEach(function(id){
+      var arm=EQUIP_BY_ID[id],effect=RIVER_SIGILS[RIVER_ECHO[id]],on=active.indexOf(id)>=0;
+      if(!arm||!effect)return;
+      list.push('<div class="rv-row">'+gameIcon('equip_'+id,effect[1],on?'#ffda8a':'#9ab3b0','sm')+'<span><b>'+arm.name+' · '+effect[0]+'</b><small>'+effect[2]+'</small></span><button data-echo="'+id+'" aria-pressed="'+on+'" '+(!on&&active.length>=3?'disabled':'')+'>'+(on?'解鸣':'共鸣')+'</button></div>');
+    });
+  }else if(spirit){
+    Object.keys(RIVER_SIGILS).forEach(function(id){var def=RIVER_SIGILS[id],lv=riverPower(id);if(!lv)return;
+      list.push('<div class="rv-row">'+gameIcon('sigil_'+id,def[1],'#ffdc97','lg')+'<span><b>'+def[0]+' · '+lv+' 重'+(lv>riverRank(id)?'（含共鸣 '+(lv-riverRank(id))+'）':'')+'</b><small>'+def[2]+'</small></span></div>');
+    });
+  }else{
+    ['weapon','armor','accessory'].forEach(function(k){if(P[k])gearRow(P[k],null,true);});
+    P.armory.forEach(function(g){gearRow(g.id,g.uid,false);});P.bagEquip.forEach(function(id){gearRow(id,null,false);});
+  }
+  var per=window.innerHeight<500?2:window.innerWidth<620?3:4,pages=Math.max(1,Math.ceil(list.length/per));page=clamp(page||0,0,pages-1);
+  var head='<div class="modal-head"><div class="panel-title">'+(quick?'渡灯 · 行囊':'秘境 · 灵物')+'</div><button class="close-btn" onclick="window.closeModal()">关闭</button></div>';
+  var nav='<div class="sub-tabs">'+(quick?'<button id="rvGear" class="'+(tab==='gear'?'on':'')+'">行头</button>':'')+
+    '<button id="rvSeals" class="'+(spirit?'on':'')+'">灵物</button><button id="rvEcho" class="'+(echo?'on':'')+'">神兵共鸣 '+active.length+'/3</button></div>';
+  var tip=echo?'最多三件神兵共鸣，每件附加一重灵效。共鸣满时先解鸣。未握持的兵器不提供攻击和暴击。':spirit?'同名灵物最多三重，神兵共鸣额外叠加。'+(quick?'本局结束后消散。':'首次攻破秘境可得。'):'佩兵与招式契合可增伤。拳脚自动收兵，战术中可切换。';
+  var pager=pages>1?'<div class="life-bar"><button class="small-btn" id="rvPrev" '+(!page?'disabled':'')+'>前页</button><span>'+(page+1)+' / '+pages+'</span><button class="small-btn" id="rvMore" '+(page+1===pages?'disabled':'')+'>后页</button></div>':'';
+  openModal(head+nav+'<p class="panel-sub">'+tip+'</p>'+(list.slice(page*per,page*per+per).join('')||'<p>尚无所获。</p>')+pager+(!quick?'<button class="small-btn" id="rvBack">返回行头</button>':''),'rv-book');
+  if(quick)$('#rvGear').onclick=function(){openRiverBag('gear',0);};
+  else $('#rvBack').onclick=function(){openCharPanel('gear');};
+  $('#rvSeals').onclick=function(){openRiverBag('spirit',0);};
+  $('#rvEcho').onclick=function(){openRiverBag('echo',0);};
+  modalRoot.querySelectorAll('[data-echo]').forEach(function(btn){btn.onclick=function(){
+    if(!modalRoot.contains(btn)||!changeEcho(btn.dataset.echo))return;
+    renderTopbar();openRiverBag('echo',page);
+  };});
+  if(pages>1){$('#rvPrev').onclick=function(){openRiverBag(tab,page-1);};$('#rvMore').onclick=function(){openRiverBag(tab,page+1);};}
+  if(!quick||spirit||echo)return;
+  modalRoot.querySelectorAll('[data-rv-on],[data-rv-off]').forEach(function(el){el.onclick=function(){
+    if(!modalRoot.contains(el)||state.screen!=='night')return;
+    var ok=el.dataset.rvOn?equipItem(el.dataset.rvOn,+el.dataset.uid||null):stowGear(el.dataset.rvOff);
+    if(ok){clampVitals();render();openRiverBag(tab,page);}
+  };});
+}
+
 function newNight(){
   return {serial:0,skies:shuffle(["rain","fog","sunny","moon","sunny","snow","rain","moon","fog","moon","sunny","moon"]),act:1,step:0,cleared:0,seals:0,forms:[],choices:[],draft:null,stops:shuffle([0,1,2,3,4]),wins:0,version:2,log:[],done:false};
 }
 function nightScene(r){
+  if(r.vault)return riverScene(r);
   if(r.draft)return {title:r.draft.title,text:r.draft.text,opts:r.draft.opts};
   var t=r.step,i=Math.floor((t-1)/3),row,opts;
   if(!t)return {title:'八岁 · 一舟无主',text:'大水那年，你抱着一盏不肯熄的纸灯，被人从水里救起。那人把你安置在渡口，问你想学什么。',opts:NIGHT_ORIGINS};
   if(t>=10){
     var floor=t-9,lines=[r.choices[0]==='evidence'?'守门人看见水印，手中的刀迟疑了一瞬。':'守门人摸了摸腰间的旧簿封皮，朝身后的刀客打了手势。',r.choices[1]==='ferry'?'三下轻响。船娘已替你探明楼梯尽头的机关。':'铜铃悬在半空，风一来，四周似有千百个脚步。',r.choices[2]==='light'?'白衣人在灯海中转过身。那张脸，和十年前把你拉上船的人分毫不差。':'塔顶只有一星火光。白衣人用一根断篙拨火，叫出了你藏了十年的名字。'];
-    return {title:['劫塔 · 问名','劫塔 · 辨声','劫塔 · 渡己'][floor-1],text:lines[floor-1],opts:[['战','拔剑迎敌',floor===1?'两人守门':floor===2?'精英 · 断念':'决战 · 白衣客','tower']]};
+    return {title:['劫塔 · 问名','劫塔 · 辨声','劫塔 · 渡己'][floor-1],text:lines[floor-1],opts:[['战','迎战守关人',floor===1?'两人守门':floor===2?'精英 · 断念':'决战 · 白衣客','tower']]};
   }
   if(t%3===0){row=NIGHT_CASES[i];return {title:row.title,text:row.text,opts:row.picks};}
   if(t%3===1){
@@ -7835,6 +8099,7 @@ function nightNext(r){
   if(r!==state.ironRun||r.done)return;
   r.step++;r.draft=null;r.busy=false;
   r.act=Math.min(4,Math.ceil(r.step/3));
+  if(r.step<=7&&r.step%3===1)startRiver(r);
   state.day=r.step;state.shichen=10;state.screen='night';
   state.weather=WEATHER_DB[r.skies[r.step-1]]?r.skies[r.step-1]:'sunny';
   render();
@@ -7849,7 +8114,16 @@ function nightDraw(r,title,text){
 function nightVictory(b){
   var r=state.ironRun;
   if(!r||!r.busy||r.done||r.step!==b.nightStep||b.enemies.some(function(e){return e.alive;}))return;
-  state.battle=null;r.wins++;r.turns=(r.turns||0)+b.turn;
+  if(state.battle!==b)return;
+  var wear=battleWear(b,b.isBoss?2:1);
+  state.battle=null;r.turns=(r.turns||0)+b.turn;
+  if(b.source==='riverGuard'){
+    r.busy=false;r.guards=(r.guards||0)+1;
+    r.vault.phase='prize';r.vault.loot=riverLoot(null,true);
+    nightNote(r,'守库人已退 · '+b.turn+' 合，承伤 '+b.taken+'。'+wear);
+    state.screen='night';render();return;
+  }
+  r.wins++;
   var risk=b.source==='nightRisk',floor=r.step>=10?r.step-9:0;
   if(floor)r.cleared=floor;
   if(risk)r.seals++;
@@ -7861,6 +8135,13 @@ function nightVictory(b){
   if(!floor){P.realmId=Math.min(4,P.realmId+1);trained=' · '+getRealmObjNow().name;}
   nightHeal(risk ? .31 : floor ? .23 : .18,.5);
   if(risk)P.bag.manaPotion++;
+  if(r.vault){
+    var v=r.vault;r.busy=false;v.phase='clear';v.seals=riverRelics();
+    var bonus=risk?riverLoot(r.act===1?'精':'绝',false)[0]:null;
+    v.report=msg+' · 银两 +'+coin+' · 残页 +1'+trained+'。'+wear;
+    if(bonus&&awardGear(bonus.id))v.report+='额外获得'+bonus.name+'，已入行囊。';
+    r.note='';state.screen='night';render();return;
+  }
   nightDraw(r,risk?'两敌皆退 · 险印入手':floor?'劫塔第 '+floor+' 层 · 破阵':'渡口告捷 · 择一顿悟',msg+' · 银两 +'+coin+' · 残页 +1'+trained+'。');
 }
 function nightFight(r,type){
@@ -7877,7 +8158,7 @@ function nightFight(r,type){
     }else foes.push(ironFoe('shadow_ghost',1.18,.81,{name:'白衣渡主',boss:true}));
   }else{
     var way=NIGHT_WAYS[r.act-1];
-    foes.push(ironFoe(way[4],risk ? .39 : .51+r.act*.043,.44+.041*r.act,{name:way[2],elite:r.act>1}));
+    foes.push(ironFoe(way[4],risk ? .39 : .51+r.act*.043,.44+.041*r.act,{name:r.vault?RIVER_DENS[r.vault.act][5]:way[2],elite:r.act>1,boss:!!r.vault}));
     if(risk)foes.push(ironFoe(way[5],.32,.38,{name:way[3]}));
   }
   r.busy=true;
@@ -7888,13 +8169,17 @@ function nightPick(i,serial){
   if(!P||P.mode!=='iron'||!r||r.done||r.busy||state.screen!=='night'||r.serial!==serial)return;
   var view=nightScene(r),o=view.opts[i];if(!o)return;
   var k=o[3];r.serial++;
+  if(r.vault){riverPick(r,o);return;}
   if(r.draft){
     if(k==='form')chooseIronForm(o[4]);else applyIronUpgrade(o[4].id);
     nightNote(r,'顿悟 · '+o[1]+'。'+o[2]);nightNext(r);return;
   }
   if(!r.step){
     P.givenName='江灯';P.apt[o[4]]+=2;P.age=18;P.ageDays=300;P.aptAgeMark=18;P.points=0;
-    learnSkill('poshan');learnSkill(k);nightHeal(1,1);
+    learnSkill('poshan');learnSkill(k);
+    var trainingArm={yanhui:'w_wood',liehuo:'w_willow'}[k];
+    if(trainingArm){var first=addWeaponInstance(trainingArm);if(first)equipItem(trainingArm,first.uid);}
+    nightHeal(1,1);
     nightNote(r,o[5]+' 十年后，渡口又传来灯谣。');nightNext(r);return;
   }
   if(k==='fight'||k==='risk'||k==='tower'){nightFight(r,k);return;}
@@ -7938,8 +8223,9 @@ function nightTop(){
   topbarEl.innerHTML='';
   if(state.screen!=='night')return;
   var r=state.ironRun,s=getStats();
-  topbarEl.innerHTML='<div class="nd-bar"><b>渡灯 <small>· 一命通关</small></b><span>气血 '+P.hp+'/'+s.maxHp+'　内力 '+P.mp+'/'+s.maxMp+'</span><div>'+(r.step?'<button id="nightArts">招册</button>':'')+'<button id="nightExit">归去</button></div></div>';
+  topbarEl.innerHTML='<div class="nd-bar"><b>渡灯 <small>· 一命通关</small></b><span>气血 '+P.hp+'/'+s.maxHp+'　内力 '+P.mp+'/'+s.maxMp+'</span><div>'+(r.step?'<button id="nightPack">行囊</button><button id="nightArts">招册</button>':'')+'<button id="nightExit">归去</button></div></div>';
   var btn=$('#nightArts');if(btn)btn.onclick=nightArts;
+  var pack=$('#nightPack');if(pack)pack.onclick=function(){openRiverBag('gear',0);};
   $('#nightExit').onclick=confirmReturnTitle;
 }
 function renderNight(){
@@ -7947,10 +8233,12 @@ function renderNight(){
   for(var i=1;i<=12;i++)lamps+='<i class="'+(i===r.step?'lit':i<r.step?'past':'')+'">'+(i===r.step?i:'')+'</i>';
   var title=!r.step?'序 · 童年':r.step>9?'终卷 · 劫塔':'第'+['','一','二','三'][r.act]+'卷 · '+['','溯流','寻铃','燃灯'][r.act];
   var html='<section class="nd-wrap"><div class="nd-board">'+nightPanorama(r)+'<div class="nd-sign">'+title+'</div><div class="nd-caption">'+(r.step?'第 '+r.step+' 夜 / 十二夜':'总角 · 八岁')+(r.seals?'　险印 '+r.seals:'')+'</div><div class="nd-lamps" aria-hidden="true">'+lamps+'</div></div><article class="nd-copy"><header><small>'+({you:'游侠',jian:'惊变',jue:'绝命'}[P.ironTrial]||'游侠')+'　·　'+(r.step?getRealmObjNow().name:'旧梦')+'</small><h2>'+esc(v.title)+'</h2></header>';
+  if(r.vault){title='副本 · '+RIVER_DENS[r.vault.act][0];html='<section class="nd-wrap rv-trip"><div class="nd-board">'+nightPanorama(r)+riverBoard(r.vault)+'<div class="nd-sign">'+title+'</div><div class="rv-count">第 '+r.step+' 夜　·　灵物 '+riverTotal()+' 重</div></div><article class="nd-copy"><header><small>渡灯 · '+getRealmObjNow().name+'</small><h2>'+esc(v.title)+'</h2></header>'; }
   if(r.note&&!r.draft)html+='<p class="nd-note">'+esc(r.note)+'</p>';
   html+='<p>'+esc(v.text)+'</p><div class="nd-paths">'+v.opts.map(function(o,i){return '<button type="button" data-nd="'+i+'">'+gameIcon('night_'+o[3]+'_'+i,o[0],['#edcd88','#ed967d','#8fd5c2'][i],'lg')+'<span><b>'+esc(o[1])+'</b><small>'+esc(o[2])+'</small></span></button>';}).join('')+'</div>';
   if(r.step)html+='<div class="nd-stock">银 '+P.gold+' · 残页 '+P.pages+' · 心得 '+P.insight+' · 药 '+P.bag.potion+'</div>';
   stageEl.innerHTML=html+'</article></section>';
+  if(r.vault)riverBind(r,serial);
   stageEl.querySelectorAll('[data-nd]').forEach(function(btn){btn.onclick=function(e){if(e&&e.detail>1||state.ironRun!==r)return;nightPick(+btn.getAttribute('data-nd'),serial);};});
 }
 
@@ -7962,7 +8250,7 @@ function nightArts(){
     '<p>携带 '+P.activeSkills.length+' / 4　·　残页 '+P.pages+'　·　心得 '+P.insight+'　·　银两 '+P.gold+'</p>';
   skills.forEach(function(k){
     var a=SKILL_DB[k],lv=P.skills[k],on=P.activeSkills.indexOf(k)>=0;
-    html+='<div class="nd-lesson"><span><b>'+a.name+' · '+skillStage(lv)+'</b><small>'+a.desc+'</small></span><button data-ndslot="'+k+'" '+((on?P.activeSkills.length<=1:P.activeSkills.length>=4)?'disabled':'')+'>'+(on?'卸下':'携带')+'</button><button data-ndup="'+k+'" '+(lv>=5||P.pages<2?'disabled':'')+'>'+(lv>=5?'圆满':'升 · 2页')+'</button></div>';
+    html+='<div class="nd-lesson"><span><b>'+a.name+' · '+skillStage(lv)+' · '+stanceText(k)+'</b><small>'+a.desc+'</small></span><button data-ndslot="'+k+'" '+((on?P.activeSkills.length<=1:P.activeSkills.length>=4)?'disabled':'')+'>'+(on?'卸下':'携带')+'</button><button data-ndup="'+k+'" '+(lv>=5||P.pages<2?'disabled':'')+'>'+(lv>=5?'圆满':'升 · 2页')+'</button></div>';
   });
   html+='<div class="nd-tools"><button id="ndTea" '+(P.gold<40?'disabled':'')+'>金创药 · 40两</button><button id="ndQi" '+(P.insight<3?'disabled':'')+'>炼气 · 3心得</button></div><small>炼气可增内力上限 6 点，回复内力 18 点。携带已满时请先卸下一招。</small>';
   if(forms.length)html+='<p>'+forms.map(function(f){return f.name+' · '+f.text;}).join('<br>')+'</p>';
@@ -7987,11 +8275,11 @@ function nightEnd(r){
 }
 
 function ironSettlement(){
-  if(!P||P.mode!=='iron'||!state.ironRun||state.ironRun.done||state.ironRun.cleared!==3||state.ironRun.wins!==6||state.ironRun.step!==12)return;
+  if(!P||P.mode!=='iron'||!state.ironRun||state.ironRun.done||state.ironRun.cleared!==3||state.ironRun.denWins!==3||state.ironRun.wins!==6||state.ironRun.step!==12)return;
   closeModal();
   var ir=state.ironRun||{},ps=getStats();
   var score=Math.max(0,80-Math.max(0,ir.turns-24)*2)+(P.totalKills||0)*6+(P.realmId||0)*20+Math.round(clamp(P.hp/ps.maxHp,0,1)*20);
-  score+=10*Math.min(3,ir.seals||0);
+  score+=10*Math.min(3,ir.seals||0)+8*(ir.guards||0);
   var grade=score>=180?'S':score>=135?'A':score>=95?'B':'C';
   var gain=3+Math.floor(score/40)+(P.ironTrial==='jue'?2:P.ironTrial==='jian'?1:0);
   var m=samsaraMeta(),sam=m.samsara;
@@ -8020,7 +8308,7 @@ function renderIronResult(){
       '<div class="samsara-life">此世第 '+r.day+' 夜 · '+r.realm+' · 斩敌 '+r.kills+' 人 · 余血 '+Math.max(0,r.hp)+'/'+r.maxHp+'</div>'+
       '<div class="samsara-marks">此劫评 <b>'+r.grade+'</b> · 劫分 <b>'+r.score+'</b> · 得轮回点 <b>+'+r.gain+'</b></div>'+
       '<div class="samsara-life">现有轮回点 '+total+' · 险印 '+r.seals+' · '+(r.score>r.previous?'本难度新纪录':'本难度最高 '+r.previous+' 分')+' · 历届最高 '+r.best+'</div>'+
-      '<div class="samsara-life">此生所悟 · '+(IRON_FORMS.filter(function(x){return ironHas(x.id);}).map(function(x){return x.name;}).join('、')||'一剑独行')+'</div>'+
+      '<div class="samsara-life">攻破副本 '+state.ironRun.denWins+' 座 · 神兵 '+P.artifacts.length+' 件 · 灵物 '+riverTotal()+' 重<br>此生所悟 · '+(IRON_FORMS.filter(function(x){return ironHas(x.id);}).map(function(x){return x.name;}).join('、')||'一剑独行')+'</div>'+
       '<div class="result-text">'+esc(nightEnd(state.ironRun))+'</div>'+
       '<div class="samsara-actions">'+
         '<button class="big-btn gold" id="ironResultTitle">归于卷首</button><button class="big-btn" id="nightAgain">再来一局</button>'+
@@ -12134,7 +12422,9 @@ function openBattleSettings(){
     html+='</span></div>';
   });
   html+='<div class="panel-sub">'+(P.mode==='iron'?'一命时限固定。':'')+'破势可截断出招，下回合追击增伤 25%。架招可反击蓄势重招；身法可避险。数字 1–4 出招，A 普攻，G 防御，Q 换敌。</div>';
+  if(b&&P.weapon&&weaponType(P.weapon)!=='fist')html+='<button id="switchGrip" class="option-btn">'+(b.sheathed?'拔出':'收起')+esc(EQUIP_BY_ID[P.weapon].name)+'<span class="sub">普攻和架招随握持切换。施展拳脚自动收兵，匹配兵器的武学自动拔兵。</span></button>';
   openModal(html,'tactic-modal');
+  var grip=$('#switchGrip');if(grip&&b)grip.onclick=function(){if(state.battle!==b||!b.paused)return;b.sheathed=!b.sheathed;updateBattleUI();openBattleSettings();};
   modalRoot.querySelectorAll('[data-option]').forEach(function(btn){btn.onclick=function(){
     var key=btn.dataset.option,row=rows.find(function(r){return r[0]===key;});cfg[key]=row[2][+btn.dataset.value][0];
     if(cfg.reduced){fxParticles.length=fxShapes.length=0;fxShake.t=battleFlash=0;}
@@ -12163,22 +12453,29 @@ function intentHint(e){
   return e.name+' · 攻 '+e.atk+' 防 '+Math.round(effectiveEnemyDef(e))+' 闪 '+enemyEvasion(e).toFixed(0)+'% · 势 '+e.poise+'/'+e.poiseMax+' · '+intent.name+' ×'+intent.mul+' · '+info[intent.key];
 }
 function strikeProfile(s,e,id){
-  var type=weaponType(P.weapon),w=WEAPON_STYLES[type],sk=id?combatSkill(id):null;
-  var match=sk&&skillMatchesWeapon(id,P.weapon),hits=sk&&sk.hits||1;
-  var mult=sk?sk.mult*skillLvMul(P.skills[id])*skillRealmPower(id)*(match?1.12:1):1;
+  var hand=handForSkill(id);
+  if(P.weapon&&!hand)s=getStats({slot:'weapon'});
+  var type=weaponType(hand),w=WEAPON_STYLES[type],sk=id?combatSkill(id):null;
+  var match=sk&&skillMatchesWeapon(id,hand),hits=sk&&sk.hits||1;
+  var mult=sk?sk.mult*skillLvMul(P.skills[id])*skillRealmPower(id)*(match?1.12:.80):1;
   if(id&&state.battle&&P.mode==='iron')mult*=ironArtPower(state.battle);
   if(type==='saber'&&e&&e.hp*2<=e.maxHp)mult*=1.18;
   var poise=sk?Math.round(((sk.poiseDmg||0)+(match?6:0))*(hits>1? .75:1)):w.poise;
   var ignore=Math.min(.9,(sk&&sk.ignoreDef||0)+(type==='hidden'? .18:0));
+  if(hits>1)mult*=1+.06*riverPower('kite');
+  if(e&&e.burnTurns>0)mult*=1+.10*riverPower('flint')+(hand==='w_yan' ? .20:0);
+  if(hand==='w_zhen'&&sk&&sk.target==='all')mult*=1.2;
+  if(hand==='w_xing'&&hits>1)ignore=Math.min(.9,ignore+.30);
+  poise+=4*riverPower('jade')+(hand==='w_ming'&&sk?12:0);
   var atk=s.atk*(getWeather().atkMul||1),boost=sk?s.skillBoost:0;
   var raw=atk*mult*(1+boost)*100/(100+effectiveEnemyDef(e)*(1-ignore)*2.2)*(e&&e.broken?1.25:1);
-  return {atk:atk,def:effectiveEnemyDef(e),mult:mult,hit:clamp(s.hitRate+(type==='hidden'?8:0)-enemyEvasion(e),15,100),ignore:ignore,boost:boost,
+  return {hand:hand,stance:stanceText(id),power:s.atk,critDmg:s.critDmg,atk:atk,def:effectiveEnemyDef(e),mult:mult,hit:clamp(s.hitRate+(type==='hidden'?8:0)-enemyEvasion(e),15,100),ignore:ignore,boost:boost,
     crit:clamp(s.critRate+getWeather().critAdd+(sk&&sk.bonusCrit||0),0,100),poise:poise,hits:hits,match:match,
     combo:Math.min(85,s.combo+(type==='sword'?12:0)),estimate:Math.max(1,Math.round(raw)),cost:sk?Math.max(1,Math.round(sk.mp*(1-s.skillMpReduce))-(P.mode==='iron'&&state.ironRun&&state.ironRun.choices&&state.ironRun.choices[2]==='shade'&&state.battle&&!Object.keys(state.battle.usedSkills||{}).length?6:0)):0};
 }
 function strikeHint(p){return '命中 '+p.hit.toFixed(0)+'% · 暴击 '+p.crit+'% · 每击约 '+p.estimate+' 伤、破势 '+p.poise+(p.match?' · 兵器契合':'');}
 function strikeRoll(p,s,chain){
-  return calcDamage(p.atk,p.def,{ignoreDef:p.ignore,mult:p.mult*(chain? .65:1),critRate:p.crit,critMul:s.critDmg/100,skillBoost:p.boost});
+  return calcDamage(p.atk,p.def,{ignoreDef:p.ignore,mult:p.mult*(chain? .65:1),critRate:p.crit,critMul:p.critDmg/100,skillBoost:p.boost});
 }
 var battleClock=null;
 function battleClockMs(b){
@@ -12271,7 +12568,8 @@ function startBattle(enemies,opts){
     bg:opts.bg||'wild',allyActiveUid:null,nonLethal:!!opts.nonLethal,examLevel:opts.examLevel||null,
     token:battleToken
   };
-  if(opts.source==='night'||opts.source==='nightRisk')b.nightStep=state.ironRun.step;
+  if(opts.source==='night'||opts.source==='nightRisk'||opts.source==='riverGuard')b.nightStep=state.ironRun.step;
+  b.sheathed=!!(P.weapon&&P.activeSkills.length&&skillFamily(P.activeSkills[0])==='fist'&&weaponType(P.weapon)!=='fist');
   state.battle=b;planIntents(b);
   P.animAttack=0;playerHitFlash=0;
   fxParticles.length=0;fxShapes.length=0;floatTexts.length=0;fxShake.t=0;battleFlash=0;
@@ -12377,6 +12675,8 @@ function markEnemyDefeated(e){
   e.hp=0;e.alive=false;e.deadAnim=0.01;P.totalKills=(P.totalKills||0)+1;
   if(e.isBoss)P.bossKills=(P.bossKills||0)+1;
   var b=state.battle;if(b)ironRebound('echo',b);
+  var lights=riverPower('lamp');
+  if(lights&&b&&P.hp>0){var vit=getStats();P.hp=Math.min(vit.maxHp,P.hp+Math.ceil(vit.maxHp*.03*lights));P.mp=Math.min(vit.maxMp,P.mp+3*lights);addBattleLog('长明盏 · 气血与内力回复','log-good');}
   if(b&&b.selectedUid===e.uid){
     getSelectedEnemy(b);
     updateBattleUI();
@@ -12426,10 +12726,10 @@ function updateBattleUI(){
   var pi=document.getElementById('btPlayerInfo');
   if(pi)pi.textContent=lifeName()+' · '+r.name+' · 气血 '+Math.max(0,P.hp)+'/'+s.maxHp+' · 内力 '+P.mp+'/'+s.maxMp;
   var ti=document.getElementById('btTurnInfo');
-  var target=getSelectedEnemy(b),wt=weaponType(P.weapon),style=WEAPON_STYLES[wt];
+  var target=getSelectedEnemy(b),wt=playerHandArt(),style=WEAPON_STYLES[wt];
   if(ti){
-    ti.textContent='第 '+b.turn+' 回合 · '+getWeather().name+' · '+style.name+(weaponMaxDura(P.weapon)?' 耐久 '+P.weaponDura:'')+(b.poison?' · 中毒 '+b.poison+' 轮':'');
-    ti.setAttribute('data-hint',weaponNote(P.weapon)+' · 减伤 '+(s.dmgReduce*100).toFixed(1)+'% · 点击敌人切换目标');
+    ti.textContent='第 '+b.turn+' 回合 · '+getWeather().name+' · '+style.name+(weaponMaxDura(handWeapon())?' 耐久 '+P.weaponDura:'')+(b.poison?' · 中毒 '+b.poison+' 轮':'');
+    ti.setAttribute('data-hint',(b.sheathed?'已收起'+EQUIP_BY_ID[P.weapon].name+' · ':'')+weaponNote(handWeapon())+' · 减伤 '+(s.dmgReduce*100).toFixed(1)+'% · 点击敌人切换目标');
   }
   var setup=$('#tacticBtn');if(setup)setup.disabled=b.busy||b.ended;
   var chipsEl=$('#enemyChips');
@@ -12483,14 +12783,14 @@ function updateBattleUI(){
     function action(key,title,hint){
       html+='<button class="act-btn'+(key==='flee'?' danger':'')+'" data-act="'+key+'" data-hint="'+esc(hint)+'" '+(legalAction(b,key)?'':'disabled')+'>'+title+'</button>';
     }
-    action('attack',style.act+' · '+p.hit.toFixed(0)+'%',strikeHint(p)+' · 连击 '+p.combo+'% · '+weaponNote(P.weapon));
+    action('attack',style.act+' · '+p.hit.toFixed(0)+'%',strikeHint(p)+' · 连击 '+p.combo+'% · '+(b.sheathed?'已收起'+EQUIP_BY_ID[P.weapon].name+' · ':'')+weaponNote(handWeapon()));
     action('guard','架招 · 回气','减伤 '+(wt==='staff'?60:50)+'%，回复 10 内力。架住重击时反击，不受新毒伤。');
     P.activeSkills.forEach(function(id,i){
       if(!knownSkill(P,id,'active'))return;
       var sk=combatSkill(id),pr=strikeProfile(s,target,id),lv=P.skills[id];
       var label=(sk.target==='all'?'群':'单')+(pr.hits>1?'×'+pr.hits:'')+' · 气 '+pr.cost+' · 势 '+pr.poise;
-      var hint=skillStage(lv)+' · '+label+' · '+strikeHint(pr)+' · '+effectText(sk).replace(/ · 破势 [0-9]+/,'');
-      html+='<button class="act-btn skill" data-skill="'+id+'" data-hint="'+esc(hint)+'" '+(dis||P.mp<pr.cost?'disabled':'')+'>'+(i+1)+' '+sk.name+(pr.match?' ✦':'')+'<small>'+label+'</small></button>';
+      var hint=pr.stance+' · '+skillStage(lv)+' · '+label+' · '+strikeHint(pr)+' · '+effectText(sk).replace(/ · 破势 [0-9]+/,'');
+      html+='<button class="act-btn skill" data-skill="'+id+'" data-hint="'+esc(hint)+'" '+(dis||P.mp<pr.cost?'disabled':'')+'>'+(i+1)+' '+sk.name+(pr.match?' ✦':skillFamily(id)==='fist'?' · 收兵':' · 演')+'<small>'+label+'</small></button>';
     });
     if(combatData().move)action('evade',b.turn<b.evadeReady?'身法 · 待'+(b.evadeReady-b.turn)+'轮':'身法 · 气6','耗 6 内力，闪过本轮全部敌招。三回合一次。');
     if(P.bag.potion)action('potion','金创药 ×'+P.bag.potion,'恢复 35% 气血');
@@ -12746,7 +13046,7 @@ function safeUnlock(b){
 }
 function nonLethalDefeat(b){
   state.battle=null;P.hp=Math.max(1,P.hp||1);
-  wearWeapon(1);
+  battleWear(b,1);
   if(b&&b.examLevel){
     state.exam={track:'mil',level:b.examLevel,qs:[],idx:0,correct:0,score:0,total:0,done:true,passed:false,answered:false,chosen:-1,battleLost:true};
     state.screen='exam';render();toast('校场落败，此科不取');
@@ -12786,20 +13086,20 @@ function executeAction(act){
     if(act==='attack'){
       var target=getSelectedEnemy(b);
       if(target){
-        P.animAttack=0.34;
+        readyHand(b,null);P.animAttack=0.34;
         var s=getStats();
-        var p=strikeProfile(s,target),style=WEAPON_STYLES[weaponType(P.weapon)];
+        var p=strikeProfile(s,target),style=WEAPON_STYLES[playerHandArt()];
         if(Math.random()*100>=p.hit){
           spawnFloat(target.x,target.y-100,'未命中','#9fb8d8',20);
           addBattleLog('【'+style.name+'】'+target.name+' 侧身闪开。','log-info');
         }else{
           var res=strikeRoll(p,s,false);
-          spawnSlash(target.x-20,target.y-60,'#b8e8ff',1,'arc');
+          if(style.fam==='fist')spawnRing(target.x,target.y-60,26,'#ffd592');else spawnSlash(target.x-20,target.y-60,'#b8e8ff',1,'arc');
           var dmg=applyDamageToEnemy(target,res.dmg,res.crit);applyPoiseDamage(target,p.poise);
           addBattleLog('【'+style.act+'】击中'+target.name+'，造成 '+dmg+' 点伤害'+(res.crit?'（暴击）':''),res.crit?'log-crit':'log-good');
           if(target.alive&&Math.random()*100<p.combo){
             var r2=strikeRoll(strikeProfile(s,target),s,true);
-            spawnSlash(target.x-10,target.y-70,'#7de8ff',1,'arc');
+            if(style.fam==='fist')spawnRing(target.x,target.y-70,28,'#ffe8bc');else spawnSlash(target.x-10,target.y-70,'#7de8ff',1,'arc');
             var follow=applyDamageToEnemy(target,r2.dmg,r2.crit);applyPoiseDamage(target,10);
             addBattleLog('【连】乘势追击，造成 '+follow+' 点伤害'+(r2.crit?'（暴击）':''),'log-combo');
           }
@@ -12813,7 +13113,7 @@ function executeAction(act){
       P.bag.antidote--;b.poison=0;b.poisonWard=b.turn+2;
       addBattleLog('【药】解毒散清去毒伤，三回合内不再中毒。','log-good');
     }else if(act==='guard'){
-      ironRebound('stone',b);
+      readyHand(b,null);ironRebound('stone',b);
       b.defending=true;
       var st=getStats();
       var gain=Math.min(10,st.maxMp-P.mp);
@@ -12849,7 +13149,7 @@ function executeAction(act){
         setTimeout(function(){
           if(state.battle!==b)return;
           state.battle=null;
-          wearWeapon(1);
+          battleWear(b,1);
           state.screen=b.source==='dungeon'&&state.dungeon?'dungeon':b.source==='town'&&state.town?'town':'map';
           render();toast('成功撤离');
         },260);
@@ -12873,6 +13173,7 @@ function executeSkill(sid){
   b=beginPlayerAction();
   if(!b)return;
   var token=battleToken;
+  readyHand(b,sid);
   P.mp-=cost;ironRebound('flow',b);
   try{
     (b.usedSkills||(b.usedSkills={}))[sid]=true;var landed=false;
@@ -12884,7 +13185,7 @@ function executeSkill(sid){
       if(one)targets.push(one);
     }
     P.animAttack=0.34;
-    addBattleLog('【武】你施展【'+sk.name+'】！','log-good');
+    addBattleLog('【武】'+stanceText(sid)+' · '+sk.name,'log-good');
     if(!targets.length){
       addBattleLog('但四下已无敌手。','log-info');
     }else{
@@ -12907,7 +13208,7 @@ function executeSkill(sid){
             continue;
           }
           landed=true;var res=strikeRoll(profile,s,false);
-          spawnSlash(target.x-15,target.y-60,'#c8e8ff',1,'arc');
+          if(playerHandArt()==='bare'||playerHandArt()==='fist')spawnRing(target.x,target.y-62,24,'#ffda94');else spawnSlash(target.x-15,target.y-60,'#c8e8ff',1,'arc');
           res.dmg=applyDamageToEnemy(target,res.dmg,res.crit);
           applyPoiseDamage(target,profile.poise);
           addBattleLog('【'+sk.name+'】'+(hitsCount>1?('第 '+(h+1)+' 击'):'')+'击中'+target.name+'，造成 '+res.dmg+' 点伤害'+(res.crit?'（暴击）':''),res.crit?'log-crit':'log-good');
@@ -12917,7 +13218,7 @@ function executeSkill(sid){
             addBattleLog(target.name+' 被震得头晕目眩！','log-info');
           }
           if(sk.debuff==='burn'&&target.alive){
-            target.burnDmg=Math.max(4,Math.round(s.atk*(sk.burnMult||0.3)));
+            target.burnDmg=Math.max(4,Math.round(profile.power*(sk.burnMult||0.3)));
             target.burnTurns=sk.debuffTurns||2;
             addBattleLog(target.name+' 被灼烧缠身！','log-info');
           }
@@ -13014,7 +13315,7 @@ function resolveAllies(b){
 
 function incomingDamage(raw,s,b){
   var factor=1-s.dmgReduce;
-  if(b.defending)factor*=weaponType(P.weapon)==='staff'? .4:.5;
+  if(b.defending)factor*=playerHandArt()==='staff'? .4:.5;
   if(b.allies.some(function(n){return n.id==='sweeper';}))factor*=.88;
   if(P.hp<s.maxHp*.3)factor*=1-s.lowHpReduce;
   return Math.min(P.hp,Math.max(1,Math.round(raw*factor)));
@@ -13048,7 +13349,7 @@ function resolveEnemyPhase(b){
     var counter=intent.key==='heavy'&&b.defending;
     var reflect=P.armor==='a_soft'?Math.max(1,Math.round(dmg*.1)):0;
     if(counter||reflect){
-      if(counter)reflect+=Math.round(s.atk*(weaponType(P.weapon)==='fist'?1.2:.8));
+      if(counter)reflect+=Math.round((b.sheathed?getStats({slot:'weapon'}):s).atk*(playerHandArt()==='fist'?1.2:.8));
       var dealt=applyDamageToEnemy(e,reflect,false);
       addBattleLog((counter?'【架招】挡下重击，反攻':'【藏刺】反伤')+e.name+' '+dealt,'log-good');
       if(counter)applyPoiseDamage(e,24);
@@ -13144,10 +13445,20 @@ function winBattle(b){
       if(Math.random()<0.09){P.bag.manaPotion=(P.bag.manaPotion||0)+1;items.push('静心丹 ×1');}
       if(Math.random()<0.07){P.bag.ration=(P.bag.ration||0)+1;items.push('干粮 ×1');}
     }
+    var riverReward='';
     if(b.dungeonKey&&b.isBoss){
       var def=DUNGEONS[b.dungeonKey];
       if(!state.clearedDungeons[b.dungeonKey]){
         state.clearedDungeons[b.dungeonKey]=true;
+        if(P.mode==='open'){
+          var choices=riverRelics(),first=choices[0];
+          if(first)riverReward=riverGain(first);
+          var clears=Object.keys(state.clearedDungeons).length;
+          if(clears%5===0&&P.realmId>=4){
+            var rare=riverLoot(null,true)[0];
+            if(rare&&grantArtifact(rare.id))equips.push(rare);
+          }
+        }
         goldSum+=def.rewardGold||80;
         pagesSum+=def.rewardPages||2;
         expSum+=40;
@@ -13191,7 +13502,7 @@ function winBattle(b){
     }
     var realmText=gainExp(expSum);
     checkBreakthrough();
-    var weaponMsg=wearWeapon(b.isBoss?2:1);
+    var weaponMsg=battleWear(b,b.isBoss?2:1);
     // 榜文结算（只按目标 key 匹配；字段缺失也不抛错）
     var bountyDone=[];
     for(var bi=0;bi<(state.bounties||[]).length;bi++){
@@ -13213,7 +13524,7 @@ function winBattle(b){
     }
     var data={
       exp:P.cultivation-before.exp,gold:P.gold-before.gold,pages:P.pages-before.pages,insight:P.insight-before.insight,fame:P.fame-before.fame,
-      practice:practice,converted:converted,turns:b.turn,damage:b.damage,taken:b.taken,breaks:b.breaks,
+      riverReward:riverReward,practice:practice,converted:converted,turns:b.turn,damage:b.damage,taken:b.taken,breaks:b.breaks,
       items:items,equips:equips,skills:skillsLearned,fragments:fragDrops,realmText:realmText,bounties:bountyDone,weaponMsg:weaponMsg,
       killNames:b.enemies.map(function(e){return e.name;})
     };
@@ -13238,7 +13549,7 @@ function winBattle(b){
 function defeat(){
   var fallen=state.battle;clearBattleClock();
   if(P.mode==='iron'&&state.battle){var foes=state.battle.enemies.filter(function(e){return e.alive;});P.fallenAt='第 '+state.battle.turn+' 合 · 止步于 '+(foes.length?foes[0].name:'劫中')+' · '+(P.mp<8?'内息已竭，留意回气。':'敌势未尽，试以守势化之。');}
-  wearWeapon(2);
+  battleWear(fallen,2);
   recordMeta(P&&P.mode==='iron'?'ironDeath':'openDeath');
   setTimeout(function(){
     if(state.battle!==fallen)return;
@@ -13272,6 +13583,7 @@ function renderReward(){
   }
   if(d.equips&&d.equips.length)rows.push('行头：'+d.equips.map(function(e){return e.name+'['+e.rank+']';}).join('、'));
   if(P.weapon)rows.push(EQUIP_BY_ID[P.weapon].name+' · '+(weaponMaxDura(P.weapon)?'耐久 '+P.weaponDura+'/'+weaponMaxDura(P.weapon):'永不磨损'));
+  if(d.riverReward)rows.push('秘境灵物 · '+d.riverReward+'（已生效）');
   if(d.weaponMsg)rows.push(d.weaponMsg);
   var html='<div class="panel fight-reward"><div class="panel-title">战罢 · 胜</div><div class="panel-sub">击败：'+esc(d.killNames.join('、'))+'</div>'+
     (d.turns?'<div class="panel-sub">'+d.turns+' 回合 · 造成 '+d.damage+' · 承伤 '+d.taken+' · 破势 '+d.breaks+' 次</div>':'')+
@@ -13579,13 +13891,13 @@ function learnedSkillsHTML(){
   keys.slice(page*per,(page+1)*per).forEach(function(id){
     var sk=combatSkill(id),lv=P.skills[id],act=sk.cat==='active',isMove=skillFamily(id)==='move',cost=lv+1;
     var fusion=c.fusion[id]?' · 合'+SKILL_DB[c.fusion[id]].name:'',match=act&&skillMatchesWeapon(id,P.weapon);
-    var tip=sk.desc+' · '+effectText(sk)+' · 境界发挥 '+Math.round(skillRealmPower(id)*100)+'%'+fusion+(match?' · 兵器契合':'');
+    var tip=sk.desc+' · '+effectText(sk)+' · 境界发挥 '+Math.round(skillRealmPower(id)*100)+'%'+fusion+(act?' · '+stanceText(id):'');
     function slot(key,label){
       var on=key==='active'?P.activeSkills.indexOf(id)>=0:c[key]===id;
       return '<button class="small-btn '+(on?'red':'green')+'" data-toggle-skill="'+id+'" data-slot="'+key+'" aria-pressed="'+on+'">'+(on?'卸':'')+label+'</button>';
     }
     html+='<div class="item-row skill-card"><span class="l" tabindex="0" data-hint="'+esc(tip)+'"><b style="color:'+skillColor(id)+'">'+sk.name+(match?' ✦':'')+'</b> '+skillStage(lv)+fusion+
-      '<small>'+skillShortCat(sk)+(act?' · 气 '+sk.mp:'')+(lv<5?' · 熟练 '+(c.practice[id]||0)+'/'+practiceNeed(lv):' · 圆满')+'</small></span><span class="combat-ops">'+
+      '<small>'+skillShortCat(sk)+(act?' · 气 '+sk.mp+' · '+stanceText(id):'')+(lv<5?' · 熟练 '+(c.practice[id]||0)+'/'+practiceNeed(lv):' · 圆满')+'</small></span><span class="combat-ops">'+
       (act?slot('active','招'):isMove?slot('move','身法'):slot('main','主')+slot('sub','辅'))+
       (lv<5?'<button class="small-btn gold" data-up-skill="'+id+'" '+(P.pages<cost||isGovSkill(id)&&!canStudyGov()?'disabled':'')+'>升 '+cost+'页</button>':'')+'</span></div>';
   });
@@ -13727,7 +14039,7 @@ function openCharPanel(tab){
     '<span class="bag-sum">'+gameIcon('bag_potion','药','#72c89a','sm')+' 金创药 <b>'+(P.bag.potion||0)+'</b></span>'+
     '<span class="bag-sum">'+gameIcon('bag_mana','丹','#6f9bd8','sm')+' 静心丹 <b>'+(P.bag.manaPotion||0)+'</b></span>'+
     '<span class="bag-sum">'+gameIcon('bag_page','页','#c8a96e','sm')+' 未知残页 <b>'+P.pages+'</b></span>'+
-    '<button class="small-btn gold" id="openBagBtn">整理行囊</button>'+
+    '<button class="small-btn gold" id="openBagBtn">整理行囊</button><button class="small-btn" id="rvChronicle">灵物与共鸣 · '+riverTotal()+'</button>'+
   '</div>';
   gear+='<div class="panel-sub">备用行头 '+(P.bagEquip.length+(P.armory?P.armory.length:0))+' 件 · 线索 '+P.clues.length+' 条 · '+weaponNote(P.weapon)+'</div>';
   gear+='</div>';
@@ -13963,6 +14275,7 @@ function openCharPanel(tab){
   var ifb=$('#btnImmortalFrag');if(ifb)ifb.onclick=function(){if(learnImmortalFragment())openCharPanel('skills');};
   var comp=$('#btnComprehend');
   if(comp)comp.onclick=function(){openComprehend();};
+  var rv=$('#rvChronicle');if(rv)rv.onclick=function(){openRiverBag('spirit',0);};
   var obb=$('#openBagBtn');if(obb)obb.onclick=function(){bagPage=0;openBagPanel('equip');};
   var rwb=$('#repairWeaponBtn');if(rwb)rwb.onclick=function(){if(repairWeapon())openCharPanel('gear');};
   var cbb=$('#charBreakBtn');if(cbb)cbb.onclick=doBreakthrough;
@@ -15256,7 +15569,7 @@ function drawAura(ctx,x,y,r,color,time,strong){
 }
 
 var KIND_LOOK={
-  player:{robe:'#2a3d44',trim:'#c8a96e',hair:'#151a22',weapon:'sword',skin:'#f1c9a5',band:'#8f3b2a'},
+  player:{robe:'#2a3d44',trim:'#c8a96e',hair:'#151a22',weapon:'none',skin:'#f1c9a5',band:'#8f3b2a'},
   su:{robe:'#e4eaf5',trim:'#9c7cf0',hair:'#221d30',weapon:'dual',skin:'#f5d6bc',female:true,ribbon:'#b9a3ff'},
   shen:{robe:'#4f8a6a',trim:'#c8f0d8',hair:'#2c2a24',weapon:'gourd',skin:'#f1c9a5',female:true},
   yan:{robe:'#252932',trim:'#9aa0ac',hair:'#16161a',weapon:'saber',skin:'#e8c09a',cape:'#4a1a1a',hat:'#4a4436'},
@@ -15678,7 +15991,7 @@ var drawDuelFigure=(function(){
     var style, src;
     if (kind === 'player') {
       style = {
-        robe: '#183b3e', trim: '#c6a56a', hair: '#1c2630', weapon: 'sword',
+        robe: '#183b3e', trim: '#c6a56a', hair: '#1c2630', weapon: playerHandArt(),
         skin: '#e8bc9c', band: '#8f2636', cape: '#102b32', redHair: false
       };
       return style;
@@ -16025,6 +16338,10 @@ var drawDuelFigure=(function(){
     var isNear = side > 0, reach = attack ? 7 + Math.sin(time * 12) * 2 : 0;
     var sx = side * 13, sy = -72, elbowX = side * 22 + (isNear ? reach * 0.3 : -2), elbowY = isNear ? -56 : -52;
     var handX = isNear ? 20 + reach : -20, handY = isNear ? -46 - (attack ? 4 : 0) : -37;
+    if(st.weapon==='bare'||st.weapon==='fist'){
+      handX=isNear?(attack?52:32):7;handY=isNear?(attack?-69:-65):-71;
+      if(isNear&&attack){elbowX=33;elbowY=-68;}
+    }
     limb(ctx, sx, sy, elbowX, elbowY, isNear ? 11 : 9, isNear ? robe : mix(robe, '#111820', 0.25), ink);
     limb(ctx, elbowX, elbowY, handX, handY, 7, mix(robe, '#111820', 0.16), ink);
     ctx.strokeStyle = trim; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(elbowX - 3, elbowY + 3); ctx.lineTo(elbowX + 4, elbowY + 5); ctx.stroke();
@@ -16105,6 +16422,19 @@ var drawDuelFigure=(function(){
     var swing = attack ? 0.67 + Math.sin(time * 15) * 0.19 : -0.12 + Math.sin(time * 2.7) * 0.025;
     ctx.save(); ctx.translate(x, y); ctx.rotate(swing);
     ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = INK; ctx.lineWidth = 1.5;
+    if (w === 'none' || w === 'bare' || w === 'fist') {
+      if(w!=='none'){
+        var glove=w==='fist';
+        ellipse(ctx,1,-1,glove?6.8:5.2,glove?6:4.6,glove?'#582d25':st.skin,INK);
+        for(var z=-2;z<=2;z+=2)line(ctx,[z,-5,z+1,-2],glove?'#fbd789':'#985c48',1);
+        if(glove)line(ctx,[-5,3,5,3],'#d7ae57',2);
+      }
+      ctx.restore();return;
+    }
+    if(w==='hidden'){
+      for(var h=-1;h<=1;h++){line(ctx,[0,0,13,h*6-7],'#20303c',3);line(ctx,[0,0,13,h*6-7],'#c5e8ed',1.5);}
+      ctx.restore();return;
+    }
     if (w === 'astrolabe') { drawAstrolabe(ctx, time, attack, st.trim); ctx.restore(); return; }
     if (w === 'ruler') {
       ctx.save(); ctx.rotate(-0.2 + (attack ? Math.sin(time * 17) * 0.18 : 0));
