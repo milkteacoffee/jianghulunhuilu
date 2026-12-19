@@ -1,0 +1,34 @@
+// Formation continuity across save/load, stance changes, dual assists and reserves.
+require('./game-harness.cjs')(function suite(){
+  const eq=assert.equal;
+  currentSlot=1;
+  state.flags.openingDone=true;
+  for(const a of Object.values(state.npcs))Object.assign(a,{met:true,recruited:true,active:false,favor:81,sharedWins:7});
+  for(const k of ['lu','su','shen'])state.npcs[k].active=true;
+  P.partyOrder=['lu','su','shen'];
+  partyRestore();
+  eq(P.partyOrder.join(','),'lu,su');
+  eq(state.npcs.shen.sharedWins,7);
+  assert(!state.npcs.shen.active);
+  eq(new Set(Object.keys(state.npcs).map(k=>lineArt(k).src)).size,9);
+  const arrange=(k,role,row)=>{const next=lineChange(lineLayout(),k,role,row);assert(next);lineSet(next);};
+  const cycle=()=>{const snapshot=JSON.stringify(lineLayout());assert(keepLife());assert(loadGame(1));eq(JSON.stringify(lineLayout()),snapshot);};
+  arrange('lu',1,2);eq(P.partyOrder.join(','),'su,lu');
+  arrange('lu',1,1);cycle();eq(partySlot('lu'),1);
+  arrange('shen',0,0);cycle();eq(P.partyOrder.join(','),'shen,lu');eq(state.npcs.su.sharedWins,7);
+  eq(lineChange(lineLayout(),'lu',3,0),null);eq(lineChange(lineLayout(),'shen',0,-1),null);
+  state.npcs.yan.recruited=false;eq(lineChange(lineLayout(),'yan',0,1),null);
+  const fight=()=>{startBattle([cloneEnemy('wolf',1,{hp:8000,atk:1,poiseMax:400})],{canFlee:false});const b=state.battle;frameDuel(b,960,420);return b;};
+  let b=fight();eq(b.allies.map(x=>x.id).join(','),'shen,lu');assert(allySpot(0,2)[1]<allySpot(1,2)[1]);
+  b.turn=3;P.hp=10;P.mp=0;resolveAllies(b);eq(Object.keys(b.aidUsed).join(','),'shen,lu');
+  assert(b.aidMotion.shen[1]<=b.aidMotion.lu[0]);eq(P.mp,4);
+  const once=JSON.stringify([P.hp,P.mp,b.damage,b.log]);resolveAllies(b);eq(JSON.stringify([P.hp,P.mp,b.damage,b.log]),once);
+  eq(partySet(state.npcs.shen,false),false);
+  state.battle=null;state.screen='map';arrange('shen',-1,0);cycle();eq(partySlot('lu'),1);
+  b=fight();eq(b.allies.length,1);eq(b.partyArray,null);eq(lineRole(b,0),1);
+  b.turn=3;P.mp=0;resolveAllies(b);eq(P.mp,4);assert(b.log.some(x=>x.text.includes('【后援】')));
+  state.battle=null;state.screen='map';arrange('lu',0,2);cycle();eq(partySlot('lu'),0);
+  b=fight();b.turn=3;P.mp=0;resolveAllies(b);eq(P.mp,0);assert(b.log.some(x=>x.text.includes('【前阵】')));
+  reset(true);eq(getActiveAllies().length,0);eq(lineValid(),false);
+  console.log('PASS: portraits, legacy roster, swap, replacement, seat persistence, solo rear, dual assists, independent short run');
+});
