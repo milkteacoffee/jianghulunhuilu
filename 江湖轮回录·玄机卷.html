@@ -1813,6 +1813,13 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #ffd28a;outline-
 .wb-sheet .wb-reply{border-left:2px solid #79ae93;padding-left:9px;color:#b1dabb}.wb-goal{color:#ffe0a0}.wb-reward{font-size:14px;color:#d6bc8f}
 .wb-sheet .wb-act{width:100%;margin:4px 0;white-space:normal;height:auto}
 @media(max-width:680px){.wb-sheet{grid-template-columns:minmax(0,1fr);gap:8px}.wb-sheet aside{display:grid;grid-template-columns:1fr 1fr;max-height:23vh}.wb-entry,.wb-tabs button,.wb-tools button{padding:6px;font-size:14px}.wb-sheet section{padding:10px}#mapWrap #mapGoalBtn.wb-seal{right:8px;bottom:6px}}
+.wb-sheet.wb-lesson{display:block}
+.wb-sheet.wb-lesson section{border-color:#b896555c;background:linear-gradient(115deg,#21352f,#101c1c)}
+.wb-sheet .wb-way{margin:9px 0;padding:7px 10px;border-left:2px solid #d9b675;background:#c9ab6611;color:#f2d498;font-size:14px;line-height:1.5}
+.wb-sheet .wb-way b{color:#ffe1a2}.wb-sheet .wb-way small{display:block;font-size:inherit;color:#bfd3c6}
+.wb-sheet .wb-next{margin-bottom:0}.wb-sheet .wb-next button{min-height:40px;flex:1 1 auto}
+.wb-sheet .wb-act{min-height:42px;line-height:1.45;overflow-wrap:anywhere}
+@media(max-width:680px),(max-height:500px){.quest-modal .wb-tabs{gap:5px;margin:3px 0 8px}.quest-modal .wb-tabs button{font-size:14px;padding:6px 8px;min-height:36px}.wb-sheet .wb-way{margin:5px 0}.wb-sheet .wb-tools{margin:5px 0}.wb-sheet .wb-act{padding:8px 10px}}
 .quest-list{display:grid;gap:6px}
 .quest-row{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(130px,auto) auto;gap:10px;align-items:center;padding:8px 10px;border:1px solid #c8a96e2e;border-radius:12px 3px 12px 3px;background:linear-gradient(110deg,#17302c,#0e211f)}
 .quest-row.ready{border-color:#d9b56d77;background:linear-gradient(110deg,#203d33,#122725)}
@@ -2352,6 +2359,62 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #ffd28a;outline-
 }
 @media(max-height:370px) and (orientation:landscape){.march-sheet .march-tools{grid-row:2}.march-effect{font-size:11px}.march-field{height:116px}}
 @media(max-width:380px) and (orientation:portrait){.march-sheet .march-field{height:26dvh}.march-caption{font-size:11px}}
+
+/* 檐下听更。天光、薄雾、灯火分层，动作只在临时画面播放。 */
+.nightfall,.inn-view,.inn-window{--horizon:#e6d7af;--zenith:#578890;position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(var(--zenith),var(--horizon) 62%,#244849)}
+.watch-dawn{--zenith:#758898;--horizon:#ffda96}.watch-dusk{--zenith:#6a5e75;--horizon:#e9985c}.watch-night{--zenith:#09162e;--horizon:#27465e}
+.mist-print,.mist-sky,.inn-window,.nightfall:after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.mist-print .mist-stars,.mist-print .mist-lights{opacity:0}.watch-night :is(.mist-stars,.mist-lights),.watch-dusk .mist-lights{opacity:1}.watch-night :is(.mist-sun,.mist-birds){opacity:0}.watch-dusk .mist-sun{transform:translateY(75px)}
+.inn-window{z-index:1;filter:brightness(.61) saturate(.86)}.inn-window:after,.nightfall:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 52% 45%,transparent 30%,#07182060 72%,#031218ca)}
+#interiorWrap.theme-inn .scene-calligraphy{opacity:.1}#interiorWrap.theme-inn .interior-hint{color:#fff1ce;font-size:clamp(13px,1.2vw,18px);text-shadow:0 1px 4px #000}
+#walkBoard .inn-next:not(.here) .is-icon{border-color:#ffcf7e;box-shadow:0 0 0 4px #f9c46342,0 0 24px #ffc2598c}
+#walkBoard .inn-next:not(.here) .is-name{background:#643926;color:#ffe7a9}
+.inn-view{height:clamp(86px,22dvh,200px);border:1px solid #b79055;border-radius:20px 3px;margin-block:10px}
+.inn-view span{position:absolute;bottom:6px;left:10px;color:#fff2cd;text-shadow:0 1px 4px #051416;font:16px var(--font-kai)}
+#modalRoot .inn-book{width:min(540px,100%);background:linear-gradient(135deg,#1d3833,#0c2224);line-height:1.55}#modalRoot .inn-book p{margin:8px 0;color:#eedfbd}#modalRoot .inn-book .life-season{font-size:15px;margin:6px 0}
+@media(max-height:525px){#modalRoot .inn-book{padding:9px 14px;width:min(90vw,640px)}#modalRoot .inn-book :is(.modal-head,.life-season,p,.option-btn){margin:3px 0;padding-block:4px;line-height:1.3;font-size:14px}#modalRoot .inn-view{display:none}}
+.nightfall{position:fixed;inset:0;z-index:5000;animation:watch-arrive var(--night-span) both;color:#fff0c6;font-family:var(--font-kai);text-align:center}
+.nightfall .mist-sky{background:linear-gradient(#06142b,#23445b 60%,#142c3c);animation:watch-blue var(--night-span) both}
+.nightfall .mist-sky:before,.nightfall .mist-sky:after{content:'';position:absolute;inset:0;background:linear-gradient(#70677f,#f89a54 59%,#522e29);animation:watch-red var(--night-span) both}
+.nightfall .mist-sky:after{background:linear-gradient(#839fb0,#ffd799 58%,#cf8762);animation:watch-gold var(--night-span) both}
+.nightfall .mist-sun{animation:watch-sun var(--night-span) both}.nightfall .mist-stars,.nightfall .mist-lights{animation:watch-moon var(--night-span) both}
+.nightfall .mist-birds{animation:watch-birds var(--night-span) both}.nightfall .mist-cloud{animation:watch-fog var(--night-span) both}
+.nightfall .mist-lantern{transform-origin:323px 32px;animation:watch-sway 1.4s ease-in-out infinite alternate;filter:drop-shadow(0 0 17px #fc7d35c0)}
+.nightfall.late .mist-sky,.nightfall.watch-dusk .mist-sky{opacity:1;animation:none}.nightfall.late .mist-sky:before{display:none}
+.nightfall.late :is(.mist-stars,.mist-lights){animation-name:watch-late}.nightfall.late .mist-sun{animation-name:watch-rise}
+.mist-letter{position:absolute;bottom:13%;left:0;right:0;z-index:1;font-size:clamp(22px,4vw,50px);line-height:1.4;text-shadow:0 2px 8px #061317,0 0 19px #071a20;letter-spacing:.16em}
+.mist-letter small{font-size:.56em}.mist-letter div{display:grid}.mist-letter b{grid-area:1/1;animation:watch-from var(--night-span) both}.mist-letter b:nth-child(2){animation-name:watch-verse}.mist-letter b:last-child{animation-name:watch-gold}
+.nightfall .mist-skip{position:absolute;z-index:2;bottom:max(14px,env(safe-area-inset-bottom));right:4vw;min-height:42px;padding:5px 20px;border:1px solid #efd393ad;background:#0a1a20ac;color:#ffe5ad;border-radius:22px;font:16px var(--font-kai);cursor:pointer}
+@keyframes watch-arrive{0%,100%{opacity:0}7%,94%{opacity:1}}
+@keyframes watch-blue{0%{opacity:0}23%,100%{opacity:1}}
+@keyframes watch-red{0%,22%{opacity:1}45%,100%{opacity:0}}
+@keyframes watch-gold{0%,65%{opacity:0}84%,100%{opacity:1}}
+@keyframes watch-moon{0%,31%,82%,100%{opacity:0}46%,64%{opacity:1}}
+@keyframes watch-late{0%,58%{opacity:1}82%,100%{opacity:0}}
+@keyframes watch-sun{0%{transform:translateY(-72px);opacity:1}32%,66%{transform:translateY(188px);opacity:0}84%{opacity:1}100%{transform:translateY(-32px);opacity:1}}
+@keyframes watch-rise{0%,60%{transform:translateY(188px);opacity:0}100%{transform:translateY(-32px);opacity:1}}
+@keyframes watch-fog{from{transform:translateX(-35px)}to{transform:translateX(95px)}}
+@keyframes watch-birds{0%,70%{opacity:0;transform:translate(-90px,24px)}100%{opacity:.82;transform:translate(72px,-25px)}}
+@keyframes watch-sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@keyframes watch-from{0%,22%{opacity:1}32%,100%{opacity:0}}
+@keyframes watch-verse{0%,31%,68%,100%{opacity:0}43%,59%{opacity:1}}
+
+@media(max-aspect-ratio:4/5){.nightfall .mist-stars{transform:translateX(-95px)}.nightfall .mist-lantern{translate:165px 0}.nightfall .mist-letter{bottom:18%}}
+.nightfall.watch-dusk .mist-sun{animation-name:watch-dusk-sun}
+@keyframes watch-dusk-sun{0%{transform:translateY(65px);opacity:1}30%,66%{transform:translateY(185px);opacity:0}100%{transform:translateY(-32px);opacity:1}}
+#app[data-watch="day"] :is(.interior-svg,.town-wrap:before){filter:brightness(1.35) saturate(.9)}
+#app[data-watch="dawn"] :is(.interior-svg,.town-wrap:before){filter:sepia(.29) brightness(1.18)}
+#app[data-watch="dusk"] :is(.interior-svg,.town-wrap:before){filter:sepia(.58) brightness(.95)}
+#app[data-watch="night"] .town-wrap:before{filter:brightness(.58) saturate(.8)}
+#app[data-watch="day"] .indoor-stars,#app[data-watch="dawn"] .indoor-stars{opacity:.05}
+#app[data-watch="dusk"] .indoor-stars{opacity:.35}
+@keyframes scene-turn{from{opacity:.62;clip-path:inset(0 2%);filter:brightness(.78)}to{opacity:1;clip-path:inset(0);filter:brightness(1)}}
+@keyframes walk-arrive{from{box-shadow:0 0 0 0 #ffc770c4}to{box-shadow:0 0 0 17px #ffc77000}}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.still) #stage.scene-turn>*:first-child{animation:scene-turn .29s ease-out}
+ body:not(.still) #walkBoard .here :is(.is-icon,.ts-icon){animation:walk-arrive .48s ease-out}
+ body:not(.still) #modalRoot .modal.inn-book .inn-view{animation:scene-turn .36s ease-out}
+}
 
 </style>
 </head>
@@ -6725,6 +6788,7 @@ function getWeather(){return WEATHER_DB[state.weather]||WEATHER_DB.sunny;}
 
 function refreshDaily(isInit){
   tickAge();
+  if(state.flags.innTicket&&state.flags.innTicket.day!==state.day)delete state.flags.innTicket;
   // NPC 每日位置轮换（隐藏NPC仅满足条件后固定）
   var keys=['jiu','yan','su','shen'];
   for(var i=0;i<keys.length;i++){
@@ -7452,6 +7516,7 @@ function toggleFullscreen(){
 }
 function keyActivate(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();this.click();}}
 function renderTopbar(){
+  var frame=document.getElementById('app');if(frame&&frame.setAttribute&&state)frame.setAttribute('data-watch',watchLight(state.shichen));
   if(state&&(state.screen==='spire'||state.trialOwner)){topbarEl.innerHTML='';return;}
   if(P&&P.mode==='iron'&&state.screen!=='start')return nightTop();
   if(!P){topbarEl.innerHTML='<div class="char-name">江湖轮回录</div>';return;}
@@ -7507,6 +7572,7 @@ function render(){
   }
   hideHint();stageEl.scrollTop=0;
   var sc=state.screen;
+  sceneArrival(sc);
   var appEl=document.getElementById('app');
   if(appEl)appEl.classList.toggle('is-title',sc==='start');
   if(appEl)appEl.setAttribute('data-screen',sc);
@@ -7684,7 +7750,9 @@ function wbOpen(){return !!(P&&state&&P.mode==='open');}
 function wbBook(){
   if(!wbOpen())return null;
   var f=state.flags||(state.flags={});
-  return f.waybook||(f.waybook={jobs:{},friends:{},history:{},sky:{},track:''});
+  var b=f.waybook||(f.waybook={track:''});
+  b.jobs=b.jobs||{};b.friends=b.friends||{};b.history=b.history||{};b.sky=b.sky||{};
+  return b;
 }
 function wbRecord(title,text){if(wbOpen()&&typeof recordLife==='function')recordLife(title,text);}
 function wbLog(q,text){
@@ -7722,8 +7790,88 @@ function wbFinished(c){
   c.node=null;c.goal=c.q.result;c.actions=[];c.done=true;c.status=c.q.end;c.reward=c.q.gain||'';return c;
 }
 function wbDeadline(q){return '第'+q.until+'日终前'+(q.until===state.day?' · 就在今日':' · 尚余'+(q.until-state.day)+'日');}
+// 槐下只教一式。按实握重算，不从行囊猜兵器，不替满四招的人卸招。
+function wbLesson(b){
+  var q=b.lesson||{},c=wbCard('lesson','lesson','槐下一招','落霞镇 · 裁缝骆娘','骆娘抖开一匹布，布角打得槐叶纷纷落。「我这儿学艺不收钱。看准了，只接一片叶子。」',q);
+  if(q.end){
+    c.story='';wbFinished(c);
+    if(knownSkill(P,q.skill,'active')){
+      var i=P.activeSkills.indexOf(q.skill);
+      c.reward=SKILL_DB[q.skill].name+' · '+stanceText(q.skill)+'。'+(i>=0?'已携带，战斗时点第 '+(i+1)+' 招。':(P.activeSkills.length>=4?'四招已满，先点一门旧招的「卸招」，再':'到「武学 → 已习」')+'点此式的「招」即可携带。');
+    }
+    return c;
+  }
+  var hand=handWeapon(),type=weaponType(hand),forms=['yanhui','liehuo','hengsao','feidao','poshan','huifeng','hanyu'];
+  var eligible=forms.filter(function(id){return skillReqMet(id)&&!knownSkill(P,id);});
+  var fit=eligible.filter(function(id){return skillMatchesWeapon(id,hand);});
+  var free=eligible.filter(function(id){return moveSchool(id)==='fist'&&fit.indexOf(id)<0;});
+  var choices=fit.concat(free).slice(0,2),review=!choices.length;
+  if(review)choices=[forms.find(function(id){return knownSkill(P,id)&&skillMatchesWeapon(id,hand);})||'poshan'];
+  var note='实握：'+WEAPON_STYLES[type].name+'。'+(review?'合用的入门招都已学会，可温招收帖，不升重。':
+    (fit.length?'':'此握暂无可学的入门式，拳脚会自动收兵。')+(P.activeSkills.length>=4?'四招已满，学后自行换招。':'有空位，学后自动携带。'));
+  return wbAt(c,'n1',note,choices.map(function(id){
+    var sk=SKILL_DB[id],use={poshan:'破势',huifeng:'回气',hanyu:'削防',yanhui:'双击',liehuo:'灼伤',hengsao:'群攻',feidao:'穿甲'};
+    var label=(review?'温招':'学')+' · '+sk.name+'（'+use[id]+'，气 '+sk.mp+'）· '+stanceText(id);
+    return wbStep(label,function(){
+      if(q.end||(!review&&!learnSkill(id)))return;
+      b.lesson=q;q.day=state.day;q.skill=id;q.end=review?'已温招':'已习得';
+      q.result=id==='hengsao'?'棍端一旋，叶子稳稳贴在棍头。':id==='feidao'?'叶被钉在布边，布上却没留洞。':moveSchool(id)==='fist'?'你让过布角，叶子自己落进了掌心。':'一叶搭在刃脊上，连叶尖都没缺。';
+      q.result+=' 骆娘笑了：「能停在这一分，才算你的招。」';
+      wbRecord('槐下 · '+sk.name,q.result);return q.end+'「'+sk.name+'」。';
+    });
+  }),'任选一式');
+}
+// 序章是另一条入口。未曾应约的旧卷按原纪事继续，不倒填往事。
+function wbDrum(h){
+  var q=h.drum||{},c=wbCard('drum','story','三短一长','落霞镇 · 更夫罗伯','大昭铺兵敲梆，三短一长是报水患。罗伯却从一根空竹里摸出这四道刻痕。「我闺女在船上打更，失了音信。可这几日，天天有人往门缝里塞竹子。」',q);
+  if(q.end)return wbFinished(c);
+  if(!q.route)return wbAt(c,'n1','接不接都由你。也可直接看「雾起洛水」。',[
+    wbStep('照样回梆，循声找人',function(){h.drum=q;q.route='echo';return '梆声刚住，镇外草荡里竟有人回了三短。第四声被生生掐断了。';}),
+    wbStep('悄悄盯住送竹子的脚夫',function(){h.drum=q;q.route='porters';return '脚夫不敢回头，经过你身边时低声说：「驿前，挑最轻的那一担。」';})
+  ],'可选序章');
+  var echo=q.route==='echo';c.story='';
+  if(!q.found)return wbAt(c,echo?'n2':'n3',echo?'循着断梆声，找出藏在荒草下的水涵。':'驿前四担竹货，只有一根扁担没压弯。',[
+    wbStep(echo?'伏身入涵，接应打梆人':'替脚夫挑过盘查的眼线',function(){
+      q.found=true;return echo?'泥水里伸来一只小手。孩子死攥着半张船票：「罗姐姐把追兵引走了。听见梆响，我才敢出来。」':'担子一落地，竹篓里钻出个小姑娘。她把船票塞给你：「罗姐姐说，一根竹子就是一个逃出来的人。」';
+    })
+  ],'寻人');
+  return wbAt(c,'n1','罗伯数了数竹子，抬头问：「沿河还有人等着。这个暗号，要让多少人知道？」',[
+    wbStep('传给全镇，轮班护送',function(){q.signal='town';P.fame++;return wbSettle(c,'百家梆','镇上多了个规矩：听到三短，谁家近谁就补上那一长。罗伯把半张船票托你留心。侠名 +1。',6,1);}),
+    wbStep('只教船户，保住暗路',function(){q.signal='boats';return wbSettle(c,'水下声','船户改用篙尾轻敲船底。隔着水，罗伯第一次听全了那四声。你收好半张船票。',6,2);})
+  ],'回镇议事');
+}
+function wbPole(b){
+  var q=b.jobs.pole||{},c=wbCard('pole','job','多出的一寸','落霞镇 · 卖梨婆婆','拦路的刀客说，大昭有令，三尺以上的兵刃要押钱。卖梨婆婆一声不吭，蹲在槐树下锯扁担。她的扁担，三尺一。',q);
+  if(q.end)return wbFinished(c);
+  if(!q.route)return wbAt(c,'n1','婆婆没锯下去。「再短一寸，篮子就碰腿啦。」',[
+    wbStep('接过梨担，去会会拦路刀',function(){b.jobs.pole=q;q.route='road';return '婆婆把一篮梨分成两篮，「莫跟刀硬碰，担子是活的。」';},0),
+    wbStep('替她向驿吏讨一张告示原拓',function(){b.jobs.pole=q;q.route='rule';return '她从篮底翻出半张包梨纸。墨字只剩一半，底下还有半个官印。';},0)
+  ],'待接');
+  var road=q.route==='road';c.story='';
+  if(!q.proof)return wbAt(c,road?'n2':'n3',road?'刀背压住前篮。后篮一晃，梨在篮里打着转。':'驿墙下半张告示被糊住了。包梨纸上那半个印，恰好对得上。',[
+    wbStep(road?'沉肩转担，借刀背挑绳':'润湿纸角，拓全旧令',function(){
+      q.proof=true;return road?((b.lesson?'你想起骆娘布角上那片叶子。':'你照婆婆的话松了手。')+'扁担打个转，刀客自己的刀挑断了拦路绳。围观的脚夫齐声叫好。'):'「农具、行担，不在此例。」驿吏看了许久，揭下补丁，借你一块写榜的板子。';
+    })
+  ],road?'过关':'辨令');
+  return wbAt(c,'n1',road?'婆婆摆出一排空篮，要你给脚夫们慢慢再来一遍。':'婆婆听完，指指来往的挑夫：「他们里头认字的，有几个？」',[
+    wbStep(road?'传一手活担子':'画一条扁担，挂在镇口',function(){
+      if(road){P.bag.ration++;return wbSettle(c,'活担子','往后脚夫都结伴过关。你接过一包梨干，扁担还是三尺一。干粮 +1。',9,1);}
+      P.learning++;return wbSettle(c,'看图识令','板上画着刀要过秤，梨担只管走。后来有人又添了一把锄头。学识 +1。',9,1);
+    })
+  ],'回镇交代');
+}
 function wbJobs(b){
-  var cards=[];
+  var cards=[wbPole(b)],pole=b.jobs.pole;
+  if(pole&&pole.end){
+    var road=pole.route==='road',q=b.jobs.pear||{};
+    var pear=wbCard('pear','job','头一趟担','卖梨婆婆的徒弟',road?'跟你学过活担子的脚夫，今天头一回带徒弟。新徒弟却还拿着那截拦路绳，舍不得扔。':'照着图榜过了关，几个不识字的脚夫也画了一张。纸上画的，是一群人围住一个小孩。',q);
+    cards.push(pear);
+    if(q.end)wbFinished(pear);
+    else wbAt(pear,road?'n2':'n3','孩子是拦路刀客的儿子。他想跟队挑梨，谁也不肯替他作保。',[
+      wbStep('陪他走头一趟',function(){b.jobs.pear=q;q.way='walk';P.fame++;return wbSettle(pear,'同担','走完一程，孩子把所得的头一文钱压在你掌心。「下一趟，我自己走。」侠名 +1。',1,1);},2),
+      wbStep('请他算清旧账，逐户退钱',function(){b.jobs.pear=q;q.way='debts';return wbSettle(pear,'一笔笔还','孩子在门板上画下一个个篮子。等最后一个篮子擦掉，门外有人喊他上工了。',1,2);})
+    ],'回访');
+  }
   function offer(id,name,giver,origin,reason,pay,run){
     var q=b.jobs[id]||{},c=wbCard(id,'job',name,giver+' · '+nodeName(origin),reason,q);
     c.reward=pay;cards.push(c);
@@ -7788,17 +7936,25 @@ function wbJobs(b){
 function wbNote(k,v,text){if(!wbOpen())return;var h=wbBook().history;h[k]=v;wbLog(h,text);wbRecord('血雾 · '+v,text);}
 function wbWake(b){
   var h=b.history,ally=Object.keys(state.npcs).map(function(k){return state.npcs[k];}).filter(function(a){return a.bondDone||b.friends[a.id]&&b.friends[a.id].end==='守诺';})[0];
-  return (h.rescue==='灯'?'那夜渡头的灯没有熄。最后一船人，都认得回家的水路。':h.rescue==='册'?'有人拿着你抄出的名册，一家一家，送还了失踪者的随身物。':'旧渡重开，船夫仍替未归的人留了一个空位。')+(ally?' '+ally.name+'留了封短笺：「老地方，给你留了座。」':'');
+  var reply=h.drum&&h.drum.end?(h.drum.signal==='town'?'罗家姑娘归来，挨家挨户收梆子，收了整整一篓。':'罗家姑娘回镇那日，河上无声，水下的敲篙声却响了一路。'):'';
+  return reply+(h.rescue==='灯'?'那夜渡头的灯没有熄。最后一船人，都认得回家的水路。':h.rescue==='册'?'有人拿着你抄出的名册，一家一家，送还了失踪者的随身物。':'旧渡重开，船夫仍替未归的人留了一个空位。')+(ally?' '+ally.name+'留了封短笺：「老地方，给你留了座。」':'');
 }
 function wbStory(b){
   var h=b.history,f=state.flags,cl=state.clearedDungeons,n=Object.keys(cl).length,out=[];
+  if(h.drum||(!n&&!f.story1Done&&!f.story2Done&&!f.bloodTrueDone&&P.clues.indexOf('血魔密令')<0))out.push(wbDrum(h));
   var c=wbCard('thread','story','雾起洛水','江湖纪事',n?'散在各处的信物上，都印着同一截残纹。':'从近处的秘境寻一线端倪。',h);out.push(c);
   if(f.bloodTrueDone){c.done=true;c.status='雾散';c.goal='坛心已静。';}
   else if(cl.blood)wbAt(c,'n11',f.hasHeartCore?'心核仍在发热。重回教坛，直面异变。':'火灭而雾不散。重入教坛，查找暗格里的源头。',[],'余波');
-  else if(n<2&&P.clues.indexOf('血魔密令')<0)wbAt(c,cl.temple?'n5':'n7','任选两处不同秘境探破（'+n+'/2）。下列去处仅供参考。',[],'寻迹');
+  else if(n<2&&P.clues.indexOf('血魔密令')<0){
+    var site=cl.temple?'n5':'n7';
+    if(!placeKnown(getNode(site))&&placeKnown(getNode('n2'))&&state.currentId!=='n2')site='n2';
+    wbAt(c,site,'任选两处不同秘境探破（'+n+'/2）。'+(site==='n2'?'先到官道荒野认路。':'抵达后关闭行笺，点「入秘境」。'),[],'寻迹');
+  }
   else wbAt(c,'n11',(isDungeonLocked('blood')?dungeonLockLabel('blood')+'。':'')+'入坛前可先查渡簿；坛内留意暗格。',[],'追源');
+  if(h.drum&&h.drum.end&&!cl.blood)c.story=(h.drum.signal==='town'?'镇上轮更的人听说':'船户悄悄捎信说')+'，不止一处险地捡到过这样的船票。';
   if(f.story2Done&&!cl.blood){
     var r=wbCard('manifest','story','逆水的船','渡者遗言',h.sign==='拓符'||P.clues.indexOf('血符残纹')>=0?'拓纹合上船票，原来是半枚过渡的骑缝印。':h.sign==='焚符'?'灰里残下的朱砂，和船票上用的一样。':'渡船上捡到的半张船票，也有相似的印记。',h);out.push(r);
+    if(h.drum&&h.drum.end)r.story+=(h.drum.signal==='town'?'四下响起接力的更梆。':'船底传来极轻的四下叩响。')+'一个姑娘接过你手里的半张票，笑了：「我爹还在打更么？」';
     if(h.rescue){r.done=true;r.status='已安排';r.goal=h.rescue==='灯'?'渡口已留灯。':'已抄存乘船人的姓名。';}
     else if(!h.plan)wbAt(r,'n12',(h.ask==='问名'?'渡簿上那行没有名字的，正是你问过的人。':'水向东，船却逆流。')+'教众劫人入坛，以心核聚雾，假造沉船。',[wbStep('趁入夜引船回家',function(){h.plan='灯';return '渡者递出一只风灯，要你去上游接应。';}),wbStep('查清船上的人',function(){h.plan='册';return '船主的账房藏在洛阳，簿子就压在茶盘底下。';})],'可选');
     else wbAt(r,h.plan==='灯'?'n19':'n9',h.plan==='灯'?'去上游点引航灯。':'趁茶歇录下名字。',[wbStep(h.plan==='灯'?'分灯给船家':'写下姓名',function(){h.rescue=h.plan;P.insight+=2;return '船家说：「砸碎坛里的心核，雾才会散。」心得 +2。';})]);
@@ -8117,7 +8273,7 @@ function pathFollow(link){
 }
 
 function wbCards(){
-  var b=wbBook();return b?wbJobs(b).concat(wbStory(b),wbFriends(b),wbSky(b),yearCards(b),hometownCard(b),pathAims(b)):[];
+  var b=wbBook();return b?[wbLesson(b)].concat(wbStory(b),wbJobs(b),wbFriends(b),wbSky(b),yearCards(b),hometownCard(b),pathAims(b)):[];
 }
 function wbFind(cards,id){return cards.find(function(c){return c.id===id;});}
 function wbTracked(cards){
@@ -8134,12 +8290,16 @@ function wbStamp(){
   var el=document.getElementById('mapGoalBtn');if(!el)return;
   var c=state.flags.waybook&&state.flags.waybook.track&&wbTracked(wbCards());
   var guide=c&&pathGuide(c),pos=c&&guide.label;
-  var hint=c?pathText(c.name)+' · '+guide.text:'打开行笺 · 可立志或追踪一件事';
+  var book=state.flags.waybook;
+  var first=!c&&state.currentId==='n1'&&!P.totalKills&&!yearReady()&&!Object.keys(state.clearedDungeons).length&&
+    (!book||!book.lesson&&!(book.history&&book.history.drum)&&!Object.keys(book.jobs||{}).length);
+  var hint=c?pathText(c.name)+' · '+guide.text:first?'初入江湖 · 点此可学武、看主支线或安排读书':'打开行笺 · 可立志或追踪一件事';
   document.querySelectorAll('#mapWrap [data-edge].path-step').forEach(function(line){line.classList.remove('path-step');});
   if(guide&&guide.step){var edge=document.querySelector('#mapWrap [data-edge="'+atlasEdge(state.currentId,guide.step.id)+'"]');if(edge)edge.classList.add('path-step');}
   el.setAttribute('data-hint',hint);el.setAttribute('role','button');el.setAttribute('aria-label','江湖行笺 · '+hint);el.tabIndex=0;
   el.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click();}};
-  el.classList.toggle('wb-seal',!!c);
+  el.classList.toggle('wb-seal',!!c||first);
+  if(first){el.innerHTML='<span><small>初入江湖</small>学武指引</span>';return;}
   el.innerHTML=c?'<span><small>'+pos+'</small>'+esc(guide.step?atlasShortName(guide.step):c.tab==='year'?c.status.slice(0,5):c.name.slice(0,4))+'</span>':'<span class="mg-glyph">志</span>';
 }
 function wbHere(c){
@@ -8155,11 +8315,13 @@ function wbPerform(id,i,label){
   if(wbTime(a.time)||!wbOpen()||state.screen!=='map')return;
   var text=a.fn();if(!text)return;
   wbLog(c.q,text);checkBreakthrough();
-  var book=wbBook();if(!book.pathPinned||!book.track||book.track===c.id)book.track=c.q.end?'':c.id;
+  var book=wbBook();
+  if(book.track===id&&c.q.end){book.track='';book.pathPinned=false;}
+  else if(!book.track&&!c.q.end&&c.q.log.length===1)book.track=id;
   render();if(state.screen==='map')wbShow(c.tab,id);
 }
 function wbTabs(tab){
-  var tabs=[['aim','立志'],['job','委托'],['year',yearReady()?'岁帖 · 可领':'岁帖'],['home','故里'],['story','纪事'],['friend','旧识']];
+  var tabs=[['lesson','学武'],['story','主线'],['job','支线'],['aim','立志'],['year',yearReady()?'岁帖 · 可领':'岁帖'],['home','故里'],['friend','旧识']];
   if(state.immortalUnlocked||P.realmId>=6)tabs.push(['sky','云海']);
   var n=questReadyCount();tabs.push(['award','成就'+(n?' · '+n:'')]);
   return '<nav class="wb-tabs">'+tabs.map(function(t){return '<button data-wtab="'+t[0]+'" aria-pressed="'+(t[0]===tab)+'">'+t[1]+'</button>';}).join('')+'</nav>';
@@ -8167,11 +8329,31 @@ function wbTabs(tab){
 function wbBindTabs(){
   modalRoot.querySelectorAll('[data-wtab]').forEach(function(btn){btn.onclick=function(){wbShow(btn.getAttribute('data-wtab'));};});
 }
+function wbLessonSkills(){
+  if(!wbOpen()||state.screen!=='map')return;
+  var q=wbBook().lesson;if(!q||!knownSkill(P,q.skill,'active'))return;
+  var skills=Object.keys(P.skills).filter(function(k){return knownSkill(P,k,'active');});
+  charSkillView='learned';learnedFilter='active';
+  charSkillPage=Math.floor(skills.indexOf(q.skill)/(window.innerHeight<610||window.innerWidth<=760?2:4));
+  openCharPanel('skills');
+}
+function wbDirections(c,guide){
+  var site=pathSite(state.currentId),kind={lesson:'学武',story:'主线',job:'支线'}[c.tab];
+  if(!kind||c.done)return '';
+  var tip='';
+  if(wbHere(c)){
+    if(c.tab==='lesson')tip='就在此页选一招，不用入城，也可略过。';
+    else if(c.actions.length)tip='在下方点选做法。';
+    else if(c.id==='thread')tip='关闭行笺，在地图点「入秘境」。';
+  }else if(guide.step)tip='关闭行笺，点地图上的「'+guide.step.name+'」，到站再开「任务 → '+kind+' → '+c.name+'」。';
+  return '<div class="wb-way"><b>现在：'+esc(site)+' · '+kind+'可选</b><small>'+esc(tip)+'</small></div>';
+}
 function wbShow(tab,id){
   if(!wbOpen()||state.screen!=='map')return;
   if(tab==='award')return openQuestAwards(0);
   var cards=wbCards(),b=wbBook(),tracked=wbTracked(cards);
-  tab=tab||(tracked?tracked.tab:state.layer==='immortal'?'sky':'job');
+  var fresh=state.currentId==='n1'&&!P.totalKills&&!b.history.drum&&!Object.keys(b.jobs).length&&!Object.keys(state.clearedDungeons).length;
+  tab=tab||(tracked?tracked.tab:state.layer==='immortal'?'sky':fresh&&!b.lesson?'lesson':b.lesson||b.history.drum?'story':'job');
   var rows=cards.filter(function(c){return c.tab===tab;});
   var selected=wbFind(rows,id)||wbFind(rows,b.track)||rows.find(wbHere)||rows.find(function(c){return !c.done;})||rows[0];
   var list=rows.map(function(c){
@@ -8180,29 +8362,40 @@ function wbShow(tab,id){
   var c=selected,body='拜访途中结识的朋友，即可在此查看旧识与约定。';
   if(c){
     var guide=pathGuide(c),known=!c.node||placeKnown(getNode(c.node))||c.done;
-    body='<div class="wb-source">'+esc(pathText(c.source))+' · '+esc(pathStatus(c))+'</div><h3>'+esc(pathText(c.name))+'</h3>';
-    if(c.story&&known&&(!b.pathPinned||b.track!==c.id||wbHere(c)))body+='<p>'+esc(pathText(c.story))+'</p>';
+    body=wbDirections(c,guide)+'<div class="wb-source">'+esc(pathText(c.source))+' · '+esc(pathStatus(c))+'</div><h3>'+esc(pathText(c.name))+'</h3>';
+    if(c.story&&known&&(!b.pathPinned||b.track!==c.id||wbHere(c)||c.id==='thread'))body+='<p>'+esc(pathText(c.story))+'</p>';
     var log=c.q.log||[];
-    if(log.length&&!c.done&&b.track!==c.id)body+='<p class="wb-reply">'+esc(pathText(log[log.length-1]))+'</p>';
+    if(log.length&&!c.done&&(b.track!==c.id||c.id==='drum'||c.id==='pole'))body+='<p class="wb-reply">'+esc(pathText(log[log.length-1]))+'</p>';
     body+='<p class="wb-goal">'+esc(c.done?pathText(c.goal):guide.text)+'</p>';
-    if(c.tab==='aim')body+='<p class="path-guide">也可在委托、旧识、云海或舆图另选一项，替换当前追踪。</p>';
-    if(c.reward)body+='<p class="wb-reward">'+esc(pathText(c.reward))+'</p>';
+    if(c.tab==='aim')body+='<p class="path-guide">也可在主线、支线、旧识或舆图另选一项，替换当前追踪。</p>';
+    if(c.reward&&known&&(c.tab!=='job'||c.done||c.q.start||wbHere(c)))body+='<p class="wb-reward">'+esc(pathText(c.reward))+'</p>';
     if(c.node||c.tab==='aim'){
-      body+='<div class="wb-tools">'+(!c.done?'<button data-wtrack>'+ (b.track===c.id?'取消追踪':'追踪此事')+'</button>':'');
+      body+='<div class="wb-tools">'+(!c.done&&(c.tab!=='lesson'||!wbHere(c)||b.track===c.id)?'<button data-wtrack>'+ (b.track===c.id?'取消追踪':'追踪此事')+'</button>':'');
       if(c.link)body+='<button id="pathFollow">'+({kit:'六器谱',sky:'逐潮渡',civil:'文途',mil:'武途',sect:'门派'})[c.link]+'</button>';
       if(guide.layer)body+='<button id="pathLayer">'+guide.label+'</button>';
       else if(guide.step)body+='<button data-watlas="'+guide.step.id+'">舆图 · '+esc(guide.step.name)+'</button>';
       if(c.alt&&b.track!==c.id&&placeKnown(getNode(c.alt)))body+='<button data-watlas="'+c.alt+'">另一路 · '+esc(pathSite(c.alt))+'</button>';
       body+='</div>';
       if(wbHere(c))c.actions.forEach(function(a,i){body+='<button class="option-btn wb-act" data-wact="'+i+'" '+(a.cost>P.gold?'disabled':'')+'>'+esc(a.label)+(a.time?' · '+a.time+' 时辰':'')+'</button>';});
-      else if(!c.done&&c.node&&c.node!==state.currentId&&known&&!guide.layer&&b.track!==c.id)body+='<p>'+esc(pathText(c.goal))+'</p>';
+      else if(!c.done&&c.node&&c.node!==state.currentId&&known&&!guide.layer&&(b.track!==c.id||c.id==='thread')&&c.tab!=='lesson')body+='<p>'+esc(pathText(c.goal))+'</p>';
     }
+    if(c.tab==='lesson'){
+      body+='<div class="wb-tools wb-next">'+(c.done?'<button id="wbLearned">武学 · 已习</button>':'')+
+        '<button data-wtab="story">走主线</button><button data-wtab="job">看支线</button><button id="wbBooks">行程 · 问学</button></div>'+
+        '<p class="wb-source">也可先读书，日后再来。追踪后按地图指引走，到站再开「任务」。</p>';
+    }else if(c.done&&c.id==='drum')body+='<div class="wb-tools wb-next"><button id="wbThread">主线 · 雾起洛水</button></div>';
+    else if(c.done&&c.id==='pole')body+='<div class="wb-tools wb-next"><button id="wbPear">支线 · 再访脚夫</button></div>';
     if(log.length)body+='<details><summary>行迹 · '+log.length+' 笔</summary>'+log.slice().reverse().map(function(t){return '<p>'+esc(pathText(t))+'</p>';}).join('')+'</details>';
   }
   var already=modalRoot.querySelector('.quest-modal');
-  openModal('<div class="modal-head"><div class="panel-title"><span class="pt-glyph">笺</span> 江湖行笺</div><button class="close-btn" onclick="window.closeModal()">关闭</button></div>'+wbTabs(tab)+'<div class="wb-sheet"><aside>'+list+'</aside><section>'+body+'</section></div>','quest-modal'+(already?'':' scroll-sheet'));
+  openModal('<div class="modal-head"><div class="panel-title"><span class="pt-glyph">笺</span> 江湖行笺</div><button class="close-btn" onclick="window.closeModal()">关闭</button></div>'+wbTabs(tab)+(tab==='lesson'?'<div class="wb-sheet wb-lesson">':'<div class="wb-sheet"><aside>'+list+'</aside>')+'<section>'+body+'</section></div>','quest-modal'+(already?'':' scroll-sheet'));
   if(!already)playSceneTransition('scroll');wbBindTabs();
   modalRoot.querySelectorAll('[data-wrow]').forEach(function(btn){btn.onclick=function(){wbShow(tab,btn.getAttribute('data-wrow'));};});
+  var learned=$('#wbLearned'),books=$('#wbBooks'),thread=$('#wbThread'),pear=$('#wbPear');
+  if(learned)learned.onclick=wbLessonSkills;
+  if(books)books.onclick=function(){showLifePlan(3);};
+  if(thread)thread.onclick=function(){wbShow('story','thread');};
+  if(pear)pear.onclick=function(){wbShow('job','pear');};
   var cross=$('#pathLayer'),jump=$('#pathFollow');
   if(cross)cross.onclick=function(){if(wbOpen()&&state.screen==='map'&&guide.layer)switchMapLayer(guide.layer);};
   if(jump)jump.onclick=function(){pathFollow(c.link);};
@@ -8254,7 +8447,7 @@ function claimQuest(id){
   toast('成就达成 · '+q.name);
   openQuestAwards(questPage);
 }
-function openQuestLog(page){if(wbOpen())wbShow(yearReady()?'year':null);}
+function openQuestLog(page){if(wbOpen())wbShow(yearReady()&&!wbBook().track?'year':null);}
 function openQuestAwards(page){
   if(!wbOpen()||state.screen!=='map')return;
   var questAlready=!!modalRoot.querySelector('.quest-modal');
@@ -10881,65 +11074,164 @@ function wanderOpenWorld(){
 }
 
 /* ================= 休息 / 天数联动 ================= */
-function restUntilNextDay(){
-  if(['map','town','local','interior'].indexOf(state.screen)<0)return;
-  var cur=getNode(state.currentId);
-  var safe=cur.type==='town'||cur.type==='inn'||!!SECT_NODE[cur.id];
-  if(safe){
-    var cost=cur.town===2?25:15;
-    openModal(
-      '<div class="modal-head"><div class="panel-title">歇息至次日</div><button class="close-btn" onclick="window.closeModal()">关闭</button></div>'+
-      '<div class="event-desc">当前气血 '+P.hp+'/'+getStats().maxHp+'，元气 '+state.energy+'/'+getMaxEnergy()+'。\n今日榜文：'+(state.bounties.length?state.bounties.length+' 条':'无')+'</div>'+
-      '<button class="option-btn" id="restFree">免费打坐过夜<span class="sub">元气回满，恢复 30% 气血与内力</span></button>'+
-      '<button class="option-btn" id="restPaid">住店休息（'+cost+' 两）<span class="sub">元气回满，气血与内力全满</span></button>'
-    );
-    $('#restFree').onclick=function(){closeModal();doNextDay(0.3,true);};
-    $('#restPaid').onclick=function(){
-      if(P.gold<cost){toast('银两不足');return;}
-      P.gold-=cost;closeModal();doNextDay(1,true);
-    };
-    return;
-  }
-  openModal(
-    '<div class="modal-head"><div class="panel-title">野外露营</div><button class="close-btn" onclick="window.closeModal()">关闭</button></div>'+
-    '<div class="event-desc">在野外过夜可恢复元气，但夜色中未必安稳，且可能遇袭。</div>'+
-    '<button class="option-btn" id="campBtn">生火过夜</button>'
-  );
-  $('#campBtn').onclick=function(){closeModal();doNextDay(0.2,false);};
+// 同一时辰的窗景和歇宿过场共用一套山水。星月随夜色显现，近处檐灯独立摇曳。
+function watchLight(hour){
+  if(hour===3)return 'dawn';
+  if(hour===8||hour===9)return 'dusk';
+  return hour>9||hour<3?'night':'day';
 }
-function doNextDay(healPct,safe){
-  state.day++;state.shichen=3;
-  state.weather=rollWeather();
-  state.energy=getMaxEnergy();
-  var s=getStats();
-  P.hp=Math.min(s.maxHp,P.hp+Math.floor(s.maxHp*healPct));
-  P.mp=Math.min(s.maxMp,P.mp+Math.floor(s.maxMp*healPct));
-  refreshDaily();
-  if(checkLifespan())return;
-  checkBreakthrough();
-  // 恶名高招捕快
-  render();
-  toast('第 '+state.day+' 天 · '+getWeather().name+'，元气已复。');
-  if(!safe){
-    if(Math.random()<0.22){
-      setTimeout(function(){
-        if(state.screen==='map')openEncounter(encounterForNode(getNode(state.currentId)),{canFlee:true});
-      },300);
-    }
-  }
-  if(P.fame<=-20&&Math.random()<0.3){
-    setTimeout(function(){
-      if(state.screen==='map'){
-        toast('官府捕快循迹而来！');
-        openEncounter([cloneEnemy('bounty_hunter',1)],{canFlee:true});
+function lodgeLandscape(kind){
+  var tent=kind==='camp',cave=kind==='cave',stars='',water='',trees='';
+  for(var n=0;n<48;n++)stars+='<circle cx="'+(45+n*103%1120)+'" cy="'+(18+n*n*41%298)+'" r="'+(n%6===0?2.1:1.2)+'"/>';
+  for(var k=0;k<30;k++)water+='<path d="M'+(260+(k*131)%650)+' '+(451+(k*17)%94)+'h'+(k%5*14+14)+'"/>';
+  for(var i=0;i<18;i++)trees+='<path transform="translate('+(884+i*19)+','+(447-i*3+Math.round(14*Math.cos(i)))+') scale('+(0.48+i*7%11/10)+')" d="M0 0L-2 -18L-26 -12L-10 -35L-22 -29L-7 -54L-15 -48L0 -92L15 -48L8 -54L23 -29L11 -35L27 -12L3 -18L2 0Z"/>';
+  var view='<svg class="mist-print" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">'+
+    '<g class="mist-stars" fill="#fff2ca">'+stars+'<path d="M760 100a51 51 0 1 0 55 79a44 44 0 0 1-55-79"/></g>'+
+    '<g class="mist-sun" fill="#ffe3a5"><circle cx="710" cy="262" r="144" opacity=".08"/><circle cx="710" cy="262" r="100" opacity=".16"/><circle cx="710" cy="262" r="61" fill="#fff0c0"/></g>'+
+    '<g opacity=".48" fill="#f3e3c6" class="mist-cloud"><path d="M184 165q96-9 131-27q30-4 57 8t118 15l-196 4ZM720 204q88-9 145-25t93 6q13 12 124 16Z"/><path d="M62 212q126-13 251 0H62ZM569 237q128-11 266-2Z"/></g>'+
+    '<g fill="#243f4a"><path opacity=".28" d="M0 289L126 171 213 266 256 240 381 340 511 222 552 299 607 271 721 376 799 312 834 327 998 181 1047 212 1200 110V456H0Z"/>'+
+    '<path opacity=".56" d="M0 180L143 276 229 217 268 286 301 271 333 304 349 298 477 366 579 329 620 359 649 352 738 393 805 346 819 353 948 268 971 287 1006 234 1086 278 1180 181 1200 205V453H0Z"/></g>'+
+    '<path d="M0 428Q257 451 501 430T1200 425V640H0Z" fill="#234956" opacity=".65"/><g stroke="#f0d492" stroke-width="2" opacity=".46">'+water+'</g>'+
+    '<g class="mist-cloud" fill="#f8e8cb" opacity=".29"><path d="M260 374Q416 336 555 373T1003 368Q899 407 739 389T260 374ZM303 421Q440 389 681 411T920 409Q814 431 682 423T303 421Z"/></g>'+
+    '<g fill="#102932"><path d="M0 342L196 303 282 352 348 359 527 439 381 463 215 468 361 497 0 552ZM770 451Q845 433 897 411L1022 361 1077 390 1200 327V493Z"/>'+trees+
+    '<path d="M796 444V373L774 367Q820 367 836 344Q854 366 898 366L876 373V431ZM807 349L789 343Q821 341 836 318Q848 341 883 343L866 349V365H807ZM821 327L804 319Q834 316 836 287Q840 316 869 319L852 327V335H821Z"/>'+
+    '<path d="M382 445V384L352 379Q416 380 438 351Q461 378 523 378L494 386V446ZM307 446V397L279 389Q331 387 343 367Q350 387 403 389L375 397V448Z"/></g>'+
+    '<path class="mist-lights" fill="#ffc868" d="M406 390h11v17h-11ZM424 390h11v17h-11ZM454 390h12v17h-12ZM322 402h14v15h-14ZM817 380h9v18h-9ZM842 380h8v18h-8ZM832 349h8v10h-8Z"/>'+
+    '<path fill="#0d2228" d="M0 476Q148 451 292 512T704 576Q816 576 872 543T1200 462V640H0Z"/>'+
+    '<g fill="none" stroke="#081d22" stroke-width="3" stroke-linecap="round" class="mist-birds"><path d="M502 214q11-4 20 8q5-14 21-13M550 197q10-5 15 6q6-10 15-9M547 245q8-4 15 4q6-8 15-6"/></g>';
+  if(cave)view+='<path fill="#0a1a21" d="M0 0H1200V640H1030L1012 357 934 254 851 140 691 85 438 131 253 260 164 564 123 640H0Z"/>';
+  else if(tent)view+='<g stroke="#5b3924" stroke-width="15" stroke-linecap="round"><path d="M376 524L500 556M386 551L494 528"/></g><path fill="#df602d" d="M436 539Q383 525 424 465L424 486Q451 449 440 419Q502 486 463 528Z"/><path d="M437 538Q417 512 450 482Q474 521 437 538" fill="#ffdb6a"/>';
+  else view+='<g fill="#12232a"><path d="M0 0H1200V38Q1040 45 949 18L983 57H223L255 23Q130 45 0 32ZM203 24H242V640H203ZM963 24H1000V640H963ZM0 549H1200V566H0ZM0 605H1200V616H0Z"/>'+
+    '<path d="M0 574H1200V581H0ZM79 538H99V640H79ZM362 538H381V640H362ZM823 538H842V640H823ZM1105 538H1124V640H1105Z"/></g>'+
+    '<g class="mist-lantern" stroke="#432324" stroke-width="5"><path d="M323 32V100M323 206V260"/><rect x="287" y="91" width="72" height="18" rx="5" fill="#632b26"/><rect x="273" y="106" width="100" height="108" rx="33" fill="#be3b24"/><ellipse cx="323" cy="160" rx="32" ry="54" fill="#ff9b38"/><path d="M323 112V208" stroke="#ffd77e" stroke-width="12"/><path d="M286 218H360M319 246V291M327 246V294" stroke="#872d1f" stroke-width="8"/></g>';
+  return view+'</svg>';
+}
+
+// 当地当日的房牌只占房，不预收房钱。结账和恢复共用同一次留卷。
+function innPrice(){var town=getNode(state.currentId);return town&&town.town===2?25:15;}
+function atGuestHouse(){
+  if(!state||state.screen!=='interior'||!state.place||state.place.town!==state.currentId)return false;
+  var spot=interiorSpot();return !!(spot&&spot.type==='inn');
+}
+function hasRoom(){
+  var ticket=state.flags.innTicket;
+  return !!(ticket&&ticket.day===state.day&&ticket.town===state.currentId&&atGuestHouse());
+}
+function roomMeet(action){
+  if(dawnCurtain||!P||P.mode!=='open'||!atGuestHouse()||!canKeepLife())return;
+  var hero=P,world=state,place=state.place,today=state.day,price=innPrice(),ready=hasRoom();
+  var atDoor=action==='room',pay=atDoor&&ready;
+  var title=pay?'客房 · 安歇':atDoor?'客房 · 尚未登记':ready?'柜台 · 房牌已领':'柜台 · 登记住宿';
+  var notice=pay?'灯油已添，窗闩已合。住到明日卯时，气血、内力与元气回满。':ready?'房间已留好，凭房牌上楼即可。今日不住，明日房牌自行作废。':atDoor?'客房须凭房牌入住。先去柜台登记，领牌后再来。':'掌柜摊开簿子：「先给你留间临窗的。房钱等你安歇时再付。」';
+  var label=pay?'熄灯安歇 · 付 '+price+' 两':ready?'前往客房':atDoor?'前往柜台':'登记领牌 · 暂不扣银';
+  var poor=P.gold<price;
+  openModal('<div class="modal-head"><div class="panel-title"><span class="pt-glyph">栈</span>'+title+'</div><button class="close-btn" onclick="window.closeModal()">关闭</button></div>'+
+    '<div class="inn-view watch-'+watchLight(state.shichen)+'">'+lodgeLandscape('room')+'<span>'+esc(getNode(state.currentId).name)+' · '+shichenName()+'</span></div>'+
+    '<p>'+notice+'</p><div class="life-season">每晚 '+price+' 两　·　现银 '+P.gold+' 两　·　'+(ready?'房牌在身':'房牌限本店当日')+'</div>'+
+    '<button class="option-btn gold" id="roomAct" '+(poor&&pay?'disabled':'')+'>'+label+'</button>'+
+    (poor?'<p>银两不足，可到堂中免费打坐。</p><button class="option-btn" id="roomHall">去堂中打坐</button>':'')+
+    '<button class="small-btn" id="roomBack">暂且不住</button>','inn-book');
+  var button=$('#roomAct');
+  function live(){return hero===P&&world===state&&state.day===today&&place===state.place&&atGuestHouse()&&button.isConnected!==false&&button===$('#roomAct')&&hasRoom()===ready;}
+  $('#roomBack').onclick=function(){if(live())closeModal();};
+  if(poor)$('#roomHall').onclick=function(){if(live()){sceneFootprints.set(place,'table');render();restUntilNextDay(true);}};
+  button.onclick=function(ev){
+    if(!live()||button.disabled||ev&&ev.detail>1)return;
+    if(pay){if(P.gold<price){toast('银两不足');return;}return sleepUntilMorning('room',price);}
+    if(!ready&&!atDoor){
+      var previous=state.flags.innTicket;
+      state.flags.innTicket={day:today,town:state.currentId};
+      if(!keepLife()){
+        if(previous)state.flags.innTicket=previous;else delete state.flags.innTicket;
+        toast('房牌未登记，请核对留卷后重试。');return;
       }
-    },500);
-  }
-  if(state.weather==='bloodmoon'){
-    toast('血月当空，邪祟气息愈发浓烈……');
-  }
-  render();
+      closeModal();render();toast('已领房牌 · 请点客房上楼');return;
+    }
+    sceneFootprints.set(place,ready?'stairs':'counter');render();roomMeet(ready?'room':'counter');
+  };
 }
+function restUntilNextDay(hall){
+  if(!P||P.mode!=='open'||!['map','town','local','interior'].includes(state.screen)||state.battle||dawnCurtain)return;
+  if(atGuestHouse()&&hall!==true){roomMeet('counter');return;}
+  var node=getNode(state.currentId),safe=!!node&&(node.type==='town'||node.type==='inn'||!!SECT_NODE[node.id]),cost=innPrice();
+  var hero=P,world=state,where=state.screen,today=state.day,here=state.currentId,inHall=hall===true&&atGuestHouse();
+  var text=safe?'免费打坐恢复三成气血与内力，元气回满。':'露营恢复两成气血与内力，元气回满。荒郊入夜，须防不速之客。';
+  openModal('<div class="modal-head"><div class="panel-title">'+(inHall?'堂中打坐':safe?'歇息至次日':'野外露营')+'</div><button class="close-btn" onclick="window.closeModal()">关闭</button></div>'+
+    '<p>'+shichenName()+' → 明日卯时　·　'+text+'</p><div class="life-season">气血 '+P.hp+'/'+getStats().maxHp+'　内力 '+P.mp+'/'+getStats().maxMp+'　现银 '+P.gold+' 两</div>'+
+    (safe?'<button class="option-btn" id="restFree">免费打坐过夜</button>':'<button class="option-btn" id="campBtn">生火过夜</button>')+
+    (safe&&!inHall?'<button class="option-btn gold" id="restPaid" '+(P.gold<cost?'disabled':'')+'>住店直宿 · '+cost+' 两<span class="sub">代办登记，直接睡至明日卯时，气血与内力全满</span></button>':'')+
+    '<button class="small-btn" id="restBack">暂不歇息</button>','inn-book');
+  function bindStay(id,kind,fee){var btn=$(id);btn.onclick=function(e){
+    if(btn.disabled||btn.isConnected===false||btn!==$(id)||hero!==P||state!==world||state.screen!==where||today!==state.day||here!==state.currentId||e&&e.detail>1)return;
+    sleepUntilMorning(kind,fee);
+  };}
+  if(safe){bindStay('#restFree','meditate',0);if(!inHall)bindStay('#restPaid','direct',cost);}else bindStay('#campBtn','camp',0);
+  $('#restBack').onclick=closeModal;
+}
+
+var dawnCurtain=null;
+function quietScenes(){return !uiPrefs.motion||!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);}
+function dawnShow(kind,from,fromDay,finish){
+  if(quietScenes()||!document.body||!document.body.appendChild||!document.createElement){finish();return;}
+  var cover=document.createElement('div'),app=document.getElementById('app');
+  if(!app||!cover.addEventListener||!cover.querySelector){finish();return;}
+  var watch=watchLight(from),quick=watch==='night',duration=quick?2150:3250;
+  var title=({room:'客栈 · 灯下安眠',direct:'客栈 · 一宿',meditate:'静坐 · 听更',camp:'荒野 · 宿火',cave:'秘境 · 调息'})[kind];
+  cover.className='nightfall watch-'+watch+(quick?' late':'');cover.style.setProperty('--night-span',duration+'ms');
+  cover.setAttribute('role','dialog');cover.setAttribute('aria-modal','true');cover.setAttribute('aria-label',title+'，至次日卯时');
+  cover.innerHTML='<div class="mist-sky"></div>'+lodgeLandscape(kind)+'<div class="mist-letter"><small>'+title+'</small><div><b>第 '+fromDay+' 天 · '+SHICHEN[from]+'时</b><b>更深人静</b><b>第 '+state.day+' 天 · 卯时</b></div></div><button type="button" class="mist-skip">跳过过场</button>';
+  var skip=cover.querySelector('button');if(!skip||!skip.focus||!cover.remove){finish();return;}
+  var owner=P,world=state,timer,prev=app.inert,once=false;
+  function end(){
+    if(once)return;once=true;clearTimeout(timer);cover.remove();
+    if(dawnCurtain!==cover)return;
+    dawnCurtain=null;app.inert=prev;
+    if(P===owner&&state===world)finish();
+  }
+  cover.addEventListener('keydown',function(e){e.stopPropagation();if(e.key==='Escape'||e.key==='Enter'||e.key===' '){e.preventDefault();end();}else if(e.key==='Tab')e.preventDefault();});
+  skip.onclick=end;dawnCurtain=cover;hideHint();document.body.appendChild(cover);app.inert=true;
+  timer=setTimeout(end,duration);skip.focus({preventScroll:true});
+}
+function sleepUntilMorning(kind,fee){
+  if(dawnCurtain||!P||P.mode!=='open'||!canKeepLife()||state.battle||state.trialOwner||P.spire)return false;
+  if(!['cave','direct','room','meditate','camp'].includes(kind))return false;
+  var cave=kind==='cave',paid=kind==='room'||kind==='direct';
+  if(cave?state.screen!=='dungeon':!['map','town','interior','local'].includes(state.screen))return false;
+  var cur=getNode(state.currentId),safe=cur&&(cur.type==='town'||cur.type==='inn'||!!SECT_NODE[cur.id]);
+  if(!cave&&(kind==='camp'?safe:!safe&&!atGuestHouse()))return false;
+  if(kind==='direct'&&atGuestHouse())return false;
+  if(kind==='room'&&!hasRoom()||fee!==(paid?innPrice():0)||P.gold<fee)return false;
+  var player=P,world=state,before=world.day,hour=world.shichen,finished=false,staged=false;
+  // 先在副本上过夜，确认写入后再换画面。失败可在原处重试。
+  try{
+    P=JSON.parse(JSON.stringify(player));
+    state=Object.assign({},world,{flags:JSON.parse(JSON.stringify(world.flags)),npcs:JSON.parse(JSON.stringify(world.npcs)),nodes:world.nodes.map(function(n){return Object.assign({},n);})});
+    if(sceneFootprints.has(world))sceneFootprints.set(state,sceneFootprints.get(world));
+    P.gold-=fee;state.day++;state.shichen=3;delete state.flags.innTicket;
+    state.weather=rollWeather();refreshDaily();state.energy=getMaxEnergy();
+    var st=getStats(),fraction=paid?1:kind==='camp' ? .2 : cave ? .25 : .3;
+    P.hp=Math.min(st.maxHp,P.hp+Math.floor(st.maxHp*fraction));
+    P.mp=Math.min(st.maxMp,P.mp+Math.floor(st.maxMp*(cave ? .3 : fraction)));
+    finished=P.age>=getLifespan();checkBreakthrough();
+    staged=finished||saveGame(currentSlot);
+    if(staged){Object.assign(player,P);Object.assign(world,state);world.saveWarned=false;}
+    else if(state.saveConflict)world.saveConflict=true;
+  }catch(error){console.error(error);}finally{P=player;state=world;}
+  if(!staged){toast(state.saveConflict?'此卷已有变动，请重读留卷。':'未能留卷，未扣银两和时辰，请重试。');return false;}
+  closeModal();
+  if(finished){checkLifespan();return true;}
+  var here=world.screen,at=world.currentId;
+  function wake(){
+    if(P!==player||world!==state||state.day!==before+1||state.screen!==here||state.currentId!==at)return;
+    render();
+    if(state.screen!==here)return;
+    toast('第 '+state.day+' 天 · 卯时 · '+getWeather().name+'，元气已复。');
+    if(kind==='camp'&&Math.random()<.22){openEncounter(encounterForNode(getNode(at)),{canFlee:true,returnTo:here});return;}
+    if(here==='map'&&P.fame<=-20&&Math.random()<.3)openEncounter([cloneEnemy('bounty_hunter',1)],{canFlee:true});
+  }
+  dawnShow(kind,hour,before,wake);return true;
+}
+
 
 /* ================= NPC ================= */
 function triggerNpcMeet(npc){
@@ -11520,12 +11812,24 @@ function ensureTownServices(){
 }
 ensureTownServices();
 var uiPrefs={motion:!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches),contrast:false,hints:true,keys:true};
-var curtainTimer=0,curtainAt=-1000;
+var curtainTimer=0,curtainAt=-1000,lastArrival='';
+function sceneArrival(sc){
+  var key=sc;
+  if(sc==='town'&&state.town)key+=':'+(state.town.sub&&state.town.sub.name||state.town.id);
+  else if(sc==='dungeon'&&state.dungeon)key+=':'+state.dungeon.currentId;
+  else if(sc==='event'&&state.event)key+=':'+state.event.ev.title+':'+!!state.event.result;
+  else if(sc==='night'&&state.ironRun)key+=':'+state.ironRun.serial;
+  else if(sc==='spire'&&P&&P.spire)key+=':'+P.spire.won+':'+!!P.spire.draw.length;
+  else if(sc==='map')key+=':'+state.currentId+':'+state.mapView;
+  if(stageEl.classList)stageEl.classList.toggle('scene-turn',!quietScenes()&&!!lastArrival&&key!==lastArrival&&['town','event','dungeon','night','spire','reward','ironResult','result','victory','map'].includes(sc));
+  lastArrival=key;
+}
 function playSceneTransition(kind){
-  if(!uiPrefs.motion||modalRoot.classList.contains('show')||performance.now()-curtainAt<950)return;
+  if(dawnCurtain||quietScenes()||modalRoot.classList.contains('show')||performance.now()-curtainAt<290)return;
   curtainAt=performance.now();
   var el=document.getElementById('sceneCurtain');
   if(!el){el=document.createElement('div');el.id='sceneCurtain';document.body.appendChild(el);}
+  if(stageEl.classList)stageEl.classList.remove('scene-turn');
   el.className=(kind||'scroll')+' play';
   clearTimeout(curtainTimer);curtainTimer=setTimeout(function(){el.className='';},300);
 }
@@ -12612,8 +12916,8 @@ var INTERIOR_DEFS={
   inn:{title:'客栈',sub:'一盏灯，半壶酒，江湖人歇脚处',theme:'inn',spots:[
     {id:'host',name:'掌柜',icon:'掌',x:34,y:52,act:'talk',line:'「客官打尖还是住店？灶上还温着姜汤。」'},
     {id:'counter',name:'柜台',icon:'柜',x:18,y:66,act:'inn',line:'柜台后挂着房牌，价钱写在木牌上。'},
-    {id:'stairs',name:'客房',icon:'梯',x:76,y:30,act:'talk',line:'楼上客房还空着，窗纸透出灯火。若要歇息，去柜台登记。'},
-    {id:'table',name:'堂中',icon:'桌',x:55,y:70,act:'talk',line:'堂中坐满行商镖客，说的都是远路消息。'},
+    {id:'stairs',name:'客房',icon:'梯',x:76,y:30,act:'room',line:'凭当日房牌安歇，入住时付银。'},
+    {id:'table',name:'堂中',icon:'桌',x:55,y:70,act:'hall',line:'堂中有空席，可免费打坐过夜。'},
     {id:'exit',name:'出门',icon:'门',x:50,y:90,act:'exit',line:'门外就是街市。'}
   ]},
   potion:{title:'药肆',sub:'草木有性，丸散有方',theme:'potion',spots:[
@@ -12686,6 +12990,7 @@ function sceneFx(theme,weather){
   return out+'</div>';
 }
 function interiorBackdrop(theme){
+  if(theme==='inn')return '<div class="inn-window watch-'+watchLight(state.shichen)+'">'+lodgeLandscape('room')+'</div>';
   var stars='',i;
   for(i=0;i<130;i++){
     var sx=(hash01(i*3.7+1)*1000).toFixed(1),sy=(hash01(i*7.9+2)*620).toFixed(1);
@@ -12698,7 +13003,7 @@ function interiorBackdrop(theme){
   return '<svg class="interior-svg" viewBox="0 0 1000 620" preserveAspectRatio="none" aria-hidden="true">'+
     '<defs><linearGradient id="istar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071824"/><stop offset=".55" stop-color="#0a1e29"/><stop offset="1" stop-color="#050d14"/></linearGradient>'+
     '<linearGradient id="imw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6fc8d8" stop-opacity="0"/><stop offset=".45" stop-color="#8fe0e8" stop-opacity=".28"/><stop offset="1" stop-color="#4a7fa8" stop-opacity="0"/></linearGradient></defs>'+
-    '<rect width="1000" height="620" fill="url(#istar)"/>'+stars+
+    '<rect width="1000" height="620" fill="url(#istar)"/><g class="indoor-stars">'+stars+'</g>'+
     '<path d="M-40 380 Q180 300 360 350 T760 320 T1040 380 V470 Q760 520 520 470 T-40 480 Z" fill="url(#imw)" opacity=".55"/>'+
     '<path d="M-20 420 Q200 360 380 400 T780 380 T1020 430" fill="none" stroke="#9fe8f0" stroke-width="1.2" opacity=".22"/>'+
     grid+
@@ -12726,26 +13031,29 @@ function renderInterior(){
   if(!spot){state.screen='town';render();return;}
   var def=INTERIOR_DEFS[spot.type];
   var node=getNode(state.place.town);
-  var current=null;
+  var current=null,inn=spot.type==='inn',tip=inn?(hasRoom()?'房牌已领 · 点客房安歇，或在堂中免费打坐。':'柜台登记领牌，客房安歇付银。堂中可免费打坐。'):spot.desc||'';
   for(var ci=0;ci<def.spots.length;ci++)if(def.spots[ci].act==='exit'){current=def.spots[ci];break;}
   if(!current)current=def.spots[0];
   stageEl.innerHTML='<div class="interior-wrap theme-'+def.theme+'" id="interiorWrap">'+'<div class="scene-calligraphy">'+esc(def.title)+'</div>'+
     '<div class="interior-head"><b>'+esc(def.title)+'</b><span>'+esc(def.sub)+'</span></div>'+
     interiorBackdrop(def.theme)+sceneFx(def.theme)+
     walkBoard()+
-    '<div class="interior-hint">'+esc(spot.desc||'')+'</div>'+
+    '<div class="interior-hint">'+esc(tip)+'</div>'+
     '<div class="interior-foot"><button class="fbtn" id="interiorBack">回到街市</button></div>'+
   '</div>';
   mountWalkBoard(def.spots,state.place,current&&current.id,false);
   var els=stageEl.querySelectorAll('[data-i]');
   for(var j=0;j<els.length;j++){(function(el){
+    if(inn&&el.getAttribute('data-i')===(hasRoom()?'stairs':'counter'))el.classList.add('inn-next');
     el.onclick=function(){
+      if(dawnCurtain||el.isConnected===false||state.screen!=='interior')return;
       var id=el.getAttribute('data-i'),sp=null;
       for(var k=0;k<def.spots.length;k++)if(def.spots[k].id===id)sp=def.spots[k];
       if(!sp)return;
       if(sp.act==='exit'){state.screen='town';render();return;}
       if(sp.act==='talk'){toast(sp.line||'此处安静，只闻风声');return;}
-      if(sp.act==='inn'){restUntilNextDay();return;}
+      if(sp.act==='inn'||sp.act==='room'){roomMeet(sp.act==='room'?'room':'counter');return;}
+      if(sp.act==='hall'){restUntilNextDay(true);return;}
       if(sp.act==='shopPotion'){openShop('potion',node);return;}
       if(sp.act==='shopEquip'){openShop('equip',node);return;}
       if(sp.act==='culture'){openCultureMenu(node);return;}
@@ -13809,13 +14117,7 @@ function handleBloodEnding(){
     showVictory(false);
   }
 }
-function dungeonRest(){
-  state.day++;state.shichen=3;state.weather=rollWeather();state.energy=getMaxEnergy();
-  var s=getStats();P.hp=Math.min(s.maxHp,P.hp+Math.floor(s.maxHp*0.25));
-  P.mp=Math.min(s.maxMp,P.mp+Math.floor(s.maxMp*0.3));
-  refreshDaily();if(checkLifespan())return;checkBreakthrough();
-  render();toast('第 '+state.day+' 天，打坐调息，元气已复。');
-}
+function dungeonRest(){if(state.screen==='dungeon'&&state.dungeon)sleepUntilMorning('cave',0);}
 function leaveDungeon(){
   if(state.screen!=='dungeon'||!state.dungeon)return;
   var d=state.dungeon,journeys=state.flags.expeditions||(state.flags.expeditions={});
@@ -17198,6 +17500,11 @@ function drawScroll(c,w,h,time,place,kind){
     var x=((.41+time*.012+i*.024)%1.34-.12)*w,y=h*(.21+Math.cos(time*.22+i*.7)*.045)-i*2;
     var spread=clamp(h*.009,3,10)*(1-.055*i),flap=spread*(.48+.48*Math.sin(time*3.1+i));
     c.strokeStyle='#102b2ac4';c.lineWidth=1.3;c.beginPath();c.moveTo(x-spread,y-flap);c.quadraticCurveTo(x-spread*.26,y-flap,x,y);c.quadraticCurveTo(x+spread*.25,y-flap,x+spread,y-flap);c.stroke();
+  }
+  if(P&&P.mode==='open'&&!state.trialOwner){
+    var watch=watchLight(state.shichen);
+    c.fillStyle=({dawn:'#ffcb761f',day:'#ffe1a008',dusk:'#da662939',night:'#03123465'})[watch];
+    c.fillRect(0,0,w,h);
   }
   c.restore();
 }
