@@ -84,7 +84,7 @@ function tab(localStorage){
   function node(){
     const n=makeEl(),classes=new Set();n.isConnected=true;let html='',children=[];
     n.classList={contains:k=>classes.has(k),add:(...ks)=>ks.forEach(k=>classes.add(k)),remove:(...ks)=>ks.forEach(k=>classes.delete(k)),toggle:(k,v)=>v?classes.add(k):classes.delete(k)};
-    n.removeAttribute=()=>{};n.querySelector=()=>null;n.contains=c=>children.includes(c);
+    n.removeAttribute=()=>{};n.querySelector=q=>n.selector==='#walkBoard'&&q==='svg'?makeEl():null;n.contains=c=>children.includes(c);
     n.querySelectorAll=q=>children.filter(c=>q.split(',').some(s=>s==='[data-'+c.key+']'));
     Object.defineProperty(n,'innerHTML',{get:()=>html,set(v){
       html=v;children.forEach(c=>c.isConnected=false);children=[];
@@ -266,10 +266,39 @@ console.log('PASS: interrupted first autosave after charge and stale smelt in bo
 // R25: normal UI, real VM reset, then one simulated terminal state.
 {
   const {db,run,account,intact}=fixture();run(play);const scene=run('JSON.stringify(nightScene(state.ironRun))');
-  run(`press('nightExit');press('nightKeep')`);eq(run('state.screen'),'start');
+  run(`press('nightPrefs');press('nightExit');press('nightKeep')`);eq(run('state.screen'),'start');
   const fresh=tab(db);fresh(`press('nightResume')`);eq(fresh('state.screen'),'night');
   eq(fresh('JSON.stringify(nightScene(state.ironRun))'),scene);eq(account().samsara.marks,23);
   fresh(end.win);fresh('ironSettlement()');eq(account().samsara.marks,30);eq(account().ironWins,1);eq(account().samsara.lives,1);
   eq(account().samsara.roadBest.you,fresh('state.ironResult.score'));eq(db.getItem(N),null);intact();
 }
 console.log('PASS R25: trial, prep, save & exit, fresh VM resume, single win and three intact life slots');
+
+{
+  const {db,run}=fixture();assert(run('loadGame(1)'));
+  const press=key=>run(`press('${key}')`);
+  function scene(sc){eq(run('state.screen'),sc);assert(!run(`/<button/.test(footerEl.innerHTML)`));assert(run(`footerEl.innerHTML.includes('place-verse')`))}
+  scene('map');assert(!run(`/留卷<|归卷<|>全屏</.test(topbarEl.innerHTML)`));assert(run(`groundScreen()==='town'&&state.town.id===state.currentId&&stageEl.innerHTML.includes('walkBoard')&&!stageEl.innerHTML.includes('mapField')`));run('renderTopbar()');assert(run(`$('#sceneActions').innerHTML.includes('mapGoalBtn')&&!$('#sceneActions').innerHTML.includes('townBack')`));press('prefOpen');assert(run(`['townBack','trailTown','lifeAgenda','spireGate','codexBtn','townExplore','btnRest'].every(k=>modalRoot.innerHTML.includes(k))`));press('townBack');scene('map');assert(run(`modalRoot.innerHTML.includes('data-exit')&&state.currentId==='n1'`));run('closeModal()');press('prefOpen');press('manageLife');assert(run(`modalRoot.innerHTML.includes('江湖留卷')`));run('closeModal()');press('prefOpen');press('returnTitle');press('rtNo');scene('map');
+  press('prefOpen');press('returnTitle');run('P.gold++');db.deny('write',slots[0]);press('rtYes');scene('map');db.allow();press('rtYes');eq(run('state.screen'),'start');assert(run('loadGame(1)'));scene('map');
+  let count=run(`state.nodes.map(n=>{state.currentId=n.id;var u=sceneInscription();if(!u.name||!u.desc||!riverVerses[n.id])throw Error(n.id);return n.id;}).length`);eq(count,50);
+  run(`state.screen='town';for(var k in TOWN_MAPS){state.currentId=k;state.town={id:k};for(var sp of TOWN_MAPS[k].spots){if(sp.scene){state.town.sub=sp.scene;if(!laneVerses[sp.scene.name]||sceneInscription().name!==sp.scene.name)throw Error(sp.scene.name);state.town.sub=null;}if(INTERIOR_DEFS[sp.type]){state.screen='interior';state.place={town:k,spot:sp.id};if(!roomVerses[sp.type]||!sceneInscription().verse)throw Error(sp.type);state.screen='town';}}}`);
+  run(`state.screen='local';for(var k in LOCAL_MAPS){state.localNode=k;if(sceneInscription().name!==LOCAL_MAPS[k].name)throw Error(k)};state.currentId='n2';revealAround('n2');state.localNode='n2';render()`);scene('map');assert(run(`groundScreen()==='local'&&stageEl.innerHTML.includes('walkBoard')&&!state.town`));press('prefOpen');assert(run(`modalRoot.innerHTML.includes('localBack')&&modalRoot.innerHTML.includes('trailLocal')&&!modalRoot.innerHTML.includes('townExplore')`));press('localBack');scene('map');assert(run(`modalRoot.innerHTML.includes('data-exit')&&state.currentId==='n2'`));run('closeModal()');
+  run(`state.screen='dungeon';state.currentId='n7';state.dungeon={key:'temple',rooms:[{id:'one',type:'rest',seen:true,visited:true,links:[]}],currentId:'one'};P.hp=1;renderTopbar();renderFooter()`);scene('dungeon');press('dRestRoom');assert(run('P.hp>1&&state.dungeon.rooms[0].cleared'));assert(!run(`$('#sceneActions').innerHTML.includes('dRestRoom')`));
+  console.log('PASS scene navigation, settings save failure, return, 50 locations, lanes, interiors, wild paths, dungeon rest');
+}
+
+// Tower checkpoints stay with the owner; a failed write must keep the player on the landing.
+{
+  const {db,run}=fixture();assert(run('loadGame(1)'));
+  run(`enterSpire()`);eq(run('state.screen'),'spire');
+  const press=key=>run(`press('${key}')`);
+  press('spirePrefs');assert(!run(`modalRoot.innerHTML.includes('manageLife')`));
+  // A refused write must differ from the existing checkpoint even within the same millisecond.
+  const previous=db.getItem(slots[0]),pending=run('P.spire.hp-=1');
+  db.deny('write',slots[0]);press('spirePause');eq(run('state.screen'),'spire');eq(db.getItem(slots[0]),previous);
+  assert(run(`state.spireUnsaved&&modalRoot.innerHTML.includes('qlRetry')`));
+  db.allow();press('qlRetry');eq(run('state.screen'),'spire');
+  press('spirePrefs');press('spirePause');eq(run('state.screen'),'start');
+  assert(run('loadGame(1)'));eq(run('state.screen'),'spire');eq(run('P.spire.hp'),pending);
+  console.log('PASS tower settings: refused checkpoint, retry, leave and resume');
+}
