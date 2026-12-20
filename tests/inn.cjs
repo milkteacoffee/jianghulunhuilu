@@ -5,7 +5,7 @@ require('./game-harness.cjs')(function stays(){
   }
   function visit(town){
     const inn=TOWN_MAPS[town].spots.find(s=>s.type==='inn');assert(inn,town);
-    state.currentId=town;state.layer=getNode(town).layer||'mortal';state.town={id:town,sub:null};state.place={town,spot:inn.id};state.screen='interior';assert(atGuestHouse());
+    state.currentId=town;state.layer=getNode(town).layer||'mortal';state.immortalUnlocked=state.layer==='immortal';state.town={id:town,sub:null};state.place={town,spot:inn.id};state.screen='interior';assert(atGuestHouse());
   }
   function card(k){roomMeet(k);return node('#roomAct').onclick;}
   let towns=0;
