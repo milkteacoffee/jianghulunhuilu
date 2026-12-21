@@ -1,0 +1,226 @@
+'use strict';
+require('./game-harness.cjs')(function(){
+  const {equal:eq,ok}=assert;
+  reset(false);state.flags.openingDone=true;state.currentId='n1';state.town={id:'n1',sub:null};
+  state.screen='map';state.shichen=6;state.weather='sunny';settleGround();
+  ok(saveGame(1,true),'建立角色存档');
+  const saved=localStorage.getItem(slotKey(1)),player=JSON.stringify(P);
+  ok(saved);assert.notEqual(audioPrefKey(),slotKey(1));
+  let randomCalls=0;
+  Math.random=()=>{randomCalls++;return .5;};
+
+  audioLoadPrefs();
+  const defaults={master:.72,music:.34,weather:.2,effects:.46,voices:.62,mute:false};
+  assert.deepEqual(audioPrefs,defaults);
+  const custom={master:.41,music:.23,weather:.67,effects:.19,voices:.83,mute:true};
+  Object.assign(audioPrefs,custom);audioSavePrefs();
+  audioPrefs={...defaults};audioLoadPrefs();assert.deepEqual(audioPrefs,custom);
+  Object.assign(audioPrefs,defaults);audioSavePrefs();
+  const panel=audioPanelHTML();
+  for(const id of ['audioMaster','audioMusic','audioWeather','audioEffects','audioVoice','audioMute'])ok(panel.includes(id),id);
+  audioPanelBind({querySelector:node});
+  function slide(id,value){
+    const el=node('#'+id);el.value=String(value);el.oninput();el.onchange();
+  }
+  const mute=()=>node('#audioMute').onclick();
+  const checkedTunes=new Set();
+  function checkTrack(expected,where){
+    const key=audioTrackKey();
+    if(expected!==undefined)eq(key,expected,where);
+    if(state.screen!=='battle')ok(!['battle','boss','cloudBattle','cloudBoss'].includes(key),where+' 非战斗场景误播战曲');
+    if(checkedTunes.has(key))return;
+    ok(typeof key==='string'&&Object.hasOwn(GAME_TUNES,key),where+' 缺少曲目 '+key);
+    const data=GAME_TUNES[key];
+    // The VM has no Buffer/atob. Check the OggS signature and base64 framing, not a particular recording.
+    ok(typeof data==='string'&&data.length>1024&&data.length%4===0&&/^T2dnUw[A-Za-z0-9+/]+={0,2}$/.test(data),where+' 无效内嵌 Ogg：'+key);
+    checkedTunes.add(key);
+  }
+  state.place={town:'n1',spot:'inn'};
+  for(const [screen,key] of Object.entries({start:'opening',map:'journey',town:'journey',battle:'battle',interior:'interior',dungeon:'dungeon',exam:'interior',spire:'spire',night:'night'})){
+    state.screen=screen;checkTrack(key,screen);
+  }
+  state.place=null;
+  const mapTracks={
+    n1:'journey',n24:'journey',n31:'journey',n2:'road',n4:'valley',n6:'valley',n26:'sect',n3:'interior',
+    n38:'cloudCity',n45:'cloudCity',n47:'cloudCity',n39:'cloud',n43:'cloud',n48:'cloud',n41:'cloudRuin',n50:'cloudRuin'
+  };
+  eq(NODE_DEFS.length,50);eq(new Set(NODE_DEFS.map(n=>n.id)).size,50);
+  for(const n of NODE_DEFS){
+    state.screen='map';state.currentId=n.id;state.layer=n.layer||'mortal';
+    state.town=TOWN_MAPS[n.id]?{id:n.id,sub:null}:null;
+    state.localNode=state.town?null:n.id;
+    const sky=state.layer==='immortal',label=n.id+' '+n.name;
+    const expected=mapTracks[n.id]||(SECT_NODE[n.id]?'sect':sky&&n.dungeon?'cloudRuin':undefined);
+    checkTrack(expected,label);
+    if(n.dungeon){
+      state.screen='dungeon';state.dungeon={key:n.dungeon};
+      checkTrack(sky?'cloudRuin':'dungeon',label+' 副本');
+      state.dungeon=null;
+    }
+  }
+  state.currentId='n47';state.town={id:'n47',sub:null};state.localNode=null;
+  state.layer='immortal';state.screen='interior';state.place={town:'n47',spot:'inn'};
+  ok(interiorSpot(),'白玉京云客栈');checkTrack('cloudCity','白玉京云客栈');
+  // A city alone would also pass if the router ignored the interior and used the map track.
+  state.currentId='n43';state.localNode='n43';state.town=null;state.place={town:'n43',spot:'stele'};
+  eq(siteKind(interiorSpot()),'ruin');checkTrack('cloudCity','太虚渡非洞穴内景');
+  state.place=null;state.localNode=null;state.layer='mortal';state.currentId='n1';state.town={id:'n1',sub:null};
+  state.screen='start';document.hidden=false;
+  // Neither API is mandatory; a failed unlock must remain retryable.
+  audioUnlock();audioSync();audioPause();audioResume();audioStopAll();
+
+  // Run delayed work in deadline order, including callbacks scheduled by callbacks.
+  let now=0,nextId=0;
+  const timers=new Map(),media=[],plays=[],sources=[];
+  window.setTimeout=(fn,ms=0)=>{timers.set(++nextId,{at:now+ms,fn});return nextId;};
+  window.clearTimeout=id=>timers.delete(id);
+  performance.now=Date.now=()=>now;
+  function tick(ms=700){
+    const until=now+ms;
+    for(let n=0;n<5000;n++){
+      let first;
+      for(const [id,t] of timers)if(t.at<=until&&(!first||t.at<first.at))first={id,...t};
+      if(!first){now=until;return;}
+      now=first.at;timers.delete(first.id);first.fn();
+    }
+    assert.fail('音频定时器未收敛');
+  }
+  // Defer resume completion so a play() delayed until after the gesture is observable.
+  const resolved={then(fn){setTimeout(fn,0);return this;},catch(){return this;}};
+  window.Audio=class {
+    constructor(src){this.src=src;this.paused=true;this.volume=1;this.currentTime=0;media.push(this);}
+    play(){plays.push(this);this.paused=false;return resolved;}
+    pause(){this.paused=true;}
+    finish(){this.paused=true;this.onended?.();}
+  };
+  function param(){
+    function set(v){this.value=v;return this;}
+    return {value:1,setValueAtTime:set,setTargetAtTime:set,linearRampToValueAtTime:set,exponentialRampToValueAtTime:set,cancelScheduledValues:noop};
+  }
+  function unit(){return {connect(out){this.out=out;return out;},disconnect(){this.out=null;}};}
+  function source(type){
+    return {...unit(),type,frequency:param(),active:false,
+      start(){sources.push(this);this.active=true;},
+      stop(at=0){
+        clearTimeout(this.end);
+        const finish=()=>{this.active=false;this.onended?.();};
+        if(at>now/1000)this.end=setTimeout(finish,at*1000-now);else finish();
+      }};
+  }
+  let contexts=0;
+  window.AudioContext=class {
+    constructor(){contexts++;this.state='suspended';this.sampleRate=8000;this.destination=unit();}
+    get currentTime(){return now/1000;}
+    resume(){this.state='running';return resolved;}
+    suspend(){this.state='suspended';return resolved;}
+    createGain(){return {...unit(),gain:param()};}
+    createOscillator(){return source('oscillator');}
+    createBufferSource(){return source('buffer');}
+    createBuffer(channels,len){const data=Array.from({length:channels},()=>new Float32Array(len));return {getChannelData:i=>data[i]};}
+    createBiquadFilter(){return {...unit(),frequency:param(),Q:param()};}
+    createStereoPanner(){return {...unit(),pan:param()};}
+  };
+  function active(channel){
+    return sources.filter(s=>{if(!s.active)return false;for(let n=s.out;n;n=n.out)if(n===audioBus[channel])return true;return false;});
+  }
+  function music(key){
+    const el=audioBus.musicEl;
+    ok(el&&!el.paused&&el.loop&&el.src.endsWith(GAME_TUNES[key]),'播放 '+key);
+    return el;
+  }
+  function quiet(){
+    const count=plays.length,started=sources.length;
+    tick(16000);eq(plays.length,count,'延迟任务不重播');eq(sources.length,started,'延迟任务不发声');
+    ok(media.every(a=>a.paused),'媒体全部暂停');ok(!sources.some(s=>s.active),'音源全部停止');
+  }
+
+  audioSync();eq(plays.length,0);
+  audioUnlock({type:'touchend',isTrusted:true});
+  const opening=music('opening'),firstPlays=plays.length;
+  opening.currentTime=7;audioUnlock();tick();audioUnlock();audioSync();tick();
+  eq(contexts,1);eq(plays.length,firstPlays,'重复手势不重播音乐或短句');
+  ok(music('opening')===opening);eq(opening.currentTime,7);ok(opening.volume>0);
+  audioVoice?.finish();
+  state.screen='map';audioSync();tick();
+  const journey=music('journey');ok(opening.paused);audioVoice?.finish();
+  const fullVolume=journey.volume;ok(fullVolume>0);
+  eq(active('weather').length,0);
+  state.weather='rain';audioSync();tick();
+  eq(audioMood().weather,'rain');ok(active('weather').length>0,'下雨启动雨声');
+  ok(music('journey')===journey,'天气不切换配乐');
+  const rain=audioVoice;ok(rain&&!rain.paused&&rain.src.endsWith(GAME_VOICES.voice_rain),'同曲转雨触发雨天短句');
+  ok(journey.volume<fullVolume,'配音压低音乐');
+  const before=plays.length;audioSync();audioUnlock();tick();eq(plays.length,before);
+  rain.finish();tick();ok(!audioVoice);eq(journey.volume,fullVolume);
+  tick(15000);ok(active('weather').length>0,'长时间下雨续播');
+  state.weather='sunny';audioSync();tick();eq(active('weather').length,0,'晴天停止雨声');
+  state.weather='rain';audioSync();tick();
+  const returningRain=audioVoice;
+  slide('audioVoice',0);ok(!audioVoice);ok(!returningRain||returningRain.paused);slide('audioVoice',62);
+  slide('audioWeather',0);tick(16000);eq(active('weather').length,0);ok(music('journey')===journey);
+  slide('audioWeather',20);tick();ok(active('weather').length>0);
+  slide('audioMusic',0);tick();ok(journey.paused);ok(active('weather').length>0);
+  slide('audioMusic',34);tick();ok(music('journey').volume>0);
+  slide('audioEffects',0);audioEffect('hit');eq(active('effects').length,0);
+  slide('audioEffects',46);audioEffect('hit');ok(active('effects').length>0);
+  slide('audioMaster',0);audioSync();audioUnlock();quiet();
+  slide('audioMaster',72);tick();ok(music('journey').volume>0);ok(active('weather').length>0);
+
+  state.screen='battle';audioSync();tick();music('battle');
+  const voice=audioVoice;ok(voice&&!voice.paused);
+  mute();eq(JSON.parse(localStorage.getItem(audioPrefKey())).mute,true);ok(voice.paused&&!audioVoice);
+  audioUnlock();audioSync();quiet();
+  mute();tick();ok(music('battle').volume>0);
+  state.screen='interior';state.place={town:'n1',spot:'inn'};audioSync();tick();
+  music('interior');eq(audioMood().weather,'rain');
+  state.screen='map';state.place=null;audioSync();tick();music('journey');
+  document.hidden=true;audioPause();audioResume();audioUnlock();audioSync();quiet();
+  document.hidden=false;audioResume();tick();ok(music('journey').volume>0);ok(active('weather').length>0);
+
+  // Keep the same character and screen while changing only currentId or only layer.
+  function syncTrack(key){
+    checkTrack(key,[state.layer,state.currentId,state.screen].join('/'));
+    audioSync();tick();return music(key);
+  }
+  const townMusic=music('journey'),playCount=plays.length;
+  townMusic.currentTime=11;state.currentId='n24';
+  ok(syncTrack('journey')===townMusic,'同曲换城复用播放器');
+  eq(townMusic.currentTime,11,'同曲换城保留进度');
+  ok(!plays.slice(playCount).some(el=>el.loop),'同曲换城不重复调用 play');
+  state.currentId='n2';syncTrack('road');
+  state.currentId='n6';syncTrack('valley');
+  state.layer='immortal';syncTrack('cloud');
+  state.currentId='n38';syncTrack('cloudCity');
+  state.currentId='n41';syncTrack('cloudRuin');
+  state.screen='battle';state.battle={isBoss:false};syncTrack('cloudBattle');
+  state.battle.isBoss=true;syncTrack('cloudBoss');
+  state.layer='mortal';syncTrack('boss');
+  state.battle.isBoss=false;syncTrack('battle');
+  state.battle=null;state.currentId='n1';
+  state.screen='spire';syncTrack('spire');
+  state.screen='night';syncTrack('night');
+  state.screen='map';syncTrack('journey');
+
+  // Simulate an unsupported audio codec; the synth must continue, then stop cleanly.
+  const failed=music('journey');failed.onerror();tick();ok(failed.paused);
+  ok(active('music').length>0,'音乐解码失败后合成备用音乐');
+  tick(5000);ok(active('music').length>0,'备用音乐持续调度');
+  audioStopAll();quiet();
+  eq(randomCalls,0,'音频不得消耗玩法随机数');
+  ok(JSON.stringify(P)===player,'音频不修改角色');
+  ok(localStorage.getItem(slotKey(1))===saved,'音频偏好不改写角色存档');
+  // Enter through the actual battle path (it does not call render), not a screen assignment.
+  Math.random=()=>.5;
+  const results=[],effect=audioEffect;
+  audioEffect=function(id){if(id==='victory'||id==='defeat')results.push(id);effect(id);};
+  audioSync();startBattle([cloneEnemy('wolf'),cloneEnemy('rogue')],{source:'map'});
+  const b=state.battle;music('battle');
+  applyDamageToEnemy(b.enemies[0],9999,false);eq(checkBattleEnd(b),false);eq(results.length,0);
+  applyDamageToEnemy(b.enemies[1],9999,false);eq(checkBattleEnd(b),true);checkBattleEnd(b);winBattle(b);
+  assert.deepEqual(results,['victory']);
+  reset(false);startBattle([cloneEnemy('wolf')],{source:'map',nonLethal:true});
+  const spar=state.battle;P.hp=0;checkBattleEnd(spar);checkBattleEnd(spar);
+  assert.deepEqual(results,['victory','defeat']);
+  state.screen='start';P=null;audioSync();music('opening');
+  console.log('PASS audio unlock, tracks, rain and voice, volume, lifecycle, fallback, RNG and save isolation, battle entry and single result');
+});
