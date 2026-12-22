@@ -54,7 +54,7 @@ async function browserCases(){
   const next=()=>new Promise(resolve=>requestAnimationFrame(resolve));
   const wait=async (fn,ms=9000)=>{const limit=performance.now()+ms;while(!fn()){if(performance.now()>limit)throw Error('timeout '+fn);await next();}};
   const stance=()=>{const a=$('.lens-hero');return [a.style.left,a.style.top,$('#walkBoard').style.transform,fieldLens.snapshot()];};
-  const pose=()=>JSON.stringify([state.screen,state.currentId,state.layer,state.day,state.shichen,roadFraction(),P.mp,P.gold,state.energy,stance()]);
+  const pose=()=>JSON.stringify([state.screen,state.currentId,state.layer,state.day,state.shichen,P.walkFraction,P.mp,P.gold,state.energy,stance()]);
   const local=id=>check(state.currentId===id&&$('#walkBoard')&&$('#inkGround')._land.tile&&$('.lens-hero')&&!$('#mapField')&&!$('#inkWalker')&&$('#mapGoalBtn')&&$('#sceneActions').children.length===1&&!$('#btnQuest,#lifeAgenda,#spireGate,#codexBtn,#townBack,#localBack')&&$('#fieldEyes').hidden,'local '+id);
   const affairs=id=>{click('#prefOpen');check($('.field-affairs')&&$('#lifeAgenda')&&$('#spireGate')&&$('#codexBtn')&&$('#manageLife')&&$('#returnTitle'),'field actions '+state.currentId);click(id);};
   const key=key=>document.body.dispatchEvent(new KeyboardEvent('keydown',{key,bubbles:true,cancelable:true}));
@@ -64,7 +64,7 @@ async function browserCases(){
   try{
     check(lifeTrial,'isolated');uiPrefs.motion=false;let seed=71;Math.random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);startNewGameWithTalent(TALENTS[0],1,'open');finish();await next();await next();local('n1');
     check($('[data-t="gate"]').getBoundingClientRect().width>10,'physical gate');
-    click('.place-seal');check(!$('#fieldEyes').hidden&&$('.cell-coordinate').textContent.includes('刻'),'camera tools');
+    click('.place-seal');check(!$('#fieldEyes').hidden&&$('.cell-coordinate').textContent.includes(shichenName()),'camera tools');
     key('Escape');check($('#fieldEyes').hidden&&!modalRoot.firstElementChild,'close camera');
     key('g');check(!!$('.codex-modal'),'codex shortcut');closeModal();
     key('Escape');check(!!$('.boundary-list'),'exit shortcut');closeModal();

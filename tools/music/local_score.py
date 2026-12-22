@@ -15,6 +15,36 @@ RATE = 24000
 GONG = (0, 2, 4, 7, 9)
 YU = (0, 3, 5, 7, 10)
 ZHI = (0, 2, 5, 7, 9)
+# Battle suites: two eight-bar statements, a contrasting bridge, then a recast
+# first statement with a new turnaround. One digit per eighth note. The bass
+# moves independently; its figures and the drum parts are scored below.
+BATTLES = {
+    # 刀光照胆: short, dry cut-and-thrust in D, then the string section answers.
+    'battle': ('battle', 146, 62, YU, 'pipa', '00420143' '12403243' '22041433' '00420143',
+        '03.305-3 2-10.013 4-33.421 2--.3212 5-035-63 6-535621 43.24321 3--.0123 '
+        '6-5-3-56 7--65321 4-.34643 5-3-10.. 3-58-653 2-356-53 4-32.142 3---.310 '
+        '2---.230 2-5-7-65 3--1.013 4--3.412 6-15.632 4-63.421 3-33.535 8--.8653 '
+        '03.305-3 2-10.035 4-33.421 2--.3212 5-356-85 9-865653 4-324321 3-13.310'),
+    # 孤锋决: a low unison challenge, 3+3+2 strokes against a square pulse.
+    'boss': ('boss', 128, 55, YU, 'fiddle', '00412043' '11420343' '00224143' '00412043',
+        '5--3--05 5-.310.. 4--1--34 6---531- 7--5--32 5-350-13 4-.64321 3---..35 '
+        '6---8-65 6--51356 9--8--64 7---.532 5-358--6 8-.53865 4-6-9-86 8---.353 '
+        '0--.03.1 0--.03.5 2--.25.3 2--.2567 9--6--43 6--5--31 4-431-21 3--33-35 '
+        '5--3--05 8-.653.. 9--6--34 6---531- 7-57--65 8-653-10 4-14-321 3--.3103'),
+    # 飞剑凌虚: six eighths; the flute arcs in three while drums regroup in two.
+    'cloudBattle': ('cloudBattle', 132, 62, ZHI, 'dizi', '03140213' '42103413' '00124323' '03140213',
+        '3-5698 6--.53 1-356- 9-86-5 3-5653 2-1356 5-31.2 3--.13 '
+        '9--865 7-65-3 6-531- 5---35 8-5356 9--986 6-5132 3-5-68 '
+        '5---.3 0--.35 6---56 7-6532 4-6531 3--.35 2-32.1 3-1356 '
+        '3-5698 6--.53 1-356- 9-86-5 8-6535 7-6568 6-5312 3--.53'),
+    # 太虚渡劫: long, descending calls broken by a fast five-finger reply.
+    'cloudBoss': ('cloudBoss', 116, 57, YU, 'fiddle', '04230143' '14203423' '00442133' '04230143',
+        '8---53.5 9--8654- 7---.532 3--.1353 5--68-53 6---.356 9-864-31 3---.358 '
+        '6---1356 9--.9864 7-523-21 5---.035 8-658-35 9---.864 7-657-65 8--.5313 '
+        '0---..35 5--3.105 4---..46 9--8.654 2-257-53 1-136-53 3-.33.53 8--68-98 '
+        '8---53.5 9--8654- 7---.532 3--.1353 5-358-65 6--58-96 9-864321 3---.358'),
+}
+
 # key, tempo, tonic (MIDI), mode, lead, bass degrees, melody
 SCORES = [
     ('opening', 76, 57, YU, 'bell', '03143020',
@@ -31,20 +61,14 @@ SCORES = [
      '2-3-53 1--.12 4-5-43 2---.. 6-553- 2-.312 3-2-1- 0---..'),
     ('dungeon', 73, 50, YU, 'xiao', '00410240',
      '0----.13 4--.3--- ..5-4-3- 1-----.. 2---.431 0--.3--4 1----.21 0---....'),
-    ('battle', 126, 55, YU, 'lute', '00230413',
-     '03.30531 23.5-321 03356865 3-21.123 55.89-86 53563121 33.51532 0-30.310'),
-    ('boss', 116, 51, YU, 'bow', '00412340',
-     '0-3-5-43 1-0-.310 6-5-4385 3---2101 3-45-8-9 8-653-14 5--.213- 0--3-10.'),
+    BATTLES['battle'], BATTLES['boss'],
     ('cloud', 60, 62, GONG, 'flute', '04321430',
      '5---89 6----. 3--565 2----- .3568- 9--.86 5---32 3---..'),
     ('cloudCity', 74, 60, GONG, 'glass', '02340430',
      '2--356 8-9-86 5--.32 3----- 6-89-8 5---62 3--.15 0---..'),
     ('cloudRuin', 66, 54, ZHI, 'glass', '04023410',
      '8---3--- .2-5--6- 9-----86 5--.1--- 3---..53 6--.8985 4-.32--- 0-----..'),
-    ('cloudBattle', 108, 57, ZHI, 'bow', '03140234',
-     '3-5896 5--.32 1-356- 8-69-8 6-53-1 23.565 3-2-13 0--.12'),
-    ('cloudBoss', 96, 50, YU, 'bow', '04310320',
-     '5--.8935 6--.4213 5-6-8534 3-12-0.. 5--68-99 856-3413 2--54321 0---.353'),
+    BATTLES['cloudBattle'], BATTLES['cloudBoss'],
     ('night', 82, 52, YU, 'xiao', '01042340',
      '3---21 0--.35 4-3-2- 1--.01 3---54 8--.65 3-21-3 0---..'),
     ('spire', 90, 55, ZHI, 'bell', '02041320',
@@ -57,7 +81,52 @@ def note(voice, freq, duration, rng):
     t = np.arange(round(RATE * duration)) / RATE
     attack, release = .006, .11
     phase = 2 * np.pi * freq * t
-    if voice in ('flute', 'xiao', 'bow'):
+    if voice in ('war', 'skin', 'rim'):
+        # Membrane, shell and stick: the pitch falls fastest just after impact.
+        attack, release = .0012, .026
+        decay = {'war': 5.7, 'skin': 10, 'rim': 32}[voice]
+        bent = phase + (freq * .087) * (1 - np.exp(-t * 49))
+        sample = np.sin(bent) + .54*np.sin(1.589*bent+.17)*np.exp(-3*t)
+        sample += .38*np.sin(2.126*bent+.52)*np.exp(-8*t) + .18*np.sin(2.92*bent)*np.exp(-15*t)
+        stick = signal.lfilter([.6, -.42], [1, -.25], rng.normal(size=len(t)))
+        sample += stick * ((.75 if voice == 'rim' else .39)*np.exp(-t*74) + .105*np.exp(-t*11))
+        sample *= np.exp(-t*decay)
+    elif voice == 'pipa':
+        attack, release = .0016, .04
+        # Pick position, bridge buzz and slight inharmonicity change from finger to finger.
+        strike = rng.uniform(.105, .19)
+        phase += freq * rng.uniform(.0026, .0041) * (1-np.exp(-t*44))
+        sample = np.zeros_like(t)
+        for h in range(1, min(16, int(.44*RATE/freq)+1)):
+            amp = np.sin(np.pi*strike*h) * (1.86/h**.84)
+            sample += amp * np.sin(phase*h*(1+.000055*h*h)+h*.25) * np.exp(-t*(4.5+h*1.5))
+        sample += .14*rng.normal(size=len(t))*np.exp(-t*116)
+    elif voice in ('cello', 'fiddle', 'dizi'):
+        # Articulation changes with bow length. The wind has a brighter dimo buzz
+        # and a narrower, delayed vibrato rather than sharing the bowed spectrum.
+        wind = voice == 'dizi'
+        attack, release = min(duration*.23, .022 if wind else .043), min(duration*.34, .085)
+        phase += freq*(.017*np.exp(-30*t)+.0011*np.sin(t*rng.uniform(28,35))*(1-np.exp(-6*t)))
+        partials = {'dizi': (1,.32,.19,.12,.052,.028),
+                    'fiddle': (.88,.59,.43,.3,.21,.14,.12,.08,.052,.041),
+                    'cello': (.82,.72,.55,.45,.32,.24,.21,.16,.13,.11,.073,.06,.049,.04)}[voice]
+        sample = np.zeros_like(t)
+        for h, level in enumerate(partials, 1):
+            if h*freq > .43*RATE: break
+            sample += level*np.sin(phase*h+.33*h+.15*np.sin(t*(6+h)))
+        if not wind:
+            sample = .72*sample + .28*(np.sin(.997*phase+.4)+.58*np.sin(2.007*phase))
+        air = signal.lfilter([.36, -.36], [1, -.51], rng.normal(size=len(t)))
+        sample += (.057+.24*np.exp(-44*t))*air
+        sample *= .83 + .13*np.sin(t*5.25) + .17*np.exp(-t*11)
+    elif voice in ('gong', 'chime'):
+        attack, release = .003, .18
+        # Dispersive bronze compared with high, paired caravan bells.
+        ratios = (1,1.48,2.12,2.67,3.96,5.63,7.91,9.32) if voice=='gong' else (1,2.014,2.59,4.07,5.92,7.11)
+        phase += freq*.023*np.exp(-t*11)
+        sample = sum(np.sin(phase*r)*np.exp(-t*(1.55+.55*i))/(1+.45*i)
+                     for i,r in enumerate(ratios) if freq*r < .44*RATE)
+    elif voice in ('flute', 'xiao', 'bow'):
         wind = voice != 'bow'
         attack, release = (.052, .10) if wind else (.14, .20)
         # A short rising portamento; the vibrato blooms after the attack.
@@ -166,35 +235,118 @@ def map_score(i, theme):
     return (f'n{i}',bpm,root,mode,lead,bass,' '.join((a,b,c,d,*reprise)))
 
 
+# Sixteenths: D = deep stroke, M/m = alternating heads, x = rim, . = rest.
+DRUMS = {
+    'battle': ('D..mM.x.D.m.M..x', 'D.x.M..m..D.M.m.', 'D.m.D.x.M..mD.x.', 'D...M.m.D.x.Mmmm'),
+    'boss': ('D..M..D..M..D.x.', 'D..M..D.m.M.D..m', 'D.mM..D..M.mD.M.', 'D..M..D.D.m.MmMm'),
+    'cloudBattle': ('D.x.M.D..mx.', 'D..mM.D.x.M.', 'D.m.M.x.D.m.', 'D.x.D.M.Mmmm'),
+    'cloudBoss': ('D...m.M.D..m..M.', 'D..m..D.M..mD.x.', 'D.m.D.M.D..M..Mm', 'D...D.m.MmDmMmMm'),
+}
+
+
+def play_battle(add, title, bars, bass, lead, beats, beat):
+    sky = title.startswith('cloud')
+    boss = title in ('boss', 'cloudBoss')
+    # Melodic hand-offs leave gaps for the countermelody, rather than doubling
+    # every lead note. The bridge reduces to a heartbeat, then rebuilds.
+    solos = (lead, 'dizi' if lead != 'dizi' else 'fiddle', 'pipa', lead)
+    low = {'battle': (0, .75, 1.5, 2, 2.75, 3.5), 'boss': (0, .75, 1.5, 2.25, 3),
+           'cloudBattle': (0, .5, 1.5, 2.5), 'cloudBoss': (0, 1, 1.5, 2, 2.75, 3.5)}[title]
+    for bar, text in enumerate(bars):
+        part, i = divmod(bar, 8)
+        at, base = bar*beats, int(bass[bar])-10
+        thin = part == 2 and i < 4
+        solo = solos[part]
+        if part == 3 and i >= 4: solo = 'fiddle' if lead == 'pipa' else 'dizi'
+        rhythm = DRUMS[title][3 if i in (3,7) else (bar+part)%3]
+        assert len(rhythm) == beats*4
+        for j, hit in enumerate(rhythm):
+            if hit == '.' or (thin and j not in (0,6,8,12)): continue
+            drum, hz, amp = {'D': ('war', 53 if boss else 67, .51 if boss else .43),
+                             'M': ('skin', 103, .32), 'm': ('skin', 142, .205),
+                             'x': ('rim', 287, .14)}[hit]
+            t = at+j*.25
+            add(drum, hz, t, .78/beat if hit=='D' else .36/beat, amp, 0 if hit=='D' else (-.29 if j%2 else .23))
+            if hit == 'D' and (j == 0 or (boss and part==3)):
+                add('skin', 121, t+.035, .52, .26, -.16)
+        if i == 7:
+            for j in range(4): add('skin', 168, at+beats-1+(j+.5)*.25, .29, .085+.023*j, .34)
+        if boss and i in (0,4): add('gong', base+3, at+.04, 4, .104, -.28)
+        for j, pos in enumerate(low):
+            if thin and j: continue
+            step = 3 if j==len(low)-1 else 5 if j==2 and i%2 else 0
+            add('cello', base+step, at+pos, beats*.86 if thin else (.58 if j==0 else .36),
+                .255 if j==0 else .174, -.1)
+        if not thin:
+            add('fiddle', base+8, at+.04, beats*.82, .092 if sky else .084, .33)
+            if part in (1,3): add('cello', base+5, at+beats/2, beats*.48, .103, -.37)
+        if sky:
+            add('pad', base+10, at-.46, beats+1, .113, -.39)
+            for j in ((0,1.5,2.5) if beats==3 else (0,.75,2.5,3.25)):
+                add('glass', base+(15 if j==0 else 18 if j<2 else 13), at+j, 1.4, .074, .55 if i%2 else -.53)
+        # A five-finger wheel is a burst, not metronomic tremolo on every note.
+        def wheel(degree, t, length, level):
+            count = max(3, round(length*beat*12.6))
+            for finger in range(count):
+                amp = (1,.69,.76,.66,.87)[finger%5]
+                add('pipa', degree, t+finger*length/count, .22, amp*level, -.29)
+        if solo != 'pipa':
+            wheel(base+8 if i%2 else base+10, at+(beats-1 if i%2 else .5), .94, .124 if not thin else .082)
+            add('pipa', base+5, at, .65, .166, -.32)
+        elif not thin:
+            add('fiddle', base+10, at+.3, beats-.38, .132, .25)
+        for j, sym in enumerate(text):
+            if not sym.isdigit(): continue
+            size = 1
+            while j+size<len(text) and text[j+size]=='-': size+=1
+            degree = int(sym) + (5 if solo=='dizi' and title=='boss' else 0)
+            t = at+j*.5
+            if solo=='pipa' and size>=2:
+                wheel(degree, t, size*.49, .225)
+            else:
+                if size>=3 and i in (2,4,6): add('pipa', degree-1, t-.13, .15, .154, -.32)
+                add(solo, degree, t, size*.495, .258 if solo=='pipa' else .221, .09)
+
+
 def render(index, title, bpm, root, mode, lead, bass, melody):
     rng = np.random.default_rng(81221 + 37*index)
     place = int(title[1:]) if title[1:].isdigit() else 0
     cloud = title.startswith('cloud') or place >= 38
-    battle = title in ('battle', 'boss', 'cloudBattle', 'cloudBoss')
+    battle = title in BATTLES
+    if place == 34: mode, lead = (0,1,4,7,10), 'pipa'
+    if place == 24: lead = 'fiddle'
+    if place == 41: lead = 'fiddle'
     dark = title in ('night', 'dungeon', 'cloudRuin', 'spire') or place in (5,7,10,11,15,16,17,21,22,33,40,41,42,50)
     bars = melody.split()
     assert len(bars) == len(bass) and len(set(map(len,bars))) == 1, title
     beats = len(bars[0]) / 2
     beat = 60 / bpm
-    rounds = 2 if place else (4 if battle else 3)
+    rounds = 1 if title in BATTLES else (2 if place else (4 if battle else 3))
     n = round(RATE * len(bars) * beats * beat * rounds)
     mix = np.zeros((n,2))
 
     def add(voice, degree, when, length, level, pan=0):
         octave, step = divmod(degree, 5)
         frequency = 440 * 2 ** ((root + mode[step] + 12*octave - 69) / 12)
-        if voice == 'drum': frequency = degree
+        if voice in ('drum','war','skin','rim'): frequency = degree
         if voice == 'wood': frequency = 580 + 21*degree
         if voice in ('glass', 'bell'): length += 1.8 / beat
         if voice in ('qin', 'bass', 'lute'): length += .46 / beat
+        if voice == 'pipa': length += .22 / beat
         wave = note(voice, frequency, length*beat, rng)
-        start = round(RATE * (when*beat + rng.uniform(-.012,.012))) % n
+        jitter = .003 if battle else .012
+        start = round(RATE * (when*beat + rng.uniform(-jitter,jitter) + (.009 if battle else 0))) % n
         gain = level * rng.uniform(.9,1.04) * np.sqrt([1-pan,1+pan])
         m = min(n-start,len(wave))
         mix[start:start+m] += wave[:m,None] * gain
         if m < len(wave): mix[:len(wave)-m] += wave[m:,None] * gain
 
-    for section in range(rounds):
+    if title in BATTLES:
+        if len(bars) != len(bass) or len(bars) not in (24,32) or len(set(map(len,bars))) != 1:
+            raise ValueError(f'{title}: a complete, paired 3+1 or 4+1 battle suite is required')
+        play_battle(add, title, bars, bass, lead, beats, beat)
+
+    for section in range(rounds) if title not in BATTLES else ():
         for i, text in enumerate(bars):
             start = (section*len(bars)+i)*beats
             base = int(bass[i])-5
@@ -205,17 +357,29 @@ def render(index, title, bpm, root, mode, lead, bass, melody):
             if cloud:
                 add('pad',base+7,start-.22,beats+1.05,.064,-.46)
                 if not battle and i%2==0: add('glass',base+15,start+.125,2.4,.064,.55)
-            if not cloud or battle:
-                add('bass',base,start,beats*.92,.27 if battle else .17,-.05)
-            if battle:
-                for pos in ([0, 1.5, beats-.5] if i%2==0 else [0,1,beats-1]):
-                    add('drum',67 if pos==0 else 98,start+pos,.93,.47 if pos==0 else .28,.05)
-                if title in ('boss','cloudBoss'):
-                    add('drum',48,start+.023,1.6,.54,0)
-                    add('bell',base+5,start+.055,2,.135,-.3)
-                if i in (3,7):
-                    for j in range(4): add('drum',117,start+beats-1+j/4,.45,.12+.05*j,-.3)
-            elif title in ('journey','road') or place in (1,2,3,8,12,18,24,27,30,31,32,34,49):
+            if not cloud:
+                add('bass',base,start,beats*.92,.17,-.05)
+            # Local rhythms replace the generic accompaniment, not the music player.
+            if place == 32:  # 玉门关: paired caravan bells and a swaying hoof pattern
+                add('chime',base+12,start+.08,1.45,.105,-.36)
+                add('chime',base+15,start+1.6,1.24,.076,.31)
+                for pos in (0,.33,1.5,1.86): add('wood',-6,start+pos,.29,.074,.1)
+            elif place == 34:  # 赤霞峰: western border frame drum, 3+3+2
+                for pos in (0,1.5,3):
+                    add('skin',112,start+pos,.64,.19 if pos==0 else .12,-.2)
+                    add('rim',245,start+pos+.5,.27,.065,.38)
+            elif place == 41:  # 雷泽: uneven kettledrum rolls under the electric strings
+                for j in range(5 if i%2 else 2):
+                    add('war',52+j*4,start+.18*j,1.25,.22-.024*j,.12)
+            elif place == 49:  # 天工炉: alternated heavy and light bronze strikes
+                add('gong',base,start,2.4,.145,-.3)
+                for pos in (1,2.5,3): add('rim',347,start+pos,.43,.102,.33)
+            elif place == 24:  # 襄阳城: measured garrison march
+                for pos in (0,2,2.75,3.5): add('skin',89,start+pos,.95,.18 if pos==0 else .104,.08)
+            elif place == 25:  # 少林藏经阁: antiphonal temple blocks
+                add('wood',-9,start+1,.4,.084,-.33)
+                if i%2==0: add('gong',base,start,3.9,.095,.27)
+            elif title in ('journey','road') or place in (1,2,3,8,12,18,27,30,31):
                 add('drum',88,start,1,.145,0)
                 add('wood',i%3,start+1,.48,.062,.3)
                 if i%2: add('wood',3,start+3.5,.35,.049,.45)
@@ -270,7 +434,16 @@ def render(index, title, bpm, root, mode, lead, bass, melody):
         mix[:,ch]+=reflection[:n]
         mix[:len(reflection)-n,ch]+=reflection[n:]
     mix+=np.roll(dry[:,::-1],round(beat*.75*RATE),axis=0)*(.165 if cloud else .079)
-    mix=np.tanh(mix * (.158 / np.sqrt(np.mean(mix**2))))
+    if battle:
+        # A linked, circular 180 ms bus envelope keeps the skin transients but
+        # reduces large jumps between the bridge and full ensemble. No hard clip.
+        from scipy.ndimage import uniform_filter1d
+        power = np.mean(mix*mix, axis=1)
+        body = uniform_filter1d(power, round(.18*RATE), mode='wrap')
+        mix *= (np.mean(power)/(.25*np.mean(power)+body[:,None]))**.18
+        mix = .806*np.tanh(mix * (.235 / np.sqrt(np.mean(mix**2))))
+    else:
+        mix=np.tanh(mix * (.158 / np.sqrt(np.mean(mix**2))))
     mix*=min(1,.82/np.abs(mix).max())
     # Suppress short Vorbis boundary transients without adding silent bars.
     edge=np.sin(np.linspace(0,np.pi/2,120))**2

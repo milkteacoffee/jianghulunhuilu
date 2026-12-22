@@ -5,7 +5,7 @@ require('./game-harness.cjs')(function(){
   P.arts.qi=4;['taxue','lingbo','dugu','taixuan','jiuyinzhen'].forEach(id=>P.skills[id]=1);state.clearedDungeons={one:true,two:true};
   const eq=assert.equal,seen=new Set(),kinds=new Set();let maps=0,lanes=0,hills=0,targets=0,locked=0,saves=0;
   function go(id){state.screen='map';state.currentId=id;state.layer=getNode(id).layer||'mortal';state.visited[id]=true;settleGround();}
-  function resources(){return [P.gold,P.hp,P.mp,P.insight,P.pages,state.energy,state.day,state.shichen,roadFraction()].join(':');}
+  function resources(){return [P.gold,P.hp,P.mp,P.insight,P.pages,state.energy,state.day,state.shichen,P.walkFraction].join(':');}
   function inspect(m){assert(m.indoor&&tileAccess(m,m.start));for(const o of m.points){assert(tileAccess(m,o)&&tilePath(m,m.start,o.foot),m.key+' '+o.name);targets++;}}
   function walk(lane){
     const id=state.currentId,t=!!TOWN_MAPS[id],key=inkSceneryKey(),spots=t?townCurrentSpots():LOCAL_MAPS[id].spots;

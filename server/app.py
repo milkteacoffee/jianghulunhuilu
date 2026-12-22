@@ -147,26 +147,39 @@ def password_digest(password, salt):
     return hashlib.pbkdf2_hmac('sha256', password.encode(), salt, 600_000)
 
 
-def init_admin(path):
+def init_admin(path, *, with_tester=False):
     if not sys.stdin.isatty():
-        raise SystemExit('请在本机交互终端运行 init-admin')
+        raise SystemExit('请在本机交互终端设置管理员')
     initialize(path)
     with database(path) as db:
         if db.execute("SELECT 1 FROM users WHERE role='admin'").fetchone():
-            raise SystemExit('管理员已设置，不可重复初始化')
-    try:
-        account = account_name(input('管理员手机或邮箱：'))
+            raise SystemExit('管理员已设置；如需新增测试账号，请登录后台 → 用户管理。')
+
+    def prompt(label, suggested=''):
+        hint = f'（回车使用 {suggested}）' if suggested else ''
+        account = account_name(input(f'{label}手机或邮箱{hint}：').strip() or suggested)
         with warnings.catch_warnings():
             warnings.simplefilter('error', getpass.GetPassWarning)
-            password = getpass.getpass('管理员密码（8 至 72 个字符）：')
+            password = getpass.getpass(f'{label}密码（8 至 72 个字符）：')
             if password != getpass.getpass('请再次输入密码：'):
                 raise SystemExit('两次密码不一致')
-        salt = secrets.token_bytes(16)
-        digest = password_digest(password, salt)
+        return account, password
+
+    try:
+        account, password = prompt('管理员', 'owner@jianghu.test' if with_tester else '')
+        accounts = [(account, password, 'admin', 0)]
+        if with_tester:
+            tester, second = prompt('独立测试账号', 'play@jianghu.test')
+            if account == tester or password == second:
+                raise SystemExit('请为管理员和测试账号使用不同的登录名和密码；本次未创建账号。')
+            accounts.append((tester, second, 'user', 1))
+        # 两个角色同时创建，重名或取消时不遗留半套账号。
         with database(path, write=True) as db:
-            db.execute("INSERT INTO users(account,salt,digest,role,createdAt) VALUES(?,?,?,'admin',?)",
-                       (account, salt, digest, timestamp()))
-            audit(db, '初始化管理员')
+            for name, secret, role, testing in accounts:
+                salt = secrets.token_bytes(16)
+                db.execute('INSERT INTO users(account,salt,digest,role,tester,createdAt) VALUES(?,?,?,?,?,?)',
+                           (name, salt, password_digest(secret, salt), role, testing, timestamp()))
+                audit(db, '初始化测试账号' if testing else '初始化管理员')
     except ValueError as exc:
         raise SystemExit(str(exc)) from None
     except sqlite3.IntegrityError:
@@ -174,6 +187,8 @@ def init_admin(path):
     except (getpass.GetPassWarning, EOFError, KeyboardInterrupt):
         raise SystemExit('无法安全读取密码，已取消') from None
     print('管理员已设置，请在管理页面登录。')
+    if with_tester:
+        print('测试账号已设置，请在游戏卷首「账号·公告」登录，切换到「进入联网测试」。')
 
 
 def render_captcha(code):
@@ -799,13 +814,13 @@ def create_app(db_path=DEFAULT_DB):
 
 def main():
     parser = argparse.ArgumentParser(description='江湖轮回录本地服务')
-    parser.add_argument('command', nargs='?', choices=['init-admin'])
+    parser.add_argument('command', nargs='?', choices=['init-admin', 'init-accounts'])
     parser.add_argument('--host', default='127.0.0.1')
     parser.add_argument('--port', type=int, default=8138)
     parser.add_argument('--db', type=Path, default=DEFAULT_DB)
     args = parser.parse_args()
-    if args.command == 'init-admin':
-        init_admin(args.db)
+    if args.command:
+        init_admin(args.db, with_tester=args.command == 'init-accounts')
         return
     app = create_app(args.db)
     with database(args.db) as db:

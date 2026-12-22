@@ -10,14 +10,17 @@ require('./game-harness.cjs')(function(){
   Math.random=()=>{randomCalls++;return .5;};
 
   audioLoadPrefs();
-  const defaults={master:.72,music:.34,weather:.2,effects:.46,voices:.62,mute:false};
+  const defaults={master:.72,music:.34,weather:.2,effects:.46,mute:false};
   assert.deepEqual(audioPrefs,defaults);
-  const custom={master:.41,music:.23,weather:.67,effects:.19,voices:.83,mute:true};
-  Object.assign(audioPrefs,custom);audioSavePrefs();
-  audioPrefs={...defaults};audioLoadPrefs();assert.deepEqual(audioPrefs,custom);
+  const custom={master:.41,music:.23,weather:.67,effects:.19,mute:true};
+  localStorage.setItem(audioPrefKey(),JSON.stringify({...custom,voices:1,voice:true}));
+  audioLoadPrefs();assert.deepEqual(audioPrefs,custom,'忽略旧语音偏好');
+  audioSavePrefs();assert.deepEqual(JSON.parse(localStorage.getItem(audioPrefKey())),custom);
   Object.assign(audioPrefs,defaults);audioSavePrefs();
   const panel=audioPanelHTML();
-  for(const id of ['audioMaster','audioMusic','audioWeather','audioEffects','audioVoice','audioMute'])ok(panel.includes(id),id);
+  for(const id of ['audioMaster','audioMusic','audioWeather','audioEffects','audioMute'])ok(panel.includes(id),id);
+  ok(!/audioVoice|audioPreview|试听|配音|语音/.test(panel));
+  eq(typeof audioPreview,'undefined');eq(typeof audioCueVoice,'undefined');eq(typeof audioVoice,'undefined');
   audioPanelBind({querySelector:node});
   function slide(id,value){
     const el=node('#'+id);el.value=String(value);el.oninput();el.onchange();
@@ -36,7 +39,7 @@ require('./game-harness.cjs')(function(){
     checkedTunes.add(key);
   }
   state.place={town:'n1',spot:'inn'};
-  for(const [screen,key] of Object.entries({start:'opening',map:'n1',town:'n1',battle:'battle',interior:'interior',dungeon:'dungeon',exam:'interior',spire:'spire',night:'night'})){
+  for(const [screen,key] of Object.entries({start:'opening',map:'n1',town:'n1',battle:'battle',interior:'interior',dungeon:'dungeon',exam:'valley',spire:'spire',night:'night'})){
     state.screen=screen;checkTrack(key,screen);
   }
   state.place=null;
@@ -59,9 +62,26 @@ require('./game-harness.cjs')(function(){
   state.currentId='n47';state.town={id:'n47',sub:null};state.localNode=null;
   state.layer='immortal';state.screen='interior';state.place={town:'n47',spot:'inn'};
   ok(interiorSpot(),'白玉京云客栈');checkTrack('cloudCity','白玉京云客栈');
-  // A city alone would also pass if the router ignored the interior and used the map track.
   state.currentId='n43';state.localNode='n43';state.town=null;state.place={town:'n43',spot:'stele'};
-  eq(siteKind(interiorSpot()),'ruin');checkTrack('cloudCity','太虚渡非洞穴内景');
+  eq(siteKind(interiorSpot()),'ruin');checkTrack('cloudRuin','太虚渡遗迹');
+  for(const [id,spot,key] of [['n1','inn','interior'],['n1','smith','sect'],['n1','stable_service','road'],
+    ['n1','office','journey'],['n1','shop','valley'],['n26','hall','sect'],['n31','west','journey'],
+    ['n25','entrance','valley'],['n15','cave','dungeon'],['n38','bridge','cloud'],['n47','inn','cloudCity'],
+    ['n9','qin','valley'],['n24','yard','sect'],['n47','tower','cloud'],['n38','seal','cloudRuin']]){
+    state.currentId=id;state.layer=getNode(id).layer||'mortal';state.localNode=TOWN_MAPS[id]?null:id;
+    const room=(TOWN_MAPS[id]||LOCAL_MAPS[id]).spots.find(s=>s.id===spot);
+    state.town=TOWN_MAPS[id]?{id,sub:room.scene||null}:null;
+    state.place=room.scene?null:{town:id,spot};state.screen=room.scene?'town':'interior';
+    checkTrack(key,room.name);state.event={returnTo:state.screen};state.screen='event';
+    checkTrack(key,room.name+' 原地事件');state.event=null;
+  }
+  for(const layer of ['mortal','immortal']){
+    state.currentId=layer==='mortal'?'n1':'n47';state.town={id:state.currentId,sub:null};
+    state.layer=layer;state.screen='dungeon';state.dungeon={key:'moon_ferry'};checkTrack('night','夜间秘境');
+    state.screen='battle';state.battle={isBoss:true};checkTrack(layer==='mortal'?'boss':'cloudBoss','夜境战斗优先');
+    state.battle=null;state.screen='reward';checkTrack('night','夜境结算');
+    state.screen='map';checkTrack(state.currentId,'离开夜境');state.dungeon=null;
+  }
   state.place=null;state.localNode=null;state.layer='mortal';state.currentId='n1';state.town={id:'n1',sub:null};
   state.screen='start';document.hidden=false;
   // Neither API is mandatory; a failed unlock must remain retryable.
@@ -146,9 +166,8 @@ require('./game-harness.cjs')(function(){
   opening.currentTime=7;audioUnlock();tick();audioUnlock();audioSync();tick();
   eq(contexts,1);eq(plays.length,firstPlays,'重复手势不重播音乐或短句');
   ok(music('opening')===opening);eq(opening.currentTime,7);ok(opening.volume>0);
-  audioVoice?.finish();
-  state.screen='map';audioSync();tick();
-  const journey=music('n1');ok(opening.paused);audioVoice?.finish();
+  state.screen='map';audioSync();ok(opening.paused,'解码或播放回调前已停旧曲');tick();
+  const journey=music('n1');ok(!journey.muted);eq(plays.length,2);
   const fullVolume=journey.volume;ok(fullVolume>0);
   eq(active('weather').length,0);
   const journeyPlayCalls=journey.playCalls;journey.currentTime=8.5;
@@ -157,15 +176,13 @@ require('./game-harness.cjs')(function(){
   ok(music('n1')===journey,'天气不切换配乐');
   eq(journey.playCalls,journeyPlayCalls,'天气变化不重新 play 同曲');
   eq(journey.currentTime,8.5,'天气变化保留同曲进度');
-  const rain=audioVoice;ok(rain&&!rain.paused&&rain.src.endsWith(GAME_VOICES.voice_rain),'同曲转雨触发雨天短句');
-  ok(journey.volume<fullVolume,'配音压低音乐');
+  ok(!('voices' in audioPrefs)&&!('voice_rain' in audioBus.decode),'语音不进入声音通路');
   const before=plays.length;audioSync();audioUnlock();tick();eq(plays.length,before);
-  rain.finish();tick();ok(!audioVoice);eq(journey.volume,fullVolume);
+  eq(journey.volume,fullVolume,'天气不改变音乐音量');
   tick(15000);ok(active('weather').length>0,'长时间下雨续播');
   state.weather='sunny';audioSync();tick();eq(active('weather').length,0,'晴天停止雨声');
   state.weather='rain';audioSync();tick();
-  const returningRain=audioVoice;
-  slide('audioVoice',0);ok(!audioVoice);ok(!returningRain||returningRain.paused);slide('audioVoice',62);
+  eq(plays.length,before,'转雨不播放短句');eq(journey.volume,fullVolume);
   slide('audioWeather',0);tick(16000);eq(active('weather').length,0);ok(music('n1')===journey);
   slide('audioWeather',20);tick();ok(active('weather').length>0);
   slide('audioMusic',0);tick();ok(journey.paused);ok(active('weather').length>0);
@@ -181,8 +198,8 @@ require('./game-harness.cjs')(function(){
   slide('audioMaster',72);tick();ok(music('n1').volume>0);ok(active('weather').length>0);
 
   state.screen='battle';audioSync();tick();music('battle');
-  const voice=audioVoice;ok(voice&&!voice.paused);
-  mute();eq(JSON.parse(localStorage.getItem(audioPrefKey())).mute,true);ok(voice.paused&&!audioVoice);
+  ok(plays.every(el=>el.loop),'标题、天气、战斗均无额外短句媒体');
+  mute();eq(JSON.parse(localStorage.getItem(audioPrefKey())).mute,true);
   audioUnlock();audioSync();quiet();
   mute();tick();ok(music('battle').volume>0);
   state.screen='interior';state.place={town:'n1',spot:'inn'};audioSync();tick();
@@ -196,6 +213,13 @@ require('./game-harness.cjs')(function(){
   ok(music('n1')===visibleJourney,'回前台复用同一媒体');
   eq(visibleJourney.playCalls,visibleCalls+1,'回前台不叠播');
   ok(music('n1').volume>0);ok(active('weather').length>0);
+  let focused=true;document.hasFocus=()=>focused;
+  focused=false;audioWindowBlur();ok(visibleJourney.paused);audioUnlock();audioSync();audioVisibilityChange();quiet();
+  focused=true;audioWindowFocus();tick();ok(music('n1')===visibleJourney);
+  audioPageHide();audioWindowFocus();audioUnlock();audioVisibilityChange();quiet();
+  document.hidden=true;audioPageShow();quiet();document.hidden=false;audioVisibilityChange();tick();
+  ok(music('n1')===visibleJourney);eq(visibleJourney.playCalls,visibleCalls+3);
+  focused=false;audioSync();quiet();focused=true;audioWindowFocus();tick();ok(music('n1')===visibleJourney);
   keepOnLeave=leave;
 
   // Keep the same character and screen while changing only currentId or only layer.
@@ -254,6 +278,9 @@ require('./game-harness.cjs')(function(){
   ok(new Set(melody.map(s=>Math.round(s.frequency.value))).size>=2,'备用音乐不是单一风声频率');
   ok(active('music').some(s=>s.frequency.value>180),'备用音乐有明显持续旋律音高');
   tick(5000);ok(active('music').length>0,'备用音乐持续调度');
+  const stoppedNotes=active('music');state.screen='battle';audioSync();
+  ok(stoppedNotes.every(s=>!s.active),'进入战斗前同步停掉降级旋律');tick();music('battle');
+  tick(5000);eq(active('music').length,0,'过期合成任务不串进战斗');
   audioStopAll();quiet();
   eq(randomCalls,0,'音频不得消耗玩法随机数');
   ok(JSON.stringify(P)===player,'音频不修改角色');
@@ -271,5 +298,5 @@ require('./game-harness.cjs')(function(){
   const spar=state.battle;P.hp=0;checkBattleEnd(spar);checkBattleEnd(spar);
   assert.deepEqual(results,['victory','defeat']);
   state.screen='start';P=null;audioSync();music('opening');
-  console.log('PASS audio unlock, tracks, rain and voice, volume, lifecycle, fallback, RNG and save isolation, battle entry and single result');
+  console.log('PASS audio: 50 maps, buildings, moon dungeons, four battle tracks, no speech, weather, effects, focus, fallback and saves');
 });

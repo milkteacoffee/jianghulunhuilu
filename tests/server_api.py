@@ -74,6 +74,30 @@ class APITest(unittest.TestCase):
         self.assertEqual(result['user']['role'], 'admin')
         return result
 
+    def test_setup_owner_and_tester(self):
+        other = secrets.token_urlsafe(18)
+
+        def setup(answers):
+            with patch.object(sys.stdin, 'isatty', return_value=True), patch('builtins.input', return_value=''), \
+                    patch.object(api.getpass, 'getpass', side_effect=answers), patch('builtins.print'):
+                api.init_admin(self.db, with_tester=True)
+
+        for answers in ([self.password] * 4, [self.password, self.password, other, ''],
+                        [self.password, self.password, 'short', 'short']):
+            with self.assertRaises(SystemExit):
+                setup(answers)
+            with api.database(self.db) as db:
+                self.assertEqual(db.execute('SELECT COUNT(*) FROM users').fetchone()[0], 0)
+        setup([self.password, self.password, other, other])
+        with self.assertRaises(SystemExit):
+            setup([])
+        owner = self.login('admin/login', 'owner@jianghu.test')
+        tester = self.login('login', 'play@jianghu.test', password=other)
+        self.assertEqual(owner['user']['role'], 'admin')
+        self.assertEqual(tester['user']['role'], 'user')
+        self.assertIs(tester['user']['tester'], True)
+        self.request('GET', 'admin/dashboard', tester['token'], expect=403)
+
     def test_game_pages_and_apk_download(self):
         game = ROOT / '江湖轮回录·玄机卷.html'
         apk = game.with_suffix('.apk')

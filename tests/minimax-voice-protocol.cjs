@@ -102,8 +102,13 @@ with tempfile.TemporaryDirectory(prefix='voice-pack-') as folder:
     assert tuple(voice.TRACKS) == keys == pack.VOICE_KEYS
     assert voice.OUTPUT == pack.VOICE_DIR == tmp / 'work' / 'voice' / 'minimax'
     assert pack.GAME == tmp / '江湖轮回录·玄机卷.html'
-    shutil.copyfile(root / pack.GAME.name, pack.GAME)
-    before = pack.GAME.read_bytes()
+    # The shipped game no longer includes narration. Keep the offline importer
+    # contract test independent of release assets with a legacy fixture.
+    page = (root / pack.GAME.name).read_bytes()
+    assert b'var GAME_VOICES={' not in page and b'audioCueVoice(' not in page
+    fixture = ','.join(k + ":'AA=='" for k in keys)
+    before = page.replace(b'var GAME_TUNES={', b'var GAME_VOICES={' + fixture.encode() + b'};\nvar GAME_TUNES={')
+    pack.GAME.write_bytes(before)
     assert all(voice_span(before, key) for key in keys)
     assert b'var GAME_TUNES={' in before and b'var MAP_SCORES={' in before
 

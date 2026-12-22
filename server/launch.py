@@ -19,8 +19,9 @@ if __name__ == '__main__':
     with service['database'](path) as db:
         ready = db.execute("SELECT 1 FROM users WHERE role='admin'").fetchone()
     if not ready:
-        print('第一次使用，请设置自己的管理员账号，密码输入时不会显示。')
-        service['init_admin'](path)
+        print('首次启用：设置管理员和独立测试账号。可回车接受建议的登录名，密码由你设置，输入时不显示。')
+        both = input('是否同时开通测试账号？[Y/n] ').strip().lower() not in ('n', 'no', '否')
+        service['init_admin'](path, with_tester=both)
     url = 'http://%s:%d/' % address
     print('游戏：' + url + '\n管理：' + url + 'admin\n关闭此窗口即停止服务。')
     Timer(1.0, webbrowser.open, args=(url + 'admin',)).start()
