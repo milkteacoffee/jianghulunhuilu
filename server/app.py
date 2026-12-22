@@ -138,8 +138,8 @@ def account_name(value):
             and len(labels) >= 2 and re.fullmatch('[a-z]{2,63}', labels[-1])
             and all(re.fullmatch(r'[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?', s) for s in labels)):
         return value
-    # 站主可选简短登录名；4 位起，避免与手机号、邮箱前缀混淆。
-    if re.fullmatch(r'[a-z0-9][a-z0-9_-]{3,31}', value):
+    # 站主可选简短登录名；4 位起且须含字母，避免与手机号混淆。
+    if re.fullmatch(r'[a-z0-9][a-z0-9_-]{3,31}', value) and re.search('[a-z]', value):
         return value
     raise ValueError('请输入有效的中国大陆手机号、邮箱或 4–32 位登录名')
 
