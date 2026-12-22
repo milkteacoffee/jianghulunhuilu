@@ -3258,7 +3258,7 @@ body:not(.ink-world) .lens-hero{display:none}
  #modalRoot .char-modal .attr-head .game-icon{flex:none}#modalRoot .char-modal .attr-name{letter-spacing:0;border:0;line-height:1.5}
  #modalRoot .char-modal .attr-name .tip-mark{margin:0;font-size:10px}
 }
-@media(max-width:780px) and (max-height:560px){#modalRoot .char-modal .attr-head .game-icon{display:none}#modalRoot .char-modal .attr-card{padding-inline:4px}}
+@media(max-width:780px) and (max-height:560px){#modalRoot .char-modal .attr-head .game-icon{display:inline-flex;width:24px;height:24px;min-width:24px}#modalRoot .char-modal .attr-card{padding-inline:4px}}
 #modalRoot .char-modal .char-tab:hover{transform:none}
 @media(max-width:620px){#modalRoot .char-modal .attr-grid{grid-template-columns:repeat(3,minmax(0,1fr))}#modalRoot .char-modal .scroll-birth{display:none}}
 /* 六根基各有本相。横屏收紧时仍保留图形、说明和修习按钮。 */
@@ -3506,8 +3506,18 @@ body:not(.ink-world) .lens-hero{display:none}
 .game-icon.has-model{overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 33%,color-mix(in srgb,var(--ic) 22%,#13332e),#091b1b 76%)}
 .game-icon.has-model>canvas{position:absolute;inset:-12%;z-index:1;display:block;width:124%;height:124%;pointer-events:none;overflow:visible}
 .game-icon.has-model>i{position:relative;z-index:0;opacity:.32;color:var(--ic);font-size:10px}
-.game-icon.has-model[data-model^="stat-"]>canvas{inset:-4%;width:108%;height:108%}
+.game-icon.has-model>canvas[data-model-error="1"]~i{z-index:2;opacity:1;font-size:inherit;text-shadow:0 0 6px #07110f}
+.game-icon.has-model>canvas{inset:-18%;width:136%;height:136%}
+.game-icon.has-model[data-model^="stat-"]>canvas{inset:-24%;width:148%;height:148%}
+.game-icon.has-model[data-model^="art-"]>canvas,.game-icon.has-model[data-model^="sect-"]>canvas{inset:-28%;width:156%;height:156%}
+.game-icon.has-model[data-model="gov-sixdoors"]>canvas{inset:-24%;width:148%;height:148%}
+#modalRoot .char-modal .combat-stat-card .attr-head .game-icon{width:34px;height:34px;min-width:34px}
+#modalRoot .char-modal .combat-stat-card .attr-head .game-icon>canvas{inset:-20%;width:140%;height:140%}
+@media(max-height:560px),(max-width:740px){#modalRoot .char-modal .combat-stat-card .attr-head .game-icon{width:29px;height:29px;min-width:29px}}
 .game-icon.has-model[data-model^="art-"]{border-radius:27% 45% 29% 47%}.game-icon.has-model[data-model^="sect-"]{border-radius:43% 34% 46% 37%}
+.game-icon.has-model[data-model="gov-sixdoors"]{border-radius:27% 27% 44% 44%;background:radial-gradient(ellipse at 50% 35%,#5d4125,#171b1a 76%);border-color:#edc986}
+.game-icon.has-model[data-model="gov-sixdoors"]>i{opacity:.22;font-size:14px}
+.gov-section-title{display:flex;align-items:center;gap:7px}.gov-option{display:flex;align-items:center;gap:8px}.gov-option>.sub{margin-left:8px}
 .root-derived-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:5px 0 2px}.root-derived{display:flex;align-items:center;gap:8px;min-height:36px;box-sizing:border-box;padding:3px 7px;border:1px solid rgba(150,193,176,.18);background:linear-gradient(120deg,#1a3631,#112722)}.root-derived>span:nth-child(2){flex:1;min-width:0}.root-derived b,.root-derived small{display:block}.root-derived b{font:600 clamp(14px,1.75vh,18px) var(--font-kai);color:#f3dda0;white-space:nowrap}.root-derived small{font-size:clamp(9px,1.27vh,12px);line-height:1.2;color:#a8bead}.apt-card .apt-theme{grid-column:1/-1;align-self:end;color:#a7c4b2;font:clamp(9px,1.15vh,11px)/1.2 var(--font-kai);text-align:center;white-space:nowrap}.apt-fate{grid-column:1/-1;color:#c0a96d;font:clamp(9px,1.2vh,11px)/1.3 var(--font-kai);text-align:center}.art-effect{display:block;color:#bad2bd;font-size:11px;line-height:1.25;margin-top:1px}.art-card .game-icon.lg{width:clamp(42px,7vh,58px);height:clamp(42px,7vh,58px);min-width:clamp(42px,7vh,58px)}
 #modalRoot .char-modal .root-derived-grid{gap:4px;margin:3px 0 2px}#modalRoot .char-modal .root-derived{min-width:0;gap:3px;padding:3px 4px}#modalRoot .char-modal .root-derived .game-icon.sm{width:21px;height:21px;min-width:21px}#modalRoot .char-modal .apt-card .apt-theme{letter-spacing:0;white-space:normal}
 
@@ -3772,7 +3782,40 @@ function paintSectToken(m,key){
     glint(p(-2,top+13+(g-top-23)*(.5+.46*sin(2*t+z*.4)),z+4),4.5,jade);c.restore();
   }
   c.save();c.lineJoin=c.lineCap='round';
-  if(key==='shaolin'){
+  if(key==='gov'){
+    pitch=.16+.045*sin(t*1.15);yaw=.38*sin(t*.82+.25);c.rotate(-.07+.035*sin(t*.9));
+    function gp(x,y,z){return project(x,y,z,pitch,yaw);}
+    var shape=[[-25,-38],[-13,-42],[0,-49],[13,-42],[25,-38],[23,12],[14,31],[0,43],[-14,31],[-23,12]];
+    function tokenLayer(z){return shape.map(function(v){return gp(v[0],v[1],z);});}
+    var back=tokenLayer(-9),front=tokenLayer(2),area=0;
+    for(i=0;i<front.length;i++){var next=(i+1)%front.length;area+=front[i].x*front[next].y-front[next].x*front[i].y;}
+    poly(back,'#1a1718','#33231d',2);
+    for(i=0;i<front.length;i++){
+      var ni=(i+1)%front.length,turnSide=((front[ni].x-front[i].x)*(back[i].y-front[i].y)-(front[ni].y-front[i].y)*(back[i].x-front[i].x))*area;
+      if(turnSide<0)poly([front[i],front[ni],back[ni],back[i]],i%2?'#7b4024':'#bd8139','#43291f',1.1);
+    }
+    poly(front,grad(-27,-42,22,39,'#40251e','#d59c4c','#ffe5a1','#83502a','#38231e'),gold,2.4);
+    var inner=shape.map(function(v){return gp(v[0]*.78,v[1]*.82,4);});
+    poly(inner,grad(-22,-35,21,35,'#172b2a','#32554a','#172825'), '#e4bd72',1.4);
+    // 六扇门：三列门洞以两层拱券表现，窗光按纵深错开流转。
+    for(i=0;i<3;i++){
+      var x=(i-1)*12,top=-24+(i===1?-2:0),base=15;
+      var arch=[gp(x-4,base,6),gp(x-4,top+6,6),gp(x-3,top+1,7),gp(x,top-2,8),gp(x+3,top+1,7),gp(x+4,top+6,6),gp(x+4,base,6)];
+      line(arch,'#0b1818',7);line(arch,grad(x-4,0,x+4,0,'#704126','#f4d98e','#9c652f'),2.5);
+      for(j=0;j<2;j++){
+        var pane=gp(x+(j?2:-2),base-4,7),pulse=.5+.5*sin(t*2.2+i*.9+j*pi);
+        line([pane,gp(x+(j?2:-2),top+7,7)],j?'#7ed7b4':'#dfb65d',.8+1.7*pulse);
+        halo(pane.x,pane.y,2+2*pulse,j?'#77e4c5':'#ffd779',.25+.5*pulse);
+      }
+    }
+    // 腰牌红绶与中央朱印，随牌身转动但保持层次。
+    line([gp(-20,5,7),gp(0,12,10),gp(20,5,7)],'#842c28',3.2);
+    var seal=gp(0,20,11);bead(seal.x,seal.y,6,'#ffbd67','#7b271e');star(seal.x,seal.y,3.3,ivory);
+    var knot=gp(0,36,9),tail=gp(0,48+2*sin(t*2.4),6);
+    line([knot,gp(-3,42,7),tail,gp(3,42,7),knot],'#962e25',3.5);
+    line([gp(-1,38,10),gp(-2,46,7)],'#e9ae55',1.1);line([gp(1,38,10),gp(2,46,7)],'#e9ae55',1.1);
+    glint(gp(-15,-31,9+2*sin(t*1.9)),3.8,'#fff0b3');glint(gp(15,-31,9-2*sin(t*1.9)),3.8,'#fff0b3');
+  }else if(key==='shaolin'){
     // 仰视钟口，钟舌滞后于钟身摆动。
     pitch=.31+.055*cos(2.2*t);c.rotate(.126*sin(2.2*t));
     oval(0,-33,9,8,null,bronze,7);oval(0,-33,9,8,null,gilt(10),4.5);
@@ -4133,13 +4176,13 @@ function paintModelContext(c,time,draw){
   function line(v,color,width){poly(v,null,color,width);}
   function oval(x,y,rx,ry,color,edge,width,rotation){c.save();c.translate(x,y);c.rotate(rotation||0);c.beginPath();c.ellipse(0,0,Math.max(.12,Math.abs(rx)),Math.max(.12,Math.abs(ry)),0,0,tau);if(color!=null){c.fillStyle=color;c.fill();}if(edge){c.strokeStyle=edge;c.lineWidth=width||1;c.stroke();}c.restore();}
   var m={c:c,t:time,small:small,pi:pi,tau:tau,sin:sin,cos:cos,project:project,halo:halo,grad:grad,stroke:stroke,fill:fill,dot:dot,star:star,bead:bead,poly:poly,line:line,oval:oval};
-  var side=Math.min(c.canvas&&c.canvas.width||320,c.canvas&&c.canvas.height||176);
-  c.save();try{c.translate((c.canvas&&c.canvas.width||side)/2,(c.canvas&&c.canvas.height||side)/2);c.scale(side*.0058,side*.0058);c.lineCap='round';c.lineJoin='round';halo(0,0,48,'#c8a96e',.17);draw(m);}finally{c.restore();}
+  var side=Math.min(c.canvas&&c.canvas.width||320,c.canvas&&c.canvas.height||176),unit=.0058;
+  c.save();try{c.translate((c.canvas&&c.canvas.width||side)/2,(c.canvas&&c.canvas.height||side)/2);c.scale(side*unit,side*unit);c.lineCap='round';c.lineJoin='round';halo(0,0,48,'#c8a96e',.17);draw(m);}finally{c.restore();}
 }
 function paintGameModel(canvas,now){
-  var key=canvas.dataset.model,it=canvas.dataset.artifact&&EQUIP_BY_ID[canvas.dataset.artifact];
+  var host=canvas.closest&&canvas.closest('.game-icon'),key=canvas.dataset.model||(host&&host.dataset.model),artifact=canvas.dataset.artifact||(host&&host.dataset.artifact),it=artifact&&EQUIP_BY_ID[artifact];
   if(key==='artifact'&&(!it||setTier(it)<0||it.testOnly&&!studioTestActive()))return false;
-  var ctx;try{ctx=canvas.getContext('2d');}catch(err){return false;}if(!ctx)return false;
+  var ctx;try{ctx=canvas.getContext('2d');}catch(err){ctx=null;}if(!ctx){canvas.dataset.modelError='1';return false;}
   var quiet=quietScenes(),time=quiet?0:now/1000,ratio=Math.min(window.devicePixelRatio||1,1.65);
   var width=Math.max(1,Math.round(canvas.clientWidth*ratio)),height=Math.max(1,Math.round(canvas.clientHeight*ratio));
   if(!canvas.clientWidth||!canvas.clientHeight)return false;
@@ -4150,10 +4193,11 @@ function paintGameModel(canvas,now){
     if(it){m.yaw=undefined;paintDivineGear(m,it);}
     else if(key.indexOf('art-')===0)paintLiterati(m,key.slice(4));
     else if(key.indexOf('sect-')===0)paintSectToken(m,key.slice(5));
+    else if(key==='gov-sixdoors')paintSectToken(m,'gov');
     else if(key.indexOf('stat-')===0)paintCombatSeal(m,key.slice(5));
   });}
-  catch(err){canvas.dataset.modelError='1';return false;}
-  canvas.dataset.modelReady='1';canvas._modelFrame=quiet?0:now;return true;
+  catch(err){delete canvas.dataset.modelReady;canvas.dataset.modelError='1';return false;}
+  delete canvas.dataset.modelError;canvas.dataset.modelReady='1';canvas._modelFrame=quiet?0:now;return true;
 }
 function gearForIcon(id){
   if(id==='artifact'||id==='artifact_fallback')return EQUIP_BY_ID[P&&P.weapon]&&EQUIP_BY_ID[P.weapon].artifact?EQUIP_BY_ID[P.weapon]:EQUIP_DB.find(function(it){return it.artifact;});
@@ -4163,7 +4207,7 @@ function gearForIcon(id){
   return it&&it.artifact?it:null;
 }
 function gameIcon(id,glyph,color,cls){
-  var art=ICON_ART[id]||'',model=ART_KEYS.indexOf(id.slice(4))>=0?'art-'+id.slice(4):id.indexOf('sect_')===0&&Object.prototype.hasOwnProperty.call(SECT_DB,id.slice(5))?'sect-'+id.slice(5):id.indexOf('stat_')===0?'stat-'+id.slice(5):'',item=null;
+  var art=ICON_ART[id]||'',model=ART_KEYS.indexOf(id.slice(4))>=0?'art-'+id.slice(4):id.indexOf('sect_')===0&&id.slice(5)==='gov'?'gov-sixdoors':id.indexOf('sect_')===0&&Object.prototype.hasOwnProperty.call(SECT_DB,id.slice(5))?'sect-'+id.slice(5):id==='gov_sixdoors'?'gov-sixdoors':id.indexOf('stat_')===0?'stat-'+id.slice(5):'',item=null;
   if(id==='artifact'||id==='artifact_fallback')item=EQUIP_BY_ID[P&&P.weapon];
   if(!item&&id.indexOf('equip_')===0){
     var gearKey=id.slice(6);item=EQUIP_BY_ID[gearKey];
@@ -4172,7 +4216,7 @@ function gameIcon(id,glyph,color,cls){
   }
   if(item&&(!item.artifact||item.testOnly&&!studioTestActive()))item=null;
   var kind=item?'artifact':model;
-  return '<span class="game-icon '+(cls||'')+(art?' has-art':'')+(kind&&!art?' has-model':'')+'" data-icon="'+id+'" '+(kind&&!art?'data-model="'+kind+'" ':'')+(item&&!art?'data-artifact="'+item.id+'" ':'')+'style="--ic:'+(color||'#c8a96e')+';'+(art?'--art:url('+art+');':'')+'" aria-hidden="true">'+(kind&&!art?'<canvas aria-hidden="true" width="128" height="128"></canvas>':'')+'<i>'+glyph+'</i></span>';
+  return '<span class="game-icon '+(cls||'')+(art?' has-art':'')+(kind&&!art?' has-model':'')+'" data-icon="'+id+'" '+(kind&&!art?'data-model="'+kind+'" ':'')+(item&&!art?'data-artifact="'+item.id+'" ':'')+'style="--ic:'+(color||'#c8a96e')+';'+(art?'--art:url('+art+');':'')+'" aria-hidden="true">'+(kind&&!art?'<canvas aria-hidden="true" width="128" height="128" data-model="'+kind+'" '+(item?'data-artifact="'+item.id+'" ':'')+'></canvas>':'')+'<i>'+glyph+'</i></span>';
 }
 function skillColor(id){
   return skillGradeColor(id);
@@ -4819,7 +4863,7 @@ function joinSixDoors(track){
   P.sixDoors=true;P.sixDoorsTrack=track;P.sixDoorsFame=(P.sixRecord&&P.sixRecord[track])||0;
   render();openSixDoors();return true;
 }
-function courtHead(glyph,title){return '<div class="modal-head"><div class="panel-title"><span class="pt-glyph">'+glyph+'</span>'+title+'</div><button class="close-btn" onclick="window.closeModal()">关闭</button></div>';}
+function courtHead(glyph,title){var mark=title.indexOf('六扇门')>=0?gameIcon('gov_sixdoors','捕','#edc986','sm'):'<span class="pt-glyph">'+glyph+'</span>';return '<div class="modal-head"><div class="panel-title">'+mark+title+'</div><button class="close-btn" onclick="window.closeModal()">关闭</button></div>';}
 function openSixDoors(){
   if(!courtGuard())return;
   var html=courtHead('捕','六扇门 · '+sixDoorsRankName());
@@ -4864,7 +4908,7 @@ function doSixDoorsDuty(){
 }
 function openGovMartial(){
   if(!courtFree()||!sixOnDuty()){toast('需先入六扇门当差，方可习官府武学');return;}
-  var html='<div class="modal-head"><div class="panel-title"><span class="pt-glyph">捕</span> 六扇门 · 官府武学</div><button class="close-btn" onclick="window.closeModal()">关闭</button></div>'+
+  var html='<div class="modal-head"><div class="panel-title">'+gameIcon('gov_sixdoors','捕','#edc986','sm')+' 六扇门 · 官府武学</div><button class="close-btn" onclick="window.closeModal()">关闭</button></div>'+
     '<div class="event-desc">六扇门直属朝廷，不列江湖门派；入衙当差后，方可习官家武艺。辞官去职，便不再领六扇门武学。</div>';
   for(var i=0;i<GOV_SKILLS.length;i++){
     var id=GOV_SKILLS[i],sk=SKILL_DB[id],known=!!P.skills[id],cost=120+skillGrade(id)*40;
@@ -28906,7 +28950,7 @@ function openCodex(tab,page,entry){
       var showcaseCanvas=$('#cxShowcase');if(showcaseCanvas)showcaseCanvas._codexData=codexShowcaseData(d);
       pager.innerHTML='';body.scrollTop=0;requestAnimationFrame(function(){if(detail&&body.isConnected){turnStrip(body,'详录');codexShowcaseFrame(performance.now());}});return;
     }
-    body.innerHTML=rows.slice(f.page*per,(f.page+1)*per).map(function(r,i){return '<button class="codex-card'+(r.done?' known':'')+'" data-cx-row="'+(f.page*per+i)+'">'+gameIcon(r.tab==='arts'?'art_'+r.id:r.tab==='sects'&&SECT_DB[r.id]?'sect_'+r.id:r.tab==='gear'&&EQUIP_BY_ID[r.id]&&EQUIP_BY_ID[r.id].artifact&&gearCollectionIds(P).indexOf(r.id)>=0?'equip_'+r.id:'cx',esc(r.icon||'卷'),r.color,'sm')+'<span class="codex-card-main"><b>'+esc(f.school&&r.schoolName||r.name)+'</b><small>'+esc([r.kind,r.grade].filter(Boolean).join(' · ')||'未解')+'</small><strong>'+esc(r.status+(r.condition&&!r.mask?' · '+r.condition:''))+'</strong></span></button>';}).join('')||'<div class="cx-empty">未找到相符条目，请重置筛选。</div>';
+    body.innerHTML=rows.slice(f.page*per,(f.page+1)*per).map(function(r,i){return '<button class="codex-card'+(r.done?' known':'')+'" data-cx-row="'+(f.page*per+i)+'">'+gameIcon(r.tab==='arts'?'art_'+r.id:r.tab==='sects'&&(SECT_DB[r.id]||r.id==='gov')?'sect_'+r.id:r.tab==='gear'&&EQUIP_BY_ID[r.id]&&EQUIP_BY_ID[r.id].artifact&&gearCollectionIds(P).indexOf(r.id)>=0?'equip_'+r.id:'cx',esc(r.icon||'卷'),r.color,'sm')+'<span class="codex-card-main"><b>'+esc(f.school&&r.schoolName||r.name)+'</b><small>'+esc([r.kind,r.grade].filter(Boolean).join(' · ')||'未解')+'</small><strong>'+esc(r.status+(r.condition&&!r.mask?' · '+r.condition:''))+'</strong></span></button>';}).join('')||'<div class="cx-empty">未找到相符条目，请重置筛选。</div>';
     pager.innerHTML='<button id="cxPrev" '+(f.page?'':'disabled')+'>上一页</button><span aria-live="polite">'+(f.page+1)+' / '+pages+' · '+rows.length+' 项</span><button id="cxNext" '+(f.page+1<pages?'':'disabled')+'>下一页</button>';
   }
   tools.oninput=function(e){if(e.target.id==='cxSearch'){filter().q=e.target.value;filter().page=0;list();}};
@@ -29222,8 +29266,8 @@ function openCharPanel(tab){
     }
     sect+='</div>';
   }
-  sect+='<div class="sub-title" style="margin-top:10px">官府 · 六扇门</div><div class="panel-sub">六扇门直属朝廷，不列江湖门派；在职官员不可拜山，辞官后方可再择师门。</div>';
-  if((P.rank||0)>0||(P.militaryRank||0)>0)sect+='<button class="option-btn gold" id="sectGovBtn">六扇门差遣<span class="sub">朝廷法司，不列门派；文推官、武缉捕</span></button>';
+  sect+='<div class="sect-card gov-card">'+gameIcon('gov_sixdoors','捕','#edc986','lg')+'<span class="sect-body"><span class="sect-name">官府 · 六扇门</span><span class="sect-creed">朝廷法司 · 文推官、武缉捕</span><span class="sect-passive">六扇门直属朝廷，不列江湖门派；在职官员不可拜山，辞官后方可再择师门。</span></span></div>';
+  if((P.rank||0)>0||(P.militaryRank||0)>0)sect+='<button class="option-btn gov-option gold" id="sectGovBtn">'+gameIcon('gov_sixdoors','捕','#edc986','sm')+' 六扇门差遣<span class="sub">朝廷法司，不列门派；文推官、武缉捕</span></button>';
   else sect+='<div class="panel-sub" style="color:#8a9690">尚未入仕，六扇门不纳白身。</div>';
   sect+='</div>';
   if(P.sectHistory&&P.sectHistory.length){
@@ -29243,7 +29287,7 @@ function openCharPanel(tab){
     '</div>';
   office+=officeSheet(officeView==='military');
   office+='<div class="panel-sub office-note">文武可兼任，功名、俸期各记。两职与六扇门共用每日一次点卯。辞清官职才可拜山。</div>';
-  if((P.rank||0)>0||(P.militaryRank||0)>0)office+='<button class="option-btn '+(P.sixDoors?'green':'gold')+'" id="officeSixDoors">'+(P.sixDoors?'六扇门 · '+sixDoorsRankName():'入六扇门当差')+'<span class="sub">'+(P.sixDoors?'接差事、习官府武学；朝廷法司，不列江湖门派':'文官入推官厅，武官入缉捕房；不与山门相容')+'</span></button>';
+  if((P.rank||0)>0||(P.militaryRank||0)>0)office+='<button class="option-btn gov-option '+(P.sixDoors?'green':'gold')+'" id="officeSixDoors">'+gameIcon('gov_sixdoors','捕','#edc986','sm')+(P.sixDoors?'六扇门 · '+sixDoorsRankName():'入六扇门当差')+'<span class="sub">'+(P.sixDoors?'接差事、习官府武学；朝廷法司，不列江湖门派':'文官入推官厅，武官入缉捕房；不与山门相容')+'</span></button>';
   office+='</div>';
   html+='<div class="char-panel'+(charTab==='office'?' active':'')+'" data-char-panel="office">'+office+'</div>';
 
@@ -29469,7 +29513,7 @@ function attrCard(label,key,val,effect,aptKey){
   }else if(aptKey==='fu'&&P.mode==='open'&&P.points>0)plus='<span class="apt-fate">随缘而得</span>';
   var meta=aptKey?(APT_META[key]||{g:'属',c:'#c8a96e'}):(STAT_META[key]||{g:'属',c:'#c8a96e'});
   var iconId=aptKey?('apt_'+key):('stat_'+key);
-  return '<div class="attr-card'+(aptKey?' apt-card':'')+'">'+
+  return '<div class="attr-card'+(aptKey?' apt-card':' combat-stat-card')+'">'+
     '<div class="attr-head">'+(aptKey?'<canvas aria-hidden="true" data-icon="'+iconId+'" data-essence="'+key+'" width="96" height="96"></canvas>':gameIcon(iconId,meta.g,meta.c,'sm'))+'<div class="attr-name tip" data-tip="'+esc(effect)+'" tabindex="0">'+label+' <span class="tip-mark">?</span></div></div>'+
     '<div class="attr-val">'+val+'</div>'+
     (aptKey?'<span class="apt-theme">'+({bone:'筋骨承力',mai:'行气通脉',shen:'轻身换步',wu:'举一反三',xin:'临危守定',fu:'人间际遇'})[aptKey]+'</span>':'')+plus+
