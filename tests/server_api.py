@@ -209,8 +209,10 @@ class APITest(unittest.TestCase):
             self.request('GET', 'captcha', expect=429)
 
     def test_account_validation_and_credentials(self):
-        for account in ['12345678901', '1380013800', 'x@invalid', 'x..y@example.test', 'x@example-.test']:
+        for account in ['12345678901', '1380013800', 'x@invalid', 'x..y@example.test', 'x@example-.test', 'ab', 'bad name']:
             self.login(account=account, expect=400)
+        self.login(account='root', expect=401)
+        self.login(account='site_owner', expect=401)
         for password in ['x' * 7, 'x' * 73, ' ' * 8]:
             self.login(password=password, expect=400)
         first = self.login(account=' Player@EXAMPLE.TEST ')
