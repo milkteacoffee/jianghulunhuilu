@@ -23,12 +23,14 @@ require('./game-harness.cjs')(function(){
   const plain=fieldPace('walk','sunny',0);eq(plain.speed,156);
   const human=journey('mortal',plain,1);near(human,road.length/2240);
   P.realmId=7;assert(learnSkill('yanzi'));P.mp=getStats().maxMp;
+  const trained=fieldPace('walk','sunny',0),tempo=trained.speed/plain.speed;
+  assert(tempo>1&&trained.rate<plain.rate,'速度加快脚程并减少路耗');near(trained.rate*tempo,1);
   for(const [mode,rank] of [['walk',0],['walk',3],['wind',3],['sword',3]]){
     for(const sky of ['sunny','fog','rain','snow']){
       const pace=fieldPace(mode,sky,rank),here=journey('mortal',pace,61);
       near(here,journey('mortal',pace,1));near(2*here,journey('immortal',pace,29));
       near(here,road.length*pace.rate/2240);assert.deepEqual(fieldPace(mode,sky,rank),pace);
-      if(mode==='walk'&&!rank){const weather={sunny:1,fog:1.07,rain:1.14,snow:1.22}[sky];near(here,human*weather);near(pace.speed,156/weather);}
+      if(mode==='walk'&&!rank){const weather={sunny:1,fog:1.07,rain:1.14,snow:1.22}[sky];near(here,human*weather/tempo);near(pace.speed,trained.speed/weather);}
     }
   }
   const brisk=journey('mortal',fieldPace('walk','sunny',3),13),leap=journey('mortal',fieldPace('wind','sunny',3),13),fly=journey('mortal',fieldPace('sword','sunny',3),13);

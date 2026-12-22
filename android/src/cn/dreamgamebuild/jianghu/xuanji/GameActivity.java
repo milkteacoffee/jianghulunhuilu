@@ -8,7 +8,9 @@ import android.os.SystemClock;
 import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
+import java.net.URI;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
@@ -27,7 +29,48 @@ public final class GameActivity extends Activity {
     private static final String PAGE = "https://appassets.androidplatform.net/assets/index.html";
     private static final String POLICY = "default-src 'none'; script-src 'unsafe-inline'; "
             + "style-src 'unsafe-inline'; img-src data:; font-src data:; media-src data:; "
-            + "connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
+            + "connect-src https:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
+    private final ServiceOrigin service = new ServiceOrigin();
+
+    // Only the bundled, top-level game can run script. No remote documents or subframes.
+    private static final class ServiceOrigin {
+        private volatile String origin = "";
+
+        @JavascriptInterface public boolean configure(String value) {
+            origin = "";
+            if ("".equals(value)) return true;
+            if (value == null || value.length() > 320) return false;
+            try {
+                URI uri = URI.create(value);
+                String host = uri.getHost();
+                if (host == null || !"https".equals(uri.getScheme()) || uri.getUserInfo() != null
+                        || uri.getPort() == 0 || uri.getPort() > 65535
+                        || !value.equals("https://" + uri.getRawAuthority())
+                        || host.equalsIgnoreCase("appassets.androidplatform.net")
+                        || host.equalsIgnoreCase("localhost") || host.startsWith("127.")
+                        || host.equals("[::1]")) return false;
+                origin = value;
+                return true;
+            } catch (IllegalArgumentException invalid) {
+                return false;
+            }
+        }
+
+        boolean permits(WebResourceRequest request) {
+            String server = origin;
+            if (server.isEmpty() || request.isForMainFrame() || request.isRedirect()) return false;
+            String url = request.getUrl().toString();
+            if (!url.startsWith(server + "/api/")) return false;
+            String path = url.substring(server.length());
+            String method = request.getMethod();
+            if (path.equals("/api/world") || path.equals("/api/captcha") || path.equals("/api/me")) {
+                return method.equals("GET") || method.equals("OPTIONS");
+            }
+            return (path.equals("/api/register") || path.equals("/api/login")
+                    || path.equals("/api/logout") || path.equals("/api/event"))
+                    && (method.equals("POST") || method.equals("OPTIONS"));
+        }
+    }
     private static final String BACK = "(function(){var t=document.activeElement||document.body;"
             + "return !!t&&!t.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',"
             + "code:'Escape',bubbles:true,cancelable:true}));})()";
@@ -56,7 +99,9 @@ public final class GameActivity extends Activity {
         settings.setAllowContentAccess(false);
         settings.setAllowFileAccessFromFileURLs(false);
         settings.setAllowUniversalAccessFromFileURLs(false);
-        settings.setBlockNetworkLoads(true);
+        // The request interceptor denies every origin until the player opts in.
+        settings.setBlockNetworkLoads(false);
+        game.addJavascriptInterface(service, "JHService");
         // The game waits for the first tap. Later scene changes and resume need no new tap.
         settings.setMediaPlaybackRequiresUserGesture(false);
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
@@ -92,6 +137,7 @@ public final class GameActivity extends Activity {
                     // Never fall through to the network.
                 }
             }
+            if (service.permits(r)) return null;
             return new WebResourceResponse("text/plain", "UTF-8", 403, "Forbidden",
                     Collections.emptyMap(), new ByteArrayInputStream(new byte[0]));
         }

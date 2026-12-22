@@ -172,8 +172,9 @@ def build(tmp, verify_only):
             'Missing resources')
     require(all(k in info for k in (f"launchable-activity: name='{MAIN}'", f"application-label:'{TITLE}'",
                                      "sdkVersion:'26'", "targetSdkVersion:'34'")), 'Invalid manifest')
-    require('uses-permission' not in info and 'application-debuggable' not in info,
-            'Unexpected permissions or debug flag')
+    permissions = [line.strip() for line in info.splitlines() if 'uses-permission' in line]
+    require(permissions == ["uses-permission: name='android.permission.INTERNET'"]
+            and 'application-debuggable' not in info, 'Expected only INTERNET and no debug flag')
     verify_orientation(run(aapt, 'dump', 'xmltree', '--file', 'AndroidManifest.xml', result, capture=True))
     with zipfile.ZipFile(result) as z:
         require(not z.testzip() and len(set(z.namelist())) == len(z.namelist()), 'Invalid ZIP')
@@ -186,7 +187,7 @@ def build(tmp, verify_only):
                 'Another build replaced the output. Rebuild.')
         result.replace(APK)
     print(f'{PACKAGE} versionCode={code} Android 26-34 (min-target)')
-    print('OK: APK v2+v3, zipalign, resources, launcher, sensorLandscape (6), DEX, no permissions, exact HTML')
+    print('OK: APK v2+v3, zipalign, resources, launcher, sensorLandscape (6), DEX, INTERNET only, exact HTML')
     if previous and not verify_only:
         print(f'OK: same certificate, upgraded from versionCode={previous[1]}')
     print(f'HTML {len(source)} bytes SHA256 {hashlib.sha256(source).hexdigest()}')

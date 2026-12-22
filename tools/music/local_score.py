@@ -98,16 +98,85 @@ def note(voice, freq, duration, rng):
     return sample * np.sin(.5*np.pi*envelope)**2
 
 
+# The map suites have independent opening and answering phrases, not transpositions
+# of a shared recording. The closing four bars develop the answer over a cadence.
+MAP_THEMES = [
+    # name, tempo, tonic, scale, lead, bass, 4-bar motif
+    ('落霞炊烟',88,55,GONG,'flute','03421340','3-565-32 1--.3-12 3-56-853 2---.123'),
+    ('荒草行',102,57,YU,'lute','00230432','0-33.532 0..12-35 6-56-853 2-31.123'),
+    ('驿窗红叶',78,57,GONG,'qin','02412030','2-3-53 1--.12 4-5-43 2---..'),
+    ('雾锁青篁',71,60,ZHI,'flute','02413030','3---56 8-6-5- 3-.223 1---..'),
+    ('剑埋黄土',69,50,YU,'bow','04010341','0--3..41 3---.201 0-45-3-- 1--..210'),
+    ('药谷春溪',82,57,GONG,'flute','02310430','2-135- 6-5-32 1-2.53 5---..'),
+    ('残钟过岭',63,52,ZHI,'bell','03401030','0-----.. 3--.5-63 2-3-1--- 0---.31-'),
+    ('黑风寨旗',109,55,YU,'lute','02010432','03.123.5 4-321-01 3-303-35 66.5321-'),
+    ('洛水烹茶',84,60,GONG,'qin','20341030','6-3532 3-1-02 3-5685 3-.2--'),
+    ('孤崖望月',68,53,YU,'xiao','01430140','5---.31- 4-.31--- 0-23-4-5 3----.21'),
+    ('赤影祭坛',92,48,YU,'bow','04120310','0-1.3--4 5-.41-0- 1-034-62 4---3-1-'),
+    ('雁落渡头',77,55,ZHI,'flute','03124030','5-3-23 6--.53 2-135- 3---21'),
+    ('雪线回风',73,57,ZHI,'xiao','01403230','0--.52 3--.65 8---96 5--3--'),
+    ('竹海浮梦',80,61,GONG,'glass','02310420','8--.65 3-568- 6--953 2-.3--'),
+    ('石隙流光',65,54,ZHI,'qin','03140210','3-0-1--- 5--.312- 3--5-21- 0-----..'),
+    ('墓道烛影',67,48,YU,'xiao','04012040','1---0-.. 3-10..13 4---.310 0---.14-'),
+    ('鬼市夜灯',91,55,YU,'lute','04120430','4-.303 1-04-3 5-431- 3--.40'),
+    ('听风短歌',90,57,ZHI,'flute','02340310','2-3-53.2 1--02-35 3-56.853 5--.32--'),
+    ('寒潭旧舟',66,50,ZHI,'bow','04310230','0---5- 4-.321 3---25 1--.0-'),
+    ('百草露',87,62,GONG,'qin','03142340','3-5.32 4-3.21 3-245- 6--.35'),
+    ('荒冢磷火',70,49,YU,'bell','01040240','0-.14- 3---.1 0--.31 4--.10'),
+    ('泽深夜雨',74,52,YU,'xiao','04120410','1-430--- 0--.31-0 4--.5-31 3---..04'),
+    ('落星萤火',69,59,GONG,'glass','02341030','3-658- 9---65 3-.235 6-8---'),
+    ('襄阳城头',98,53,ZHI,'bow','00230430','0-3-5--6 8-65-32- 3-12-356 5---.320'),
+    ('经楼听钟',70,50,ZHI,'bell','03040230','0--.3--- 2-105--- 3--.2-13 0---.5--'),
+    ('紫霄松涛',68,55,ZHI,'qin','03024230','0---3-5- 8-----65 3-.2--1- 0--.3---'),
+    ('华山出鞘',101,57,YU,'lute','03102430','3.536-53 21.033-5 8-656853 2-130-..'),
+    ('金顶杜鹃',81,62,ZHI,'flute','02143030','6-8-65 3--235 8--653 1--.2-'),
+    ('听潮石阵',76,53,GONG,'qin','02340210','2-0-3-56 5--.3265 3-.125-3 1----.03'),
+    ('杏花衣',96,55,GONG,'lute','03210430','3-53.1 235-65 3-21.3 0--.12'),
+    ('长安上元',104,60,GONG,'flute','03420310','0-235-65 8-.653.2 3568-986 5--3521-'),
+    ('关外驼铃',94,52,YU,'bow','01042340','0--13- 4-310- 3--5-4 1--.03'),
+    ('终南幽雪',64,53,YU,'qin','04102040','4--.3--- 0-1--.34 5--314-- 1---..30'),
+    ('赤霞照铁',110,55,ZHI,'lute','03240130','03.56532 5-36.853 2-103-12 3-5-6--5'),
+    ('墨崖对弈',85,51,YU,'qin','01402340','0-.143 1-.013 4-51.4 3--.10'),
+    ('苍山剑潭',76,57,ZHI,'xiao','03042130','3-56.853 2---3-15 6-85.321 3--.20--'),
+    ('半扇天门',69,54,GONG,'bow','04320340','0---2-35 6--.8532 5--68-96 8-----..'),
+    ('蓬莱朝市',83,62,GONG,'glass','02340430','2--356 8-9-86 5--.32 3-----'),
+    ('丹霞入炉',72,60,GONG,'flute','04231030','6--.85 3---56 8-65-3 2--.15'),
+    ('万剑浮云',76,52,YU,'bell','04302130','3--.158- 6--.4135 8---.615 3----.40'),
+    ('雷泽引电',89,54,YU,'bow','04130210','0--.458- 3-146-53 5--498-6 4--.310-'),
+    ('星陨天音',67,59,ZHI,'glass','04023410','8---3--- .2-5--6- 9-----86 5--.1---'),
+    ('太虚无舟',60,62,GONG,'flute','04321430','5---89 6----. 3--565 2-----'),
+    ('天门叩道',70,55,ZHI,'bow','03024030','0--3-68- 9---.853 6--.856- 3----.12'),
+    ('墟中旧梦',64,57,GONG,'xiao','04302140','5---32 1--.53 6---85 3--.21'),
+    ('云梦眠龙',73,55,ZHI,'qin','02431040','0-32..65 8--.6-53 2-.35-86 5---3---'),
+    ('玉京十二楼',80,64,GONG,'glass','03240310','3-5689 8--.53 5-68-5 2---31'),
+    ('仙湖照影',65,61,GONG,'flute','04231020','8---6- 5--.32 3--658 5-3---'),
+    ('天工铸星',95,53,ZHI,'bell','00321430','03.538.6 5-321-03 5.68-965 3--.5-31'),
+    ('归墟夜潮',61,51,YU,'xiao','04120340','0---4--5 6--.831- 3---.541 0-----..'),
+]
+
+
+def map_score(i, theme):
+    name, bpm, root, mode, lead, bass, motif = theme
+    a, b, c, d = motif.split()
+    assert len({len(x) for x in (a,b,c,d)}) == 1, name
+    def answer(bar, delta):
+        return ''.join(str(max(0, min(9, int(x)+delta))) if x.isdigit() else x for x in bar)
+    close = ('3--210--' if mode == YU else '2-1-0---') if len(a)==8 else '3-10--'
+    reprise = (answer(c,1),answer(a,2),answer(b,-1),close)
+    return (f'n{i}',bpm,root,mode,lead,bass,' '.join((a,b,c,d,*reprise)))
+
+
 def render(index, title, bpm, root, mode, lead, bass, melody):
     rng = np.random.default_rng(81221 + 37*index)
-    cloud = title.startswith('cloud')
+    place = int(title[1:]) if title[1:].isdigit() else 0
+    cloud = title.startswith('cloud') or place >= 38
     battle = title in ('battle', 'boss', 'cloudBattle', 'cloudBoss')
-    dark = title in ('night', 'dungeon', 'cloudRuin', 'spire')
+    dark = title in ('night', 'dungeon', 'cloudRuin', 'spire') or place in (5,7,10,11,15,16,17,21,22,33,40,41,42,50)
     bars = melody.split()
     assert len(bars) == len(bass) and len(set(map(len,bars))) == 1, title
     beats = len(bars[0]) / 2
     beat = 60 / bpm
-    rounds = 4 if battle else 3
+    rounds = 2 if place else (4 if battle else 3)
     n = round(RATE * len(bars) * beats * beat * rounds)
     mix = np.zeros((n,2))
 
@@ -146,7 +215,7 @@ def render(index, title, bpm, root, mode, lead, bass, melody):
                     add('bell',base+5,start+.055,2,.135,-.3)
                 if i in (3,7):
                     for j in range(4): add('drum',117,start+beats-1+j/4,.45,.12+.05*j,-.3)
-            elif title in ('journey','road'):
+            elif title in ('journey','road') or place in (1,2,3,8,12,18,24,27,30,31,32,34,49):
                 add('drum',88,start,1,.145,0)
                 add('wood',i%3,start+1,.48,.062,.3)
                 if i%2: add('wood',3,start+3.5,.35,.049,.45)
@@ -216,5 +285,13 @@ def render(index, title, bpm, root, mode, lead, bass, melody):
 
 if __name__=='__main__':
     OUT.mkdir(parents=True,exist_ok=True)
-    for index, score in enumerate(SCORES):
-        render(index,*score)
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--maps-only', action='store_true', help='只制作五十处地图的独立配乐')
+    args = parser.parse_args()
+    if not args.maps_only:
+        for index, score in enumerate(SCORES):
+            render(index,*score)
+    assert len(MAP_THEMES) == len({row[-1] for row in MAP_THEMES}) == 50
+    for i, theme in enumerate(MAP_THEMES, 1):
+        render(100+i, *map_score(i, theme))

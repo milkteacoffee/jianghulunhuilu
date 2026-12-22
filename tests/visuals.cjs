@@ -10,12 +10,12 @@ require('./game-harness.cjs')(function visualCoverage(){
   const owned=rows();let families=new Set();
   const gradient={addColorStop(){}};
   const trace=[];
-  const ctx=new Proxy({createRadialGradient(){return gradient},createLinearGradient(){return gradient}}, {get(obj,k){if(k in obj)return obj[k];return (...args)=>{for(const a of args)if(typeof a==='number')ok(Number.isFinite(a),String(k));if(k==='arc'||k==='moveTo')trace.push(args)}}});
+  const ctx=new Proxy({canvas:{width:302,height:302},createRadialGradient(){return gradient},createLinearGradient(){return gradient}}, {get(obj,k){if(k in obj)return obj[k];return (...args)=>{for(const a of args)if(typeof a==='number')ok(Number.isFinite(a),String(k));if(k==='arc'||k==='moveTo')trace.push(args)}}});
   function draw(data){
-    let view={width:302,height:160,dpr:1,context:ctx,data,yaw:0};
+    let view={width:302,height:302,dpr:1,context:ctx,data,yaw:0};
     for(const rotation of [0,Math.PI/2,Math.PI]){
-      view.yaw=rotation;codexShowcaseDraw(view,200);ok(view.faces.length>2);
-      for(const f of view.faces)for(const pt of f.view)ok(pt.x>=0&&pt.y>=0&&pt.x<=302&&pt.y<=160,data.name+' exceeds frame');
+      view.yaw=rotation;codexShowcaseDraw(view,200);if(data.kind==='skill'){ok(view.faces.length>2);for(const f of view.faces)for(const pt of f.view)ok(pt.x>=0&&pt.y>=0&&pt.x<=302&&pt.y<=302,data.name+' exceeds frame');}
+      else ok(trace.length>0,data.name+' draws into canvas');
     }
   }
   for(const x of artifacts){

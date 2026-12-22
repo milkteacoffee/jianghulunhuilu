@@ -29,29 +29,27 @@ require('./game-harness.cjs')(function(){
     if(expected!==undefined)eq(key,expected,where);
     if(state.screen!=='battle')ok(!['battle','boss','cloudBattle','cloudBoss'].includes(key),where+' 非战斗场景误播战曲');
     if(checkedTunes.has(key))return;
-    ok(typeof key==='string'&&Object.hasOwn(GAME_TUNES,key),where+' 缺少曲目 '+key);
-    const data=GAME_TUNES[key];
+    ok(typeof key==='string'&&(Object.hasOwn(MAP_SCORES,key)||Object.hasOwn(GAME_TUNES,key)),where+' 缺少曲目 '+key);
+    const data=audioAsset(key);
     // The VM has no Buffer/atob. Check the OggS signature and base64 framing, not a particular recording.
     ok(typeof data==='string'&&data.length>1024&&data.length%4===0&&/^T2dnUw[A-Za-z0-9+/]+={0,2}$/.test(data),where+' 无效内嵌 Ogg：'+key);
     checkedTunes.add(key);
   }
   state.place={town:'n1',spot:'inn'};
-  for(const [screen,key] of Object.entries({start:'opening',map:'journey',town:'journey',battle:'battle',interior:'interior',dungeon:'dungeon',exam:'interior',spire:'spire',night:'night'})){
+  for(const [screen,key] of Object.entries({start:'opening',map:'n1',town:'n1',battle:'battle',interior:'interior',dungeon:'dungeon',exam:'interior',spire:'spire',night:'night'})){
     state.screen=screen;checkTrack(key,screen);
   }
   state.place=null;
-  const mapTracks={
-    n1:'journey',n24:'journey',n31:'journey',n2:'road',n4:'valley',n6:'valley',n26:'sect',n3:'interior',
-    n38:'cloudCity',n45:'cloudCity',n47:'cloudCity',n39:'cloud',n43:'cloud',n48:'cloud',n41:'cloudRuin',n50:'cloudRuin'
-  };
+  eq(Object.keys(MAP_SCORES).length,50);
+  eq(new Set(Object.values(MAP_SCORES)).size,50,'地图不能使用同一份录音');
+  eq(new Set(Object.values(MAP_TITLES)).size,50,'五十处地图曲名');
   eq(NODE_DEFS.length,50);eq(new Set(NODE_DEFS.map(n=>n.id)).size,50);
   for(const n of NODE_DEFS){
     state.screen='map';state.currentId=n.id;state.layer=n.layer||'mortal';
     state.town=TOWN_MAPS[n.id]?{id:n.id,sub:null}:null;
     state.localNode=state.town?null:n.id;
     const sky=state.layer==='immortal',label=n.id+' '+n.name;
-    const expected=mapTracks[n.id]||(SECT_NODE[n.id]?'sect':sky&&n.dungeon?'cloudRuin':undefined);
-    checkTrack(expected,label);
+    checkTrack(n.id,label);ok(audioPanelHTML().includes(MAP_TITLES[n.id]),'实际曲名 '+label);
     if(n.dungeon){
       state.screen='dungeon';state.dungeon={key:n.dungeon};
       checkTrack(sky?'cloudRuin':'dungeon',label+' 副本');
@@ -88,10 +86,18 @@ require('./game-harness.cjs')(function(){
   // Defer resume completion so a play() delayed until after the gesture is observable.
   const resolved={then(fn){setTimeout(fn,0);return this;},catch(){return this;}};
   window.Audio=class {
-    constructor(src){this.src=src;this.paused=true;this.volume=1;this.currentTime=0;media.push(this);}
-    play(){plays.push(this);this.paused=false;return resolved;}
+    constructor(src){this.src=src;this.paused=true;this.volume=1;this.currentTime=0;this.playCalls=0;media.push(this);}
+    play(){
+      plays.push(this);this.playCalls++;
+      if(window.deferMusicTrack&&this.src.endsWith(audioAsset(window.deferMusicTrack))&&!this.pendingPlay){
+        this.pendingPlay=true;this.paused=false;
+        return {then(){return this;},catch:fn=>{this._rejectPlay=fn;return this;}};
+      }
+      this.paused=false;return resolved;
+    }
     pause(){this.paused=true;}
     finish(){this.paused=true;this.onended?.();}
+    rejectPlay(){this.paused=true;this._rejectPlay?.(new Error('deferred fake play rejected'));}
   };
   function param(){
     function set(v){this.value=v;return this;}
@@ -125,7 +131,7 @@ require('./game-harness.cjs')(function(){
   }
   function music(key){
     const el=audioBus.musicEl;
-    ok(el&&!el.paused&&el.loop&&el.src.endsWith(GAME_TUNES[key]),'播放 '+key);
+    ok(el&&!el.paused&&el.loop&&el.src.endsWith(audioAsset(key)),'播放 '+key);
     return el;
   }
   function quiet(){
@@ -142,12 +148,15 @@ require('./game-harness.cjs')(function(){
   ok(music('opening')===opening);eq(opening.currentTime,7);ok(opening.volume>0);
   audioVoice?.finish();
   state.screen='map';audioSync();tick();
-  const journey=music('journey');ok(opening.paused);audioVoice?.finish();
+  const journey=music('n1');ok(opening.paused);audioVoice?.finish();
   const fullVolume=journey.volume;ok(fullVolume>0);
   eq(active('weather').length,0);
+  const journeyPlayCalls=journey.playCalls;journey.currentTime=8.5;
   state.weather='rain';audioSync();tick();
   eq(audioMood().weather,'rain');ok(active('weather').length>0,'下雨启动雨声');
-  ok(music('journey')===journey,'天气不切换配乐');
+  ok(music('n1')===journey,'天气不切换配乐');
+  eq(journey.playCalls,journeyPlayCalls,'天气变化不重新 play 同曲');
+  eq(journey.currentTime,8.5,'天气变化保留同曲进度');
   const rain=audioVoice;ok(rain&&!rain.paused&&rain.src.endsWith(GAME_VOICES.voice_rain),'同曲转雨触发雨天短句');
   ok(journey.volume<fullVolume,'配音压低音乐');
   const before=plays.length;audioSync();audioUnlock();tick();eq(plays.length,before);
@@ -157,14 +166,19 @@ require('./game-harness.cjs')(function(){
   state.weather='rain';audioSync();tick();
   const returningRain=audioVoice;
   slide('audioVoice',0);ok(!audioVoice);ok(!returningRain||returningRain.paused);slide('audioVoice',62);
-  slide('audioWeather',0);tick(16000);eq(active('weather').length,0);ok(music('journey')===journey);
+  slide('audioWeather',0);tick(16000);eq(active('weather').length,0);ok(music('n1')===journey);
   slide('audioWeather',20);tick();ok(active('weather').length>0);
   slide('audioMusic',0);tick();ok(journey.paused);ok(active('weather').length>0);
-  slide('audioMusic',34);tick();ok(music('journey').volume>0);
+  slide('audioMusic',34);tick();ok(music('n1').volume>0);
+  // Zero music volume must stop only the music channel and restore the same element.
+  const resumedJourney=music('n1'),resumedCalls=resumedJourney.playCalls;
+  slide('audioMusic',0);ok(resumedJourney.paused,'音乐音量为零时暂停媒体');
+  slide('audioMusic',34);tick();ok(music('n1')===resumedJourney,'音乐恢复复用原媒体');
+  eq(resumedJourney.playCalls,resumedCalls+1,'音乐恢复只启动一次');
   slide('audioEffects',0);audioEffect('hit');eq(active('effects').length,0);
   slide('audioEffects',46);audioEffect('hit');ok(active('effects').length>0);
   slide('audioMaster',0);audioSync();audioUnlock();quiet();
-  slide('audioMaster',72);tick();ok(music('journey').volume>0);ok(active('weather').length>0);
+  slide('audioMaster',72);tick();ok(music('n1').volume>0);ok(active('weather').length>0);
 
   state.screen='battle';audioSync();tick();music('battle');
   const voice=audioVoice;ok(voice&&!voice.paused);
@@ -173,25 +187,38 @@ require('./game-harness.cjs')(function(){
   mute();tick();ok(music('battle').volume>0);
   state.screen='interior';state.place={town:'n1',spot:'inn'};audioSync();tick();
   music('interior');eq(audioMood().weather,'rain');
-  state.screen='map';state.place=null;audioSync();tick();music('journey');
-  document.hidden=true;audioPause();audioResume();audioUnlock();audioSync();quiet();
-  document.hidden=false;audioResume();tick();ok(music('journey').volume>0);ok(active('weather').length>0);
+  state.screen='map';state.place=null;audioSync();tick();music('n1');
+  // The actual visibility handler pauses the one music element and resumes it once.
+  const leave=keepOnLeave;keepOnLeave=()=>{};
+  const visibleJourney=music('n1'),visibleCalls=visibleJourney.playCalls;
+  document.hidden=true;audioVisibilityChange();ok(visibleJourney.paused,'后台只暂停媒体');
+  document.hidden=false;audioVisibilityChange();tick();
+  ok(music('n1')===visibleJourney,'回前台复用同一媒体');
+  eq(visibleJourney.playCalls,visibleCalls+1,'回前台不叠播');
+  ok(music('n1').volume>0);ok(active('weather').length>0);
+  keepOnLeave=leave;
 
   // Keep the same character and screen while changing only currentId or only layer.
   function syncTrack(key){
     checkTrack(key,[state.layer,state.currentId,state.screen].join('/'));
     audioSync();tick();return music(key);
   }
-  const townMusic=music('journey'),playCount=plays.length;
-  townMusic.currentTime=11;state.currentId='n24';
-  ok(syncTrack('journey')===townMusic,'同曲换城复用播放器');
-  eq(townMusic.currentTime,11,'同曲换城保留进度');
-  ok(!plays.slice(playCount).some(el=>el.loop),'同曲换城不重复调用 play');
-  state.currentId='n2';syncTrack('road');
-  state.currentId='n6';syncTrack('valley');
+  const townMusic=music('n1'),playCount=plays.length;
+  townMusic.currentTime=11;state.screen='event';state.event={returnTo:'map'};
+  ok(syncTrack('n1')===townMusic,'原地对话复用播放器');
+  eq(townMusic.currentTime,11,'原地对话保留进度');
+  ok(!plays.slice(playCount).some(el=>el.loop),'原地对话不重复调用 play');
+  state.event=null;state.screen='map';state.currentId='n24';syncTrack('n24');
+  eq(audioBus.heads.n1,11,'异地切曲保留原曲进度');
+  state.currentId='n1';eq(syncTrack('n1').currentTime,11,'回到落霞镇从上次进度续奏');
+  state.currentId='n2';syncTrack('n2');
+  state.currentId='n6';syncTrack('n6');
   state.layer='immortal';syncTrack('cloud');
-  state.currentId='n38';syncTrack('cloudCity');
-  state.currentId='n41';syncTrack('cloudRuin');
+  // Same node across the mortal/immortal boundary routes to different beds.
+  state.layer='mortal';state.currentId='n2';syncTrack('n2');
+  state.layer='immortal';syncTrack('cloud');
+  state.currentId='n38';syncTrack('n38');
+  state.currentId='n41';syncTrack('n41');
   state.screen='battle';state.battle={isBoss:false};syncTrack('cloudBattle');
   state.battle.isBoss=true;syncTrack('cloudBoss');
   state.layer='mortal';syncTrack('boss');
@@ -199,11 +226,33 @@ require('./game-harness.cjs')(function(){
   state.battle=null;state.currentId='n1';
   state.screen='spire';syncTrack('spire');
   state.screen='night';syncTrack('night');
-  state.screen='map';syncTrack('journey');
+  state.screen='map';syncTrack('n1');
+  eq([...checkedTunes].filter(k=>MAP_SCORES[k]).length,50,'50 首独立地图曲可路由');
+  for(const key of Object.keys(SCORE_NAMES))ok(GAME_TUNES[key].startsWith('T2dnUw'),key);
+
+  // A pending OGG play must survive weather changes and resume without spawning a second element.
+  window.deferMusicTrack='n1';
+  state.currentId='n2';syncTrack('n2');
+  state.currentId='n1';syncTrack('n1');
+  const pending=music('n1'),pendingCalls=pending.playCalls;
+  const pendingMedia=media.filter(a=>a.src.endsWith(MAP_SCORES.n1)).length;
+  state.weather='sunny';audioSync();tick();
+  ok(!pending.paused,'OGG play pending 时不误停');eq(pending.playCalls,pendingCalls);
+  const leavePending=keepOnLeave;keepOnLeave=()=>{};
+  document.hidden=true;audioVisibilityChange();ok(pending.paused,'后台暂停 pending OGG');
+  document.hidden=false;audioVisibilityChange();tick();
+  ok(music('n1')===pending,'pending OGG 恢复复用 musicEl');
+  eq(pending.playCalls,pendingCalls+1,'pending OGG 恢复只 play 一次');
+  eq(media.filter(a=>a.src.endsWith(MAP_SCORES.n1)).length,pendingMedia,'pending OGG 恢复不叠加媒体');
+  keepOnLeave=leavePending;window.deferMusicTrack='';
 
   // Simulate an unsupported audio codec; the synth must continue, then stop cleanly.
-  const failed=music('journey');failed.onerror();tick();ok(failed.paused);
-  ok(active('music').length>0,'音乐解码失败后合成备用音乐');
+  const failed=music('n1'),fallbackStart=sources.length;failed.onerror();
+  tick();ok(failed.paused);
+  const fallbackSources=sources.slice(fallbackStart),melody=fallbackSources.filter(s=>s.type!=='buffer'&&s.frequency);
+  ok(melody.length>=3,'备用音乐有旋律、泛音和低音节点');
+  ok(new Set(melody.map(s=>Math.round(s.frequency.value))).size>=2,'备用音乐不是单一风声频率');
+  ok(active('music').some(s=>s.frequency.value>180),'备用音乐有明显持续旋律音高');
   tick(5000);ok(active('music').length>0,'备用音乐持续调度');
   audioStopAll();quiet();
   eq(randomCalls,0,'音频不得消耗玩法随机数');
