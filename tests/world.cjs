@@ -3,7 +3,7 @@ require('./game-harness.cjs')(function(){
   seed(329); uiPrefs.motion=false; currentSlot=1;
   state.flags.openingDone=state.immortalUnlocked=true;
   P.realmId=REALMS.length-1; P.arts.qi=4; P.age=18;
-  for(const skill of ['taxue','lingbo','dugu','taixuan','jiuyinzhen'])P.skills[skill]=1;
+  for(const skill of ['taxue','ridge_step','wind_blades','measure_sky','measure_land'])P.skills[skill]=1;
   state.clearedDungeons={one:true,two:true};
   const eq=assert.equal,styles=new Set(),frames=new Set(),artMarks=new Set();
   const status=()=>[state.energy,state.day,state.shichen,P.gold,P.hp,P.mp,P.insight,P.pages].join('/');

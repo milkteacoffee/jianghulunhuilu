@@ -49,10 +49,13 @@ require('./game-harness.cjs')(function codexModels(){
   ok(click('cxBack').includes('data-icon="frag_skill_'+sealed.id+'"'));
   reset(false);ok(awardGear('w_iron'));P.armory=[];
   match(open('gear','w_iron'),/item-gear-w_iron/);match(body.innerHTML,/曾得/);
-  for(const it of EQUIP_DB)if(it.artifact)ok(grantArtifact(it.id));else rememberGear(P,it.id);
+  for(const it of EQUIP_DB){
+    if(oathRule(it.id)){ok(!grantArtifact(it.id));continue;}
+    if(it.artifact)ok(grantArtifact(it.id));else rememberGear(P,it.id);
+  }
   for(const id of SKILL_KEYS)P.skills[id]=2;
   const before=snapshot(),all=cxIndex();
-  for(const row of all.db.gear)checkPicture(row,all,'equip_'+row.id);
+  for(const row of all.db.gear)if(oathRule(row.id))checkSealed(row,all);else checkPicture(row,all,'equip_'+row.id);
   for(const row of all.db.skills)checkPicture(row,all,'skill_'+row.id);
   for(const row of all.db.arts)checkPicture(row,all,'art_'+row.id);
   for(const [tab,id] of [['gear',artifact.id],['skills',IMMORTAL_SKILLS[0]]]){

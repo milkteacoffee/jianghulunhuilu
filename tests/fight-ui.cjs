@@ -16,7 +16,7 @@ require('./game-harness.cjs')(function(){
     reset(iron);currentSlot=1;seed(43);state.weather='sunny';
     const weapon=addWeaponInstance('w_wood');weapon.plus=6;assert.ok(equipItem(weapon.id,weapon.uid));
     for(const id of SKILL_KEYS)P.skills[id]=1;
-    P.activeSkills=['poshan','yanhui','douquan','douzhen'];combatData().move='lingbo';
+    P.activeSkills=['poshan','yanhui','douquan','douzhen'];combatData().move='ridge_step';
     combatSettings().clock='normal';Object.assign(P.bag,{antidote:3,bigPotion:1,manaPotion:1,potion:4});
     P.hp=getStats().maxHp;P.mp=getStats().maxMp;
     if(iron)state.ironRun.busy=true;
@@ -27,7 +27,7 @@ require('./game-harness.cjs')(function(){
     assert.match(grip.innerHTML,/拔兵/);assert.match(gripState.innerHTML,/手中 空手/);
     for(const id of ['battleGripButton','battleLog','battleClock','tacticBtn','actionGrid'])
       assert.match(stageEl.innerHTML,new RegExp('id="'+id+'"'));
-    for(const icon of ['stat_atk','stat_def','skill_lingbo','item_potion','item_manaPotion','item_bigPotion','item_antidote','stat_spd'])
+    for(const icon of ['stat_atk','stat_def','skill_ridge_step','item_potion','item_manaPotion','item_bigPotion','item_antidote','stat_spd'])
       assert.ok(grid.innerHTML.includes('data-icon="'+icon+'"'),'missing combat image '+icon);
     assert.match(grid.innerHTML,/气血已满/);assert.match(grid.innerHTML,/内力已满/);
     assert.equal((grid.innerHTML.match(/<button/g)||[]).length,12,'all controls fit the expected grouped action grid');

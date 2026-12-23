@@ -32,12 +32,12 @@ require('./game-harness.cjs')(function lootTests(){
   }
   function resume(){ok(keepNight());state.screen='start';resumeNight();eq(state.screen,'night');return state.ironRun;}
   init();
-  const old=addWeaponInstance('w_yitian'),spare=addWeaponInstance('w_yitian');old.plus=8;spare.plus=3;ok(equipItem(old.id,old.uid));
+  const old=addWeaponInstance('w_clepsydra'),spare=addWeaponInstance('w_clepsydra');old.plus=8;spare.plus=3;ok(equipItem(old.id,old.uid));
   learnSkill('poshan');combatData().practice.poshan=practiceNeed(1)-1;
   state.bounties=[{target:DUNGEONS.temple.boss,title:'<榜>',gold:21,pages:4,fame:9,expire:state.day+1}];
   P.sect='shaolin';P.ambition='zong';P.hp=getStats().maxHp;
   const before=lootBefore();let after=0;
-  forceGear('w_yitian');Math.random=()=>0;
+  forceGear('w_clepsydra');Math.random=()=>0;
   startBattle([0,1].map(()=>cloneEnemy(DUNGEONS.temple.boss,1,{isBoss:true})),{source:'dungeon',dungeonKey:'temple',afterWin(){after++;state.screen='map';}});
   state.battle.usedSkills.poshan=true;win();
   const d=state.rewardData;ok(d.firstClear);eq(d.ore,3);eq(d.sect,5);eq(d.fame,9);eq(d.bounties.length,1);
@@ -45,7 +45,7 @@ require('./game-harness.cjs')(function lootTests(){
   eq(d.exp,P.cultivation-before.exp);eq(d.fragments[0].count,P.fragments[d.fragments[0].id]);
   eq(d.items.length,3);d.items.forEach(it=>{eq(it.count,2);eq(P.bag[it.id]-before.bag[it.id],it.count);});
   ok(d.skills.some(x=>x.id==='poshan'&&x.from===1&&x.level===2));ok(d.skills.some(x=>x.id==='tiebu'&&!x.from));
-  const gear=d.equips.filter(g=>g.id==='w_yitian');eq(gear.length,2);ok(gear[0].uid!==gear[1].uid);ok(gear[0].uid>spare.uid);
+  const gear=d.equips.filter(g=>g.id==='w_clepsydra');eq(gear.length,2);ok(gear[0].uid!==gear[1].uid);ok(gear[0].uid>spare.uid);
   for(const word of ['神器','绝品','首通','实战精进','初掌','已生效','item_potion','金创药 ×2','frag_skill_','skill_tiebu','skill_poshan','sigil_'+d.sigil.id,'mat_gold','mat_insight','mat_ore','&lt;榜&gt;'])ok(stageEl.innerHTML.includes(word),word);
   ok(!stageEl.innerHTML.includes('[object Object]'));ok(!stageEl.innerHTML.includes('undefined'));
   const paid=json(P);redraw();redraw();eq(json(P),paid);ok(!keepLife());

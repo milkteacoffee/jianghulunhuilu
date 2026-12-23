@@ -38,7 +38,7 @@ run(function(){
 
     b=fight(iron);cues.length=0;Math.random=()=>0;
     const hp=P.hp;resolveEnemyPhase(b);eq(P.hp,hp);same(cues,['dodge'],'多人被动闪避不叠响');
-    b=fight(iron);cues.length=0;P.skills.lingbo=1;combatData().move='lingbo';
+    b=fight(iron);cues.length=0;P.skills.ridge_step=1;combatData().move='ridge_step';
     executeAction('evade');drain();same(cues,['evade','round'],'身法不再补被动闪避声');
     b=fight(iron);cues.length=0;b.enemies[1].crit=100;
     resolveEnemyPhase(b);same(cues,['hitCrit'],'被暴击覆盖同时发生的普通受击');

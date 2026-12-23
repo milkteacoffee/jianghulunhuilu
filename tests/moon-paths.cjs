@@ -4,7 +4,7 @@ require('./game-harness.cjs')(function(){
   const eq=assert.equal,entries={n32:[10,11],n19:[11,0],n14:[0],n23:[1,2]};
   let hours=0,saves=0;
   function prepare(id){
-    reset(false);state.flags.openingDone=true;P.realmId=8;P.age=18;P.skills.lingbo=1;
+    reset(false);state.flags.openingDone=true;P.realmId=8;P.age=18;P.skills.ridge_step=1;
     state.currentId=id;state.visited[id]=true;const n=getNode(id);n.hidden=false;n.revealed=true;settleGround();
     state.flags.ageTen=state.flags.ageAdult=state.flags.ageFourteen=true;
     watchSlot(1,slotStamp(1));state.shichen=6;

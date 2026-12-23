@@ -17,7 +17,7 @@ require('./game-harness.cjs')(function(){
   openEvent({id:'rain_temple',options:[{fn:()=>({battle:['evil_monk'],battleOpts:{bg:'temple'}})}]},'map');
   chooseEventOption(0);check(state.battle.scenery,'fallen');assert.equal(state.battle.source,'map');
   for(const id of ['snow_lamp','rare_old_battlefield','rare_hidden_cave']) stages.add(battleScenery({source:'map'},id));
-  const dens={temple:'fallen',sword:'blades',bandit:'palisade',cliff:'abyss',blood:'altar',grave:'tumulus',marsh:'bog',shaolin:'sutra',huashan:'aerie',taohua:'reef',immortal:'celestial',moongate:'moonGate',immortal_sword:'skyblades',star_altar:'stars',tianmen:'gates',changan_well:'crypt',zixiao_cave:'chasm',moon_beacon:'dunes',moon_ferry:'tarn',moon_bamboo:'phantom',moon_stars:'meteors'};
+  const dens={temple:'fallen',sword:'blades',bandit:'palisade',cliff:'abyss',blood:'altar',grave:'tumulus',marsh:'bog',shaolin:'sutra',huashan:'aerie',den_salt_mirror:'reef',immortal:'celestial',moongate:'moonGate',immortal_sword:'skyblades',star_altar:'stars',tianmen:'gates',changan_well:'crypt',zixiao_cave:'chasm',moon_beacon:'dunes',moon_ferry:'tarn',moon_bamboo:'phantom',moon_stars:'meteors'};
   for(const [key,d] of Object.entries(DUNGEONS)){
     state.dungeon={key};check(battleScenery({source:'dungeon',bg:d.bg}),dens[key]);
     check(battleScenery({source:'dungeon',dungeonKey:key,bg:d.bg}),dens[key]);

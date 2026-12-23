@@ -8,7 +8,8 @@
   python tools/ink_art/prompts.py node/n1 --kind 地标 --english --workflow sample.json
   python tools/ink_art/prompts.py --all -o all.jsonl
 
-JSONL 每行一个画种任务；key/usage/master/brief 仅供核对，正负词分别复制。
+JSONL 每行一个画种任务。只复制 positive / negative 两个独立字段，
+key/usage/master/brief 是编目和交付说明，不参与图像提示词。
 一键多画种会分行；同一行的拆件、姿态与分层仍要画师逐张选取、锁镜头。
 --workflow 要求恰好一个任务。拖入本机 ComfyUI，在加载器选择已有的完整
 SDXL checkpoint（含 CLIP、VAE），手动排单张；显存紧可用 --lowvram 启动
@@ -52,9 +53,12 @@ def handbook():
                 rows[key] = (purpose, kinds, brief)
             elif name in '景演像物纹技效框' and len(name) == 1:
                 styles[name] = (purpose, brief)
-    count = re.search(r'(\d+) 个资源编号', text)
-    if not rows or (count and len(rows) != int(count[1])) or len(styles) != 8:
-        raise ValueError('请核对资源表头、声明总数及 8 个画种')
+    counts = re.search(r'(\d+) 个资源编号.*?(\d+) 个任务', text)
+    jobs = sum(len(kinds) for _, kinds, _ in rows.values())
+    if not rows or len(styles) != 8:
+        raise ValueError('请核对资源表头及 8 个画种')
+    if not counts or (len(rows), jobs) != tuple(map(int, counts.groups())):
+        raise ValueError(f'请核对手册总数：{len(rows)} 个资源编号，{jobs} 个任务')
     styles['地标'] = ('独立地图地标，提取近景轮廓，三分之二微俯视，高低受光面分明，'
                     '四周留净空，单色底便于抠图，无道路、光圈、迷雾、脚印、文字。',
                     '由 3:2 图志提取，交透明底，24/32/48 像素试读')
@@ -63,11 +67,11 @@ def handbook():
 
 # 普通 SDXL 的 CLIP 更适合短英文，手译优先试画的几张；不拿英文编号当主体。
 EN = {
-    ('node/n1', '地标'): 'isolated miniature foothill village, layered jade peaks behind whitewashed houses, tall arched gatehouse with sweeping teal tile roofs and vermilion lanterns, three-quarter view, whole silhouette centered, flat solid backdrop, margins',
-    ('town/n1', '景'): 'empty hillside town at sunset, plaster walls, blue tiled roofs, staggered market awnings, mountains behind, open stone street at center, slightly elevated wide view, subdued foreground',
-    ('room/inn', '景'): 'empty traditional inn, bare wooden tags under beams, angled window overlooking river, warm lantern on counter, staircase rising to upper right, wide shot, quiet open center',
-    ('local/n2', '景'): 'abandoned imperial track through knee high dry grass, twin wheel ruts, leaning milestone, old scorch marks, eye level, soft near corner, quiet open center',
-    ('front/river', '景'): 'wide dawn river mouth in silk mist, deep green mountains massed on left, stone steps on right, tiny covered boat low on water, open pale sky in upper right',
+    ('node/n1', '地标'): 'isolated miniature riverside town, old locust tree arching over a tiled ceremonial gateway, horizontal wooden flood clapper hung by two ropes on a gatepost, whitewashed houses, three-quarter view, whole silhouette centered, flat solid backdrop, margins',
+    ('town/n1', '景'): 'empty riverside market at dawn, wooden flood clapper on the gatepost under an old locust tree, tiled roofs, raised awnings, flood marks on stone steps, open flagstone street at center, slightly elevated wide view',
+    ('room/inn', '景'): 'empty riverside inn, bare wooden tags under beams, long carrying bench beside the door, slanting river view, warm lantern on counter, stairs to upper right, quiet open center',
+    ('local/n2', '景'): 'old imperial track through knee high dry grass, twin wheel ruts, leaning milestone with two empty bolt holes, old scorch marks, eye level, soft near corner, quiet open center',
+    ('front/river', '景'): 'dawn river mouth, timber weir on clouds above dark green hills to left, thin rain falling from diagonal braces, stone steps and mooring post to right, tiny empty covered boat with one lamp, open pale sky upper right',
 }
 
 
@@ -83,8 +87,6 @@ def task(key, row, kind, styles, positive, negative, english):
         master = '3:2 图志小景' if kind == '景' else master
         if kind == '地标':
             negative += '道路、光圈、雾、脚印、字、边框、裁切。'
-            if key == 'node/n1':
-                subject += '山麓小镇，青瓦飞檐门楼，朱灯一对，层叠粉墙，门洞深暗。'
         else:
             subject += '远景压成三层，三比二图志，无路线、光圈、脚印、文字。'
     elif group in ('town', 'lane', 'room', 'local'):
@@ -94,13 +96,22 @@ def task(key, row, kind, styles, positive, negative, english):
         negative += '人物、按钮、图标。'
         if key == 'room/inn':
             subject += '房牌留空。'
-    elif group == 'foe' and kind == '演':
-        subject += '朝左，保留完整头尾与兵器接缝。'
+    elif group == 'foe':
+        # 换相另交，不把两个形态拼成一张；器灵取结构近像，不强加人体。
+        subject = re.sub(r'换相时[^。]*。', '', brief)
+        if kind == '演':
+            subject = subject.split('近像')[0] + '朝左，保留完整外形与活动接缝。'
+        else:
+            subject += '朝左，按本体结构近裁。'
+    elif group in ('hero', 'cast') and kind == '像':
+        subject += '朝右的胸像，保留脸、下颌和身份物件。'
     elif group in ('hero', 'cast') and kind == '演':
         subject += '朝右，脚底锚点横向百分之五十、纵向百分之九十二。'
-    elif group == 'tale' and kind == '景':
-        shape = (768, 512)
-        master = '3:2 无字事件画'
+    elif group == 'tale':
+        subject = brief.partition('按人分稿：')[0]
+        if kind == '景':
+            shape = (768, 512)
+            master = '3:2 无字事件画'
     elif key == 'front/portrait':
         shape = (504, 896)
         style = style.replace('横向', '竖向')

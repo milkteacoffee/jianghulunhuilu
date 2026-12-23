@@ -91,6 +91,23 @@ def note(voice, freq, duration, rng):
         stick = signal.lfilter([.6, -.42], [1, -.25], rng.normal(size=len(t)))
         sample += stick * ((.75 if voice == 'rim' else .39)*np.exp(-t*74) + .105*np.exp(-t*11))
         sample *= np.exp(-t*decay)
+    elif voice in ('clapper', 'oar'):
+        # Two hollow wooden resonances. The paddle trails a filtered wash.
+        paddle = voice == 'oar'
+        attack, release = .003, .04
+        phase += .7 * (1 - np.exp(-t*63))
+        sample = np.sin(phase) * np.exp(-t*(10 if paddle else 15))
+        sample += .52*np.sin(phase*2.37) * np.exp(-t*27)
+        sample += .28*np.sin(phase*3.91) * np.exp(-t*53)
+        if paddle:
+            wash = signal.lfilter([.085], [1, -.915], rng.normal(size=len(t)))
+            sample += .86*wash * (1 - np.exp(-t*14)) * np.exp(-t*3.8)
+    elif voice == 'qing':
+        # A stone struck with a soft mallet: close modes beat on the open stroke.
+        attack, release = .012, min(.31, duration*.38)
+        sample = (.79*np.sin(phase) + .21*np.sin(phase*1.0023)) * np.exp(-t*.83)
+        sample += .23*np.sin(phase*2.028) * np.exp(-t*2.1)
+        sample += .095*np.sin(phase*3.27) * np.exp(-t*4.6)
     elif voice == 'pipa':
         attack, release = .0016, .04
         # Pick position, bridge buzz and slight inharmonicity change from finger to finger.
@@ -167,11 +184,19 @@ def note(voice, freq, duration, rng):
     return sample * np.sin(.5*np.pi*envelope)**2
 
 
+# 大昭借雨: A B E | D——, heard from a different tonal centre at each stop.
+# The four parts are through-composed; one character is still an eighth note.
+RAIN_MAPS = (1, 11, 12, 38)
+
 # The map suites have independent opening and answering phrases, not transpositions
 # of a shared recording. The closing four bars develop the answer over a cadence.
 MAP_THEMES = [
     # name, tempo, tonic, scale, lead, bass, 4-bar motif
-    ('落霞炊烟',88,55,GONG,'flute','03421340','3-565-32 1--.3-12 3-56-853 2---.123'),
+    ('百家接梆',94,50,GONG,'flute','0243' '0030' '1433' '0430',
+     '3465---. 2-3.5-32 1234--32 1---.013 '
+     '3465--65 8-65.32- 2131--01 0---..35 '
+     '6--.8653 4-246--. 5686-532 3---.235 '
+     '3465---- 8-6-53.2 1231--.3 0-----..'),
     ('荒草行',102,57,YU,'lute','00230432','0-33.532 0..12-35 6-56-853 2-31.123'),
     ('驿窗红叶',78,57,GONG,'qin','02412030','2-3-53 1--.12 4-5-43 2---..'),
     ('雾锁青篁',71,60,ZHI,'flute','02413030','3---56 8-6-5- 3-.223 1---..'),
@@ -181,8 +206,16 @@ MAP_THEMES = [
     ('黑风寨旗',109,55,YU,'lute','02010432','03.123.5 4-321-01 3-303-35 66.5321-'),
     ('洛水烹茶',84,60,GONG,'qin','20341030','6-3532 3-1-02 3-5685 3-.2--'),
     ('孤崖望月',68,53,YU,'xiao','01430140','5---.31- 4-.31--- 0-23-4-5 3----.21'),
-    ('赤影祭坛',92,48,YU,'bow','04120310','0-1.3--4 5-.41-0- 1-034-62 4---3-1-'),
-    ('雁落渡头',77,55,ZHI,'flute','03124030','5-3-23 6--.53 2-135- 3---21'),
+    ('击鼓借雨',78,52,YU,'bow','4030' '4123' '2443' '4210',
+     '2354---. 3--.21-- 0-33.421 0-----.. '
+     '2354--35 6---5-43 2-1.235- 3---..10 '
+     '2.3.5... 4----.34 5-768-75 3---.532 '
+     '2354---- 5--.321- 1-320--- 0----...'),
+    ('隔江回桨',76,55,GONG,'xiao','3013' '3420' '4103' '3410',
+     '1243-- 2--.10 1-32-1 3---.0 '
+     '1243-- 4-654- 2--.32 0---.3 '
+     '4564-- 6-531- 2-3-56 8--.53 '
+     '6798-- 6-54-3 1-321- 0----.'),
     ('雪线回风',73,57,ZHI,'xiao','01403230','0--.52 3--.65 8---96 5--3--'),
     ('竹海浮梦',80,61,GONG,'glass','02310420','8--.65 3-568- 6--953 2-.3--'),
     ('石隙流光',65,54,ZHI,'qin','03140210','3-0-1--- 5--.312- 3--5-21- 0-----..'),
@@ -197,18 +230,22 @@ MAP_THEMES = [
     ('襄阳城头',98,53,ZHI,'bow','00230430','0-3-5--6 8-65-32- 3-12-356 5---.320'),
     ('经楼听钟',70,50,ZHI,'bell','03040230','0--.3--- 2-105--- 3--.2-13 0---.5--'),
     ('紫霄松涛',68,55,ZHI,'qin','03024230','0---3-5- 8-----65 3-.2--1- 0--.3---'),
-    ('华山出鞘',101,57,YU,'lute','03102430','3.536-53 21.033-5 8-656853 2-130-..'),
+    ('云台悬索',101,57,YU,'lute','03102430','3.536-53 21.033-5 8-656853 2-130-..'),
     ('金顶杜鹃',81,62,ZHI,'flute','02143030','6-8-65 3--235 8--653 1--.2-'),
-    ('听潮石阵',76,53,GONG,'qin','02340210','2-0-3-56 5--.3265 3-.125-3 1----.03'),
-    ('杏花衣',96,55,GONG,'lute','03210430','3-53.1 235-65 3-21.3 0--.12'),
+    ('日照盐镜',76,53,GONG,'qin','02340210','2-0-3-56 5--.3265 3-.125-3 1----.03'),
+    ('槐市长桌',96,55,GONG,'lute','03210430','3-53.1 235-65 3-21.3 0--.12'),
     ('长安上元',104,60,GONG,'flute','03420310','0-235-65 8-.653.2 3568-986 5--3521-'),
     ('关外驼铃',94,52,YU,'bow','01042340','0--13- 4-310- 3--5-4 1--.03'),
-    ('终南幽雪',64,53,YU,'qin','04102040','4--.3--- 0-1--.34 5--314-- 1---..30'),
-    ('赤霞照铁',110,55,ZHI,'lute','03240130','03.56532 5-36.853 2-103-12 3-5-6--5'),
-    ('墨崖对弈',85,51,YU,'qin','01402340','0-.143 1-.013 4-51.4 3--.10'),
-    ('苍山剑潭',76,57,ZHI,'xiao','03042130','3-56.853 2---3-15 6-85.321 3--.20--'),
+    ('冰窖藏春',64,53,YU,'qin','04102040','4--.3--- 0-1--.34 5--314-- 1---..30'),
+    ('赤霞窑变',110,55,ZHI,'lute','03240130','03.56532 5-36.853 2-103-12 3-5-6--5'),
+    ('墨崖水尺',85,51,YU,'qin','01402340','0-.143 1-.013 4-51.4 3--.10'),
+    ('苍山分水',76,57,ZHI,'xiao','03042130','3-56.853 2---3-15 6-85.321 3--.20--'),
     ('半扇天门',69,54,GONG,'bow','04320340','0---2-35 6--.8532 5--68-96 8-----..'),
-    ('蓬莱朝市',83,62,GONG,'glass','02340430','2--356 8-9-86 5--.32 3-----'),
+    ('云磬答人间',80,62,ZHI,'qing','0243' '0413' '2104' '0310',
+     '3465-- 2--.32 4-56-4 3---.1 '
+     '3465-- 6-8-64 1-46-5 3----. '
+     '2-32.1 1--.34 5-653- 4--.65 '
+     '3465-- 3-1-34 6-5-31 0----.'),
     ('丹霞入炉',72,60,GONG,'flute','04231030','6--.85 3---56 8-65-3 2--.15'),
     ('万剑浮云',76,52,YU,'bell','04302130','3--.158- 6--.4135 8---.615 3----.40'),
     ('雷泽引电',89,54,YU,'bow','04130210','0--.458- 3-146-53 5--498-6 4--.310-'),
@@ -226,6 +263,8 @@ MAP_THEMES = [
 
 def map_score(i, theme):
     name, bpm, root, mode, lead, bass, motif = theme
+    if i in RAIN_MAPS:
+        return (f'n{i}', bpm, root, mode, lead, bass, motif)
     a, b, c, d = motif.split()
     assert len({len(x) for x in (a,b,c,d)}) == 1, name
     def answer(bar, delta):
@@ -308,11 +347,86 @@ def play_battle(add, title, bars, bass, lead, beats, beat):
                 add(solo, degree, t, size*.495, .258 if solo=='pipa' else .221, .09)
 
 
-def render(index, title, bpm, root, mode, lead, bass, melody):
+def play_rain(add, place, bars, bass, lead, beats):
+    # The signal returns after four bars and after the bridge. On the terrace
+    # the bridge separates the knocks, withholding D until the next downbeat.
+    for i, text in enumerate(bars):
+        at, base = i*beats, int(bass[i])-5
+        call = i in (0, 4, 12)
+        side = -.38 if i % 2 == 0 else .38
+        add('pad', base, at-.42, beats+.94, .105, -.23)
+        add('pad', base+3, at-.26, beats+.67, .068, .29)
+        if place == 1:
+            # Neighbours pass three knocks across the street; a flute finishes.
+            add('bass', base, at, 2.8, .134)
+            if not call:
+                for pos, step in ((.5, 3), (2, 5), (2.5, 8 if i%2 else 7)):
+                    add('qin', base+step, at+pos, .72, .087, side)
+                if i%4 == 3:
+                    add('clapper', 3, at+3, .36, .105, -side)
+            solo = 'qin' if 5 <= i <= 7 else lead
+        elif place == 12:
+            # In 6/8 the fourth note is the pull of the opposite oar.
+            for j, pos in enumerate((0, 1.5)):
+                add('oar', base+(3 if j else 0), at+pos, 1.3, .154, .43 if j else -.43)
+                add('qin', base+(5 if j else 0), at+pos, 1.24, .115, -side)
+            if not call:
+                add('qin', base+3, at+1, .72, .08, side)
+                add('qin', base+(7 if i%2 else 8), at+2.5, .87, .068, side)
+            solo = 'qin' if 8 <= i <= 10 else lead
+        elif place == 11:
+            add('pad', -5, at-.57, beats+1.2, .083)
+            if not call and i not in (8, 9):
+                add('war', 62, at, 1.3, .169)
+                if i%2 == 0:
+                    add('skin', 108, at+2.75, .6, .115, -.24)
+                add('qin', base+3, at+2, 1.75, .109, side)
+            solo = 'xiao' if 8 <= i <= 11 else lead
+        else:  # 蓬莱坊: leave space around the stone, then answer an octave below.
+            add('pad', base+5, at-.35, beats+.9, .057, .42)
+            add('qin', base, at, 1.75, .126, -.24)
+            if not call:
+                add('qin', base+3, at+1, .9, .082, side)
+                add('qing', base+5, at+2.5, 1.52, .068, -side)
+            solo = 'flute' if 5 <= i <= 11 else lead
+
+        for j, digit in enumerate(text):
+            if not digit.isdigit(): continue
+            size = 1
+            while j+size < len(text) and text[j+size] == '-': size += 1
+            degree, when = int(digit), at+j*.5
+            short = (call and j < 3) or (place == 11 and i == 8)
+            answer = (call and j == 3) or (place == 11 and i == 9 and j == 0)
+            voice, length, pan = solo, size*.485, .11
+            if short:
+                length = .34
+                if place == 1:
+                    add('clapper', degree+5, when, .4, .217, (-.48, .39, -.22)[j])
+                    voice = 'lute'
+                elif place == 12 and j:
+                    add('oar', degree-5, when, .45, .164, -.35)
+                elif place == 11:
+                    add('skin', degree*12+78, when, .46, .226, side*.6)
+                elif place == 38:
+                    pan = (.46, 0, -.46)[j]
+            if answer:
+                if place == 11:
+                    add('war', 67, when, 1.56, .294)
+                    add('gong', degree-5, when+.03, 3.4, .088, -.29)
+                elif place == 38:
+                    add('flute', degree-5, when+.07, length, .13, -.29)
+                    length += 1.1
+                elif i == 12:
+                    add('bow', degree-5, when+.06, length, .093, -.32)
+            add(voice, degree, when, length, .224 if answer else .198, pan)
+
+
+def render(index, title, bpm, root, mode, lead, bass, melody, *, out=OUT):
     rng = np.random.default_rng(81221 + 37*index)
     place = int(title[1:]) if title[1:].isdigit() else 0
     cloud = title.startswith('cloud') or place >= 38
     battle = title in BATTLES
+    rain = place in RAIN_MAPS
     if place == 34: mode, lead = (0,1,4,7,10), 'pipa'
     if place == 24: lead = 'fiddle'
     if place == 41: lead = 'fiddle'
@@ -321,7 +435,7 @@ def render(index, title, bpm, root, mode, lead, bass, melody):
     assert len(bars) == len(bass) and len(set(map(len,bars))) == 1, title
     beats = len(bars[0]) / 2
     beat = 60 / bpm
-    rounds = 1 if title in BATTLES else (2 if place else (4 if battle else 3))
+    rounds = 1 if battle or rain else (2 if place else 3)
     n = round(RATE * len(bars) * beats * beat * rounds)
     mix = np.zeros((n,2))
 
@@ -345,8 +459,10 @@ def render(index, title, bpm, root, mode, lead, bass, melody):
         if len(bars) != len(bass) or len(bars) not in (24,32) or len(set(map(len,bars))) != 1:
             raise ValueError(f'{title}: a complete, paired 3+1 or 4+1 battle suite is required')
         play_battle(add, title, bars, bass, lead, beats, beat)
+    elif rain:
+        play_rain(add, place, bars, bass, lead, beats)
 
-    for section in range(rounds) if title not in BATTLES else ():
+    for section in range(rounds) if not (battle or rain) else ():
         for i, text in enumerate(bars):
             start = (section*len(bars)+i)*beats
             base = int(bass[i])-5
@@ -379,7 +495,7 @@ def render(index, title, bpm, root, mode, lead, bass, melody):
             elif place == 25:  # 少林藏经阁: antiphonal temple blocks
                 add('wood',-9,start+1,.4,.084,-.33)
                 if i%2==0: add('gong',base,start,3.9,.095,.27)
-            elif title in ('journey','road') or place in (1,2,3,8,12,18,27,30,31):
+            elif title in ('journey','road') or place in (2,3,8,18,27,30,31):
                 add('drum',88,start,1,.145,0)
                 add('wood',i%3,start+1,.48,.062,.3)
                 if i%2: add('wood',3,start+3.5,.35,.049,.45)
@@ -444,11 +560,19 @@ def render(index, title, bpm, root, mode, lead, bass, melody):
         mix = .806*np.tanh(mix * (.235 / np.sqrt(np.mean(mix**2))))
     else:
         mix=np.tanh(mix * (.158 / np.sqrt(np.mean(mix**2))))
+    if rain:
+        # Soften stick/breath noise without resetting the filter at the loop.
+        lowpass = signal.butter(4, 3200, fs=RATE, output='sos')
+        wrapped = np.pad(mix, ((128,128), (0,0)), mode='wrap')
+        mix = signal.sosfiltfilt(lowpass, wrapped, axis=0)[128:-128]
     mix*=min(1,.82/np.abs(mix).max())
     # Suppress short Vorbis boundary transients without adding silent bars.
-    edge=np.sin(np.linspace(0,np.pi/2,120))**2
-    mix[:120]*=edge[:,None];mix[-120:]*=edge[::-1,None]
-    dest=OUT/(title+'.ogg')
+    if rain:
+        # Cut in the last rest, before the first knock and the player's fade-in.
+        mix = np.roll(mix, round(.18*RATE), axis=0)
+    edge=np.sin(np.linspace(0,np.pi/2,384 if rain else 120))**2
+    mix[:len(edge)]*=edge[:,None];mix[-len(edge):]*=edge[::-1,None]
+    dest=out/(title+'.ogg')
     # Bound the encoder's working buffer on Windows, even for long loops.
     with sf.SoundFile(dest,'w',RATE,2,format='OGG',subtype='VORBIS',compression_level=.55) as ogg:
         for first in range(0,n,8192):

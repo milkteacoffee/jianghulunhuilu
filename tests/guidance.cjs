@@ -39,7 +39,7 @@ run(function guideRegression() {
   function tab(key) { const btn = tabs.find(t => t.getAttribute() === key); ok(btn, key); btn.onclick(); }
 
   begin(); P.gold = P.pages = 0; const clock = state.shichen; openQuestLog(0);
-  for (const s of ['落霞镇','学武','主线','支线','行程 · 问学','崩山拳','回风腿','不用入城']) text(s);
+  for (const s of ['听梆镇','学武','主线','支线','行程 · 问学','崩山拳','回风腿','不用入城']) text(s);
   ok(!/血魔|心核|云海|仙阶|头一趟担|侠名 \+/.test(modalHTML));
   eq(Object.keys(P.skills).length, 0); eq(wbBook().track, ''); eq(state.shichen, clock);
   tab('story'); text('可选序章'); text('雾起洛水'); tab('job'); text('多出的一寸'); ok(!card('pear'));
@@ -73,7 +73,7 @@ run(function guideRegression() {
   begin(); const stale = card('lesson').actions[0].label, when = state.shichen; P.weapon = 'w_wood';
   wbPerform('lesson', 0, stale); eq(state.shichen, when); ok(!wbBook().lesson);
   arrive('n2'); wbPerform('lesson', 0, card('lesson').actions[0].label); ok(!wbBook().lesson); eq(state.shichen, when);
-  wbShow('lesson'); text('落霞镇'); ok(!modalHTML.includes('data-wact='));
+  wbShow('lesson'); text('听梆镇'); ok(!modalHTML.includes('data-wact='));
 
   // 两个查访方向 × 两个收尾，回接原纪事及后日谈。
   for (const first of [0,1]) for (const last of [0,1]) {
@@ -107,7 +107,7 @@ run(function guideRegression() {
   eq(wbBook().track, 'aim_kit'); openQuestLog(0); text('六器补缺'); pathTrack('pole'); cycle();
   arrive('n2'); act('pole'); eq(wbBook().track, 'pole'); arrive('n3'); act('drum'); eq(wbBook().track, 'pole');
   arrive('n1'); once('drum'); eq(wbBook().track, 'pole'); pathTrack(''); once('pole'); eq(wbBook().track, '');
-  begin(); pathTrack('lesson'); arrive('n2'); openQuestLog(); text('落霞镇');
+  begin(); pathTrack('lesson'); arrive('n2'); openQuestLog(); text('听梆镇');
   arrive('n1'); once('lesson'); eq(wbBook().track, ''); eq(wbBook().pathPinned, false);
   begin(); act('ash'); eq(wbBook().track, 'ash'); act('drum'); act('lesson'); eq(wbBook().track, 'ash');
   pathTrack(''); arrive('n2'); act('drum'); eq(wbBook().track, '');
@@ -117,7 +117,7 @@ run(function guideRegression() {
   state.clearedDungeons.temple = true; cycle(); ok(!card('drum')); eq(wbBook().history.sign, '拓符');
   eq(wbTracked(wbCards()).id, 'thread'); act('lesson'); eq(wbBook().track, 'thread');
   begin(); act('drum'); state.clearedDungeons.temple = true; cycle(); eq(card('drum').node, 'n2');
-  begin(); P.clues.push('血魔密令'); ok(!card('drum')); eq(card('thread').node, 'n11');
+  begin(); P.clues.push('秤台通牒'); ok(!card('drum')); eq(card('thread').node, 'n11');
   begin(); state.flags.bloodTrueDone = true; state.clearedDungeons.blood = true; cycle(); ok(!card('drum')); ok(card('thread').done);
   begin(); for (const id of ['lesson','drum','thread','pole','ash','bell','ink','reed']) {
     pathTrack(id); wbShow(); for (const n of state.nodes.filter(x => !placeKnown(x))) ok(!modalHTML.includes(n.name), id+' leaked '+n.id);

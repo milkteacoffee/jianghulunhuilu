@@ -17,7 +17,7 @@ require('./game-harness.cjs')(function () {
   modalRoot.querySelectorAll=s=>s==='[data-exit]'?exits:[];
   modalRoot.querySelector=node;
   arrive('n1'); const start=pose();
-  showFieldWay(); text('行游 · 落霞镇');text('出口 · 镇门');text('行程 · 问学');
+  showFieldWay(); text('行游 · 听梆镇');text('出口 · 镇门');text('行程 · 问学');
   ok(!modalHTML.includes('manageLife'));click('lifeAgenda');text('本次 3 日');
   eq(wbBook().track,'');eq(pose(),start);
   wbBook().history.drum={end:'百家梆',signal:'town'};

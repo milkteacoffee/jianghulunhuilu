@@ -11,7 +11,7 @@ require('./game-harness.cjs')(function itemCoverage(){
     'ore herb gold insight spirit pearl stamp lamp samsara risk'.split(' ').map(id=>'mat_'+id),Object.keys(ITEM_DEF).map(id=>'item_'+id),Object.keys(WINE_DEF).map(id=>'wine_'+id),
     'frag_immortal','frag_unknown','frag_skill_huifeng',EQUIP_DB.map(it=>'equip_'+it.id));
   for(const name of Object.keys(WB_FRIENDS).map(id=>WB_FRIENDS[id][0]).concat('松烟墨','茶饼'))assert.ok(bagGiftIcon(name),name);
-  for(const name of ['天河旧尺','暗红旗号','血符残纹','血魔密令','血魔心核'])assert.notEqual(bagClueIcon(name),'clue');
+  for(const name of ['天河旧尺','暗红旗号','渡票残印','秤台通牒','借雨契'])assert.notEqual(bagClueIcon(name),'clue');
   assert.equal(bagClueIcon('未记载的信物'),'clue');assert.equal(bagGiftIcon('未记载的礼物'),'');
   for(const id of ids){
     const icon=gameIcon(id,'物','#eef','sm'),model=icon.match(/<canvas[^>]*data-model="([^"]+)"/)?.[1];

@@ -57,7 +57,7 @@ require('./game-harness.cjs')(function testHeroShowcase(){
     const worn=['w_iron','a_cloth','c_jade','h_star','b_star','s_star'];
     for(const id of worn){assert(awardGear(id));assert(equipItem(id));}
     assert(awardGear('w_wood'));
-    const arts=['poshan','yanhui','huifeng','liehuo','tuna','tiebu','lingbo'];
+    const arts=['poshan','yanhui','huifeng','liehuo','tuna','tiebu','ridge_step'];
     for(const id of arts.concat('hengsao'))assert(learnSkill(id));
     open(false);
     assert.deepEqual(icons(),worn.map(k=>'equip_'+k).concat(arts.map(k=>'skill_'+k)),'no spare or unassigned icons');

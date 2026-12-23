@@ -8,12 +8,12 @@ require('./game-harness.cjs')(function(){
   restoreRoots(legacy,{wu:NaN,shen:'8',fu:Infinity});
   same(legacy.apt,sword);same(legacy.aptMarks,[]);
   startNewGameWithTalent(TALENTS.find(t=>t.id==='sword'),1,'open');
-  same(P.apt,sword);ok(learnSkill('taixuan'));
+  same(P.apt,sword);ok(learnSkill('measure_sky'));
   P.ageDay=state.day;state.day+=60;tickAge();
   function reload(expected){
     P.apt={};P.points=0;
     ok(loadGame(1));same(P.apt,expected);eq(P.points,1);eq(P.aptAgeMark,10);
-    same(P.aptMarks,[SKILL_DB.taixuan.name]);ok(P.aptTalentApplied);
+    same(P.aptMarks,[SKILL_DB.measure_sky.name]);ok(P.aptTalentApplied);
   }
   ok(keepLife());reload({...sword,wu:9});
   // 从真实留卷构造缺项与无根基的旧卷，再留卷回读，不能重发禀赋、淬炼或年岁点。

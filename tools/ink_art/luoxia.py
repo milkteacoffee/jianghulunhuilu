@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""node/n1 · 落霞镇。原创矢量笔形在本机栅格化，固定种子，透明底，无外部素材。
+"""node/n1 · 听梆镇。原创矢量笔形在本机栅格化，固定种子，透明底，无外部素材。
 python -B tools/ink_art/luoxia.py new_master.png  # 只新建，不覆盖
 """
 import argparse

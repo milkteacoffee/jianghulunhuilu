@@ -1,4 +1,4 @@
-"""Original Luoxia river market. No external art inputs. Run with Python, Pillow and NumPy."""
+"""听梆镇 · 河街原画。No external art inputs. Run with Python, Pillow and NumPy."""
 import argparse
 import json
 import math

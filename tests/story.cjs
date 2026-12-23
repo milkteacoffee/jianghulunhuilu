@@ -59,9 +59,9 @@ require('./game-harness.cjs')(function storyRegression(){
   }
   for(const id of ['n7','n5','n8','n10','n1'])for(const choice of [0,1]){
     begin();arrive(id);const site=getNode(id).dungeon||'temple';state.clearedDungeons[site]=true;const here=clock();maybeStoryEvent();
-    const ev=state.event.ev;match(ev.title,/血月将满/);ok(ev.text.includes(nodeName(id)));ok(!/镇中|老槐|说书人|剑柄/.test(ev.text));
+    const ev=state.event.ev;match(ev.title,/谷雨将至/);ok(ev.text.includes(nodeName(id)));ok(!/镇中|老槐|说书人|剑柄/.test(ev.text));
     if(id==='n7')match(ev.text,/荒寺残殿.*残钟/);chooseEventOption(choice);finishEvent();eq(clock(),here);eq(wbBook().history.sign,choice?'焚符':'拓符');
-    eq(P.clues.includes('血符残纹'),!choice);state.clearedDungeons[site==='sword'?'temple':'sword']=true;maybeStoryEvent();match(state.event.ev.text,/水影/);
+    eq(P.clues.includes('渡票残印'),!choice);state.clearedDungeons[site==='sword'?'temple':'sword']=true;maybeStoryEvent();match(state.event.ev.text,/水影/);
     chooseEventOption(choice);finishEvent();eq(clock(),here);eq(wbBook().history.ask,choice?'问名':'记向');
   }
   reset(true);ok(!drumShift());ok(!maybeAmbitionStory());ok(!state.flags.waybook);

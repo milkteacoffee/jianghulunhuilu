@@ -46,9 +46,9 @@ require('./game-harness.cjs')(function skillModels(){
   eq(model(icon('skill_missing')),undefined);eq(model(icon('skill_constructor')),undefined);
   eq(model(icon('frag_skill_huifeng')),'item-frag-skill-huifeng');eq(model(icon('art_qin')),'art-qin');
   for(const key of ['gongfa_tuna','inner_tuna','wuxue_tuna','passive_tuna'])eq(model(icon(key)),'skill-tuna');
-  const cv=canvas('skill-taixuan');uiPrefs.motion=false;
+  const cv=canvas('skill-measure_sky');uiPrefs.motion=false;
   const still=frame(cv,1400);ne(still,'[]');eq(frame(cv,2600),'[]');
-  uiPrefs.motion=true;const fresh=canvas('skill-taixuan'),media=window.matchMedia;
+  uiPrefs.motion=true;const fresh=canvas('skill-measure_sky'),media=window.matchMedia;
   window.matchMedia=()=>({matches:true});eq(frame(fresh,9999),still);eq(frame(fresh,10700),'[]');window.matchMedia=media;
   for(const getContext of [()=>null,()=>{throw Error('no canvas');}]){
     const fallback=canvas('skill-huifeng');fallback.getContext=getContext;

@@ -13,11 +13,11 @@ require('./game-harness.cjs')(function(){
     shaolin:['n25',[24,36],'entrance','temple',[27,31],'舍利塔','stupa','pond'],
     wudang:['n26',[22,37],'dan','temple',[37,31],'紫霄台','temple','pond'],
     emei:['n28',[20,38],'nunnery','temple',[27,28],'金顶禅台','altar','stream'],
-    huashan:['n27',[33,39],'entrance','pavilion',[30,32],'凌空剑台','swords','chasm'],
-    gaibang:['n30',[21,35],'forest','blossom',[25,30],'杏雨林','blossom','stream'],
+    huashan:['n27',[33,39],'entrance','pavilion',[30,32],'悬索台','windRope','chasm'],
+    gaibang:['n30',[21,35],'forest','oak',[25,30],'大槐林','oak','stream'],
     kunlun:['n13',[30,39],'cliff','peak',[37,34],'昆仑冰阙','temple','ice'],
-    tangmen:['n35',[40,41],'flat','brassWheel',[24,42],'天机台','brassWheel','chasm'],
-    xuanyin:['n33',[27,40],'road','cave',[26,31],'玄月坛','pavilion','pond']
+    tangmen:['n35',[40,41],'flat','brassWheel',[24,42],'传汛机台','brassWheel','chasm'],
+    xuanyin:['n33',[27,40],'road','cave',[26,31],'藏种亭','pavilion','pond']
   };
   // Gate, a named plot, actual wall material, crossings and a stretch of street.
   const towns={

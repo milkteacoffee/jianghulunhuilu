@@ -29,7 +29,7 @@ require('./game-harness.cjs')(function itemModels(){
   P.fragments.huifeng=2;openBagPanel('frag');match(modalHTML,/item-frag-skill-huifeng/);
   awardGear('w_iron');openBagPanel('equip');match(modalHTML,/item-gear-w_iron/);match(modalHTML,/data-gear-act="equip"/);
   equipItem('w_iron');openCharPanel('gear');match(modalHTML,/item-gear-w_iron/);match(modalHTML,/data-unequip="weapon"/);
-  openShop('potion',null,'heal');match(modalHTML,/item-bigPotion/);for(const k of Object.keys(WINE_DEF)){openWineShop(WINE_DEF[k].cat);match(modalHTML,new RegExp('item-wine-'+k));}
+  openShop('potion',null,'heal');match(modalHTML,/item-bigPotion/);P.age=18;for(const k of Object.keys(WINE_DEF)){openWineShop(WINE_DEF[k].cat);match(modalHTML,new RegExp('item-wine-'+k));}
   openShop('equip',{town:1,id:'n1'},'weapon');match(modalHTML,/item-gear-/);openMarket('misc');match(modalHTML,/item-frag-unknown/);
   const query=modalRoot.querySelector;modalRoot.querySelector=k=>k==='.codex-modal'?node('codexPanel'):null;
   openCodex('gear',0,'w_iron');match(node('#cxBody').innerHTML,/item-gear-w_iron/);

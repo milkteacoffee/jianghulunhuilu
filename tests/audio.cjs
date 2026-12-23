@@ -46,6 +46,7 @@ require('./game-harness.cjs')(function(){
   eq(Object.keys(MAP_SCORES).length,50);
   eq(new Set(Object.values(MAP_SCORES)).size,50,'地图不能使用同一份录音');
   eq(new Set(Object.values(MAP_TITLES)).size,50,'五十处地图曲名');
+  eq([1,12,11,38].map(i=>MAP_TITLES['n'+i]).join(' / '),'百家接梆 / 隔江回桨 / 击鼓借雨 / 云磬答人间');
   eq(NODE_DEFS.length,50);eq(new Set(NODE_DEFS.map(n=>n.id)).size,50);
   for(const n of NODE_DEFS){
     state.screen='map';state.currentId=n.id;state.layer=n.layer||'mortal';
@@ -234,7 +235,7 @@ require('./game-harness.cjs')(function(){
   ok(!plays.slice(playCount).some(el=>el.loop),'原地对话不重复调用 play');
   state.event=null;state.screen='map';state.currentId='n24';syncTrack('n24');
   eq(audioBus.heads.n1,11,'异地切曲保留原曲进度');
-  state.currentId='n1';eq(syncTrack('n1').currentTime,11,'回到落霞镇从上次进度续奏');
+  state.currentId='n1';eq(syncTrack('n1').currentTime,11,'回到听梆镇从上次进度续奏');
   state.currentId='n2';syncTrack('n2');
   state.currentId='n6';syncTrack('n6');
   state.layer='immortal';syncTrack('cloud');

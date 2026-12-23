@@ -52,8 +52,8 @@ require('./game-harness.cjs')(function duelFeedback(){
   console.log('PASS open/iron × speeds 1–3 × full/reduced: crit → break → stun → detonation, defeat, clock');
   for(const speed of [1,2,3]){
     const battle=fight(false,speed,false),enemy=battle.enemies[0];
-    P.skills.bixie=1;P.activeSkills=['bixie'];P.hit=200;P.mp=500;P.spd=90;
-    Math.random=()=>.4;executeSkill('bixie');
+    P.skills.well_square=1;P.activeSkills=['well_square'];P.hit=200;P.mp=500;P.spd=90;
+    Math.random=()=>.4;executeSkill('well_square');
     const hits=floatTexts.filter(f=>f.target===enemy&&f.hit);
     eq(hits.length,4);ok(hits.every((f,i)=>!i||hits[i-1].start<f.start));
     ok(battle.damage>0&&battle.busy);eq(battle.damage,hits.reduce((n,h)=>n-Number(h.text),0));

@@ -2,7 +2,7 @@
 // Test actual tile doors, sources, obstacles and save/restore, without any user storage.
 require('./game-harness.cjs')(function(){
   seed(329);uiPrefs.motion=false;state.flags.openingDone=true;state.immortalUnlocked=true;P.realmId=REALMS.length-1;
-  P.arts.qi=4;['taxue','lingbo','dugu','taixuan','jiuyinzhen'].forEach(id=>P.skills[id]=1);state.clearedDungeons={one:true,two:true};
+  P.arts.qi=4;['taxue','ridge_step','wind_blades','measure_sky','measure_land'].forEach(id=>P.skills[id]=1);state.clearedDungeons={one:true,two:true};
   const eq=assert.equal,seen=new Set(),kinds=new Set();let maps=0,lanes=0,hills=0,targets=0,locked=0,saves=0;
   function go(id){state.screen='map';state.currentId=id;state.layer=getNode(id).layer||'mortal';state.visited[id]=true;settleGround();}
   function resources(){return [P.gold,P.hp,P.mp,P.insight,P.pages,state.energy,state.day,state.shichen,P.walkFraction].join(':');}

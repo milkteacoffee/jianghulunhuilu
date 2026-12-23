@@ -4,7 +4,8 @@ require('./game-harness.cjs')(function visualCoverage(){
   reset(false);seed(62);
   const ordinary=EQUIP_DB.find(x=>!x.artifact);
   ok(awardGear(ordinary.id));eq(codexShowcaseData(rows()['gear:'+ordinary.id]),null);
-  const artifacts=EQUIP_DB.filter(x=>x.artifact);
+  const artifacts=EQUIP_DB.filter(x=>x.artifact&&!oathRule(x.id));
+  eq(EQUIP_DB.filter(x=>x.artifact).length,71);
   const first=rows();
   for(const x of artifacts){eq(codexShowcaseData(first['gear:'+x.id]),null);ok(grantArtifact(x.id));}
   const owned=rows();let families=new Set();
@@ -23,6 +24,11 @@ require('./game-harness.cjs')(function visualCoverage(){
     eq(v.family,x.slot==='weapon'?weaponType(x.id):x.slot);families.add(v.family);ok(v.status.includes('未佩用'));draw(v);
   }
   eq(families.size,10);eq(artifacts.length,69);
+  for(const [id,side] of [['c_lamppath','灯'],['c_namebook','册']]){
+    const saved=wbBook().history;wbBook().history={plan:side,rescue:side};
+    ok(oathClaim(id));const art=codexShowcaseData(rows()['gear:'+id]);ok(art);draw(art);
+    wbBook().history=saved;
+  }
   const blade=artifacts.find(x=>x.slot==='weapon');ok(equipItem(blade.id));ok(codexShowcaseData(rows()['gear:'+blade.id]).status.includes('当前佩用'));
   for(const id of SKILL_KEYS){eq(codexShowcaseData(first['skills:'+id]),null);P.skills[id]=1;}
   const learned=rows();let high=0;
