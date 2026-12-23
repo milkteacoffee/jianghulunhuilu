@@ -16,7 +16,7 @@ require('./game-harness.cjs')(function itemModels(){
   for(const id of ids){const cv=canvas(id);match(cv.dataset.model,/^item-/);const a=frame(cv,500);ok(trace.length>15,id);ok(frame(cv,1100)!==a,id);}
   eq(JSON.stringify(P),snapshot);
   for(const it of EQUIP_DB.filter(x=>x.artifact))eq(model('equip_'+it.id),'artifact');
-  eq(model('skill_huifeng'),undefined);eq(model('slot_weapon'),undefined);
+  eq(model('skill_huifeng'),'skill-huifeng');eq(model('slot_weapon'),undefined);
   const cv=canvas('bag_potion');uiPrefs.motion=false;frame(cv,1500);eq(frame(cv,2400),'[]');
   modalRoot.classList.contains=()=>true;cv.closest=()=>({classList:{contains:()=>false}});modalRoot.querySelectorAll=()=>[cv];uiPrefs.motion=true;studyFrame(3100);eq(cv._modelFrame,0);modalRoot.querySelectorAll=()=>[];
   for(const iron of [false,true]){
